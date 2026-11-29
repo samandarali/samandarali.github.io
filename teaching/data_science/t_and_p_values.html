@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>t-values and p-values: is the effect real?</title>
+<link rel="stylesheet" href="../../styles/palette.css" />
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  /* Same "field map" tokens as ml_algorithms_roadmap.html */
+  :root{
+    --paper:#f4f4f4;
+    --paper-raised:#ffffff;
+    --ink:#232845;
+    --ink-soft:#4a5072;
+    --muted:#63698b;
+    --line:#bfdaed;
+    --line-soft:#dfedf7;
+    --navy:#151a3d;
+    --navy-soft:#232845;
+    --navy-line:#353a5a;
+    --brand:#095489;
+    --brand-soft:#f1f7fb;
+    --accent:#b45309;
+    --accent-soft:#fef3c7;
+    --accent-ink:#78350f;
+    --good:#047857;
+    --good-soft:#d1fae5;
+    --bad:#be123c;
+    --bad-soft:#ffe4e6;
+    --code-bg:#0b1030;
+    --radius:10px;
+    --mono:"SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --serif:"Iowan Old Style","Charter","Georgia",serif;
+    --ui:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; font-family:var(--ui); background:var(--paper); color:var(--ink); line-height:1.6;}
+  a{color:var(--brand);}
+
+  .app{display:grid; grid-template-columns:270px 1fr; min-height:100vh;}
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar{background:var(--navy); color:#bfdaed; padding:22px 16px 40px; position:sticky; top:0; height:100vh; overflow-y:auto;}
+  .brand-mark{font-family:var(--mono); color:var(--accent); font-weight:700; font-size:12px; letter-spacing:.08em;}
+  .brand-title{font-family:var(--serif); font-size:19px; font-weight:700; color:#fff; line-height:1.25; margin-top:4px;}
+  .brand-sub{font-size:11.5px; color:#9c9c9c; margin:6px 0 18px; font-family:var(--mono);}
+  .back-link{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:#91bede; text-decoration:none; margin-bottom:18px;}
+  .back-link:hover{color:#fff;}
+  .nav-list{list-style:none; margin:0; padding:0;}
+  .nav-list a{display:flex; gap:8px; color:#91bede; text-decoration:none; font-size:13.5px; padding:7px 10px; border-radius:7px;}
+  .nav-list a:hover{background:var(--navy-soft); color:#fff;}
+  .nav-list a.active{background:var(--navy-soft); color:#fff; box-shadow:inset 3px 0 0 var(--accent);}
+  .nav-list .n{font-family:var(--mono); color:var(--accent); font-size:11px; min-width:20px; padding-top:2px;}
+  .nav-sep{font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:#63698b; text-transform:uppercase; margin:14px 10px 6px;}
+
+  /* ---------- MAIN ---------- */
+  .main{padding:40px 56px 120px; width:100%; max-width:1280px; margin:0 auto; min-width:0;}
+  .eyebrow{font-family:var(--mono); font-size:12px; color:var(--accent); letter-spacing:.08em; text-transform:uppercase;}
+  h1{font-family:var(--serif); font-size:36px; line-height:1.15; margin:8px 0 12px; text-wrap:balance;}
+  .lede{font-size:17px; color:var(--ink-soft); max-width:68ch; margin:0;}
+
+  section.block{margin-top:56px; scroll-margin-top:90px;}
+  .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; border-bottom:2px solid var(--line); padding-bottom:10px; margin-bottom:18px;}
+  .sec-head h2{font-family:var(--serif); font-size:26px; margin:0; line-height:1.2;}
+  .sec-head .num{font-family:var(--mono); font-size:13px; color:var(--accent); display:block; margin-bottom:2px;}
+  h3{font-size:16px; margin:26px 0 8px; color:var(--ink);}
+  h4{font-size:13px; margin:18px 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-family:var(--mono); font-weight:600;}
+  p, li{max-width:90ch;}
+  .panel li, .callout, td{max-width:none;}
+  ul{padding-left:20px;}
+  li{margin-bottom:4px;}
+
+  /* language toggle */
+  .lang-toggle{display:inline-flex; background:var(--paper-raised); border:1px solid var(--line); border-radius:999px; padding:3px; gap:2px;}
+  .lang-toggle button{border:0; background:none; font:600 12.5px var(--ui); color:var(--ink-soft); padding:5px 14px; border-radius:999px; cursor:pointer;}
+  .lang-toggle button[aria-pressed="true"]{background:var(--brand); color:#fff;}
+  .lang-toggle button:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .lang-bar{position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+    margin:28px 0 0; padding:12px 18px; background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 4px 14px rgba(21,26,61,.06);}
+  .lang-bar strong{display:block; font-size:14px;}
+  .lang-bar span{font-size:13px; color:var(--muted);}
+  .lang-toggle button{padding:6px 18px; font-size:13.5px;}
+
+  /* cards & callouts */
+  .card{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin:14px 0;}
+  .callout{border-left:4px solid var(--brand); background:var(--brand-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0;}
+  .callout.warn{border-color:var(--accent); background:var(--accent-soft);}
+  .callout.good{border-color:var(--good); background:var(--good-soft);}
+  .callout strong{display:block; margin-bottom:2px;}
+  .math{overflow-x:auto; padding:4px 0;}
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .tag{display:inline-block; font:600 11px var(--mono); padding:2px 8px; border-radius:999px; background:var(--line-soft); color:var(--brand); margin-right:4px;}
+  .tag.test{background:var(--accent-soft); color:var(--accent-ink);}
+
+  table{width:100%; border-collapse:collapse; font-size:14px; background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  th, td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line-soft); vertical-align:top;}
+  th{background:var(--brand-soft); font-size:12.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em;}
+  tr:last-child td{border-bottom:0;}
+  td .yes{color:var(--good); font-weight:700;}
+  td .no{color:#9c9c9c;}
+  .table-wrap{overflow-x:auto;}
+
+  /* check / fix columns */
+  .check-fix{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:12px;}
+  .panel{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px;}
+  .panel h4{margin-top:0;}
+  .panel.check h4{color:var(--brand);}
+  .panel.fix h4{color:var(--good);}
+  .panel ul{margin:0;}
+
+  /* code blocks */
+  .codebox{background:var(--code-bg); border-radius:var(--radius); margin:14px 0; overflow:hidden; border:1px solid #232845;}
+  .codebar{display:flex; justify-content:space-between; align-items:center; padding:7px 12px; background:#151a3d; border-bottom:1px solid #232845;}
+  .codebar .title{font:12px var(--mono); color:#91bede;}
+  .codebar .lang{font:700 10.5px var(--mono); color:var(--accent); letter-spacing:.08em; margin-right:10px;}
+  .copy-btn{border:1px solid #353a5a; background:none; color:#bfdaed; font:12px var(--ui); border-radius:6px; padding:3px 10px; cursor:pointer;}
+  .copy-btn:hover{background:#232845; color:#fff;}
+  pre{margin:0; padding:14px 16px; overflow-x:auto; font:13px/1.6 var(--mono); color:#e8e7e7; tab-size:4;}
+  pre .com{color:#9c9c9c; font-style:italic;}
+  pre .str{color:#fcd34d;}
+  pre .kw{color:#91bede;}
+  pre .fn{color:#a7f3d0;}
+  code{font-family:var(--mono); font-size:.92em; background:var(--line-soft); padding:1px 5px; border-radius:4px;}
+  pre code{background:none; padding:0; border-radius:0; font-size:inherit; color:inherit;}
+
+  /* residual pattern figures */
+  .patterns{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:14px 0;}
+  .pattern{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:10px 12px 12px;}
+  .pattern > svg{width:100%; height:auto; display:block;}
+  .pattern .cap{font-size:13px; margin-top:6px;}
+  .pattern .cap b{display:block;}
+  .pattern.ok b{color:var(--good);}
+  .pattern.badp b{color:var(--bad);}
+
+  .figure{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin:14px 0;}
+  .figure > svg{width:100%; height:auto; display:block; max-width:560px; margin:0 auto;}
+  .figure figcaption{font-size:13px; color:var(--muted); text-align:center; margin-top:8px;}
+
+  /* error-term figures */
+  .sse-demo{display:grid; grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr); gap:20px; align-items:center;}
+  .sse-demo > svg{max-width:none;}
+  .sse-controls label{display:block; font-size:14px; font-weight:600; margin-bottom:14px;}
+  .sse-controls output{font:600 13px var(--mono); color:var(--brand); float:right;}
+  .sse-controls input[type=range]{width:100%; accent-color:var(--brand); margin-top:6px;}
+  .sse-readout > div{display:flex; justify-content:space-between; gap:10px; font-size:13.5px; margin-bottom:6px;}
+  .sse-readout b{font-family:var(--mono);}
+  #sseNow{color:var(--accent);}
+  #sseMin{color:var(--good);}
+  .sse-bar{height:10px; background:var(--line-soft); border-radius:999px; overflow:hidden; margin:8px 0 12px !important; display:block !important;}
+  .sse-bar i{display:block; height:100%; background:var(--accent); border-radius:999px; transition:width .15s;}
+  .sse-btns{gap:8px; flex-wrap:wrap; justify-content:flex-start !important;}
+  .sse-btns button{border:1px solid var(--line); background:var(--paper-raised); color:var(--brand); font:600 13px var(--ui); padding:7px 12px; border-radius:8px; cursor:pointer;}
+  .sse-btns button:first-child{background:var(--brand); color:#fff; border-color:var(--brand);}
+  .sse-sum{display:block !important; font-size:12.5px; color:var(--muted); margin-top:10px;}
+  @media (max-width:900px){ .sse-demo{grid-template-columns:1fr;} }
+
+  /* clickable glossary terms + dialog */
+  .term{all:unset; cursor:pointer; color:var(--brand); font-weight:600; border-bottom:1.5px dashed #5e9dca; padding:0 1px;}
+  .term::after{content:"i"; display:inline-grid; place-items:center; width:14px; height:14px; margin-left:4px; border-radius:50%;
+    background:var(--brand); color:#fff; font:italic 700 10px/1 Georgia,serif; vertical-align:2px;}
+  .term:hover{background:#dfedf7; border-radius:4px;}
+  th .term{font-size:inherit; text-transform:inherit; letter-spacing:inherit;}
+  .term:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px;}
+
+  dialog.gloss{border:0; padding:0; border-radius:16px; width:min(720px, calc(100vw - 32px)); max-height:calc(100vh - 48px);
+    color:var(--ink); background:var(--paper-raised); box-shadow:0 24px 60px rgba(11,16,48,.35); overflow:hidden;}
+  dialog.gloss[open]{display:flex; flex-direction:column; animation:glossIn .18s ease-out;}
+  dialog.gloss::backdrop{background:rgba(11,16,48,.55); backdrop-filter:blur(3px);}
+  @keyframes glossIn{from{opacity:0; transform:translateY(10px) scale(.98);} to{opacity:1; transform:none;}}
+  .gloss-head{background:var(--navy); color:#fff; padding:20px 64px 18px 24px; position:relative; flex:none;}
+  .gloss-head .eyebrow{color:var(--accent); font-size:11px;}
+  .gloss-head h2{font-family:var(--serif); font-size:24px; margin:4px 0 0; line-height:1.2;}
+  .gloss-close{position:absolute; top:16px; right:16px; width:34px; height:34px; border-radius:50%; border:1px solid var(--navy-line);
+    background:var(--navy-soft); color:#bfdaed; font-size:20px; line-height:1; cursor:pointer;}
+  .gloss-close:hover{color:#fff; background:#353a5a;}
+  .gloss-body{padding:20px 24px 24px; overflow-y:auto;}
+  .gloss-body p{margin:0 0 12px;}
+  .gloss-lead{font-size:16.5px;}
+  .gloss-body h3{margin:18px 0 6px; font-size:12.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-family:var(--mono);}
+  .clt-viz{display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center; margin:8px 0 6px;}
+  .clt-viz figure{margin:0; background:var(--brand-soft); border:1px solid var(--line); border-radius:10px; padding:10px 10px 8px;}
+  .clt-viz figure > svg{width:100%; height:auto; display:block;}
+  .clt-viz figcaption{font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:4px;}
+  .clt-viz figcaption b{display:block; color:var(--ink);}
+  .clt-arrow{font-size:22px; color:var(--accent);}
+  .clt-note{font-size:13.5px; color:var(--ink-soft); background:var(--paper); border-radius:8px; padding:10px 12px; margin:10px 0 0 !important;}
+  @media (max-width:600px){ .clt-viz{grid-template-columns:1fr;} .clt-arrow{transform:rotate(90deg); justify-self:center;} }
+
+  /* heteroskedasticity example */
+  .hs-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin:14px 0;}
+  .hs-fig.ok figcaption b{color:var(--good);}
+  .hs-fig:not(.ok) figcaption b{color:var(--bad);}
+  .hs-fig{margin:0; background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px;}
+  .hs-fig > svg{width:100%; height:auto; display:block;}
+  .hs-fig figcaption{font-size:13px; color:var(--ink-soft); margin-top:6px;}
+  .hs-fig figcaption b{display:block; color:var(--ink); margin-bottom:2px;}
+  .sim-table td:nth-child(2){font:700 14px var(--mono); color:var(--brand); white-space:nowrap;}
+  .sim-table td[rowspan]{color:var(--ink-soft); font-size:13px; vertical-align:middle;}
+  .sim .sse-btns button{border:1px solid var(--brand); background:var(--brand); color:#fff; font:600 13px var(--ui); padding:7px 12px; border-radius:8px; cursor:pointer;}
+  @media (max-width:1100px){ .hs-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:700px){ .hs-grid{grid-template-columns:1fr;} }
+
+  .wls-fig{background:var(--brand-soft); border:1px solid var(--line); border-radius:10px; padding:10px 12px;}
+  .wls-fig > svg{width:100%; height:auto; display:block;}
+  .wls-legend{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12.5px; color:var(--ink-soft); margin-top:6px;}
+  .wls-legend span{display:inline-flex; align-items:center; gap:6px;}
+  .wls-legend i{display:inline-block; border-radius:50%;}
+  .wls-legend i.ln{width:20px; height:0; border-radius:0; border-top:3px solid;}
+  .wls-legend i.ln.dash{border-top-style:dashed;}
+
+  .pv-fig{background:var(--brand-soft); border:1px solid var(--line); border-radius:10px; padding:10px 14px 12px;}
+  .pv-fig > svg{width:100%; height:auto; display:block;}
+  .pv-ctl{display:block; font-size:14px; font-weight:600; margin-top:6px;}
+  .pv-ctl output{font:600 13px var(--mono); color:var(--brand); float:right;}
+  .pv-ctl input{width:100%; accent-color:var(--brand); margin-top:6px;}
+  .pv-read{display:flex; justify-content:space-between; gap:10px; font-size:13.5px; margin-top:8px;}
+  .pv-read b{font-family:var(--mono); color:var(--accent);}
+  .pv-verdict{font-size:13px; margin-top:4px; font-weight:600;}
+  .pv-steps{padding-left:22px; margin:6px 0 10px;}
+  .pv-steps li{margin-bottom:10px;}
+  .pv-steps .math{margin-top:4px;}
+
+  .reg-out td:nth-child(2), .reg-out td:nth-child(3), .reg-out td:nth-child(4), .reg-out td:nth-child(5){font-family:var(--mono); white-space:nowrap;}
+  .reg-out td:last-child{font-size:13px; color:var(--ink-soft);}
+  .reg-out .sig{color:var(--good);}
+  .reg-out .nsig{color:var(--muted);}
+
+  .ttable{font-size:13px; text-align:center;}
+  .ttable th, .ttable td{text-align:center; padding:6px 8px;}
+  .ttable tbody th{background:var(--brand-soft); font-family:var(--mono); color:var(--ink);}
+  .ttable td{font-family:var(--mono);}
+  .ttable thead tr:nth-child(2) th{color:var(--brand); font-family:var(--mono); font-size:12.5px; text-transform:none;}
+  .ttable .one-row th{font-size:11px; color:var(--muted); text-transform:none; font-family:var(--mono); background:#fff; font-weight:500;}
+  .ttable tr.tt-row td, .ttable tr.tt-row th{background:#fef3c7;}
+  .ttable td.tt-lo, .ttable td.tt-hi{outline:2px solid var(--accent); outline-offset:-2px; font-weight:700; color:var(--accent-ink);}
+  .tt-live{font-size:13.5px; background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:0 8px 8px 0; padding:8px 12px; margin:8px 0 14px !important;}
+
+  footer{margin-top:80px; font-size:12.5px; color:var(--muted);}
+
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr;}
+    .sidebar{position:static; height:auto;}
+    .main{padding:28px 20px 80px;}
+    .grid-2, .check-fix{grid-template-columns:1fr;}
+    .patterns{grid-template-columns:1fr;}
+    h1{font-size:30px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <a class="back-link" href="ols_regression.html">&larr; OLS regression</a>
+    <div class="brand-mark">INFERENCE</div>
+    <div class="brand-title">t-values &amp; p-values</div>
+    <div class="brand-sub">is the effect real or just noise?</div>
+    <ul class="nav-list" id="navList">
+      <li><a href="#question"><span class="n">01</span>The question</a></li>
+      <li><a href="#t-value"><span class="n">02</span>The t-value</a></li>
+      <li><a href="#t-distribution"><span class="n">03</span>The t-distribution</a></li>
+      <li><a href="#p-value"><span class="n">04</span>The p-value</a></li>
+      <li><a href="#t-table"><span class="n">05</span>Reading a t table</a></li>
+      <li><a href="#confidence-interval"><span class="n">06</span>Confidence intervals</a></li>
+      <li><a href="#tails"><span class="n">07</span>One- vs two-tailed</a></li>
+      <li><a href="#code"><span class="n">08</span>In code</a></li>
+      <li><a href="#mistakes"><span class="n">09</span>Common mistakes</a></li>
+    </ul>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <header>
+      <div class="eyebrow">Regression inference</div>
+      <h1>t-values and p-values: how to tell a real effect from noise</h1>
+      <p class="lede">Every regression output shows a t-value and a p-value next to each coefficient. They answer one question together: could this coefficient really be zero, and we just got a non-zero estimate by chance? This page builds both ideas step by step, with interactive charts and Python and R code.</p>
+    </header>
+
+    <div class="lang-bar">
+      <div>
+        <strong>Code language</strong>
+        <span>Every code example on this page switches to the language you pick.</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Code language">
+        <button type="button" data-lang="py">Python</button>
+        <button type="button" data-lang="r">R</button>
+      </div>
+    </div>
+
+    <!-- ========== 01 QUESTION ========== -->
+    <section class="block" id="question">
+      <div class="sec-head"><h2><span class="num">01</span>The question: is the effect real?</h2></div>
+      <p>Suppose a regression of house price on size, age and number of rooms gives \(\hat\beta_{\text{rooms}} = 2{,}000\): each extra room adds about $2,000. Is that a real effect, or would a different sample of houses give something completely different, maybe zero or negative?</p>
+      <p>Two numbers settle it:</p>
+      <ul>
+        <li><b>The estimate</b> \(\hat\beta\): the <em>signal</em>, how big the effect looks in this sample.</li>
+        <li><b>The standard error</b> \(\operatorname{SE}(\hat\beta)\): the <em>noise</em>, how much \(\hat\beta\) would typically move if we drew a new sample.</li>
+      </ul>
+      <p>An estimate means little on its own. $2,000 is impressive if the SE is $100 and meaningless if the SE is $3,500. <b>The t-value compares the two, and the p-value turns that comparison into a probability.</b></p>
+      <div class="callout"><strong>The null hypothesis</strong>Both tests start by assuming the boring explanation, \(H_0: \beta = 0\) ("there is no effect"), and ask how surprising our data would be under it. If it would be very surprising, we reject \(H_0\).</div>
+    </section>
+
+    <!-- ========== 02 T-VALUE ========== -->
+    <section class="block" id="t-value">
+      <div class="sec-head"><h2><span class="num">02</span>The t-value: distance in standard errors</h2></div>
+      <p>The t-value measures <b>how many standard errors</b> the estimate lies away from zero (or from any other hypothesised value \(\beta^0\)):</p>
+      <div class="math">\[ t = \frac{\hat\beta - \beta^{0}}{\operatorname{SE}(\hat\beta)} \qquad\text{and with the usual } \beta^0 = 0: \qquad t = \frac{\hat\beta}{\operatorname{SE}(\hat\beta)} \]</div>
+      <p>Think of the standard error as a ruler. The t-value says how many "ruler lengths" separate the estimate from zero.</p>
+      <figure class="figure">
+        <svg id="rulerPlot" viewBox="0 0 620 170" role="img" aria-label="A number line from zero to the estimate, divided into standard-error steps; the number of steps is the t-value"></svg>
+        <figcaption>The estimate of <code>age</code> is −800 with SE = 300: it lies 2.67 standard errors below zero, so \(t = -800/300 = -2.67\).</figcaption>
+      </figure>
+
+      <h3>Where the standard error comes from</h3>
+      <p>In OLS, the standard error of coefficient \(j\) comes from the variance formula:</p>
+      <div class="math">\[ \operatorname{SE}(\hat\beta_j) = \sqrt{\hat\sigma^2 \big[(X^\top X)^{-1}\big]_{jj}}, \qquad \hat\sigma^2 = \frac{\sum_i e_i^2}{n-k-1} \]</div>
+      <p>It gets smaller with more data (larger \(n\)), less noise (smaller \(\hat\sigma^2\)) and more spread in the predictor. A smaller SE means a bigger t for the same estimate.</p>
+
+      <h3>Reading t at a glance</h3>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>|t|</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>below 1</td><td>The estimate is smaller than its own noise. No evidence of an effect.</td></tr>
+          <tr><td>around 2</td><td>The usual borderline: roughly the 5% significance cut-off.</td></tr>
+          <tr><td>above 3</td><td>Strong evidence that the coefficient is not zero.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>The sign of t simply follows the sign of \(\hat\beta\). For the test, only the size \(|t|\) matters.</p>
+    </section>
+
+    <!-- ========== 03 T-DISTRIBUTION ========== -->
+    <section class="block" id="t-distribution">
+      <div class="sec-head"><h2><span class="num">03</span>The t-distribution: what t looks like if there is no effect</h2></div>
+      <p>Imagine a world where the true coefficient is exactly zero. If you repeated the study many times there, the t-values would still not be exactly 0, because of sampling noise. They would form a bell-shaped curve centred on 0: the <b>t-distribution</b>.</p>
+      <p>Its shape depends on the <b>degrees of freedom</b>, \(df = n - k - 1\) (observations minus estimated coefficients). With few observations the SE itself is uncertain, so the curve has <b>fatter tails</b> than the normal distribution: extreme t-values happen more often by chance. As \(df\) grows, the t-distribution becomes the standard normal.</p>
+      <div class="figure">
+        <svg id="dfPlot" viewBox="0 0 560 230" role="img" aria-label="t-distribution compared with the normal curve; with few degrees of freedom the t curve is lower in the middle and has fatter tails"></svg>
+        <label class="pv-ctl">Degrees of freedom <output id="dfOut"></output>
+          <input type="range" id="dfSlider" min="1" max="60" step="1" value="3"></label>
+        <div class="pv-read"><span>t needed for p = 0.05 (two-tailed)</span><b id="dfCrit"></b></div>
+      </div>
+      <p>Move the slider: with 3 degrees of freedom you need \(|t| > 3.18\) for significance at 5%, with 60 only about 2.00, and with a very large sample 1.96.</p>
+    </section>
+
+    <!-- ========== 04 P-VALUE ========== -->
+    <section class="block" id="p-value">
+      <div class="sec-head"><h2><span class="num">04</span>The p-value: how surprising is your t?</h2></div>
+      <p class="lede" style="font-size:16.5px">The p-value is the probability of getting a t-value <b>at least as extreme</b> as yours, <b>if the true coefficient were zero</b>. A small p-value means your result would be very unusual in a no-effect world, so the effect is probably real.</p>
+
+      <h3>The formula, step by step</h3>
+      <ol class="pv-steps">
+        <li><b>Compute your t-value</b> from the regression, for example \(t_{\text{obs}} = 2\).</li>
+        <li><b>Picture the t-distribution</b> from section 03: the t-values you would get if the true coefficient were zero.</li>
+        <li><b>Find the area beyond your t on the right.</b> This is the share of no-effect studies that would give a t at least as large as yours:
+          <div class="math">\[ \text{right tail} = P(T \ge 2) \approx 0.024 \]</div></li>
+        <li><b>Add the same area on the left.</b> A t of \(-2\) would be just as surprising as \(+2\), so count both tails:
+          <div class="math">\[ p = \underbrace{P(T \le -2)}_{\text{left tail}} + \underbrace{P(T \ge 2)}_{\text{right tail}} = 2 \times 0.024 = 0.048 \]</div></li>
+      </ol>
+      <p>That is all the general formula says:</p>
+      <div class="math">\[ p \;=\; 2 \times P\big(T \ge |t_{\text{obs}}|\big) \;=\; \text{area in both tails beyond } \pm t_{\text{obs}}, \qquad T \sim t_{\,n-k-1} \]</div>
+
+      <h3>Try it</h3>
+      <div class="figure">
+        <svg id="pvPlot" viewBox="0 0 460 196" role="img" aria-label="t-distribution curve with the two tails beyond plus and minus the observed t shaded; the shaded area is the p-value"></svg>
+        <label class="pv-ctl">Your t-value <output id="pvT"></output>
+          <input type="range" id="pvSlider" min="0" max="4" step="0.05" value="2"></label>
+        <div class="pv-read"><span>Left tail + right tail = p-value (96 degrees of freedom)</span><b id="pvOut"></b></div>
+        <div class="pv-verdict" id="pvVerdict"></div>
+      </div>
+
+      <h3>How to read it</h3>
+      <ul>
+        <li>\(p < 0.05\): <b>statistically significant</b> at the 5% level. Reject \(H_0: \beta = 0\).</li>
+        <li>\(p \ge 0.05\): not enough evidence that the coefficient differs from zero. This does <em>not</em> prove it <em>is</em> zero.</li>
+        <li>The 5% cut-off (\(\alpha = 0.05\)) is a convention. Some fields use 1% or 10%; the p-value itself is more informative than a yes/no verdict.</li>
+      </ul>
+      <div class="callout good"><strong>t and p always move together</strong>A bigger \(|t|\) pushes the cut-off lines further out, shrinks the tails, and gives a smaller p. They are two views of the same evidence: t on the "standard errors" scale, p on the "probability" scale.</div>
+    </section>
+
+    <!-- ========== 05 T TABLE ========== -->
+    <section class="block" id="t-table">
+      <div class="sec-head"><h2><span class="num">05</span>Reading a t table</h2></div>
+      <p>Before software, p-values were looked up in a <b>t table</b>. Each row is a number of degrees of freedom. Each column is a p-value, and the cell holds the <b>critical t</b>: the t you need to reach that p-value.</p>
+      <div class="table-wrap">
+      <table class="ttable" id="tTable">
+        <thead>
+          <tr><th rowspan="2">df</th><th colspan="6">two-tailed p (area in both tails)</th></tr>
+          <tr><th>0.20</th><th>0.10</th><th>0.05</th><th>0.02</th><th>0.01</th><th>0.001</th></tr>
+          <tr class="one-row"><th>one tail</th><th>0.1</th><th>0.05</th><th>0.025</th><th>0.01</th><th>0.005</th><th>0.0005</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1</th><td data-crit="3.078">3.078</td><td data-crit="6.314">6.314</td><td data-crit="12.706">12.706</td><td data-crit="31.821">31.821</td><td data-crit="63.657">63.657</td><td data-crit="636.619">636.619</td></tr>
+          <tr><th scope="row">2</th><td data-crit="1.886">1.886</td><td data-crit="2.92">2.920</td><td data-crit="4.303">4.303</td><td data-crit="6.965">6.965</td><td data-crit="9.925">9.925</td><td data-crit="31.599">31.599</td></tr>
+          <tr><th scope="row">3</th><td data-crit="1.638">1.638</td><td data-crit="2.353">2.353</td><td data-crit="3.182">3.182</td><td data-crit="4.541">4.541</td><td data-crit="5.841">5.841</td><td data-crit="12.924">12.924</td></tr>
+          <tr><th scope="row">5</th><td data-crit="1.476">1.476</td><td data-crit="2.015">2.015</td><td data-crit="2.571">2.571</td><td data-crit="3.365">3.365</td><td data-crit="4.032">4.032</td><td data-crit="6.869">6.869</td></tr>
+          <tr><th scope="row">10</th><td data-crit="1.372">1.372</td><td data-crit="1.812">1.812</td><td data-crit="2.228">2.228</td><td data-crit="2.764">2.764</td><td data-crit="3.169">3.169</td><td data-crit="4.587">4.587</td></tr>
+          <tr><th scope="row">20</th><td data-crit="1.325">1.325</td><td data-crit="1.725">1.725</td><td data-crit="2.086">2.086</td><td data-crit="2.528">2.528</td><td data-crit="2.845">2.845</td><td data-crit="3.85">3.850</td></tr>
+          <tr><th scope="row">30</th><td data-crit="1.31">1.310</td><td data-crit="1.697">1.697</td><td data-crit="2.042">2.042</td><td data-crit="2.457">2.457</td><td data-crit="2.75">2.750</td><td data-crit="3.646">3.646</td></tr>
+          <tr><th scope="row">60</th><td data-crit="1.296">1.296</td><td data-crit="1.671">1.671</td><td data-crit="2">2.000</td><td data-crit="2.39">2.390</td><td data-crit="2.66">2.660</td><td data-crit="3.46">3.460</td></tr>
+          <tr class="tt-row"><th scope="row">100</th><td data-crit="1.29">1.290</td><td data-crit="1.66">1.660</td><td data-crit="1.984">1.984</td><td data-crit="2.364">2.364</td><td data-crit="2.626">2.626</td><td data-crit="3.39">3.390</td></tr>
+          <tr><th scope="row">∞</th><td data-crit="1.282">1.282</td><td data-crit="1.645">1.645</td><td data-crit="1.96">1.960</td><td data-crit="2.326">2.326</td><td data-crit="2.576">2.576</td><td data-crit="3.291">3.291</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="tt-live" id="ttLive"></p>
+
+      <h3>How to find p from your t</h3>
+      <ol class="pv-steps">
+        <li><b>Pick your row.</b> Use your degrees of freedom. If yours is missing, use the nearest row (for 96 or 98, the 100 row is close enough).</li>
+        <li><b>Move along the row</b> until you find the two critical values your \(|t|\) falls between.</li>
+        <li><b>Read the column headings above those two cells.</b> Your p-value lies between them. A bigger t sits further right, where p is smaller.</li>
+      </ol>
+      <p>The highlighted row follows the slider in section 04. With the house-price regression (df = 96, use the 100 row):</p>
+      <div class="table-wrap">
+      <table class="reg-out">
+        <thead><tr><th>Variable</th><th>Estimate</th><th>Std. error</th><th>t</th><th>From the table</th><th>Exact p</th></tr></thead>
+        <tbody>
+          <tr><td><code>sqft</code></td><td>150</td><td>12</td><td>12.50</td><td>beyond 3.390 → p &lt; 0.001</td><td>&lt; 0.001</td></tr>
+          <tr><td><code>age</code></td><td>−800</td><td>300</td><td>−2.67</td><td>between 2.626 and 3.390 → 0.001 &lt; p &lt; 0.01</td><td>0.009</td></tr>
+          <tr><td><code>rooms</code></td><td>2,000</td><td>3,500</td><td>0.57</td><td>below 1.290 → p &gt; 0.20</td><td>0.569</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="callout"><strong>The 5% column is the one people remember</strong>Its cut-offs are 2.228 with 10 df, 2.042 with 30, 1.984 with 100 and 1.96 for very large samples. That is where the rule of thumb "\(|t| > 2\) means significant" comes from.</div>
+    </section>
+
+    <!-- ========== 06 CONFIDENCE INTERVALS ========== -->
+    <section class="block" id="confidence-interval">
+      <div class="sec-head"><h2><span class="num">06</span>Confidence intervals: the same idea, as a range</h2></div>
+      <p>A confidence interval turns the test around. Instead of asking "is zero plausible?", it lists <em>all</em> values of \(\beta\) that are plausible given the data. It uses the same critical t from the table:</p>
+      <div class="math">\[ \text{95\% CI} = \hat\beta \;\pm\; t_{0.05,\,df} \times \operatorname{SE}(\hat\beta) \]</div>
+      <p>For <code>age</code> with 96 degrees of freedom (\(t_{0.05,96} = 1.985\)):</p>
+      <div class="math">\[ -800 \pm 1.985 \times 300 = -800 \pm 595.5 = [-1{,}395.5,\; -204.5] \]</div>
+      <figure class="figure">
+        <svg id="ciPlot" viewBox="0 0 620 190" role="img" aria-label="95% confidence intervals for age and rooms; the age interval excludes zero, the rooms interval includes zero"></svg>
+        <figcaption>The interval for <code>age</code> excludes 0 (significant); the interval for <code>rooms</code> includes 0 (not significant).</figcaption>
+      </figure>
+      <div class="callout good"><strong>The link to p</strong>A 95% confidence interval excludes zero <b>exactly when</b> \(p < 0.05\). Intervals are often more useful than p-values because they also show <em>how big</em> the effect could be.</div>
+    </section>
+
+    <!-- ========== 07 TAILS ========== -->
+    <section class="block" id="tails">
+      <div class="sec-head"><h2><span class="num">07</span>One-tailed vs two-tailed tests</h2></div>
+      <div class="grid-2">
+        <div class="card" style="margin:0">
+          <h4 style="margin-top:0">Two-tailed (the default)</h4>
+          <p>\(H_0: \beta = 0\) vs \(H_1: \beta \ne 0\). An effect in <em>either</em> direction counts, so both tails are added.</p>
+          <div class="math">\[ p = 2 \times P(T \ge |t|) \]</div>
+          <p style="margin-bottom:0">This is what every regression output reports.</p>
+        </div>
+        <div class="card" style="margin:0">
+          <h4 style="margin-top:0">One-tailed</h4>
+          <p>\(H_0: \beta \le 0\) vs \(H_1: \beta > 0\). Only one direction counts, so only one tail.</p>
+          <div class="math">\[ p = P(T \ge t) \]</div>
+          <p style="margin-bottom:0">Half the two-tailed p when the sign matches. Only justified if the direction was decided <em>before</em> seeing the data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 08 CODE ========== -->
+    <section class="block" id="code">
+      <div class="sec-head"><h2><span class="num">08</span>In code</h2></div>
+      <p>Software prints t and p for every coefficient. The snippets show where to find them, and how to compute them yourself from the estimate and the standard error.</p>
+      <div class="codebox" data-code="fromModel" data-title="Read t, p and confidence intervals from a fitted model"></div>
+      <div class="codebox" data-code="byHand" data-title="Compute t, p, critical t and CI by hand"></div>
+    </section>
+
+    <!-- ========== 09 MISTAKES ========== -->
+    <section class="block" id="mistakes">
+      <div class="sec-head"><h2><span class="num">09</span>Common mistakes</h2></div>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Mistake</th><th>Why it is wrong</th></tr></thead>
+        <tbody>
+          <tr><td>"p = 0.03 means a 3% chance that \(H_0\) is true."</td><td>p assumes \(H_0\) is true and asks how surprising the data are. It is not the probability of \(H_0\).</td></tr>
+          <tr><td>"p &gt; 0.05, so there is no effect."</td><td>It only means the data can't rule out zero. The effect may be real but the sample too small (see the wide CI for <code>rooms</code>).</td></tr>
+          <tr><td>"A smaller p means a bigger effect."</td><td>p mixes effect size and sample size. A tiny, unimportant effect can have a tiny p in a huge sample. Look at \(\hat\beta\) and the CI.</td></tr>
+          <tr><td>"The software p-value is always right."</td><td>It relies on the regression assumptions. With heteroskedasticity or autocorrelation the SE is wrong, so t and p are wrong. Use robust standard errors (see <a href="ols_regression.html#homoskedasticity">OLS A5</a>).</td></tr>
+          <tr><td>Testing many coefficients and reporting only the significant ones.</td><td>At the 5% level, about 1 in 20 true-zero effects looks significant by chance. Many tests need a correction (e.g. Bonferroni).</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="callout"><strong>In one sentence</strong>The t-value says how many standard errors your estimate is from zero; the p-value says how often a no-effect world would produce a t that far out.</div>
+    </section>
+
+    <footer>&copy; 2026 Mojgan Samandar. <a href="ols_regression.html">Back to OLS regression</a></footer>
+  </main>
+</div>
+
+<script>
+/* ================================================================
+   CODE SNIPPETS
+   ================================================================ */
+const CODE = {
+fromModel: {
+py: `import pandas as pd
+import statsmodels.formula.api as smf
+
+df = pd.read_csv("houses.csv")
+model = smf.ols("price ~ sqft + age + rooms", data=df).fit()
+
+print(model.summary())            # columns: coef, std err, t, P>|t|, [0.025 0.975]
+
+print(model.tvalues)              # t-values
+print(model.pvalues)              # two-tailed p-values
+print(model.conf_int(alpha=0.05)) # 95% confidence intervals
+
+# robust (HC3) standard errors change t, p and the CI
+robust = smf.ols("price ~ sqft + age + rooms", data=df).fit(cov_type="HC3")
+print(robust.summary())`,
+r: `df <- read.csv("houses.csv")
+model <- lm(price ~ sqft + age + rooms, data = df)
+
+summary(model)                    # columns: Estimate, Std. Error, t value, Pr(>|t|)
+
+coef(summary(model))[, "t value"] # t-values
+coef(summary(model))[, "Pr(>|t|)"]# two-tailed p-values
+confint(model, level = 0.95)      # 95% confidence intervals
+
+# robust (HC3) standard errors change t, p and the CI
+library(lmtest); library(sandwich)
+coeftest(model, vcov = vcovHC(model, type = "HC3"))
+coefci(model, vcov = vcovHC(model, type = "HC3"))`
+},
+byHand: {
+py: `from scipy import stats
+
+beta, se, dof = -800, 300, 96          # the "age" coefficient
+
+t = beta / se                          # -2.67
+p_two = 2 * stats.t.sf(abs(t), dof)    # two-tailed p: 0.009
+p_one = stats.t.sf(abs(t), dof)        # one-tailed p (sign matches H1): 0.0045
+
+t_crit = stats.t.ppf(0.975, dof)       # critical t for 5% two-tailed: 1.985
+ci = (beta - t_crit * se, beta + t_crit * se)   # (-1395.5, -204.5)
+
+print(f"t = {t:.2f}, p = {p_two:.4f}, t_crit = {t_crit:.3f}, 95% CI = {ci}")`,
+r: `beta <- -800; se <- 300; dof <- 96      # the "age" coefficient
+
+t     <- beta / se                       # -2.67
+p_two <- 2 * pt(abs(t), dof, lower.tail = FALSE)  # two-tailed p: 0.009
+p_one <- pt(abs(t), dof, lower.tail = FALSE)      # one-tailed p: 0.0045
+
+t_crit <- qt(0.975, dof)                 # critical t for 5% two-tailed: 1.985
+ci <- beta + c(-1, 1) * t_crit * se      # -1395.5  -204.5
+
+cat(sprintf("t = %.2f, p = %.4f, t_crit = %.3f, 95%% CI = [%.1f, %.1f]\\n",
+            t, p_two, t_crit, ci[1], ci[2]))`
+}
+};
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+const KW = {
+  py: /\b(import|from|as|def|return|if|else|for|in|not|and|or|with|lambda|True|False|None)\b/g,
+  r:  /\b(library|function|return|if|else|for|in|TRUE|FALSE|NULL|NA)\b/g
+};
+function highlightLine(line, lang){
+  let inS = null, cut = -1;
+  for (let i = 0; i < line.length; i++){
+    const ch = line[i];
+    if (inS){ if (ch === inS) inS = null; }
+    else if (ch === '"' || ch === "'") inS = ch;
+    else if (ch === "#"){ cut = i; break; }
+  }
+  let code = cut >= 0 ? line.slice(0, cut) : line;
+  const com = cut >= 0 ? '<span class="com">' + esc(line.slice(cut)) + '</span>' : "";
+  const parts = code.split(/("[^"]*"|'[^']*')/g);
+  code = parts.map((p, i) => {
+    if (i % 2 === 1) return '<span class="str">' + esc(p) + '</span>';
+    let t = esc(p);
+    t = t.replace(KW[lang], '<span class="kw">$1</span>');
+    t = t.replace(/\b([A-Za-z_][\w.]*)(?=\()/g, '<span class="fn">$1</span>');
+    return t;
+  }).join("");
+  return code + com;
+}
+function highlight(src, lang){ return src.split("\n").map(l => highlightLine(l, lang)).join("\n"); }
+
+const LANG_NAME = { py: "PYTHON", r: "R" };
+let currentLang = localStorage.getItem("ols-code-lang") || "py";
+function renderCode(){
+  document.querySelectorAll(".codebox").forEach(box => {
+    const entry = CODE[box.dataset.code];
+    if (!entry) return;
+    const src = entry[currentLang];
+    box.innerHTML =
+      '<div class="codebar"><span><span class="lang">' + LANG_NAME[currentLang] + '</span>' +
+      '<span class="title">' + esc(box.dataset.title || "") + '</span></span>' +
+      '<button type="button" class="copy-btn">Copy</button></div>' +
+      '<pre><code>' + highlight(src, currentLang) + '</code></pre>';
+    box.querySelector(".copy-btn").addEventListener("click", e => {
+      navigator.clipboard.writeText(src);
+      e.target.textContent = "Copied";
+      setTimeout(() => e.target.textContent = "Copy", 1400);
+    });
+  });
+  document.querySelectorAll(".lang-toggle button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === currentLang)));
+}
+document.querySelectorAll(".lang-toggle button").forEach(b => {
+  b.addEventListener("click", () => {
+    if (b.dataset.lang === currentLang) return;
+    const before = b.getBoundingClientRect().top;
+    currentLang = b.dataset.lang;
+    localStorage.setItem("ols-code-lang", currentLang);
+    renderCode();
+    window.scrollBy(0, b.getBoundingClientRect().top - before);
+  });
+});
+renderCode();
+
+/* ================================================================
+   t-DISTRIBUTION MATHS
+   ================================================================ */
+function lgamma(z){
+  const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  let x = z, y = z, tmp = x + 5.5; tmp -= (x + 0.5) * Math.log(tmp);
+  let ser = 1.000000000190015; for (let j = 0; j < 6; j++) ser += c[j] / ++y;
+  return -tmp + Math.log(2.5066282746310005 * ser / x);
+}
+function tDens(df){
+  const C = Math.exp(lgamma((df + 1) / 2) - lgamma(df / 2)) / Math.sqrt(df * Math.PI);
+  return t => C * Math.pow(1 + t * t / df, -(df + 1) / 2);
+}
+function tTail(df, t){                 // P(T >= t), t >= 0, Simpson's rule on [0, t]
+  const d = tDens(df), n = 2000, h = t / n; let s = d(0) + d(t);
+  for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * d(i * h);
+  return Math.max(0, 0.5 - s * h / 3);
+}
+function tCrit(df, p2){                // two-tailed critical value by bisection
+  let lo = 0, hi = 100;
+  for (let i = 0; i < 60; i++){ const m = (lo + hi) / 2; (2 * tTail(df, m) > p2) ? lo = m : hi = m; }
+  return (lo + hi) / 2;
+}
+const normDens = t => Math.exp(-t * t / 2) / Math.sqrt(2 * Math.PI);
+
+/* ---------- ruler: estimate measured in standard errors ---------- */
+(function(){
+  const svg = document.getElementById("rulerPlot");
+  const beta = -800, se = 300, L = 40, R = 580, Y0 = 90;
+  const X = v => L + (v + 1000) / 1100 * (R - L);   // range -1000 .. 100
+  let s = `<line x1="${L}" y1="${Y0}" x2="${R}" y2="${Y0}" stroke="#232845" stroke-width="2"/>`;
+  [-1000, -800, -600, -400, -200, 0].forEach(v => s += `<line x1="${X(v)}" y1="${Y0 - 4}" x2="${X(v)}" y2="${Y0 + 4}" stroke="#232845"/><text x="${X(v)}" y="${Y0 + 20}" font-size="11" text-anchor="middle" fill="#63698b">${v}</text>`);
+  for (let k = 0; k < 3; k++){
+    const a = Math.max(beta, -se * (k + 1)), b = -se * k;
+    s += `<rect x="${X(a)}" y="${Y0 - 34}" width="${X(b) - X(a)}" height="22" rx="4" fill="${k % 2 ? '#bfdaed' : '#dfedf7'}" stroke="#5e9dca"/>`;
+    s += `<text x="${(X(a) + X(b)) / 2}" y="${Y0 - 19}" font-size="11.5" text-anchor="middle" fill="#095489" font-weight="700">${k < 2 ? '1 SE' : '0.67 SE'}</text>`;
+  }
+  s += `<circle cx="${X(beta)}" cy="${Y0}" r="7" fill="#b45309"/><text x="${X(beta)}" y="${Y0 + 42}" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">estimate β̂ = −800</text>`;
+  s += `<circle cx="${X(0)}" cy="${Y0}" r="6" fill="#232845"/><text x="${X(0)}" y="${Y0 + 42}" font-size="13" text-anchor="middle" fill="#232845" font-weight="700">0 (no effect)</text>`;
+  s += `<text x="${(X(beta) + X(0)) / 2}" y="${Y0 - 46}" font-size="14" text-anchor="middle" fill="#232845" font-weight="700">distance = 2.67 standard errors → t = −2.67</text>`;
+  svg.innerHTML = s;
+})();
+
+/* ---------- t vs normal with a df slider ---------- */
+(function(){
+  const svg = document.getElementById("dfPlot"), slider = document.getElementById("dfSlider");
+  const L = 20, R = 540, B = 190, T = 14, XR = 5;
+  const X = v => L + (v + XR) / (2 * XR) * (R - L), Y = d => B - d / 0.42 * (B - T);
+  const path = f => { let d = ""; for (let i = 0; i <= 240; i++){ const v = -XR + 2 * XR * i / 240; d += (i ? "L" : "M") + X(v).toFixed(1) + "," + Y(f(v)).toFixed(1); } return d; };
+  function draw(){
+    const df = +slider.value, f = tDens(df), c = tCrit(df, 0.05);
+    let s = `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#232845"/>`;
+    [-4, -2, 0, 2, 4].forEach(v => s += `<text x="${X(v)}" y="${B + 16}" font-size="11" text-anchor="middle" fill="#63698b">${v}</text>`);
+    s += `<path d="${path(normDens)}" fill="none" stroke="#9c9c9c" stroke-width="2" stroke-dasharray="6 5"/>`;
+    s += `<path d="${path(f)}" fill="none" stroke="#095489" stroke-width="2.6"/>`;
+    [-c, c].forEach(v => { if (Math.abs(v) < XR) s += `<line x1="${X(v)}" y1="${T + 20}" x2="${X(v)}" y2="${B}" stroke="#be123c" stroke-width="1.5" stroke-dasharray="4 3"/>`; });
+    if (c < XR) s += `<text x="${X(c) + 4}" y="${T + 30}" font-size="11" fill="#be123c" font-weight="700">±${c.toFixed(2)}</text>`;
+    s += `<g font-size="11.5"><line x1="${L + 4}" y1="${T + 4}" x2="${L + 28}" y2="${T + 4}" stroke="#095489" stroke-width="2.6"/><text x="${L + 34}" y="${T + 8}" fill="#232845">t-distribution, df = ${df}</text>`;
+    s += `<line x1="${L + 4}" y1="${T + 22}" x2="${L + 28}" y2="${T + 22}" stroke="#9c9c9c" stroke-width="2" stroke-dasharray="6 5"/><text x="${L + 34}" y="${T + 26}" fill="#232845">normal distribution</text></g>`;
+    svg.innerHTML = s;
+    document.getElementById("dfOut").textContent = df;
+    document.getElementById("dfCrit").textContent = "|t| > " + c.toFixed(3);
+  }
+  slider.addEventListener("input", draw);
+  draw();
+})();
+
+/* ---------- p-value tails + live t table ---------- */
+(function(){
+  const DF = 96, dens = tDens(DF);
+  const svg = document.getElementById("pvPlot"), slider = document.getElementById("pvSlider");
+  const L = 20, R = 440, B = 160, T = 12, XR = 4.5;
+  const X = v => L + (v + XR) / (2 * XR) * (R - L), Y = d => B - d / dens(0) * (B - T);
+  const f3 = a => a < 0.001 ? "< 0.001" : a.toFixed(3);
+  function draw(){
+    const t = +slider.value, one = tTail(DF, t), pval = Math.min(1, 2 * one);
+    let curve = "", left = `M${X(-XR)},${B}`, right = "";
+    for (let i = 0; i <= 200; i++){
+      const v = -XR + 2 * XR * i / 200, pt = `${X(v).toFixed(1)},${Y(dens(v)).toFixed(1)}`;
+      curve += (i ? "L" : "M") + pt;
+      if (v <= -t) left += "L" + pt;
+      if (v >= t) right += "L" + pt;
+    }
+    left += `L${X(-t)},${Y(dens(t))}L${X(-t)},${B}Z`;
+    right = `M${X(t)},${B}L${X(t)},${Y(dens(t))}` + right + `L${X(XR)},${B}Z`;
+    let s = `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#232845"/>`;
+    s += `<path d="${left}" fill="#b45309" fill-opacity=".45"/><path d="${right}" fill="#b45309" fill-opacity=".45"/>`;
+    s += `<path d="${curve}" fill="none" stroke="#095489" stroke-width="2.4"/>`;
+    [-4, -2, 0, 2, 4].forEach(v => s += `<text x="${X(v)}" y="${B + 16}" font-size="11" text-anchor="middle" fill="#63698b">${v}</text>`);
+    if (t > 0.05){
+      [t, -t].forEach(v => s += `<line x1="${X(v)}" y1="${T + 6}" x2="${X(v)}" y2="${B}" stroke="#be123c" stroke-width="1.5" stroke-dasharray="4 3"/>`);
+      s += `<text x="${X(t) + 4}" y="${T + 14}" font-size="11" fill="#be123c" font-weight="700">t = ${t.toFixed(2)}</text>`;
+      s += `<text x="${X(-t) - 4}" y="${T + 14}" font-size="11" fill="#be123c" font-weight="700" text-anchor="end">−${t.toFixed(2)}</text>`;
+      s += `<text x="${Math.min(X(t) + 26, R - 30)}" y="${B - 30}" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">${f3(one)}</text>`;
+      s += `<text x="${Math.max(X(-t) - 26, L + 30)}" y="${B - 30}" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">${f3(one)}</text>`;
+      s += `<text x="${X(0)}" y="${B - 40}" font-size="11.5" font-weight="700" fill="#095489" text-anchor="middle">${(100 * (1 - pval)).toFixed(1)}%</text>`;
+      s += `<text x="${X(0)}" y="${B - 26}" font-size="10" fill="#095489" text-anchor="middle">of studies land between</text>`;
+    }
+    s += `<text x="${X(0)}" y="${B + 30}" font-size="11" text-anchor="middle" fill="#232845">t-values in a world where β = 0</text>`;
+    svg.innerHTML = s;
+    document.getElementById("pvT").textContent = t.toFixed(2);
+    document.getElementById("pvOut").textContent = f3(one) + " + " + f3(one) + " = " + f3(pval);
+    const v = document.getElementById("pvVerdict");
+    v.textContent = pval < 0.05 ? "Significant at the 5% level: reject H₀." : "Not significant at the 5% level.";
+    v.style.color = pval < 0.05 ? "#047857" : "#63698b";
+
+    // live t table: outline the two cells around t in the df = 100 row
+    const row = document.querySelector("#tTable tr.tt-row");
+    const cells = [...row.querySelectorAll("td")], heads = ["0.20", "0.10", "0.05", "0.02", "0.01", "0.001"];
+    cells.forEach(c => c.classList.remove("tt-lo", "tt-hi"));
+    const crit = cells.map(c => +c.dataset.crit), i = crit.findIndex(c => t < c);
+    const live = document.getElementById("ttLive"), ex = f3(pval);
+    if (i === 0){
+      cells[0].classList.add("tt-hi");
+      live.innerHTML = `Slider t = <b>${t.toFixed(2)}</b> (df 100 row) is below the first value, ${crit[0].toFixed(3)}, so <b>p &gt; 0.20</b>. Exact: ${ex}.`;
+    } else if (i === -1){
+      cells[cells.length - 1].classList.add("tt-lo");
+      live.innerHTML = `Slider t = <b>${t.toFixed(2)}</b> (df 100 row) is beyond the last value, ${crit[crit.length - 1].toFixed(3)}, so <b>p &lt; 0.001</b>. Exact: ${ex}.`;
+    } else {
+      cells[i - 1].classList.add("tt-lo"); cells[i].classList.add("tt-hi");
+      live.innerHTML = `Slider t = <b>${t.toFixed(2)}</b> (df 100 row) lies between ${crit[i - 1].toFixed(3)} and ${crit[i].toFixed(3)}, so <b>${heads[i]} &lt; p &lt; ${heads[i - 1]}</b>. Exact: ${ex}.`;
+    }
+  }
+  slider.addEventListener("input", draw);
+  draw();
+})();
+
+/* ---------- confidence intervals for age and rooms ---------- */
+(function(){
+  const svg = document.getElementById("ciPlot"), tc = tCrit(96, 0.05);
+  const rows = [["age", -800, 300], ["rooms", 2000, 3500]];
+  const L = 90, R = 600, lo = -6000, hi = 10000, X = v => L + (v - lo) / (hi - lo) * (R - L);
+  let s = `<line x1="${X(0)}" y1="30" x2="${X(0)}" y2="155" stroke="#be123c" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${X(0) + 4}" y="150" font-size="11" fill="#be123c">0 = no effect</text>`;
+  [-6000, -3000, 0, 3000, 6000, 9000].forEach(v => s += `<text x="${X(v)}" y="170" font-size="10.5" text-anchor="middle" fill="#63698b">${v.toLocaleString()}</text>`);
+  s += `<line x1="${L}" y1="155" x2="${R}" y2="155" stroke="#232845"/>`;
+  rows.forEach(([name, b, se], k) => {
+    const y = 62 + k * 58, a = b - tc * se, c = b + tc * se, sig = a > 0 || c < 0, col = sig ? "#047857" : "#63698b";
+    s += `<text x="${L - 10}" y="${y + 4}" font-size="13" text-anchor="end" fill="#232845" font-family="monospace">${name}</text>`;
+    s += `<line x1="${X(a)}" y1="${y}" x2="${X(c)}" y2="${y}" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;
+    s += `<circle cx="${X(b)}" cy="${y}" r="6" fill="${col}"/>`;
+    s += `<text x="${Math.min(Math.max(X(b), L + 150), R - 150)}" y="${y - 12}" font-size="11.5" text-anchor="middle" fill="${col}" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="4">95% CI [${Math.round(a).toLocaleString()}, ${Math.round(c).toLocaleString()}]: ${sig ? "excludes 0 → p < 0.05" : "includes 0 → p ≥ 0.05"}</text>`;
+  });
+  svg.innerHTML = s;
+})();
+
+/* ================================================================
+   ACTIVE SIDEBAR LINK ON SCROLL
+   ================================================================ */
+const links = [...document.querySelectorAll("#navList a")];
+const targets = links.map(a => document.querySelector(a.getAttribute("href")));
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting){
+      links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+    }
+  });
+}, { rootMargin: "-20% 0px -70% 0px" });
+targets.forEach(t => t && io.observe(t));
+</script>
+</body>
+</html>

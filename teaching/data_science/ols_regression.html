@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OLS Regression: Linear Algebra, Assumptions &amp; Diagnostics</title>
+<link rel="stylesheet" href="../../styles/palette.css" />
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  /* Same "field map" tokens as ml_algorithms_roadmap.html */
+  :root{
+    --paper:#f4f4f4;
+    --paper-raised:#ffffff;
+    --ink:#232845;
+    --ink-soft:#4a5072;
+    --muted:#63698b;
+    --line:#bfdaed;
+    --line-soft:#dfedf7;
+    --navy:#151a3d;
+    --navy-soft:#232845;
+    --navy-line:#353a5a;
+    --brand:#095489;
+    --brand-soft:#f1f7fb;
+    --accent:#b45309;
+    --accent-soft:#fef3c7;
+    --accent-ink:#78350f;
+    --good:#047857;
+    --good-soft:#d1fae5;
+    --bad:#be123c;
+    --bad-soft:#ffe4e6;
+    --code-bg:#0b1030;
+    --radius:10px;
+    --mono:"SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --serif:"Iowan Old Style","Charter","Georgia",serif;
+    --ui:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; font-family:var(--ui); background:var(--paper); color:var(--ink); line-height:1.6;}
+  a{color:var(--brand);}
+
+  .app{display:grid; grid-template-columns:270px 1fr; min-height:100vh;}
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar{background:var(--navy); color:#bfdaed; padding:22px 16px 40px; position:sticky; top:0; height:100vh; overflow-y:auto;}
+  .brand-mark{font-family:var(--mono); color:var(--accent); font-weight:700; font-size:12px; letter-spacing:.08em;}
+  .brand-title{font-family:var(--serif); font-size:19px; font-weight:700; color:#fff; line-height:1.25; margin-top:4px;}
+  .brand-sub{font-size:11.5px; color:#9c9c9c; margin:6px 0 18px; font-family:var(--mono);}
+  .back-link{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:#91bede; text-decoration:none; margin-bottom:18px;}
+  .back-link:hover{color:#fff;}
+  .nav-list{list-style:none; margin:0; padding:0;}
+  .nav-list a{display:flex; gap:8px; color:#91bede; text-decoration:none; font-size:13.5px; padding:7px 10px; border-radius:7px;}
+  .nav-list a:hover{background:var(--navy-soft); color:#fff;}
+  .nav-list a.active{background:var(--navy-soft); color:#fff; box-shadow:inset 3px 0 0 var(--accent);}
+  .nav-list .n{font-family:var(--mono); color:var(--accent); font-size:11px; min-width:20px; padding-top:2px;}
+  .nav-sep{font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:#63698b; text-transform:uppercase; margin:14px 10px 6px;}
+
+  /* ---------- MAIN ---------- */
+  .main{padding:40px 56px 120px; width:100%; max-width:1280px; margin:0 auto; min-width:0;}
+  .eyebrow{font-family:var(--mono); font-size:12px; color:var(--accent); letter-spacing:.08em; text-transform:uppercase;}
+  h1{font-family:var(--serif); font-size:36px; line-height:1.15; margin:8px 0 12px; text-wrap:balance;}
+  .lede{font-size:17px; color:var(--ink-soft); max-width:68ch; margin:0;}
+
+  section.block{margin-top:56px; scroll-margin-top:90px;}
+  .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; border-bottom:2px solid var(--line); padding-bottom:10px; margin-bottom:18px;}
+  .sec-head h2{font-family:var(--serif); font-size:26px; margin:0; line-height:1.2;}
+  .sec-head .num{font-family:var(--mono); font-size:13px; color:var(--accent); display:block; margin-bottom:2px;}
+  h3{font-size:16px; margin:26px 0 8px; color:var(--ink);}
+  h4{font-size:13px; margin:18px 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-family:var(--mono); font-weight:600;}
+  p, li{max-width:90ch;}
+  .panel li, .callout, td{max-width:none;}
+  ul{padding-left:20px;}
+  li{margin-bottom:4px;}
+
+  /* language toggle */
+  .lang-toggle{display:inline-flex; background:var(--paper-raised); border:1px solid var(--line); border-radius:999px; padding:3px; gap:2px;}
+  .lang-toggle button{border:0; background:none; font:600 12.5px var(--ui); color:var(--ink-soft); padding:5px 14px; border-radius:999px; cursor:pointer;}
+  .lang-toggle button[aria-pressed="true"]{background:var(--brand); color:#fff;}
+  .lang-toggle button:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .lang-bar{position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+    margin:28px 0 0; padding:12px 18px; background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 4px 14px rgba(21,26,61,.06);}
+  .lang-bar strong{display:block; font-size:14px;}
+  .lang-bar span{font-size:13px; color:var(--muted);}
+  .lang-toggle button{padding:6px 18px; font-size:13.5px;}
+
+  /* cards & callouts */
+  .card{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin:14px 0;}
+  .callout{border-left:4px solid var(--brand); background:var(--brand-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0;}
+  .callout.warn{border-color:var(--accent); background:var(--accent-soft);}
+  .callout.good{border-color:var(--good); background:var(--good-soft);}
+  .callout strong{display:block; margin-bottom:2px;}
+  .math{overflow-x:auto; padding:4px 0;}
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .tag{display:inline-block; font:600 11px var(--mono); padding:2px 8px; border-radius:999px; background:var(--line-soft); color:var(--brand); margin-right:4px;}
+  .tag.test{background:var(--accent-soft); color:var(--accent-ink);}
+
+  table{width:100%; border-collapse:collapse; font-size:14px; background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  th, td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line-soft); vertical-align:top;}
+  th{background:var(--brand-soft); font-size:12.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em;}
+  tr:last-child td{border-bottom:0;}
+  td .yes{color:var(--good); font-weight:700;}
+  td .no{color:#9c9c9c;}
+  .table-wrap{overflow-x:auto;}
+
+  /* check / fix columns */
+  .check-fix{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:12px;}
+  .panel{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px;}
+  .panel h4{margin-top:0;}
+  .panel.check h4{color:var(--brand);}
+  .panel.fix h4{color:var(--good);}
+  .panel ul{margin:0;}
+
+  /* code blocks */
+  .codebox{background:var(--code-bg); border-radius:var(--radius); margin:14px 0; overflow:hidden; border:1px solid #232845;}
+  .codebar{display:flex; justify-content:space-between; align-items:center; padding:7px 12px; background:#151a3d; border-bottom:1px solid #232845;}
+  .codebar .title{font:12px var(--mono); color:#91bede;}
+  .codebar .lang{font:700 10.5px var(--mono); color:var(--accent); letter-spacing:.08em; margin-right:10px;}
+  .copy-btn{border:1px solid #353a5a; background:none; color:#bfdaed; font:12px var(--ui); border-radius:6px; padding:3px 10px; cursor:pointer;}
+  .copy-btn:hover{background:#232845; color:#fff;}
+  pre{margin:0; padding:14px 16px; overflow-x:auto; font:13px/1.6 var(--mono); color:#e8e7e7; tab-size:4;}
+  pre .com{color:#9c9c9c; font-style:italic;}
+  pre .str{color:#fcd34d;}
+  pre .kw{color:#91bede;}
+  pre .fn{color:#a7f3d0;}
+  code{font-family:var(--mono); font-size:.92em; background:var(--line-soft); padding:1px 5px; border-radius:4px;}
+  pre code{background:none; padding:0; border-radius:0; font-size:inherit; color:inherit;}
+
+  /* residual pattern figures */
+  .patterns{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:14px 0;}
+  .pattern{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:10px 12px 12px;}
+  .pattern > svg{width:100%; height:auto; display:block;}
+  .pattern .cap{font-size:13px; margin-top:6px;}
+  .pattern .cap b{display:block;}
+  .pattern.ok b{color:var(--good);}
+  .pattern.badp b{color:var(--bad);}
+
+  .figure{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin:14px 0;}
+  .figure > svg{width:100%; height:auto; display:block; max-width:560px; margin:0 auto;}
+  .figure figcaption{font-size:13px; color:var(--muted); text-align:center; margin-top:8px;}
+
+  /* error-term figures */
+  .sse-demo{display:grid; grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr); gap:20px; align-items:center;}
+  .sse-demo > svg{max-width:none;}
+  .sse-controls label{display:block; font-size:14px; font-weight:600; margin-bottom:14px;}
+  .sse-controls output{font:600 13px var(--mono); color:var(--brand); float:right;}
+  .sse-controls input[type=range]{width:100%; accent-color:var(--brand); margin-top:6px;}
+  .sse-readout > div{display:flex; justify-content:space-between; gap:10px; font-size:13.5px; margin-bottom:6px;}
+  .sse-readout b{font-family:var(--mono);}
+  #sseNow{color:var(--accent);}
+  #sseMin{color:var(--good);}
+  .sse-bar{height:10px; background:var(--line-soft); border-radius:999px; overflow:hidden; margin:8px 0 12px !important; display:block !important;}
+  .sse-bar i{display:block; height:100%; background:var(--accent); border-radius:999px; transition:width .15s;}
+  .sse-btns{gap:8px; flex-wrap:wrap; justify-content:flex-start !important;}
+  .sse-btns button{border:1px solid var(--line); background:var(--paper-raised); color:var(--brand); font:600 13px var(--ui); padding:7px 12px; border-radius:8px; cursor:pointer;}
+  .sse-btns button:first-child{background:var(--brand); color:#fff; border-color:var(--brand);}
+  .sse-sum{display:block !important; font-size:12.5px; color:var(--muted); margin-top:10px;}
+  @media (max-width:900px){ .sse-demo{grid-template-columns:1fr;} }
+
+  /* clickable glossary terms + dialog */
+  .term{all:unset; cursor:pointer; color:var(--brand); font-weight:600; border-bottom:1.5px dashed #5e9dca; padding:0 1px;}
+  .term::after{content:"i"; display:inline-grid; place-items:center; width:14px; height:14px; margin-left:4px; border-radius:50%;
+    background:var(--brand); color:#fff; font:italic 700 10px/1 Georgia,serif; vertical-align:2px;}
+  .term:hover{background:#dfedf7; border-radius:4px;}
+  th .term{font-size:inherit; text-transform:inherit; letter-spacing:inherit;}
+  .term:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px;}
+
+  dialog.gloss{border:0; padding:0; border-radius:16px; width:min(720px, calc(100vw - 32px)); max-height:calc(100vh - 48px);
+    color:var(--ink); background:var(--paper-raised); box-shadow:0 24px 60px rgba(11,16,48,.35); overflow:hidden;}
+  dialog.gloss[open]{display:flex; flex-direction:column; animation:glossIn .18s ease-out;}
+  dialog.gloss::backdrop{background:rgba(11,16,48,.55); backdrop-filter:blur(3px);}
+  @keyframes glossIn{from{opacity:0; transform:translateY(10px) scale(.98);} to{opacity:1; transform:none;}}
+  .gloss-head{background:var(--navy); color:#fff; padding:20px 64px 18px 24px; position:relative; flex:none;}
+  .gloss-head .eyebrow{color:var(--accent); font-size:11px;}
+  .gloss-head h2{font-family:var(--serif); font-size:24px; margin:4px 0 0; line-height:1.2;}
+  .gloss-close{position:absolute; top:16px; right:16px; width:34px; height:34px; border-radius:50%; border:1px solid var(--navy-line);
+    background:var(--navy-soft); color:#bfdaed; font-size:20px; line-height:1; cursor:pointer;}
+  .gloss-close:hover{color:#fff; background:#353a5a;}
+  .gloss-body{padding:20px 24px 24px; overflow-y:auto;}
+  .gloss-body p{margin:0 0 12px;}
+  .gloss-lead{font-size:16.5px;}
+  .gloss-body h3{margin:18px 0 6px; font-size:12.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-family:var(--mono);}
+  .clt-viz{display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center; margin:8px 0 6px;}
+  .clt-viz figure{margin:0; background:var(--brand-soft); border:1px solid var(--line); border-radius:10px; padding:10px 10px 8px;}
+  .clt-viz figure > svg{width:100%; height:auto; display:block;}
+  .clt-viz figcaption{font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:4px;}
+  .clt-viz figcaption b{display:block; color:var(--ink);}
+  .clt-arrow{font-size:22px; color:var(--accent);}
+  .clt-note{font-size:13.5px; color:var(--ink-soft); background:var(--paper); border-radius:8px; padding:10px 12px; margin:10px 0 0 !important;}
+  @media (max-width:600px){ .clt-viz{grid-template-columns:1fr;} .clt-arrow{transform:rotate(90deg); justify-self:center;} }
+
+  /* heteroskedasticity example */
+  .hs-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin:14px 0;}
+  .hs-fig.ok figcaption b{color:var(--good);}
+  .hs-fig:not(.ok) figcaption b{color:var(--bad);}
+  .hs-fig{margin:0; background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px;}
+  .hs-fig > svg{width:100%; height:auto; display:block;}
+  .hs-fig figcaption{font-size:13px; color:var(--ink-soft); margin-top:6px;}
+  .hs-fig figcaption b{display:block; color:var(--ink); margin-bottom:2px;}
+  .sim-table td:nth-child(2){font:700 14px var(--mono); color:var(--brand); white-space:nowrap;}
+  .sim-table td[rowspan]{color:var(--ink-soft); font-size:13px; vertical-align:middle;}
+  .sim .sse-btns button{border:1px solid var(--brand); background:var(--brand); color:#fff; font:600 13px var(--ui); padding:7px 12px; border-radius:8px; cursor:pointer;}
+  @media (max-width:1100px){ .hs-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:700px){ .hs-grid{grid-template-columns:1fr;} }
+
+  .wls-fig{background:var(--brand-soft); border:1px solid var(--line); border-radius:10px; padding:10px 12px;}
+  .wls-fig > svg{width:100%; height:auto; display:block;}
+  .wls-legend{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12.5px; color:var(--ink-soft); margin-top:6px;}
+  .wls-legend span{display:inline-flex; align-items:center; gap:6px;}
+  .wls-legend i{display:inline-block; border-radius:50%;}
+  .wls-legend i.ln{width:20px; height:0; border-radius:0; border-top:3px solid;}
+  .wls-legend i.ln.dash{border-top-style:dashed;}
+
+  .pv-fig{background:var(--brand-soft); border:1px solid var(--line); border-radius:10px; padding:10px 14px 12px;}
+  .pv-fig > svg{width:100%; height:auto; display:block;}
+  .pv-ctl{display:block; font-size:14px; font-weight:600; margin-top:6px;}
+  .pv-ctl output{font:600 13px var(--mono); color:var(--brand); float:right;}
+  .pv-ctl input{width:100%; accent-color:var(--brand); margin-top:6px;}
+  .pv-read{display:flex; justify-content:space-between; gap:10px; font-size:13.5px; margin-top:8px;}
+  .pv-read b{font-family:var(--mono); color:var(--accent);}
+  .pv-verdict{font-size:13px; margin-top:4px; font-weight:600;}
+  .pv-steps{padding-left:22px; margin:6px 0 10px;}
+  .pv-steps li{margin-bottom:10px;}
+  .pv-steps .math{margin-top:4px;}
+
+  .reg-out td:nth-child(2), .reg-out td:nth-child(3), .reg-out td:nth-child(4), .reg-out td:nth-child(5){font-family:var(--mono); white-space:nowrap;}
+  .reg-out td:last-child{font-size:13px; color:var(--ink-soft);}
+  .reg-out .sig{color:var(--good);}
+  .reg-out .nsig{color:var(--muted);}
+
+  .ttable{font-size:13px; text-align:center;}
+  .ttable th, .ttable td{text-align:center; padding:6px 8px;}
+  .ttable tbody th{background:var(--brand-soft); font-family:var(--mono); color:var(--ink);}
+  .ttable td{font-family:var(--mono);}
+  .ttable thead tr:nth-child(2) th{color:var(--brand); font-family:var(--mono); font-size:12.5px; text-transform:none;}
+  .ttable .one-row th{font-size:11px; color:var(--muted); text-transform:none; font-family:var(--mono); background:#fff; font-weight:500;}
+  .ttable tr.tt-row td, .ttable tr.tt-row th{background:#fef3c7;}
+  .ttable td.tt-lo, .ttable td.tt-hi{outline:2px solid var(--accent); outline-offset:-2px; font-weight:700; color:var(--accent-ink);}
+  .tt-live{font-size:13.5px; background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:0 8px 8px 0; padding:8px 12px; margin:8px 0 14px !important;}
+
+  .learn-more{display:block; text-decoration:none; color:var(--ink); background:var(--paper-raised); border:1px solid var(--line);
+    border-left:4px solid var(--brand); border-radius:0 var(--radius) var(--radius) 0; padding:12px 16px; margin:14px 0 18px; transition:background .15s, box-shadow .15s;}
+  .learn-more:hover{background:var(--brand-soft); box-shadow:0 4px 14px rgba(21,26,61,.08);}
+  .learn-more:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .lm-eyebrow{display:block; font:700 11px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--accent);}
+  .lm-title{display:block; font-family:var(--serif); font-size:18px; font-weight:700; color:var(--brand); margin:2px 0;}
+  .lm-sub{display:block; font-size:13.5px; color:var(--ink-soft);}
+
+  footer{margin-top:80px; font-size:12.5px; color:var(--muted);}
+
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr;}
+    .sidebar{position:static; height:auto;}
+    .main{padding:28px 20px 80px;}
+    .grid-2, .check-fix{grid-template-columns:1fr;}
+    .patterns{grid-template-columns:1fr;}
+    h1{font-size:30px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <a class="back-link" href="ml_algorithms_roadmap.html">&larr; ML Algorithms Roadmap</a>
+    <div class="brand-mark">FOUNDATIONS</div>
+    <div class="brand-title">Ordinary Least Squares</div>
+    <div class="brand-sub">linear algebra · assumptions · fixes</div>
+
+
+    <ul class="nav-list" id="navList">
+      <li><a href="#linear-algebra"><span class="n">01</span>The linear algebra of OLS</a></li>
+      <li><a href="#assumptions"><span class="n">02</span>The assumptions</a></li>
+      <li><a href="#fit"><span class="n">03</span>Fit the model</a></li>
+      <div class="nav-sep">Check &amp; fix</div>
+      <li><a href="#linearity"><span class="n">A1</span>Linearity</a></li>
+      <li><a href="#independence"><span class="n">A2</span>Random sampling / independence</a></li>
+      <li><a href="#multicollinearity"><span class="n">A3</span>No perfect multicollinearity</a></li>
+      <li><a href="#exogeneity"><span class="n">A4</span>Exogeneity / endogeneity</a></li>
+      <li><a href="#homoskedasticity"><span class="n">A5</span>Homoskedasticity</a></li>
+      <li><a href="#normality"><span class="n">A6</span>Normal errors</a></li>
+      <li><a href="#influence"><span class="n">+</span>Outliers &amp; influence</a></li>
+      <div class="nav-sep">Wrap-up</div>
+      <li><a href="#workflow"><span class="n">04</span>Full diagnostic script</a></li>
+      <li><a href="#cheatsheet"><span class="n">05</span>Cheat sheet</a></li>
+    </ul>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <header>
+      <div class="eyebrow">Linear algebra basics → regression</div>
+      <h1>OLS: how it works, what it assumes, and what to do when it breaks</h1>
+      <p class="lede">Ordinary Least Squares is the workhorse of statistics and the starting point of most machine learning. This page derives it with matrices, lists the assumptions behind it, and shows how to test each one and repair it, with Python and R code for every step.</p>
+    </header>
+
+    <div class="lang-bar">
+      <div>
+        <strong>Code language</strong>
+        <span>Every code example on this page switches to the language you pick.</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Code language">
+        <button type="button" data-lang="py">Python</button>
+        <button type="button" data-lang="r">R</button>
+      </div>
+    </div>
+
+    <!-- ========== 01 LINEAR ALGEBRA ========== -->
+    <section class="block" id="linear-algebra">
+      <div class="sec-head"><h2><span class="num">01</span>The linear algebra of OLS</h2></div>
+
+      <h3>Start with one predictor: what is the error term?</h3>
+      <p>With one predictor, regression draws a straight line \(\hat y = \beta_0 + \beta_1 x\) through a cloud of points. For each observation, the line makes a <b>prediction</b> \(\hat y_i\). The gap between the <b>actual</b> value \(y_i\) and that prediction is the <b>error</b> (residual):</p>
+      <div class="math">\[ e_i = y_i - \hat y_i = y_i - (\beta_0 + \beta_1 x_i) \]</div>
+
+      <figure class="figure">
+        <svg id="anatomyPlot" viewBox="0 0 560 400" role="img" aria-label="Scatter of points with a fitted line. One point is highlighted: the vertical gap between its actual value and the line is the error. The slope is the rise over a run of one, and the intercept is where the line crosses the y axis."></svg>
+        <figcaption>Each vertical dashed line is one error \(e_i\). Points above the line have positive errors, points below have negative errors.</figcaption>
+      </figure>
+
+      <h3>Why minimise the <em>squared</em> errors?</h3>
+      <p>A good line should make the errors small overall. We can't simply add them up, because positive and negative errors cancel: a terrible line can still have errors that sum to zero. Squaring fixes that. Every error counts as positive, and big misses are penalised more than small ones. OLS picks the line with the smallest <b>sum of squared errors</b> (SSE):</p>
+      <div class="math">\[ \text{SSE}(\beta_0,\beta_1) = \sum_{i=1}^{n} e_i^2 = \sum_{i=1}^{n}\big(y_i - \beta_0 - \beta_1 x_i\big)^2 \]</div>
+      <p>Try it below. Each shaded square has area \(e_i^2\), so SSE is the total area of the squares. Move the line and watch the total change: no line beats the OLS line.</p>
+
+      <div class="figure sse-demo">
+        <svg id="ssePlot" viewBox="0 0 560 400" role="img" aria-label="Interactive plot: a line through the points with a square drawn on each error; the total square area is the sum of squared errors."></svg>
+        <div class="sse-controls">
+          <label>Intercept \(\beta_0\) <output id="b0Out"></output>
+            <input type="range" id="b0" min="-1" max="6" step="0.05"></label>
+          <label>Slope \(\beta_1\) <output id="b1Out"></output>
+            <input type="range" id="b1" min="-0.2" max="1.2" step="0.01"></label>
+          <div class="sse-readout">
+            <div><span>Your line SSE</span><b id="sseNow"></b></div>
+            <div><span>OLS line SSE (the minimum)</span><b id="sseMin"></b></div>
+            <div class="sse-bar"><i id="sseBar"></i></div>
+            <div class="sse-btns">
+              <button type="button" id="snapOls">Snap to OLS line</button>
+              <button type="button" id="randomLine">Try a random line</button>
+            </div>
+            <div class="sse-sum" id="sumNote"></div>
+          </div>
+        </div>
+      </div>
+
+      <p>Moving from one predictor to many changes nothing in the idea: we still minimise the sum of squared errors. Matrices just let us write it for any number of predictors at once.</p>
+
+      <h3>The same thing in matrix form</h3>
+      <p>With \(n\) observations and \(k\) predictors, stack everything into vectors and matrices. The first column of \(X\) is all ones, so the intercept is just another coefficient.</p>
+      <div class="math">\[
+        \underbrace{y}_{n\times 1} = \underbrace{X}_{n\times (k+1)}\;\underbrace{\beta}_{(k+1)\times 1} + \underbrace{\varepsilon}_{n\times 1},
+        \qquad
+        X=\begin{bmatrix}1 & x_{11} & \cdots & x_{1k}\\ 1 & x_{21} & \cdots & x_{2k}\\ \vdots & \vdots & & \vdots\\ 1 & x_{n1} & \cdots & x_{nk}\end{bmatrix}
+      \]</div>
+
+      <h3>Minimise the sum of squared residuals</h3>
+      <p>For any guess \(b\), the residual vector is \(e = y - Xb\). OLS picks the \(b\) that makes its squared length as small as possible:</p>
+      <div class="math">\[
+        S(b) = e^\top e = (y-Xb)^\top(y-Xb) = y^\top y - 2b^\top X^\top y + b^\top X^\top X\, b
+      \]</div>
+      <p>Set the gradient to zero (this gives the <strong>normal equations</strong>) and solve:</p>
+      <div class="math">\[
+        \frac{\partial S}{\partial b} = -2X^\top y + 2X^\top X\, b = 0
+        \;\;\Longrightarrow\;\;
+        X^\top X\,\hat\beta = X^\top y
+        \;\;\Longrightarrow\;\;
+        \boxed{\hat\beta = (X^\top X)^{-1}X^\top y}
+      \]</div>
+      <div class="callout"><strong>A catch: can we always invert \(X^\top X\)?</strong>
+        The last step needs the inverse \((X^\top X)^{-1}\), and not every matrix has one. Whether it does depends on the <b>rank</b> of \(X\).
+        <ul style="margin:8px 0 6px;">
+          <li><b>Rank</b> = the number of columns of \(X\) that carry genuinely new information, meaning they cannot be built from the other columns. (Formally: the number of <em>linearly independent</em> columns.)</li>
+          <li>\(X\) has \(k+1\) columns (the intercept plus \(k\) predictors). If all of them are independent, \(X\) has <b>full column rank</b>, \(\operatorname{rank}(X)=k+1\), and \(X^\top X\) can be inverted.</li>
+          <li>If one column is an exact combination of others, the rank drops below \(k+1\). Example: <code>sqft</code> and <code>sqm</code> in the same model (\(\text{sqm} = 0.0929\times\text{sqft}\)). Then \(X^\top X\) has no inverse, and infinitely many \(\hat\beta\) give the same fit, so OLS has no unique answer.</li>
+        </ul>
+        This requirement is assumption <a href="#multicollinearity">A3, no perfect multicollinearity</a>. In code you can check it with <code>np.linalg.matrix_rank(X)</code> in Python or <code>qr(X)$rank</code> in R.</div>
+
+      <h3>The geometric picture: a projection</h3>
+      <p>The fitted values \(\hat y = X\hat\beta\) are the orthogonal projection of \(y\) onto the column space of \(X\). The <em>hat matrix</em> does the projecting:</p>
+      <div class="math">\[
+        \hat y = Hy,\quad H = X(X^\top X)^{-1}X^\top,\qquad e = (I-H)\,y,\qquad X^\top e = 0
+      \]</div>
+      <figure class="figure">
+        <svg viewBox="0 0 520 260" role="img" aria-label="y is projected onto the plane spanned by the columns of X; the residual e is perpendicular to the plane">
+          <polygon points="40,200 330,230 480,150 190,120" fill="#dfedf7" stroke="#91bede" stroke-width="1.5"/>
+          <text x="395" y="215" font-size="13" fill="#4a5072" font-family="Georgia,serif">column space of X</text>
+          <line x1="130" y1="185" x2="300" y2="40" stroke="#095489" stroke-width="2.5" marker-end="url(#arB)"/>
+          <text x="306" y="36" font-size="16" fill="#095489" font-family="Georgia,serif" font-style="italic">y</text>
+          <line x1="130" y1="185" x2="300" y2="170" stroke="#047857" stroke-width="2.5" marker-end="url(#arG)"/>
+          <text x="292" y="194" font-size="15" fill="#047857" font-family="Georgia,serif" font-style="italic">ŷ = Xβ̂</text>
+          <line x1="300" y1="168" x2="300" y2="48" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="308" y="112" font-size="15" fill="#b45309" font-family="Georgia,serif" font-style="italic">e = y − ŷ</text>
+          <polyline points="288,169 288,157 300,156" fill="none" stroke="#b45309" stroke-width="1.5"/>
+          <defs>
+            <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#095489"/></marker>
+            <marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#047857"/></marker>
+          </defs>
+        </svg>
+        <figcaption>OLS drops a perpendicular from \(y\) onto the plane of all possible \(Xb\). The residual is orthogonal to every column of \(X\).</figcaption>
+      </figure>
+
+      <h3>Variance of the estimator</h3>
+      <p>If the errors have constant variance \(\sigma^2\) and are uncorrelated (\(\operatorname{Var}(\varepsilon\mid X)=\sigma^2 I\)), then</p>
+      <div class="math">\[
+        \operatorname{Var}(\hat\beta\mid X) = \sigma^2 (X^\top X)^{-1},\qquad \hat\sigma^2 = \frac{e^\top e}{n-k-1}
+      \]</div>
+      <p>The usual standard errors, <button type="button" class="term" data-dialog="tstatDialog" aria-haspopup="dialog">t-tests</button> and confidence intervals all come from this formula. When the assumptions behind it fail, those numbers become wrong even if \(\hat\beta\) itself is fine.</p>
+
+      <h3>From standard errors to t-values and p-values</h3>
+      <p>The standard error tells you how much \(\hat\beta_j\) would move from sample to sample. To ask the key question, <em>"is this effect real, or could the true coefficient be zero?"</em>, compare each estimate with its own standard error:</p>
+      <div class="math">\[ t_j = \frac{\hat\beta_j}{\operatorname{SE}(\hat\beta_j)} \qquad\qquad p_j = 2 \times P\big(T \ge |t_j|\big), \quad T \sim t_{\,n-k-1} \]</div>
+      <ul>
+        <li>The <button type="button" class="term" data-dialog="tstatDialog" aria-haspopup="dialog">t-value</button> counts how many standard errors the estimate is away from zero.</li>
+        <li>The <button type="button" class="term" data-dialog="pvalDialog" aria-haspopup="dialog">p-value</button> is the chance of a t at least that far from zero if the true coefficient were zero. Small p (below 0.05) means the effect is unlikely to be just noise.</li>
+      </ul>
+      <a class="learn-more" href="t_and_p_values.html">
+        <span class="lm-eyebrow">Learn more</span>
+        <span class="lm-title">t-values and p-values, explained on one page &rarr;</span>
+        <span class="lm-sub">The t-distribution, step-by-step p-values, reading a t table, confidence intervals, one- vs two-tailed tests, and Python/R code.</span>
+      </a>
+
+      <h4>Reading a regression output</h4>
+      <p>Every regression package prints these four columns. Example: house price on size, age and number of rooms (\(n = 100\), so \(n-k-1 = 96\) degrees of freedom).</p>
+      <div class="table-wrap">
+      <table class="reg-out">
+        <thead><tr><th>Variable</th><th>Estimate \(\hat\beta\)</th><th>Std. error</th><th>t = β̂ / SE</th><th>p-value</th><th>Reading</th></tr></thead>
+        <tbody>
+          <tr><td>Intercept</td><td>50,000</td><td>20,000</td><td>2.50</td><td>0.014</td><td>Baseline price; rarely of interest on its own.</td></tr>
+          <tr><td><code>sqft</code></td><td>150</td><td>12</td><td>12.50</td><td>&lt; 0.001</td><td>Each extra square foot adds about $150. The estimate is 12.5 SEs from zero: <b class="sig">clearly significant</b>.</td></tr>
+          <tr><td><code>age</code></td><td>−800</td><td>300</td><td>−2.67</td><td>0.009</td><td>Each year of age lowers the price by about $800. <b class="sig">Significant</b> at 5%.</td></tr>
+          <tr><td><code>rooms</code></td><td>2,000</td><td>3,500</td><td>0.57</td><td>0.569</td><td>The SE is larger than the estimate, so the data are consistent with zero effect once size is controlled for. <b class="nsig">Not significant</b>.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="callout warn"><strong>These numbers are only as good as the assumptions</strong>The SE, t and p above all come from \(\hat\sigma^2 (X^\top X)^{-1}\), which assumes A1–A6. If the errors are heteroskedastic or autocorrelated, the SEs are wrong and so are t and p. If a predictor is endogenous, even \(\hat\beta\) is wrong. That is why the rest of this page is about <a href="#assumptions">checking the assumptions</a>.</div>
+
+      <h3>OLS by hand with matrices</h3>
+      <div class="codebox" data-code="byhand" data-title="Normal equations from scratch"></div>
+    </section>
+
+    <!-- ========== 02 ASSUMPTIONS ========== -->
+    <section class="block" id="assumptions">
+      <div class="sec-head"><h2><span class="num">02</span>The assumptions</h2></div>
+      <p>These are the classical (Gauss–Markov) assumptions plus normality. Not every result needs all of them: the table shows what each one buys you.</p>
+
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Assumption</th><th>In plain words</th><th><button type="button" class="term" data-dialog="unbiasedDialog" aria-haspopup="dialog">Unbiased β̂</button></th><th>BLUE</th><th>Exact t / F tests</th></tr></thead>
+        <tbody>
+          <tr><td><b>A1</b></td><td>Linear in parameters</td><td>\(y = X\beta + \varepsilon\) is the right functional form</td><td><span class="yes">needed</span></td><td><span class="yes">needed</span></td><td><span class="yes">needed</span></td></tr>
+          <tr><td><b>A2</b></td><td>Random sampling / independence</td><td>Observations don't influence each other</td><td><span class="yes">needed</span></td><td><span class="yes">needed</span></td><td><span class="yes">needed</span></td></tr>
+          <tr><td><b>A3</b></td><td>No perfect multicollinearity</td><td>\(X\) has full column rank, so \((X^\top X)^{-1}\) exists</td><td><span class="yes">needed</span></td><td><span class="yes">needed</span></td><td><span class="yes">needed</span></td></tr>
+          <tr><td><b>A4</b></td><td>Zero conditional mean (exogeneity; its failure is called <a href="#exogeneity">endogeneity</a>)</td><td>\(E[\varepsilon\mid X]=0\): nothing left in the error is related to the predictors</td><td><span class="yes">needed</span></td><td><span class="yes">needed</span></td><td><span class="yes">needed</span></td></tr>
+          <tr><td><b>A5</b></td><td>Homoskedasticity &amp; no autocorrelation</td><td>\(\operatorname{Var}(\varepsilon\mid X)=\sigma^2 I\): constant spread, uncorrelated errors</td><td><span class="no">not needed</span></td><td><span class="yes">needed</span></td><td><span class="yes">needed</span></td></tr>
+          <tr><td><b>A6</b></td><td>Normal errors</td><td>\(\varepsilon\mid X \sim N(0,\sigma^2 I)\)</td><td><span class="no">not needed</span></td><td><span class="no">not needed</span></td><td><span class="yes">needed</span> (small samples)</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="callout good"><strong>Gauss–Markov theorem</strong>Under A1–A5, OLS is <b>BLUE</b>: the Best (lowest-variance) Linear <button type="button" class="term" data-dialog="unbiasedDialog" aria-haspopup="dialog">Unbiased</button> Estimator. A6 adds exact small-sample inference; in large samples the <button type="button" class="term" data-dialog="cltDialog" aria-haspopup="dialog">central limit theorem</button> makes the t and F tests approximately valid without it.</div>
+      <div class="callout warn"><strong>Read the residuals, not y</strong>Almost every check below is done on the residuals \(e\) after fitting, not on the raw data. The assumptions are about the errors \(\varepsilon\), and \(e\) is our estimate of them.</div>
+    </section>
+
+    <!-- ========== 03 FIT ========== -->
+    <section class="block" id="fit">
+      <div class="sec-head">
+        <h2><span class="num">03</span>Fit the model</h2>
+      </div>
+      <p>Every snippet on this page assumes this fitted model. The running example predicts house <code>price</code> from <code>sqft</code>, <code>age</code> and <code>rooms</code>; swap in your own data frame and formula.</p>
+      <div class="codebox" data-code="fit" data-title="Fit an OLS model"></div>
+      <p>Python uses <code>statsmodels</code> rather than <code>scikit-learn</code> because it reports standard errors and has the diagnostic tests built in. In R, <code>lm()</code> plus the <code>lmtest</code>, <code>car</code> and <code>sandwich</code> packages cover everything.</p>
+    </section>
+
+    <!-- ========== RESIDUAL PATTERNS ========== -->
+    <section class="block" id="patterns">
+      <div class="sec-head"><h2><span class="num">◎</span>Reading a residuals-vs-fitted plot</h2></div>
+      <p>One plot catches most problems. Plot residuals against fitted values and look for structure. A healthy model leaves a shapeless band around zero.</p>
+      <div class="patterns">
+        <div class="pattern ok"><svg data-pattern="good" viewBox="0 0 200 130" role="img" aria-label="Random scatter around zero"></svg><div class="cap"><b>Healthy</b>Even band around 0, no shape.</div></div>
+        <div class="pattern badp"><svg data-pattern="curve" viewBox="0 0 200 130" role="img" aria-label="Residuals follow a U-shaped curve"></svg><div class="cap"><b>Curve → A1 broken</b>The model misses a nonlinear pattern.</div></div>
+        <div class="pattern badp"><svg data-pattern="funnel" viewBox="0 0 200 130" role="img" aria-label="Residual spread widens with fitted value"></svg><div class="cap"><b>Funnel → A5 broken</b>Spread grows with the fitted value.</div></div>
+      </div>
+    </section>
+
+    <!-- ========== A1 LINEARITY ========== -->
+    <section class="block" id="linearity">
+      <div class="sec-head">
+        <h2><span class="num">A1</span>Linearity in parameters</h2>
+      </div>
+      <p>The model must be linear in the <em>coefficients</em>, not necessarily in the variables. \(y=\beta_0+\beta_1 x+\beta_2 x^2\) and \(\log y = \beta_0 + \beta_1\log x\) are both fine for OLS. What breaks A1 is a wrong functional form: a curved relationship fitted with a straight line, or a missing interaction.</p>
+      <p><b>If it fails:</b> coefficients are biased and predictions are systematically off in some regions of the data.</p>
+      <div class="check-fix">
+        <div class="panel check"><h4>How to check</h4><ul>
+          <li>Residuals vs fitted: look for a curve.</li>
+          <li>Component + residual (partial residual) plot for each predictor.</li>
+          <li><span class="tag test">test</span> Ramsey RESET: adds powers of \(\hat y\); a small <button type="button" class="term" data-dialog="pvalDialog" aria-haspopup="dialog">p-value</button> means the functional form is missing something.</li>
+        </ul></div>
+        <div class="panel fix"><h4>How to fix</h4><ul>
+          <li>Transform: \(\log y\), \(\log x\), \(\sqrt{x}\), Box-Cox.</li>
+          <li>Add polynomial terms (\(x^2\)) or splines.</li>
+          <li>Add interactions (\(x_1 \times x_2\)).</li>
+          <li>If the shape is very complex, use a nonlinear model (GAM, trees).</li>
+        </ul></div>
+      </div>
+      <div class="codebox" data-code="lin_check" data-title="Check linearity"></div>
+      <div class="codebox" data-code="lin_fix" data-title="Fix: transformations, polynomials, splines"></div>
+    </section>
+
+    <!-- ========== A2 INDEPENDENCE ========== -->
+    <section class="block" id="independence">
+      <div class="sec-head">
+        <h2><span class="num">A2</span>Random sampling / independent errors</h2>
+      </div>
+      <p>Each observation should be an independent draw. This is violated by time series (today's error predicts tomorrow's: <b>autocorrelation</b>) and by grouped data (students in the same school, repeated measures on the same customer: <b>clustering</b>). It is the "no autocorrelation" half of A5 as well.</p>
+      <p><b>If it fails:</b> \(\hat\beta\) is usually still <button type="button" class="term" data-dialog="unbiasedDialog" aria-haspopup="dialog">unbiased</button>, but standard errors are too small, so <button type="button" class="term" data-dialog="pvalDialog" aria-haspopup="dialog">p-values</button> look more significant than they are.</p>
+      <div class="check-fix">
+        <div class="panel check"><h4>How to check</h4><ul>
+          <li>Think about the design first: is there time order or grouping?</li>
+          <li>Plot residuals in time order; plot the residual ACF.</li>
+          <li><span class="tag test">test</span> Durbin–Watson: ≈ 2 means no first-order autocorrelation; well below 2 is positive autocorrelation.</li>
+          <li><span class="tag test">test</span> Breusch–Godfrey: tests several lags at once.</li>
+        </ul></div>
+        <div class="panel fix"><h4>How to fix</h4><ul>
+          <li>Newey–West (HAC) standard errors for time series.</li>
+          <li>Cluster-robust standard errors for grouped data.</li>
+          <li>Model the dependence: add lagged \(y\), use GLS with AR(1) errors, or fixed/random effects.</li>
+        </ul></div>
+      </div>
+      <div class="codebox" data-code="ind_check" data-title="Check independence / autocorrelation"></div>
+      <div class="codebox" data-code="ind_fix" data-title="Fix: HAC, clustered SE, GLS"></div>
+    </section>
+
+    <!-- ========== A3 MULTICOLLINEARITY ========== -->
+    <section class="block" id="multicollinearity">
+      <div class="sec-head">
+        <h2><span class="num">A3</span>No perfect multicollinearity</h2>
+      </div>
+      <p>Perfect collinearity (for example, including both <code>sqft</code> and <code>sqm</code>, or every dummy plus the intercept) makes \(X^\top X\) singular, and software will drop a column or fail. The everyday problem is <b>near</b>-collinearity: predictors that are highly correlated.</p>
+      <p><b>If it's high:</b> estimates stay <button type="button" class="term" data-dialog="unbiasedDialog" aria-haspopup="dialog">unbiased</button> but have huge variance. Coefficients flip sign, jump when you add or drop a variable, and look insignificant even when the model as a whole fits well.</p>
+      <div class="check-fix">
+        <div class="panel check"><h4>How to check</h4><ul>
+          <li>Correlation matrix of the predictors.</li>
+          <li><span class="tag test">metric</span> VIF \(=1/(1-R_j^2)\): above 5 is a warning, above 10 is serious.</li>
+          <li><span class="tag test">metric</span> Condition number of \(X\): above 30 suggests trouble.</li>
+        </ul></div>
+        <div class="panel fix"><h4>How to fix</h4><ul>
+          <li>Drop one of the redundant predictors, or combine them into an index.</li>
+          <li>Center variables before building interactions or polynomials.</li>
+          <li>Use ridge regression (L2), which stabilises \((X^\top X+\lambda I)^{-1}\).</li>
+          <li>Use principal components (PCR), or collect more data.</li>
+          <li>If you only care about prediction, it may not matter.</li>
+        </ul></div>
+      </div>
+      <div class="callout warn"><strong>Common mix-up: instrumental variables don't fix multicollinearity</strong>IV is a cure for <a href="#exogeneity">endogeneity (A4)</a>, where a predictor is correlated with the error and OLS is biased. With multicollinearity OLS is unbiased, just imprecise. IV uses only the part of \(x\) the instrument explains, so it has <em>less</em> variation to work with and gives even larger standard errors.</div>
+      <div class="codebox" data-code="mc_check" data-title="Check multicollinearity"></div>
+      <div class="codebox" data-code="mc_fix" data-title="Fix: center, drop, ridge"></div>
+    </section>
+
+    <!-- ========== A4 EXOGENEITY ========== -->
+    <section class="block" id="exogeneity">
+      <div class="sec-head">
+        <h2><span class="num">A4</span>Zero conditional mean: exogeneity vs endogeneity</h2>
+      </div>
+      <p>Remember that the error term \(\varepsilon\) holds <em>everything that affects \(y\) but is not in the model</em>: other causes, measurement noise, luck. A4 says that this leftover part must be unrelated to the predictors:</p>
+      <div class="math">\[ E[\varepsilon \mid X] = 0 \quad\Longrightarrow\quad \operatorname{Cov}(x_j, \varepsilon) = 0 \text{ for every predictor } x_j \]</div>
+      <div class="grid-2">
+        <div class="callout good" style="margin:0"><strong>Exogenous predictor</strong>\(x\) is unrelated to the error. Its value is "set from outside" the model, so when \(x\) changes, nothing hidden in \(\varepsilon\) changes with it. OLS can then isolate the effect of \(x\).</div>
+        <div class="callout warn" style="margin:0"><strong>Endogenous predictor</strong>\(x\) is correlated with the error: \(\operatorname{Cov}(x,\varepsilon)\neq 0\). When \(x\) moves, something in \(\varepsilon\) moves too, and OLS wrongly credits that hidden effect to \(x\).</div>
+      </div>
+      <p>So <b>endogeneity</b> is simply the name for A4 failing. It is the most important assumption and the hardest to check: OLS forces the residuals to be uncorrelated with \(X\) by construction (\(X^\top e=0\)), so the residuals can never reveal it. You have to reason about where the data came from.</p>
+
+      <h3>Three ways a predictor becomes endogenous</h3>
+      <p><b>1. Omitted variable.</b> A variable that affects \(y\) <em>and</em> is correlated with \(x\) is left out, so it hides inside \(\varepsilon\). Example: regressing wage on years of education without ability. Able people study longer <em>and</em> earn more, so ability sits in the error and is correlated with education.</p>
+      <figure class="figure">
+        <svg viewBox="0 0 560 230" role="img" aria-label="Omitted variable bias: ability affects both education and wage. Because ability is not in the model it is part of the error, which makes education correlated with the error.">
+          <defs><marker id="ovArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#232845"/></marker>
+                <marker id="ovArrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker></defs>
+          <rect x="190" y="18" width="180" height="70" rx="10" fill="#fef3c7" stroke="#b45309" stroke-dasharray="6 4" stroke-width="1.5"/>
+          <text x="280" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#78350f">Ability</text>
+          <text x="280" y="68" text-anchor="middle" font-size="12" fill="#78350f">not in the model → inside ε</text>
+          <rect x="30" y="150" width="150" height="54" rx="10" fill="#dfedf7" stroke="#095489" stroke-width="1.5"/>
+          <text x="105" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#095489">Education</text>
+          <text x="105" y="193" text-anchor="middle" font-size="12" fill="#095489">x (in the model)</text>
+          <rect x="380" y="150" width="150" height="54" rx="10" fill="#ffffff" stroke="#232845" stroke-width="1.5"/>
+          <text x="455" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#232845">Wage</text>
+          <text x="455" y="193" text-anchor="middle" font-size="12" fill="#63698b">y</text>
+          <line x1="182" y1="177" x2="376" y2="177" stroke="#232845" stroke-width="2.5" marker-end="url(#ovArr)"/>
+          <text x="280" y="168" text-anchor="middle" font-size="12.5" fill="#232845">true effect β₁</text>
+          <line x1="220" y1="90" x2="140" y2="146" stroke="#b45309" stroke-width="2" marker-end="url(#ovArrR)"/>
+          <line x1="340" y1="90" x2="420" y2="146" stroke="#b45309" stroke-width="2" marker-end="url(#ovArrR)"/>
+          <text x="280" y="222" text-anchor="middle" font-size="12.5" fill="#be123c">OLS slope = true effect + the hidden ability path → biased upward</text>
+        </svg>
+        <figcaption>The orange path through ability is a "back door" from education to wage. OLS can't tell it apart from the real effect.</figcaption>
+      </figure>
+      <p>The size of the bias has a formula. If the true model is \(y=\beta_0+\beta_1x+\beta_2z+u\) and you leave out \(z\):</p>
+      <div class="math">\[ E[\tilde\beta_1] = \beta_1 + \underbrace{\beta_2 \cdot \delta}_{\text{omitted-variable bias}},\qquad \delta = \frac{\operatorname{Cov}(x,z)}{\operatorname{Var}(x)} \]</div>
+      <p>The bias disappears only if \(z\) does not affect \(y\) (\(\beta_2=0\)) or is unrelated to \(x\) (\(\delta=0\)).</p>
+
+      <p><b>2. Reverse causality / simultaneity.</b> \(y\) also drives \(x\). Example: regressing crime on the number of police. More police may reduce crime, but cities with more crime also hire more police. A positive shock to crime (in \(\varepsilon\)) raises police numbers, so \(x\) and \(\varepsilon\) are correlated. Price and quantity in supply-and-demand data are the classic case.</p>
+      <p><b>3. Measurement error in \(x\).</b> If you observe \(x^* = x + \text{noise}\), the noise ends up in the error term and is correlated with \(x^*\). Example: self-reported income. The result is <em>attenuation bias</em>: the slope is pulled toward zero.</p>
+
+      <p><b>If it fails:</b> \(\hat\beta\) is biased and inconsistent. More data does not help, because you just get a more precise estimate of the wrong number. The coefficients cannot be read as causal effects.</p>
+      <div class="callout"><strong>Not the same as multicollinearity</strong>Multicollinearity (A3) is predictors correlated with <em>each other</em>: estimates stay unbiased, just imprecise. Endogeneity is a predictor correlated with the <em>error</em>: estimates are wrong. That's why instrumental variables are a fix here, not under A3.</div>
+      <div class="check-fix">
+        <div class="panel check"><h4>How to check</h4><ul>
+          <li>Reasoning first: list what drives \(y\) and ask which of those are missing.</li>
+          <li>Sensitivity: add plausible controls and see if key coefficients move a lot.</li>
+          <li><span class="tag test">test</span> RESET also flags some omitted-variable problems.</li>
+          <li><span class="tag test">test</span> Durbin–Wu–Hausman, if you have a valid instrument: compares OLS with IV.</li>
+        </ul></div>
+        <div class="panel fix"><h4>How to fix</h4><ul>
+          <li>Add the missing controls.</li>
+          <li>Instrumental variables / two-stage least squares (2SLS).</li>
+          <li>Panel data with fixed effects to remove time-invariant confounders.</li>
+          <li>Design-based methods: difference-in-differences, regression discontinuity, randomised experiments.</li>
+        </ul></div>
+      </div>
+      <div class="codebox" data-code="exo_check" data-title="Check: sensitivity and Hausman test"></div>
+      <div class="codebox" data-code="exo_fix" data-title="Fix: 2SLS and fixed effects"></div>
+    </section>
+
+    <!-- ========== A5 HOMOSKEDASTICITY ========== -->
+    <section class="block" id="homoskedasticity">
+      <div class="sec-head">
+        <h2><span class="num">A5</span>Homoskedasticity (constant variance)</h2>
+      </div>
+      <p>The error variance should be the same for every observation: \(\operatorname{Var}(\varepsilon_i\mid X)=\sigma^2\). In practice it often grows with the size of \(y\): expensive houses vary more in price than cheap ones. That is <b>heteroskedasticity</b>.</p>
+      <p><b>If it fails:</b> \(\hat\beta\) is still <button type="button" class="term" data-dialog="unbiasedDialog" aria-haspopup="dialog">unbiased</button>, but it is no longer the most efficient estimator and the default standard errors are wrong, so <button type="button" class="term" data-dialog="tstatDialog" aria-haspopup="dialog">t-tests</button> and confidence intervals can't be trusted.</p>
+
+      <h3>An example</h3>
+      <p>Compare three datasets. The red line is the regression line and the dashed lines mark the band where most observations fall. In all three the regression line is fine. What differs is whether the <b>width of the band</b> stays the same along \(x\).</p>
+      <div class="hs-grid">
+        <figure class="hs-fig ok">
+          <svg id="hsHomo" viewBox="0 0 320 240" role="img" aria-label="Systolic blood pressure against age: points form a band of constant width around the regression line"></svg>
+          <figcaption><b>Homoskedastic: systolic blood pressure vs age</b>Blood pressure rises with age, and patients scatter about equally widely around the line at every age. The dashed band has a constant width.</figcaption>
+        </figure>
+        <figure class="hs-fig">
+          <svg id="hsFan" viewBox="0 0 320 240" role="img" aria-label="Medical spending against age: the spread of points around the regression line widens with age"></svg>
+          <figcaption><b>Heteroskedastic, spread grows: medical spending vs age</b>Young adults spend similar, small amounts. Among older people some spend almost nothing and others, with chronic illness, spend a lot.</figcaption>
+        </figure>
+        <figure class="hs-fig">
+          <svg id="hsNarrow" viewBox="0 0 320 240" role="img" aria-label="Blood sugar against months on treatment: the spread of points narrows over time"></svg>
+          <figcaption><b>Heteroskedastic, spread shrinks: HbA1c vs months on treatment</b>At diagnosis patients vary a lot. After months of treatment most are brought close to the target range.</figcaption>
+        </figure>
+      </div>
+      <p>On the left the band is parallel to the line: one \(\sigma^2\) fits everyone. In the other two the band opens or closes, so \(\operatorname{Var}(\varepsilon_i \mid x_i) = \sigma_i^2\) differs from patient to patient.</p>
+
+      <h3>Why this is a problem, in plain words</h3>
+      <div class="grid-2">
+        <div class="card" style="margin:0">
+          <h4 style="margin-top:0; color:var(--accent)">1. OLS is no longer the most efficient</h4>
+          <p>OLS treats every patient as equally informative. But a 75-year-old's spending is very noisy: one patient in cancer treatment can cost more than ten healthy ones together, so a single older patient says little about the <em>average</em> trend. A 25-year-old's spending sits close to the line and is far more informative.</p>
+          <p style="margin-bottom:0">A better estimator would give more weight to the precise observations and less to the noisy ones. <button type="button" class="term" data-dialog="wlsDialog" aria-haspopup="dialog">Weighted least squares</button> does exactly that (weight \(=1/\sigma_i^2\)) and its estimates bounce around less from sample to sample. Since a better linear unbiased estimator exists, OLS loses the "B" in BLUE.</p>
+        </div>
+        <div class="card" style="margin:0">
+          <h4 style="margin-top:0; color:var(--bad)">2. The usual t-tests and confidence intervals are wrong</h4>
+          <p>The default standard error uses one formula, \(\sigma^2 (X^\top X)^{-1}\), which assumes <em>one common spread \(\sigma^2\)</em> for everyone. It averages the noise across patients.</p>
+          <p style="margin-bottom:0">But the slope is pulled hardest by patients at the ends of the \(x\) range, and here those are the noisiest ones. The real uncertainty is bigger than the formula says, so the standard error is <b>too small</b>, the <button type="button" class="term" data-dialog="tstatDialog" aria-haspopup="dialog">t-statistic</button> <b>too big</b>, and <button type="button" class="term" data-dialog="pvalDialog" aria-haspopup="dialog">p-values</button> <b>too small</b>. You find "significant" effects that aren't there, and a "95%" interval covers the truth less than 95% of the time.</p>
+        </div>
+      </div>
+      <p>The correct variance of \(\hat\beta\) allows each observation its own \(\sigma_i^2\). Robust (HC) standard errors estimate it by plugging in each squared residual \(e_i^2\):</p>
+      <div class="math">\[ \underbrace{\sigma^2 (X^\top X)^{-1}}_{\text{default: one } \sigma^2} \quad\text{vs}\quad \underbrace{(X^\top X)^{-1}\Big(\textstyle\sum_i \sigma_i^2\, x_i x_i^\top\Big)(X^\top X)^{-1}}_{\text{true variance; robust SE plugs in } e_i^2 \text{ for } \sigma_i^2} \]</div>
+
+      <h3>See it in a simulation</h3>
+      <p>We generate many studies of 100 patients from the spending-vs-age model above, where the true slope is known, fit OLS each time, and compare what the default output claims with what actually happens.</p>
+      <div class="sim card">
+        <div class="table-wrap">
+        <table class="sim-table">
+          <thead><tr><th>Across <span id="simN">2,000</span> simulated studies</th><th>Value</th><th>What it shows</th></tr></thead>
+          <tbody>
+            <tr><td>Actual spread of the OLS slope (true SD)</td><td id="simSdOls"></td><td rowspan="2">The default SE claims the slope is more precise than it really is.</td></tr>
+            <tr><td>Average default OLS standard error</td><td id="simSeDef"></td></tr>
+            <tr><td>Actual spread of the WLS slope (true SD)</td><td id="simSdWls"></td><td>WLS is tighter: OLS is not the most efficient.</td></tr>
+            <tr><td>"95%" CI covers the true slope, default SE</td><td id="simCovDef"></td><td rowspan="2">Default intervals miss too often; robust ones get close to 95%.</td></tr>
+            <tr><td>"95%" CI covers the true slope, robust SE</td><td id="simCovRob"></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="sse-btns" style="display:flex; margin-top:12px;"><button type="button" id="simRun">Run 2,000 new studies</button></div>
+      </div>
+      <div class="check-fix">
+        <div class="panel check"><h4>How to check</h4><ul>
+          <li>Residuals vs fitted: look for a funnel.</li>
+          <li>Scale-location plot: \(\sqrt{|e_{std}|}\) vs fitted should be flat.</li>
+          <li><span class="tag test">test</span> Breusch–Pagan: regresses \(e^2\) on \(X\).</li>
+          <li><span class="tag test">test</span> White: also includes squares and cross-products, so it catches nonlinear forms.</li>
+        </ul></div>
+        <div class="panel fix"><h4>How to fix</h4><ul>
+          <li>Heteroskedasticity-robust (HC3) standard errors: the quickest fix and the default in much applied work.</li>
+          <li>Transform \(y\) (often \(\log y\)).</li>
+          <li><button type="button" class="term" data-dialog="wlsDialog" aria-haspopup="dialog">Weighted least squares (WLS)</button>, if you can model how the variance changes.</li>
+        </ul></div>
+      </div>
+      <div class="codebox" data-code="het_check" data-title="Check homoskedasticity"></div>
+      <div class="codebox" data-code="het_fix" data-title="Fix: robust SE, log, WLS"></div>
+    </section>
+
+    <!-- ========== A6 NORMALITY ========== -->
+    <section class="block" id="normality">
+      <div class="sec-head">
+        <h2><span class="num">A6</span>Normally distributed errors</h2>
+      </div>
+      <p>Normality is needed for exact t and F distributions in small samples and for prediction intervals. It is <em>not</em> needed for unbiasedness or BLUE. With a few hundred observations the <button type="button" class="term" data-dialog="cltDialog" aria-haspopup="dialog">central limit theorem (CLT)</button> usually makes inference approximately valid anyway.</p>
+      <p><b>If it fails:</b> small-sample <button type="button" class="term" data-dialog="pvalDialog" aria-haspopup="dialog">p-values</button> and prediction intervals can be off. Heavy tails often point to outliers (see the next section).</p>
+      <div class="check-fix">
+        <div class="panel check"><h4>How to check</h4><ul>
+          <li>Q-Q plot of residuals: points should follow the line.</li>
+          <li>Histogram of residuals.</li>
+          <li><span class="tag test">test</span> Jarque–Bera (skewness + kurtosis), Shapiro–Wilk.</li>
+          <li>With large \(n\), tests reject for tiny, harmless deviations, so trust the plot more.</li>
+        </ul></div>
+        <div class="panel fix"><h4>How to fix</h4><ul>
+          <li>Transform \(y\) (log, Box-Cox) if residuals are skewed.</li>
+          <li>Bootstrap the confidence intervals.</li>
+          <li>Investigate outliers that create heavy tails.</li>
+          <li>Use a model that fits the outcome: Poisson for counts, logistic for binary.</li>
+        </ul></div>
+      </div>
+      <div class="codebox" data-code="norm_check" data-title="Check normality"></div>
+      <div class="codebox" data-code="norm_fix" data-title="Fix: Box-Cox and bootstrap"></div>
+    </section>
+
+    <!-- ========== INFLUENCE ========== -->
+    <section class="block" id="influence">
+      <div class="sec-head">
+        <h2><span class="num">+</span>Outliers, leverage and influence</h2>
+      </div>
+      <p>Not a formal assumption, but because OLS squares the residuals, a few points can drag the whole fit. Three different ideas:</p>
+      <ul>
+        <li><b>Outlier:</b> unusual \(y\), large studentized residual (\(|r_i|>3\)).</li>
+        <li><b>High leverage:</b> unusual \(x\), large diagonal of the hat matrix \(h_{ii}\) (above \(2(k+1)/n\)).</li>
+        <li><b>Influential:</b> removing it changes \(\hat\beta\) a lot, measured by Cook's distance (above \(4/n\) is worth a look).</li>
+      </ul>
+      <div class="check-fix">
+        <div class="panel check"><h4>How to check</h4><ul>
+          <li>Residuals vs leverage plot with Cook's distance contours.</li>
+          <li>List points with large Cook's D, leverage or studentized residuals.</li>
+        </ul></div>
+        <div class="panel fix"><h4>How to fix</h4><ul>
+          <li>Investigate first: data entry error? Different population?</li>
+          <li>Correct or remove genuine errors, and report fits with and without them.</li>
+          <li>Robust regression (Huber M-estimator) down-weights extreme points.</li>
+        </ul></div>
+      </div>
+      <div class="codebox" data-code="inf_check" data-title="Check influence"></div>
+      <div class="codebox" data-code="inf_fix" data-title="Fix: robust regression"></div>
+    </section>
+
+    <!-- ========== WORKFLOW ========== -->
+    <section class="block" id="workflow">
+      <div class="sec-head">
+        <h2><span class="num">04</span>Full diagnostic script</h2>
+      </div>
+      <p>One script that runs every test above and prints a short report. Use it as a template after any regression.</p>
+      <div class="codebox" data-code="workflow" data-title="Run all OLS diagnostics"></div>
+    </section>
+
+    <!-- ========== CHEAT SHEET ========== -->
+    <section class="block" id="cheatsheet">
+      <div class="sec-head"><h2><span class="num">05</span>Cheat sheet</h2></div>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Problem</th><th>Symptom</th><th>Test (Python / R)</th><th>Go-to fix</th></tr></thead>
+        <tbody>
+          <tr><td>Nonlinearity</td><td>Curve in residuals vs fitted</td><td><code>linear_reset</code> / <code>resettest</code></td><td>log, polynomial, splines</td></tr>
+          <tr><td>Autocorrelation</td><td>Waves in residuals over time</td><td><code>durbin_watson</code>, <code>acorr_breusch_godfrey</code> / <code>dwtest</code>, <code>bgtest</code></td><td>Newey–West SE, lags, GLS</td></tr>
+          <tr><td>Clustering</td><td>Grouped design</td><td>study design</td><td>Cluster-robust SE, mixed model</td></tr>
+          <tr><td>Multicollinearity</td><td>Unstable signs, big SEs</td><td><code>variance_inflation_factor</code> / <code>car::vif</code></td><td>Drop/combine, center, ridge</td></tr>
+          <tr><td>Endogeneity</td><td>Coefficients shift with controls</td><td>Hausman (needs IV) / <code>ivreg</code> diagnostics</td><td>Controls, IV/2SLS, fixed effects</td></tr>
+          <tr><td>Heteroskedasticity</td><td>Funnel in residuals</td><td><code>het_breuschpagan</code>, <code>het_white</code> / <code>bptest</code></td><td>HC3 robust SE, log y, WLS</td></tr>
+          <tr><td>Non-normal errors</td><td>Bent Q-Q plot</td><td><code>jarque_bera</code> / <code>jarque.bera.test</code>, <code>shapiro.test</code></td><td>Transform, bootstrap, larger n</td></tr>
+          <tr><td>Influential points</td><td>Large Cook's D</td><td><code>get_influence()</code> / <code>cooks.distance</code></td><td>Investigate, robust regression</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="callout"><strong>Order of work</strong>1. Fit. 2. Plot residuals vs fitted, Q-Q, scale-location, leverage. 3. Fix the functional form (A1) first, since it causes many other symptoms. 4. Then deal with variance and dependence (A2, A5) through the standard errors. 5. Report robust results and say which assumptions you checked.</div>
+    </section>
+
+    <footer>&copy; 2026 Mojgan Samandar. <a href="ml_algorithms_roadmap.html">Back to the ML Algorithms Roadmap</a></footer>
+  </main>
+</div>
+
+<!-- ================= GLOSSARY DIALOGS ================= -->
+<dialog class="gloss" id="cltDialog" aria-labelledby="cltTitle">
+  <div class="gloss-head">
+    <div class="eyebrow">Key idea</div>
+    <h2 id="cltTitle">Central Limit Theorem (CLT)</h2>
+    <button type="button" class="gloss-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="gloss-body">
+    <p class="gloss-lead">The Central Limit Theorem (CLT) says that when you take many independent observations from the same population and calculate their average, the average tends to have an approximately <b>normal distribution</b> as the sample gets large, even if the original data are not normally distributed.</p>
+
+    <h3>Example</h3>
+    <p>For example, individual incomes may be strongly skewed, but averages of many randomly selected groups of people tend to form a more bell-shaped distribution.</p>
+    <div class="clt-viz">
+      <figure><svg id="cltRaw" viewBox="0 0 240 120" role="img" aria-label="Right-skewed histogram of individual incomes"></svg>
+        <figcaption><b>Individual incomes</b>strongly skewed</figcaption></figure>
+      <div class="clt-arrow" aria-hidden="true">&rarr;</div>
+      <figure><svg id="cltMeans" viewBox="0 0 240 120" role="img" aria-label="Bell-shaped histogram of group averages"></svg>
+        <figcaption><b>Average income per group</b>each group = 40 random people</figcaption></figure>
+    </div>
+    <p class="clt-note">How the right chart is made: pick 40 people at random, compute their average income, and repeat thousands of times. Each average is one value in the histogram. The individual incomes are skewed, but their averages pile up in a bell shape. With bigger groups the bell gets narrower and more symmetric.</p>
+
+    <h3>Why it matters in regression</h3>
+    <p>In regression, the CLT helps explain why coefficient estimates can have approximately normal sampling distributions in large samples, even when the errors themselves are not normally distributed. In small samples, that approximation may be poor; normally distributed errors allow the usual t and F tests to be exact under the other regression assumptions.</p>
+
+    <div class="callout warn" style="margin-bottom:0"><strong>Common misconception</strong>The CLT does not say that the original data become normally distributed. It describes the distribution of averages or estimates across repeated samples.</div>
+  </div>
+</dialog>
+
+<dialog class="gloss" id="unbiasedDialog" aria-labelledby="unbiasedTitle">
+  <div class="gloss-head">
+    <div class="eyebrow">Key idea</div>
+    <h2 id="unbiasedTitle">Unbiased coefficient</h2>
+    <button type="button" class="gloss-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="gloss-body">
+    <p class="gloss-lead"><b>Unbiased</b> means that, over many hypothetical samples, the estimator&rsquo;s average equals the true coefficient.</p>
+    <div class="math">\[ E[\hat\beta] = \beta \]</div>
+
+    <h3>Picture it</h3>
+    <p>Imagine drawing a new sample from the population again and again, fitting the regression each time, and recording \(\hat\beta\). The histogram of all those estimates is the <em>sampling distribution</em>.</p>
+    <div class="clt-viz">
+      <figure><svg id="ubGood" viewBox="0 0 240 130" role="img" aria-label="Histogram of estimates centred on the true value"></svg>
+        <figcaption><b>Unbiased</b>estimates centre on the true \(\beta\)</figcaption></figure>
+      <div class="clt-arrow" aria-hidden="true">vs</div>
+      <figure><svg id="ubBad" viewBox="0 0 240 130" role="img" aria-label="Histogram of estimates centred away from the true value"></svg>
+        <figcaption><b>Biased</b>estimates centre on the wrong value</figcaption></figure>
+    </div>
+    <p class="clt-note">The dashed line is the true coefficient \(\beta\); the solid line is the average of all the estimates. Unbiased means the two lines coincide. Each bar is one sample&rsquo;s \(\hat\beta\).</p>
+
+    <h3>Why OLS is unbiased: the math in two lines</h3>
+    <p>Substitute the true model \(y = X\beta + \varepsilon\) into the OLS formula:</p>
+    <div class="math">\[ \hat\beta = (X^\top X)^{-1}X^\top y = (X^\top X)^{-1}X^\top (X\beta + \varepsilon) = \beta + (X^\top X)^{-1}X^\top \varepsilon \]</div>
+    <p>So every estimate is <b>the truth plus a weighted sum of the errors</b>. Now take the average over many samples:</p>
+    <div class="math">\[ E[\hat\beta \mid X] = \beta + (X^\top X)^{-1}X^\top\, \underbrace{E[\varepsilon \mid X]}_{=\,0 \text{ by A4}} = \beta \]</div>
+    <p>The only thing required is that the errors average to zero at every value of \(X\) (<a href="#exogeneity" class="gloss-link">A4</a>). The <em>variance</em> of the errors never appears in this calculation.</p>
+
+    <h3>Why heteroskedasticity doesn't break it</h3>
+    <p>Heteroskedasticity changes how <b>wide</b> the errors are, not where they are <b>centred</b>. At every \(x\), observations are still scattered evenly above and below the true line, just more widely in some places. A noisy point is as likely to pull the line up as down, so the pulls cancel on average. The line is centred correctly; it just wobbles more from sample to sample.</p>
+    <p>The variance appears only in the <b>spread</b> of \(\hat\beta\):</p>
+    <div class="math">\[ \operatorname{Var}(\hat\beta \mid X) = (X^\top X)^{-1}X^\top\, \operatorname{Var}(\varepsilon \mid X)\, X(X^\top X)^{-1} \]</div>
+    <p>That is where heteroskedasticity causes its two problems: OLS is no longer the most efficient, and the default standard errors misjudge this spread.</p>
+
+    <div class="table-wrap" style="margin:12px 0 16px;">
+    <table>
+      <thead><tr><th></th><th>Centre of the errors at each \(x\)</th><th>Width of the errors at each \(x\)</th><th>OLS estimate</th></tr></thead>
+      <tbody>
+        <tr><td><b>Heteroskedasticity</b> (A5 fails)</td><td><span class="yes">still 0</span></td><td>changes</td><td><span class="yes">unbiased</span>, but noisier and SEs wrong</td></tr>
+        <tr><td><b>Endogeneity</b> (A4 fails)</td><td><span style="color:var(--bad); font-weight:700">not 0</span></td><td>anything</td><td><span style="color:var(--bad); font-weight:700">biased</span>: the whole line shifts</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Heteroskedasticity is a <b>precision</b> problem; endogeneity is an <b>accuracy</b> problem.</p>
+
+    <div class="callout warn" style="margin-bottom:0"><strong>Unbiased is about the average, not one sample</strong>Any single estimate can still be far from the truth. How far is a question of <em>variance</em> (precision). An unbiased estimator with huge variance, as under multicollinearity, is right on average but unreliable in any one sample.</div>
+  </div>
+</dialog>
+
+<dialog class="gloss" id="wlsDialog" aria-labelledby="wlsTitle">
+  <div class="gloss-head">
+    <div class="eyebrow">Key idea</div>
+    <h2 id="wlsTitle">Weighted least squares (WLS)</h2>
+    <button type="button" class="gloss-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="gloss-body">
+    <p class="gloss-lead">Weighted least squares is OLS where each observation gets a <b>weight</b> that says how much it should count. Precise observations get a large weight, noisy ones a small weight, so the line is pulled mainly by the points you can trust.</p>
+
+    <h3>The formula</h3>
+    <p>OLS minimises the plain sum of squared errors. WLS multiplies each squared error by its weight first:</p>
+    <div class="math">\[ \text{OLS: } \min_\beta \sum_i e_i^2 \qquad\qquad \text{WLS: } \min_\beta \sum_i w_i\, e_i^2, \quad w_i = \frac{1}{\sigma_i^2} \]</div>
+    <p>A point with error variance 4 gets weight \(1/4\); a point with variance 400 gets weight \(1/400\). Missing a precise point is expensive, missing a noisy point is cheap. In matrix form, with \(W\) the diagonal matrix of weights:</p>
+    <div class="math">\[ \hat\beta_{\text{WLS}} = (X^\top W X)^{-1} X^\top W y \]</div>
+    <p>With all weights equal (\(W = I\)) this is exactly the OLS formula.</p>
+
+    <h3>Picture it</h3>
+    <div class="wls-fig">
+      <svg id="wlsPlot" viewBox="0 0 460 250" role="img" aria-label="Scatter where dot size shows weight: small noisy points on the right get little weight. The WLS line follows the large, precise points; the OLS line is pulled by the noisy ones."></svg>
+      <div class="wls-legend">
+        <span><i style="background:#095489; width:12px; height:12px;"></i> big dot = precise, large weight</span>
+        <span><i style="background:#095489; width:5px; height:5px; opacity:.5;"></i> small dot = noisy, small weight</span>
+        <span><i class="ln" style="border-color:#047857;"></i> WLS line</span>
+        <span><i class="ln dash" style="border-color:#be123c;"></i> OLS line</span>
+      </div>
+    </div>
+    <p class="clt-note">Dot size shows each observation's weight. OLS lets every dot pull equally, so a few extreme noisy points on the right can tilt it. WLS listens mostly to the big, precise dots, and its line moves much less from sample to sample.</p>
+
+    <h3>A useful way to see it</h3>
+    <p>WLS is just OLS on rescaled data. Divide every variable in observation \(i\) by \(\sigma_i\) (including the intercept column). The rescaled errors \(\varepsilon_i/\sigma_i\) all have variance 1, so the data become <b>homoskedastic</b> and OLS on them is BLUE again.</p>
+
+    <h3>Where do the weights come from?</h3>
+    <ul>
+      <li><b>Known from the design:</b> if each \(y_i\) is an average of \(n_i\) people, its variance is \(\sigma^2/n_i\), so \(w_i = n_i\).</li>
+      <li><b>A variable you suspect:</b> if the spread grows with \(x\), try \(w_i = 1/x_i\) or \(1/x_i^2\).</li>
+      <li><b>Estimated from the data (feasible WLS):</b> fit OLS, model how \(e_i^2\) changes with \(x\) or with the fitted values, then use \(w_i = 1/\widehat{\sigma_i^2}\). This is the recipe in the "Fix" code for A5.</li>
+    </ul>
+
+    <div class="callout warn" style="margin-bottom:0"><strong>The catch</strong>WLS is only better if the weights are roughly right. Badly chosen weights can make estimates worse. That's why many analysts keep OLS and switch to robust standard errors: less efficient, but the tests are valid without having to know the \(\sigma_i^2\). A safe compromise is WLS <em>plus</em> robust standard errors.</div>
+  </div>
+</dialog>
+
+<dialog class="gloss" id="tstatDialog" aria-labelledby="tstatTitle">
+  <div class="gloss-head">
+    <div class="eyebrow">Key idea</div>
+    <h2 id="tstatTitle">t-statistic</h2>
+    <button type="button" class="gloss-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="gloss-body">
+    <p class="gloss-lead">The t-statistic measures <b>how many standard errors</b> an estimated coefficient lies away from a hypothesised value, usually zero. A large t means the estimate is far from zero compared with its own uncertainty.</p>
+
+    <h3>The formula</h3>
+    <div class="math">\[ t_j = \frac{\hat\beta_j - \beta_j^{0}}{\operatorname{SE}(\hat\beta_j)} \qquad\text{usually with } \beta_j^{0}=0: \qquad t_j = \frac{\hat\beta_j}{\operatorname{SE}(\hat\beta_j)} \]</div>
+    <p>The standard error comes from the variance formula of OLS:</p>
+    <div class="math">\[ \operatorname{SE}(\hat\beta_j) = \sqrt{\hat\sigma^2 \big[(X^\top X)^{-1}\big]_{jj}}, \qquad \hat\sigma^2 = \frac{\sum_i e_i^2}{n-k-1} \]</div>
+    <p>Under the null hypothesis \(H_0: \beta_j = 0\) (and assumptions A1–A6), \(t_j\) follows a <b>t-distribution with \(n-k-1\) degrees of freedom</b>, where \(n\) is the number of observations and \(k\) the number of predictors.</p>
+
+    <h3>Example</h3>
+    <p>A regression of medical spending on age gives \(\hat\beta_{\text{age}} = 70\) dollars per year with \(\operatorname{SE} = 25\):</p>
+    <div class="math">\[ t = \frac{70}{25} = 2.8 \]</div>
+    <p>The estimate is 2.8 standard errors above zero. As a rule of thumb, \(|t| > 2\) (more precisely 1.98 with 98 degrees of freedom) means the coefficient is significant at the 5% level. The exact answer comes from the <button type="button" class="term" data-dialog="pvalDialog" aria-haspopup="dialog">p-value</button>.</p>
+
+    <div class="callout warn" style="margin-bottom:0"><strong>Why the assumptions matter</strong>The t-statistic is only as good as its standard error. Under heteroskedasticity or autocorrelation the default SE is wrong, so \(t\) is wrong too, often too big. Robust standard errors fix the denominator.</div>
+  </div>
+</dialog>
+
+<dialog class="gloss" id="pvalDialog" aria-labelledby="pvalTitle">
+  <div class="gloss-head">
+    <div class="eyebrow">Key idea</div>
+    <h2 id="pvalTitle">p-value</h2>
+    <button type="button" class="gloss-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="gloss-body">
+    <p class="gloss-lead">The p-value is the probability of getting a <b>t-statistic at least as extreme</b> as the one you observed, <b>if the true coefficient were zero</b>. A small p-value means your result would be surprising if there were no real effect.</p>
+
+    <h3>The formula, step by step</h3>
+    <ol class="pv-steps">
+      <li><b>Compute your t-statistic</b> from the regression, for example \(t_{\text{obs}} = 2\).</li>
+      <li><b>Imagine a world where the true coefficient is zero.</b> If you repeated the study many times in that world, the t-statistics would form the bell-shaped curve below, centred on 0. Most of them land near 0; very few land far out.</li>
+      <li><b>Look at the area beyond your t on the right.</b> This is the share of studies in the "zero world" that would give a t <em>at least as large</em> as yours:
+        <div class="math">\[ \text{right tail} = P(T \ge 2) \approx 0.024 \]</div></li>
+      <li><b>Add the same area on the left.</b> A result of \(-2\) would be just as surprising as \(+2\) (we don't care about the sign), so count both tails:
+        <div class="math">\[ p = \underbrace{P(T \le -2)}_{\text{left tail}} + \underbrace{P(T \ge 2)}_{\text{right tail}} = 2 \times 0.024 = 0.048 \]</div></li>
+    </ol>
+    <p>That is all the general formula says:</p>
+    <div class="math">\[ p \;=\; 2 \times P\big(T \ge |t_{\text{obs}}|\big) \;=\; \text{area in both tails beyond } \pm t_{\text{obs}} \]</div>
+    <p class="clt-note">\(T\) is a t-distributed variable with \(n-k-1\) degrees of freedom (here 98: 100 observations, 1 predictor). The larger your \(|t|\), the further out the cut-off lines, the smaller the shaded tails, and the smaller the p-value.</p>
+
+    <h3>Try it</h3>
+    <div class="pv-fig">
+      <svg id="pvPlot" viewBox="0 0 460 190" role="img" aria-label="t-distribution curve with the two tails beyond plus and minus the observed t shaded; the shaded area is the p-value"></svg>
+      <label class="pv-ctl">Observed \(t\) <output id="pvT"></output>
+        <input type="range" id="pvSlider" min="0" max="4" step="0.05" value="2"></label>
+      <div class="pv-read"><span>Left tail + right tail = p-value</span><b id="pvOut"></b></div>
+      <div class="pv-verdict" id="pvVerdict"></div>
+    </div>
+
+
+    <h3>Reading a t table</h3>
+    <p>Before software, p-values were looked up in a <b>t table</b>. Each row is a number of degrees of freedom (\(n-k-1\)). Each column is a p-value, and the number in the cell is the <b>critical t</b>: the t you need to reach that p-value.</p>
+    <div class="table-wrap">
+    <table class="ttable" id="tTable">
+      <thead>
+        <tr><th rowspan="2">df</th><th colspan="6">two-tailed p (area in both tails)</th></tr>
+        <tr><th>0.20</th><th>0.10</th><th>0.05</th><th>0.02</th><th>0.01</th><th>0.001</th></tr>
+        <tr class="one-row"><th>one tail</th><th class="one">0.1</th><th class="one">0.05</th><th class="one">0.025</th><th class="one">0.01</th><th class="one">0.005</th><th class="one">0.0005</th></tr>
+      </thead>
+      <tbody>
+<tr><th scope="row">1</th><td data-crit="3.078">3.078</td><td data-crit="6.314">6.314</td><td data-crit="12.706">12.706</td><td data-crit="31.821">31.821</td><td data-crit="63.657">63.657</td><td data-crit="636.619">636.619</td></tr>
+<tr><th scope="row">2</th><td data-crit="1.886">1.886</td><td data-crit="2.92">2.920</td><td data-crit="4.303">4.303</td><td data-crit="6.965">6.965</td><td data-crit="9.925">9.925</td><td data-crit="31.599">31.599</td></tr>
+<tr><th scope="row">3</th><td data-crit="1.638">1.638</td><td data-crit="2.353">2.353</td><td data-crit="3.182">3.182</td><td data-crit="4.541">4.541</td><td data-crit="5.841">5.841</td><td data-crit="12.924">12.924</td></tr>
+<tr><th scope="row">5</th><td data-crit="1.476">1.476</td><td data-crit="2.015">2.015</td><td data-crit="2.571">2.571</td><td data-crit="3.365">3.365</td><td data-crit="4.032">4.032</td><td data-crit="6.869">6.869</td></tr>
+<tr><th scope="row">10</th><td data-crit="1.372">1.372</td><td data-crit="1.812">1.812</td><td data-crit="2.228">2.228</td><td data-crit="2.764">2.764</td><td data-crit="3.169">3.169</td><td data-crit="4.587">4.587</td></tr>
+<tr><th scope="row">20</th><td data-crit="1.325">1.325</td><td data-crit="1.725">1.725</td><td data-crit="2.086">2.086</td><td data-crit="2.528">2.528</td><td data-crit="2.845">2.845</td><td data-crit="3.85">3.850</td></tr>
+<tr><th scope="row">30</th><td data-crit="1.31">1.310</td><td data-crit="1.697">1.697</td><td data-crit="2.042">2.042</td><td data-crit="2.457">2.457</td><td data-crit="2.75">2.750</td><td data-crit="3.646">3.646</td></tr>
+<tr><th scope="row">60</th><td data-crit="1.296">1.296</td><td data-crit="1.671">1.671</td><td data-crit="2.0">2.000</td><td data-crit="2.39">2.390</td><td data-crit="2.66">2.660</td><td data-crit="3.46">3.460</td></tr>
+<tr class="tt-row"><th scope="row">100</th><td data-crit="1.29">1.290</td><td data-crit="1.66">1.660</td><td data-crit="1.984">1.984</td><td data-crit="2.364">2.364</td><td data-crit="2.626">2.626</td><td data-crit="3.39">3.390</td></tr>
+<tr><th scope="row">∞</th><td data-crit="1.282">1.282</td><td data-crit="1.645">1.645</td><td data-crit="1.96">1.960</td><td data-crit="2.326">2.326</td><td data-crit="2.576">2.576</td><td data-crit="3.291">3.291</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="tt-live" id="ttLive"></p>
+
+    <h4>How to find p from your t</h4>
+    <ol class="pv-steps">
+      <li><b>Pick your row.</b> Use your degrees of freedom. If yours is missing, use the nearest row (for 96 or 98, the 100 row is close enough).</li>
+      <li><b>Move along the row</b> until you find the two critical values your \(|t|\) falls between.</li>
+      <li><b>Read the column headings above those two cells.</b> Your p-value lies between them. A bigger t sits further right, where the p-values are smaller.</li>
+    </ol>
+    <p>With the house-price output from section 01 (df = 96, use the 100 row):</p>
+    <ul>
+      <li><code>age</code>: \(|t| = 2.67\) lies between 2.626 (p = 0.01) and 3.390 (p = 0.001), so \(0.001 < p < 0.01\). Software gives the exact value, 0.009.</li>
+      <li><code>rooms</code>: \(|t| = 0.57\) is smaller than the first cell, 1.290, so \(p > 0.20\). Exact: 0.569.</li>
+      <li><code>sqft</code>: \(|t| = 12.5\) is beyond the last cell, 3.390, so \(p < 0.001\).</li>
+    </ul>
+    <div class="callout" style="margin-bottom:16px"><strong>The 5% column is the one people remember</strong>Its cells are the cut-offs for "significant at 5%": 2.228 with 10 df, 2.042 with 30, 1.984 with 100, and 1.96 for very large samples. That is where the rule of thumb "\(|t| > 2\)" comes from. Note how small samples need a bigger t: with few observations the t-distribution has fatter tails.</div>
+    <h3>How to read it</h3>
+    <ul>
+      <li>\(p < 0.05\): significant at the 5% level, so reject \(H_0: \beta_j = 0\).</li>
+      <li>\(p \ge 0.05\): not enough evidence that the coefficient differs from zero. This does <em>not</em> prove it is zero.</li>
+      <li>In the example above, \(t = 2.8\) with 98 degrees of freedom gives \(p \approx 0.006\).</li>
+    </ul>
+
+    <div class="callout warn" style="margin-bottom:0"><strong>Common misconceptions</strong>The p-value is <em>not</em> the probability that \(H_0\) is true, and it says nothing about how <em>large</em> or important an effect is. A tiny, unimportant effect can have a tiny p-value in a huge sample. And if the standard error is wrong (heteroskedasticity, autocorrelation), the p-value is wrong too.</div>
+  </div>
+</dialog>
+
+<script>
+/* ================================================================
+   CODE SNIPPETS: one entry per data-code key, with py and r versions
+   ================================================================ */
+const CODE = {
+byhand: {
+py: `import numpy as np
+
+# toy data: n = 100, 2 predictors
+rng = np.random.default_rng(42)
+n = 100
+x1, x2 = rng.normal(size=n), rng.normal(size=n)
+y = 3 + 2*x1 - 1.5*x2 + rng.normal(scale=1.0, size=n)
+
+X = np.column_stack([np.ones(n), x1, x2])   # design matrix with intercept column
+
+# normal equations: (X'X) b = X'y  -> solve, don't invert explicitly
+beta_hat = np.linalg.solve(X.T @ X, X.T @ y)
+
+y_hat  = X @ beta_hat
+e      = y - y_hat
+k      = X.shape[1]
+sigma2 = (e @ e) / (n - k)
+se     = np.sqrt(np.diag(sigma2 * np.linalg.inv(X.T @ X)))
+
+print("beta_hat:", beta_hat.round(3))
+print("std err :", se.round(3))
+
+# t-values and two-sided p-values with n - k degrees of freedom
+from scipy import stats
+t_vals = beta_hat / se
+p_vals = 2 * stats.t.sf(np.abs(t_vals), df=n - k)
+print("t       :", t_vals.round(2))
+print("p       :", p_vals.round(4))
+print("X'e ~ 0 :", (X.T @ e).round(10))       # residuals orthogonal to X
+print("rank(X) :", np.linalg.matrix_rank(X))  # must equal number of columns`,
+r: `set.seed(42)
+n  <- 100
+x1 <- rnorm(n); x2 <- rnorm(n)
+y  <- 3 + 2*x1 - 1.5*x2 + rnorm(n)
+
+X <- cbind(1, x1, x2)                      # design matrix with intercept column
+
+# normal equations: (X'X) b = X'y
+beta_hat <- solve(t(X) %*% X, t(X) %*% y)
+
+e      <- y - X %*% beta_hat
+k      <- ncol(X)
+sigma2 <- sum(e^2) / (n - k)
+se     <- sqrt(diag(sigma2 * solve(t(X) %*% X)))
+
+# t-values and two-sided p-values with n - k degrees of freedom
+t_vals <- beta_hat / se
+p_vals <- 2 * pt(abs(t_vals), df = n - k, lower.tail = FALSE)
+print(round(cbind(estimate = as.vector(beta_hat), se, t = as.vector(t_vals), p = as.vector(p_vals)), 4))
+print(round(t(X) %*% e, 10))               # residuals orthogonal to X
+qr(X)$rank                                 # must equal ncol(X)
+
+# same answer from lm()
+coef(lm(y ~ x1 + x2))`
+},
+fit: {
+py: `import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+
+df = pd.read_csv("houses.csv")             # columns: price, sqft, age, rooms
+
+model = smf.ols("price ~ sqft + age + rooms", data=df).fit()
+print(model.summary())
+
+resid  = model.resid
+fitted = model.fittedvalues`,
+r: `library(lmtest)     # bptest, dwtest, bgtest, resettest, coeftest
+library(car)        # vif, crPlots, ncvTest, durbinWatsonTest
+library(sandwich)   # vcovHC, NeweyWest, vcovCL
+
+df <- read.csv("houses.csv")               # columns: price, sqft, age, rooms
+
+model <- lm(price ~ sqft + age + rooms, data = df)
+summary(model)
+
+par(mfrow = c(2, 2)); plot(model)          # the four standard diagnostic plots`
+},
+lin_check: {
+py: `import matplotlib.pyplot as plt
+from statsmodels.stats.diagnostic import linear_reset
+
+# 1) residuals vs fitted (look for a curve)
+plt.scatter(fitted, resid, alpha=.5)
+plt.axhline(0, color="k", lw=1)
+plt.xlabel("Fitted"); plt.ylabel("Residual"); plt.show()
+
+# 2) component + residual plots, one per predictor
+fig = sm.graphics.plot_ccpr_grid(model)
+plt.show()
+
+# 3) Ramsey RESET test: H0 = functional form is adequate
+reset = linear_reset(model, power=3, use_f=True)
+print(f"RESET F = {reset.fvalue:.3f}, p = {reset.pvalue:.4f}")`,
+r: `# 1) residuals vs fitted (look for a curve)
+plot(model, which = 1)
+
+# 2) component + residual plots, one per predictor
+crPlots(model)
+
+# 3) Ramsey RESET test: H0 = functional form is adequate
+resettest(model, power = 2:3, type = "fitted")`
+},
+lin_fix: {
+py: `# log-transform a skewed target and/or predictor
+m_log = smf.ols("np.log(price) ~ np.log(sqft) + age + rooms", data=df).fit()
+
+# polynomial term
+m_poly = smf.ols("price ~ sqft + I(sqft**2) + age + rooms", data=df).fit()
+
+# natural cubic spline (patsy's cr())
+m_spl = smf.ols("price ~ cr(sqft, df=4) + age + rooms", data=df).fit()
+
+# interaction
+m_int = smf.ols("price ~ sqft * rooms + age", data=df).fit()
+
+for name, m in [("log", m_log), ("poly", m_poly), ("spline", m_spl), ("inter", m_int)]:
+    print(name, "AIC:", round(m.aic, 1), "RESET p:", round(linear_reset(m, power=3).pvalue, 4))`,
+r: `library(splines)
+
+m_log  <- lm(log(price) ~ log(sqft) + age + rooms, data = df)
+m_poly <- lm(price ~ poly(sqft, 2) + age + rooms, data = df)
+m_spl  <- lm(price ~ ns(sqft, df = 4) + age + rooms, data = df)
+m_int  <- lm(price ~ sqft * rooms + age, data = df)
+
+AIC(model, m_log, m_poly, m_spl, m_int)
+resettest(m_spl)
+
+# Box-Cox: suggests a power transform for y (lambda ~ 0 means log)
+MASS::boxcox(model)`
+},
+ind_check: {
+py: `from statsmodels.stats.stattools import durbin_watson
+from statsmodels.stats.diagnostic import acorr_breusch_godfrey
+from statsmodels.graphics.tsaplots import plot_acf
+
+# data must be sorted in time order for these to mean anything
+print("Durbin-Watson:", round(durbin_watson(resid), 3))   # ~2 is good
+
+lm_stat, lm_p, f_stat, f_p = acorr_breusch_godfrey(model, nlags=4)
+print(f"Breusch-Godfrey (4 lags): p = {lm_p:.4f}")         # H0 = no autocorrelation
+
+plot_acf(resid, lags=20); plt.show()
+plt.plot(resid.values); plt.axhline(0, color="k"); plt.title("Residuals in order"); plt.show()`,
+r: `# data must be sorted in time order for these to mean anything
+dwtest(model)                 # Durbin-Watson, H0 = no first-order autocorrelation
+bgtest(model, order = 4)      # Breusch-Godfrey, up to 4 lags
+
+acf(residuals(model), main = "ACF of residuals")
+plot(residuals(model), type = "l"); abline(h = 0)`
+},
+ind_fix: {
+py: `# Newey-West / HAC standard errors (time series)
+m_hac = smf.ols("price ~ sqft + age + rooms", data=df).fit(
+    cov_type="HAC", cov_kwds={"maxlags": 4})
+print(m_hac.summary())
+
+# cluster-robust standard errors (grouped data, e.g. by neighbourhood)
+m_cl = smf.ols("price ~ sqft + age + rooms", data=df).fit(
+    cov_type="cluster", cov_kwds={"groups": df["neighbourhood"]})
+
+# GLS with AR(1) errors
+X = sm.add_constant(df[["sqft", "age", "rooms"]])
+m_ar = sm.GLSAR(df["price"], X, rho=1).iterative_fit(maxiter=10)
+print("estimated rho:", m_ar.model.rho)`,
+r: `# Newey-West / HAC standard errors (time series)
+coeftest(model, vcov = NeweyWest(model, lag = 4))
+
+# cluster-robust standard errors (grouped data)
+coeftest(model, vcov = vcovCL(model, cluster = ~ neighbourhood))
+
+# GLS with AR(1) errors
+library(nlme)
+m_ar <- gls(price ~ sqft + age + rooms, data = df,
+            correlation = corAR1(form = ~ 1))
+summary(m_ar)`
+},
+mc_check: {
+py: `from statsmodels.stats.outliers_influence import variance_inflation_factor
+
+preds = df[["sqft", "age", "rooms"]]
+print(preds.corr().round(2))
+
+X = sm.add_constant(preds)
+vif = pd.DataFrame({
+    "variable": X.columns,
+    "VIF": [variance_inflation_factor(X.values, i) for i in range(X.shape[1])]
+})
+print(vif[vif.variable != "const"])     # > 5 warning, > 10 serious
+
+print("condition number:", round(np.linalg.cond(X.values), 1))`,
+r: `cor(df[, c("sqft", "age", "rooms")])
+
+vif(model)                 # > 5 warning, > 10 serious
+
+# condition number of the scaled design matrix
+kappa(scale(model.matrix(model)[, -1]), exact = TRUE)`
+},
+mc_fix: {
+py: `from sklearn.linear_model import RidgeCV
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+# center before interactions / polynomials
+df["sqft_c"]  = df["sqft"]  - df["sqft"].mean()
+df["rooms_c"] = df["rooms"] - df["rooms"].mean()
+m_c = smf.ols("price ~ sqft_c * rooms_c + age", data=df).fit()
+
+# drop a redundant predictor
+m_drop = smf.ols("price ~ sqft + age", data=df).fit()
+
+# ridge regression with cross-validated penalty
+ridge = make_pipeline(StandardScaler(), RidgeCV(alphas=np.logspace(-3, 3, 50)))
+ridge.fit(df[["sqft", "age", "rooms"]], df["price"])
+print("chosen alpha:", ridge[-1].alpha_, "coefs:", ridge[-1].coef_.round(2))`,
+r: `# center before interactions / polynomials
+df$sqft_c  <- df$sqft  - mean(df$sqft)
+df$rooms_c <- df$rooms - mean(df$rooms)
+m_c <- lm(price ~ sqft_c * rooms_c + age, data = df)
+vif(m_c, type = "predictor")
+
+# drop a redundant predictor
+m_drop <- lm(price ~ sqft + age, data = df)
+
+# ridge regression with cross-validated penalty
+library(glmnet)
+X <- as.matrix(df[, c("sqft", "age", "rooms")])
+cv <- cv.glmnet(X, df$price, alpha = 0)   # alpha = 0 -> ridge
+coef(cv, s = "lambda.min")`
+},
+exo_check: {
+py: `# sensitivity: do key coefficients move when you add plausible controls?
+base = smf.ols("price ~ sqft", data=df).fit()
+full = smf.ols("price ~ sqft + age + rooms + C(neighbourhood)", data=df).fit()
+print("sqft coef, base:", round(base.params["sqft"], 2),
+      " with controls:", round(full.params["sqft"], 2))
+
+# Durbin-Wu-Hausman (control-function form), with instrument z for sqft
+# step 1: first stage
+first = smf.ols("sqft ~ lot_size + age + rooms", data=df).fit()
+df["v_hat"] = first.resid
+# step 2: add first-stage residual; significant v_hat => sqft is endogenous
+dwh = smf.ols("price ~ sqft + age + rooms + v_hat", data=df).fit()
+print("Hausman p-value:", round(dwh.pvalues["v_hat"], 4))
+print("first-stage F (want > 10):", round(first.f_test("lot_size = 0").fvalue, 1))`,
+r: `# sensitivity: do key coefficients move when you add plausible controls?
+base <- lm(price ~ sqft, data = df)
+full <- lm(price ~ sqft + age + rooms + factor(neighbourhood), data = df)
+c(base = coef(base)["sqft"], controls = coef(full)["sqft"])
+
+# IV diagnostics, with lot_size as instrument for sqft
+library(AER)
+iv <- ivreg(price ~ sqft + age + rooms | lot_size + age + rooms, data = df)
+summary(iv, diagnostics = TRUE)   # weak instruments, Wu-Hausman, Sargan`
+},
+exo_fix: {
+py: `# 2SLS with linearmodels  (pip install linearmodels)
+from linearmodels.iv import IV2SLS
+iv = IV2SLS.from_formula("price ~ 1 + age + rooms + [sqft ~ lot_size]", data=df).fit(cov_type="robust")
+print(iv.summary)
+
+# fixed effects: absorb everything constant within a neighbourhood
+fe = smf.ols("price ~ sqft + age + rooms + C(neighbourhood)", data=df).fit(
+    cov_type="cluster", cov_kwds={"groups": df["neighbourhood"]})
+print(fe.params[["sqft", "age", "rooms"]])`,
+r: `# 2SLS
+library(AER)
+iv <- ivreg(price ~ sqft + age + rooms | lot_size + age + rooms, data = df)
+coeftest(iv, vcov = vcovHC(iv, type = "HC3"))
+
+# fixed effects
+library(fixest)
+fe <- feols(price ~ sqft + age + rooms | neighbourhood, data = df,
+            cluster = ~ neighbourhood)
+summary(fe)`
+},
+het_check: {
+py: `from statsmodels.stats.diagnostic import het_breuschpagan, het_white
+
+# scale-location plot
+std_resid = model.get_influence().resid_studentized_internal
+plt.scatter(fitted, np.sqrt(np.abs(std_resid)), alpha=.5)
+plt.xlabel("Fitted"); plt.ylabel("sqrt(|std. residual|)"); plt.show()
+
+# Breusch-Pagan  (H0 = constant variance)
+bp_lm, bp_p, _, _ = het_breuschpagan(resid, model.model.exog)
+print(f"Breusch-Pagan p = {bp_p:.4f}")
+
+# White test (adds squares and cross-products)
+w_lm, w_p, _, _ = het_white(resid, model.model.exog)
+print(f"White p = {w_p:.4f}")`,
+r: `plot(model, which = 3)          # scale-location plot
+
+bptest(model)                   # Breusch-Pagan, H0 = constant variance
+
+# White test = BP with squares and cross-products of the regressors
+bptest(model, ~ sqft * age * rooms + I(sqft^2) + I(age^2) + I(rooms^2), data = df)
+
+ncvTest(model)                  # car: score test against fitted values`
+},
+het_fix: {
+py: `# 1) robust (HC3) standard errors: same coefficients, honest SEs
+m_rob = smf.ols("price ~ sqft + age + rooms", data=df).fit(cov_type="HC3")
+print(m_rob.summary())
+
+# 2) log the target
+m_log = smf.ols("np.log(price) ~ sqft + age + rooms", data=df).fit()
+
+# 3) weighted least squares: estimate how variance depends on fitted values
+aux = smf.ols("np.log(resid**2) ~ fitted",
+              data=pd.DataFrame({"resid": resid, "fitted": fitted})).fit()
+w = 1 / np.exp(aux.fittedvalues)
+m_wls = smf.wls("price ~ sqft + age + rooms", data=df, weights=w).fit()
+print(m_wls.params)`,
+r: `# 1) robust (HC3) standard errors
+coeftest(model, vcov = vcovHC(model, type = "HC3"))
+
+# 2) log the target
+m_log <- lm(log(price) ~ sqft + age + rooms, data = df)
+
+# 3) weighted least squares (feasible GLS)
+aux <- lm(log(residuals(model)^2) ~ fitted(model))
+w   <- 1 / exp(fitted(aux))
+m_wls <- lm(price ~ sqft + age + rooms, data = df, weights = w)
+summary(m_wls)`
+},
+norm_check: {
+py: `from statsmodels.stats.stattools import jarque_bera
+from scipy import stats
+
+sm.qqplot(resid, line="45", fit=True); plt.show()
+plt.hist(resid, bins=30); plt.show()
+
+jb, jb_p, skew, kurt = jarque_bera(resid)
+print(f"Jarque-Bera p = {jb_p:.4f}  skew = {skew:.2f}  kurtosis = {kurt:.2f}")
+
+sw_stat, sw_p = stats.shapiro(resid)          # best for n < ~5000
+print(f"Shapiro-Wilk p = {sw_p:.4f}")`,
+r: `plot(model, which = 2)                # Q-Q plot
+hist(residuals(model), breaks = 30)
+
+shapiro.test(residuals(model))        # best for n < 5000
+tseries::jarque.bera.test(residuals(model))`
+},
+norm_fix: {
+py: `from scipy.stats import boxcox
+
+# Box-Cox transform of a positive target
+df["price_bc"], lam = boxcox(df["price"])
+print("Box-Cox lambda:", round(lam, 3))     # ~0 => log is fine
+m_bc = smf.ols("price_bc ~ sqft + age + rooms", data=df).fit()
+
+# pairs bootstrap for confidence intervals
+B, rng = 2000, np.random.default_rng(0)
+boot = np.empty((B, len(model.params)))
+for b in range(B):
+    s = df.sample(len(df), replace=True, random_state=rng.integers(1e9))
+    boot[b] = smf.ols("price ~ sqft + age + rooms", data=s).fit().params.values
+ci = np.percentile(boot, [2.5, 97.5], axis=0)
+print(pd.DataFrame(ci.T, index=model.params.index, columns=["2.5%", "97.5%"]))`,
+r: `# Box-Cox
+bc  <- MASS::boxcox(model, plotit = FALSE)
+lam <- bc$x[which.max(bc$y)]; lam            # ~0 => log is fine
+df$price_bc <- (df$price^lam - 1) / lam
+m_bc <- lm(price_bc ~ sqft + age + rooms, data = df)
+
+# pairs bootstrap for confidence intervals
+library(boot)
+f <- function(d, i) coef(lm(price ~ sqft + age + rooms, data = d[i, ]))
+bt <- boot(df, f, R = 2000)
+boot.ci(bt, type = "perc", index = 2)         # CI for sqft`
+},
+inf_check: {
+py: `infl = model.get_influence()
+summ = infl.summary_frame()
+
+n, p = model.nobs, len(model.params)
+flags = summ[(summ["cooks_d"] > 4/n) |
+             (summ["hat_diag"] > 2*p/n) |
+             (summ["student_resid"].abs() > 3)]
+print(flags[["cooks_d", "hat_diag", "student_resid"]].sort_values("cooks_d", ascending=False))
+
+sm.graphics.influence_plot(model, criterion="cooks"); plt.show()`,
+r: `n <- nobs(model); p <- length(coef(model))
+
+infl <- data.frame(
+  cooks    = cooks.distance(model),
+  leverage = hatvalues(model),
+  rstudent = rstudent(model)
+)
+subset(infl, cooks > 4/n | leverage > 2*p/n | abs(rstudent) > 3)
+
+plot(model, which = 5)        # residuals vs leverage with Cook's contours
+influencePlot(model)          # car
+outlierTest(model)            # car: Bonferroni test on the largest residual`
+},
+inf_fix: {
+py: `# robust regression: Huber M-estimator down-weights large residuals
+m_rlm = smf.rlm("price ~ sqft + age + rooms", data=df,
+                M=sm.robust.norms.HuberT()).fit()
+print(m_rlm.summary())
+
+# compare with OLS after dropping flagged points
+m_drop = smf.ols("price ~ sqft + age + rooms", data=df.drop(flags.index)).fit()
+print(pd.DataFrame({"OLS": model.params, "Huber": m_rlm.params, "OLS w/o flagged": m_drop.params}))`,
+r: `library(MASS)
+m_rlm <- rlm(price ~ sqft + age + rooms, data = df, psi = psi.huber)
+summary(m_rlm)
+
+flagged <- as.numeric(rownames(subset(infl, cooks > 4/n)))
+m_drop  <- update(model, data = df[-flagged, ])
+cbind(OLS = coef(model), Huber = coef(m_rlm), OLS_dropped = coef(m_drop))`
+},
+workflow: {
+py: `import numpy as np, pandas as pd
+import statsmodels.formula.api as smf
+from statsmodels.stats.diagnostic import linear_reset, het_breuschpagan, acorr_breusch_godfrey
+from statsmodels.stats.stattools import durbin_watson, jarque_bera
+from statsmodels.stats.outliers_influence import variance_inflation_factor
+
+def ols_diagnostics(formula, data, alpha=0.05, bg_lags=4):
+    m = smf.ols(formula, data=data).fit()
+    X = m.model.exog
+    names = m.model.exog_names
+    e = m.resid
+    rows = []
+
+    p = linear_reset(m, power=3, use_f=True).pvalue
+    rows.append(("A1 Linearity", "RESET", p, p > alpha))
+
+    dw = durbin_watson(e)
+    rows.append(("A2 Independence", f"Durbin-Watson = {dw:.2f}", np.nan, 1.5 < dw < 2.5))
+    p = acorr_breusch_godfrey(m, nlags=bg_lags)[1]
+    rows.append(("A2 Independence", "Breusch-Godfrey", p, p > alpha))
+
+    vifs = [variance_inflation_factor(X, i) for i in range(X.shape[1]) if names[i] != "Intercept"]
+    rows.append(("A3 Multicollinearity", f"max VIF = {max(vifs):.1f}", np.nan, max(vifs) < 5))
+
+    p = het_breuschpagan(e, X)[1]
+    rows.append(("A5 Homoskedasticity", "Breusch-Pagan", p, p > alpha))
+
+    p = jarque_bera(e)[1]
+    rows.append(("A6 Normality", "Jarque-Bera", p, p > alpha))
+
+    cooks = m.get_influence().cooks_distance[0]
+    n_inf = int((cooks > 4 / m.nobs).sum())
+    rows.append(("Influence", f"{n_inf} points with Cook's D > 4/n", np.nan, n_inf == 0))
+
+    report = pd.DataFrame(rows, columns=["assumption", "check", "p_value", "ok"])
+    return m, report
+
+model, report = ols_diagnostics("price ~ sqft + age + rooms", df)
+print(report.to_string(index=False))
+
+# if A2 or A5 fail, report robust inference:
+print(model.get_robustcov_results(cov_type="HC3").summary())`,
+r: `library(lmtest); library(car); library(sandwich)
+
+ols_diagnostics <- function(formula, data, alpha = 0.05, bg_lags = 4) {
+  m <- lm(formula, data = data)
+  n <- nobs(m)
+  rep <- data.frame(assumption = character(), check = character(),
+                    p_value = numeric(), ok = logical())
+  add <- function(a, c, p, ok) rep[nrow(rep) + 1, ] <<- list(a, c, p, ok)
+
+  p <- resettest(m, power = 2:3)$p.value
+  add("A1 Linearity", "RESET", p, p > alpha)
+
+  dw <- dwtest(m)
+  add("A2 Independence", sprintf("Durbin-Watson = %.2f", dw$statistic), dw$p.value, dw$p.value > alpha)
+  p <- bgtest(m, order = bg_lags)$p.value
+  add("A2 Independence", "Breusch-Godfrey", p, p > alpha)
+
+  if (length(coef(m)) > 2) {
+    v <- max(vif(m))
+    add("A3 Multicollinearity", sprintf("max VIF = %.1f", v), NA, v < 5)
+  }
+
+  p <- bptest(m)$p.value
+  add("A5 Homoskedasticity", "Breusch-Pagan", p, p > alpha)
+
+  p <- shapiro.test(residuals(m)[seq_len(min(n, 5000))])$p.value
+  add("A6 Normality", "Shapiro-Wilk", p, p > alpha)
+
+  k <- sum(cooks.distance(m) > 4 / n)
+  add("Influence", sprintf("%d points with Cook's D > 4/n", k), NA, k == 0)
+
+  list(model = m, report = rep)
+}
+
+res <- ols_diagnostics(price ~ sqft + age + rooms, df)
+print(res$report, row.names = FALSE)
+
+# if A2 or A5 fail, report robust inference:
+coeftest(res$model, vcov = vcovHC(res$model, type = "HC3"))`
+}
+};
+
+/* ================================================================
+   SIMPLE HIGHLIGHTER (Python + R)
+   ================================================================ */
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+const KW = {
+  py: /\b(import|from|as|def|return|if|else|elif|for|in|not|and|or|with|lambda|True|False|None)\b/g,
+  r:  /\b(library|function|return|if|else|for|in|TRUE|FALSE|NULL|NA)\b/g
+};
+function highlightLine(line, lang){
+  // split off the comment (ignore # inside quotes)
+  let inS = null, cut = -1;
+  for (let i = 0; i < line.length; i++){
+    const ch = line[i];
+    if (inS){ if (ch === inS) inS = null; }
+    else if (ch === '"' || ch === "'") inS = ch;
+    else if (ch === "#"){ cut = i; break; }
+  }
+  let code = cut >= 0 ? line.slice(0, cut) : line;
+  const com = cut >= 0 ? '<span class="com">' + esc(line.slice(cut)) + '</span>' : "";
+  // tokenise strings so other rules don't touch them
+  const parts = code.split(/("[^"]*"|'[^']*')/g);
+  code = parts.map((p, i) => {
+    if (i % 2 === 1) return '<span class="str">' + esc(p) + '</span>';
+    let t = esc(p);
+    t = t.replace(KW[lang], '<span class="kw">$1</span>');
+    t = t.replace(/\b([A-Za-z_][\w.]*)(?=\()/g, '<span class="fn">$1</span>');
+    return t;
+  }).join("");
+  return code + com;
+}
+function highlight(src, lang){ return src.split("\n").map(l => highlightLine(l, lang)).join("\n"); }
+
+/* ================================================================
+   RENDER CODE BOXES + LANGUAGE SWITCH
+   ================================================================ */
+const LANG_NAME = { py: "PYTHON", r: "R" };
+let currentLang = localStorage.getItem("ols-code-lang") || "py";
+
+function renderCode(){
+  document.querySelectorAll(".codebox").forEach(box => {
+    const entry = CODE[box.dataset.code];
+    if (!entry) return;
+    const src = entry[currentLang];
+    box.innerHTML =
+      '<div class="codebar"><span><span class="lang">' + LANG_NAME[currentLang] + '</span>' +
+      '<span class="title">' + esc(box.dataset.title || "") + '</span></span>' +
+      '<button type="button" class="copy-btn">Copy</button></div>' +
+      '<pre><code>' + highlight(src, currentLang) + '</code></pre>';
+    box.querySelector(".copy-btn").addEventListener("click", e => {
+      navigator.clipboard.writeText(src);
+      e.target.textContent = "Copied";
+      setTimeout(() => e.target.textContent = "Copy", 1400);
+    });
+  });
+  document.querySelectorAll(".lang-toggle button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === currentLang)));
+}
+
+document.querySelectorAll(".lang-toggle button").forEach(b => {
+  b.addEventListener("click", () => {
+    if (b.dataset.lang === currentLang) return;
+    // keep the clicked toggle in the same place on screen after re-render
+    const before = b.getBoundingClientRect().top;
+    currentLang = b.dataset.lang;
+    localStorage.setItem("ols-code-lang", currentLang);
+    renderCode();
+    window.scrollBy(0, b.getBoundingClientRect().top - before);
+  });
+});
+renderCode();
+
+/* ================================================================
+   RESIDUAL PATTERN MINI-PLOTS (seeded, so they look the same each load)
+   ================================================================ */
+function rng(seed){ return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+function gauss(r){ return Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(2 * Math.PI * r()); }
+document.querySelectorAll("svg[data-pattern]").forEach(svg => {
+  const kind = svg.dataset.pattern, r = rng(kind.length * 977 + 13);
+  let s = '<line x1="10" y1="65" x2="195" y2="65" stroke="#9c9c9c" stroke-dasharray="4 3"/>' +
+          '<line x1="10" y1="8" x2="10" y2="122" stroke="#c8cbcb"/>';
+  for (let i = 0; i < 70; i++){
+    const x = 14 + r() * 178, t = (x - 14) / 178;
+    let y;
+    if (kind === "good")   y = 65 + gauss(r) * 14;
+    if (kind === "curve")  y = 65 - 160 * (t - 0.5) * (t - 0.5) + 22 + gauss(r) * 7;
+    if (kind === "funnel") y = 65 + gauss(r) * (3 + 26 * t);
+    y = Math.max(10, Math.min(120, y));
+    s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.6" fill="' +
+         (kind === "good" ? "#047857" : "#095489") + '" fill-opacity=".65"/>';
+  }
+  s += '<text x="190" y="126" font-size="9" text-anchor="end" fill="#63698b">fitted</text>' +
+       '<text x="14" y="16" font-size="9" fill="#63698b">residual</text>';
+  svg.innerHTML = s;
+});
+
+/* ================================================================
+   ERROR-TERM FIGURES (anatomy + interactive SSE)
+   Same scale on both axes (40px per unit) so the squares are true squares.
+   ================================================================ */
+(function(){
+  const PTS = [[1,2.6],[2,1.4],[3,3.9],[4,2.8],[5,4.5],[6,4.1],[7,7.0],[8,5.0],[9,6.9],[10,6.3]];
+  const U = 38, X0 = 56, Y0 = 372;                 // px per unit, origin in px
+  const px = x => X0 + x*U, py = y => Y0 - y*U;
+  const n = PTS.length;
+  const mx = PTS.reduce((s,p)=>s+p[0],0)/n, my = PTS.reduce((s,p)=>s+p[1],0)/n;
+  const B1 = PTS.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0) / PTS.reduce((s,p)=>s+(p[0]-mx)**2,0);
+  const B0 = my - B1*mx;
+  const sse = (b0,b1) => PTS.reduce((s,[x,y]) => s + (y-b0-b1*x)**2, 0);
+  const SSE_MIN = sse(B0,B1);
+  const C = {ink:"#232845", muted:"#63698b", grid:"#dfedf7", line:"#be123c", pt:"#095489", err:"#b45309", good:"#047857"};
+  const XMAX = 12.6, YMAX = 9.3;
+
+  function axes(){
+    let s = "";
+    for (let i=1;i<=12;i++) s += `<line x1="${px(i)}" y1="${py(0)}" x2="${px(i)}" y2="${py(YMAX)}" stroke="${C.grid}"/>`;
+    for (let j=1;j<=8;j++) s += `<line x1="${px(0)}" y1="${py(j)}" x2="${px(XMAX)}" y2="${py(j)}" stroke="${C.grid}"/>`;
+    s += `<line x1="${px(0)}" y1="${py(0)}" x2="${px(XMAX)}" y2="${py(0)}" stroke="${C.ink}" stroke-width="2" marker-end="url(#axArr)"/>`;
+    s += `<line x1="${px(0)}" y1="${py(0)}" x2="${px(0)}" y2="${py(YMAX)}" stroke="${C.ink}" stroke-width="2" marker-end="url(#axArr)"/>`;
+    s += `<text x="${px(XMAX)-4}" y="${py(0)+22}" font-size="13" fill="${C.muted}" text-anchor="end" font-style="italic">x</text>`;
+    s += `<text x="${px(0)-12}" y="${py(YMAX)+4}" font-size="13" fill="${C.muted}" text-anchor="end" font-style="italic">y</text>`;
+    return s;
+  }
+  const defs = `<defs>
+    <marker id="axArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.ink}"/></marker>
+    <marker id="eArr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${C.err}"/></marker>
+  </defs>`;
+  const lineAt = (b0,b1,stroke,w) => `<line x1="${px(0)}" y1="${py(b0)}" x2="${px(XMAX-0.3)}" y2="${py(b0+b1*(XMAX-0.3))}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round"/>`;
+
+  /* ---------- Figure 1: anatomy ---------- */
+  const A = document.getElementById("anatomyPlot");
+  if (A){
+    let s = defs + axes();
+    // all residuals, dashed
+    PTS.forEach(([x,y]) => { const yh = B0+B1*x; s += `<line x1="${px(x)}" y1="${py(y)}" x2="${px(x)}" y2="${py(yh)}" stroke="${C.err}" stroke-width="1.3" stroke-dasharray="3 3" opacity=".7"/>`; });
+    s += lineAt(B0,B1,C.line,3);
+    // slope triangle: run of 1 from x=11
+    const tx = 10.4, ty = B0+B1*tx;
+    s += `<polyline points="${px(tx)},${py(ty)} ${px(tx+1.6)},${py(ty)} ${px(tx+1.6)},${py(ty+1.6*B1)}" fill="none" stroke="${C.ink}" stroke-width="1.8"/>`;
+    s += `<text x="${px(tx+0.8)}" y="${py(ty)+17}" font-size="12" fill="${C.ink}" text-anchor="middle">run</text>`;
+    s += `<text x="${px(tx+1.6)+5}" y="${py(ty+0.8*B1)+4}" font-size="12" fill="${C.ink}">rise</text>`;
+    s += `<text x="${px(XMAX)}" y="${py(ty)+42}" font-size="13" fill="${C.ink}" text-anchor="end"><tspan font-weight="700">β₁</tspan> = slope</text><text x="${px(XMAX)}" y="${py(ty)+58}" font-size="13" fill="${C.ink}" text-anchor="end">= rise / run</text>`;
+    // intercept: bracket from 0 up to beta0 on the y axis
+    s += `<line x1="${px(0)+14}" y1="${py(0)}" x2="${px(0)+14}" y2="${py(B0)}" stroke="${C.ink}" stroke-width="1.6"/>`;
+    s += `<line x1="${px(0)+9}" y1="${py(0)}" x2="${px(0)+19}" y2="${py(0)}" stroke="${C.ink}" stroke-width="1.6"/>`;
+    s += `<line x1="${px(0)+9}" y1="${py(B0)}" x2="${px(0)+19}" y2="${py(B0)}" stroke="${C.ink}" stroke-width="1.6"/>`;
+    s += `<circle cx="${px(0)}" cy="${py(B0)}" r="4.5" fill="${C.line}"/>`;
+    s += `<text x="${px(0)+24}" y="${py(B0/2)+5}" font-size="13" fill="${C.ink}"><tspan font-weight="700">β₀</tspan> = intercept (ŷ at x = 0)</text>`;
+    // line label
+    s += `<text x="${px(XMAX)}" y="${py(B0+B1*XMAX)-12}" font-size="16" fill="${C.line}" font-style="italic" font-family="Georgia,serif" text-anchor="end">ŷ = β₀ + β₁x</text>`;
+    // points
+    PTS.forEach(([x,y]) => s += `<circle cx="${px(x)}" cy="${py(y)}" r="6.5" fill="${C.pt}" opacity=".85"/>`);
+    // highlighted point: x = 7
+    const [hx,hy] = PTS[6], hyh = B0+B1*hx;
+    s += `<circle cx="${px(hx)}" cy="${py(hy)}" r="9" fill="none" stroke="${C.pt}" stroke-width="2"/>`;
+    s += `<circle cx="${px(hx)}" cy="${py(hyh)}" r="5" fill="${C.ink}"/>`;
+    s += `<line x1="${px(hx)}" y1="${py(hy)+10}" x2="${px(hx)}" y2="${py(hyh)-7}" stroke="${C.err}" stroke-width="2.5" marker-start="url(#eArr)" marker-end="url(#eArr)"/>`;
+    s += `<text x="${px(hx)-10}" y="${(py(hy)+py(hyh))/2+5}" font-size="14" font-weight="700" fill="${C.err}" text-anchor="end">error eᵢ = yᵢ − ŷᵢ</text>`;
+    // guide lines to y-axis
+    s += `<line x1="${px(0)}" y1="${py(hy)}" x2="${px(hx)-10}" y2="${py(hy)}" stroke="${C.pt}" stroke-dasharray="5 4"/>`;
+    s += `<line x1="${px(0)}" y1="${py(hyh)}" x2="${px(hx)-6}" y2="${py(hyh)}" stroke="${C.ink}" stroke-dasharray="5 4"/>`;
+    s += `<text x="${px(0.25)}" y="${py(hy)-7}" font-size="12.5" fill="${C.pt}" font-weight="700">actual yᵢ</text>`;
+    s += `<text x="${px(0.25)}" y="${py(hyh)+16}" font-size="12.5" fill="${C.ink}" font-weight="700">predicted ŷᵢ</text>`;
+    A.innerHTML = s;
+  }
+
+  /* ---------- Figure 2: interactive SSE ---------- */
+  const P = document.getElementById("ssePlot");
+  if (!P) return;
+  const b0In = document.getElementById("b0"), b1In = document.getElementById("b1");
+  const startSSE = sse(3.6, 0.15);
+  let exact = false;   // true right after "Snap": use the unrounded OLS values
+  function draw(){
+    const b0 = exact ? B0 : +b0In.value, b1 = exact ? B1 : +b1In.value;
+    let s = defs + axes();
+    let pos = 0, neg = 0;
+    PTS.forEach(([x,y]) => {
+      const e = y - (b0 + b1*x), side = Math.abs(e)*U;
+      e >= 0 ? pos += e : neg += e;
+      // square sits beside the residual, on the right of the point
+      const top = e >= 0 ? py(y) : py(b0+b1*x);
+      s += `<rect x="${px(x)}" y="${top}" width="${side}" height="${side}" fill="${C.err}" fill-opacity=".16" stroke="${C.err}" stroke-opacity=".55"/>`;
+      s += `<line x1="${px(x)}" y1="${py(y)}" x2="${px(x)}" y2="${py(b0+b1*x)}" stroke="${C.err}" stroke-width="2"/>`;
+    });
+    s += lineAt(B0,B1,C.good,1.5).replace("/>", ` stroke-dasharray="6 5" opacity=".7"/>`);
+    s += lineAt(b0,b1,C.line,3);
+    PTS.forEach(([x,y]) => s += `<circle cx="${px(x)}" cy="${py(y)}" r="6.5" fill="${C.pt}" opacity=".9"/>`);
+    s += `<text x="${px(XMAX)-4}" y="${py(YMAX)+14}" font-size="12" fill="${C.good}" text-anchor="end">dashed green = OLS line</text>`;
+    P.innerHTML = s;
+
+    const now = sse(b0,b1);
+    document.getElementById("b0Out").textContent = b0.toFixed(2);
+    document.getElementById("b1Out").textContent = b1.toFixed(2);
+    document.getElementById("sseNow").textContent = now.toFixed(2);
+    document.getElementById("sseMin").textContent = SSE_MIN.toFixed(2);
+    document.getElementById("sseBar").style.width = Math.min(100, 100*now/Math.max(startSSE, now)) + "%";
+    document.getElementById("sumNote").textContent =
+      exact
+        ? `At the OLS line the plain errors sum to exactly ${Math.abs(pos+neg).toFixed(2)} (+${pos.toFixed(2)} and ${neg.toFixed(2)} cancel), yet SSE is not zero. Only squared errors measure the total miss.`
+        : `Plain sum of errors = ${(pos+neg).toFixed(2)} (+${pos.toFixed(2)} and ${neg.toFixed(2)} partly cancel), which is why we square them.`;
+  }
+  function setLine(b0,b1){ b0In.value = b0; b1In.value = b1; draw(); }
+  b0In.addEventListener("input", () => { exact = false; draw(); });
+  b1In.addEventListener("input", () => { exact = false; draw(); });
+  document.getElementById("snapOls").addEventListener("click", () => { exact = true; setLine(B0.toFixed(2), B1.toFixed(2)); });
+  document.getElementById("randomLine").addEventListener("click", () =>
+    { exact = false; setLine((Math.random()*5-1).toFixed(2), (Math.random()*1.0).toFixed(2)); });
+  setLine(3.6, 0.15);
+})();
+
+/* ================================================================
+   GLOSSARY DIALOGS
+   ================================================================ */
+document.querySelectorAll(".term[data-dialog]").forEach(btn => {
+  btn.addEventListener("click", () => document.getElementById(btn.dataset.dialog).showModal());
+});
+document.querySelectorAll("dialog.gloss").forEach(d => {
+  d.querySelector(".gloss-close").addEventListener("click", () => d.close());
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });   // click on the backdrop
+  // links inside a popup (e.g. "A4") close it before jumping to the section
+  d.querySelectorAll("a[href^='#']").forEach(l => l.addEventListener("click", () => d.close()));
+});
+
+/* CLT mini histograms: skewed incomes vs averages of 40 (seeded, same every load) */
+(function(){
+  let seed = 7;
+  const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const income = () => Math.exp(10.5 + 0.8 * Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r()));
+  const raw = Array.from({length: 4000}, income);
+  const means = Array.from({length: 4000}, () => { let t = 0; for (let i = 0; i < 40; i++) t += income(); return t / 40; });
+  function hist(id, data, lo, hi, color){
+    const bins = 28, w = (hi - lo) / bins, counts = new Array(bins).fill(0);
+    data.forEach(v => { const k = Math.floor((v - lo) / w); if (k >= 0 && k < bins) counts[k]++; });
+    const max = Math.max(...counts), bw = 220 / bins;
+    let out = '<line x1="10" y1="108" x2="232" y2="108" stroke="#63698b"/>';
+    counts.forEach((c, i) => {
+      const h = 96 * c / max;
+      out += '<rect x="' + (11 + i * bw).toFixed(1) + '" y="' + (108 - h).toFixed(1) + '" width="' + (bw - 1.2).toFixed(1) +
+             '" height="' + h.toFixed(1) + '" rx="1.5" fill="' + color + '"/>';
+    });
+    document.getElementById(id).innerHTML = out;
+  }
+  hist("cltRaw", raw, 0, 160000, "#b45309");
+  hist("cltMeans", means, 30000, 70000, "#095489");
+})();
+
+/* Unbiased vs biased sampling distributions (seeded) */
+(function(){
+  let seed = 11;
+  const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const g = () => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
+  const TRUE = 2;
+  const good = Array.from({length: 3000}, () => TRUE + 0.35 * g());
+  const bad  = Array.from({length: 3000}, () => TRUE + 0.8 + 0.35 * g());
+  function hist(id, data, color){
+    const lo = 0.6, hi = 4.2, bins = 30, w = (hi - lo) / bins, counts = new Array(bins).fill(0);
+    data.forEach(v => { const k = Math.floor((v - lo) / w); if (k >= 0 && k < bins) counts[k]++; });
+    const max = Math.max(...counts), bw = 220 / bins, X = v => 11 + (v - lo) / (hi - lo) * 220;
+    let out = '<line x1="10" y1="108" x2="232" y2="108" stroke="#63698b"/>';
+    counts.forEach((c, i) => {
+      const h = 88 * c / max;
+      out += '<rect x="' + (11 + i * bw).toFixed(1) + '" y="' + (108 - h).toFixed(1) + '" width="' + (bw - 1.2).toFixed(1) +
+             '" height="' + h.toFixed(1) + '" rx="1.5" fill="' + color + '" opacity=".85"/>';
+    });
+    const mean = data.reduce((a, b) => a + b, 0) / data.length;
+    out += '<line x1="' + X(TRUE) + '" y1="10" x2="' + X(TRUE) + '" y2="112" stroke="#232845" stroke-width="2" stroke-dasharray="5 4"/>';
+    out += '<line x1="' + X(mean) + '" y1="14" x2="' + X(mean) + '" y2="108" stroke="#be123c" stroke-width="2"/>';
+    out += '<text x="' + X(TRUE) + '" y="124" font-size="10" text-anchor="middle" fill="#232845">true β</text>';
+    if (Math.abs(mean - TRUE) > 0.2) {
+      out += '<text x="' + (X(mean) + 4) + '" y="22" font-size="10" fill="#be123c">average β̂</text>';
+      out += '<text x="' + ((X(TRUE) + X(mean)) / 2) + '" y="9" font-size="10" text-anchor="middle" fill="#b45309" font-weight="700">bias</text>';
+    } else {
+      out += '<text x="' + (X(mean) + 4) + '" y="22" font-size="10" fill="#be123c">average β̂ = true β</text>';
+    }
+    document.getElementById(id).innerHTML = out;
+  }
+  hist("ubGood", good, "#047857");
+  hist("ubBad", bad, "#b45309");
+})();
+
+/* ================================================================
+   HETEROSKEDASTICITY: health example plots + simulation
+   ================================================================ */
+(function(){
+  const fan = document.getElementById("hsFan");
+  if (!fan) return;
+  function makeRng(seed){
+    let s = seed;
+    const u = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    return { u, g: () => Math.sqrt(-2 * Math.log(u() + 1e-12)) * Math.cos(2 * Math.PI * u()) };
+  }
+  function ols(x, y){
+    const n = x.length, mx = x.reduce((a,b)=>a+b,0)/n, my = y.reduce((a,b)=>a+b,0)/n;
+    let sxx = 0, sxy = 0;
+    for (let i=0;i<n;i++){ sxx += (x[i]-mx)**2; sxy += (x[i]-mx)*(y[i]-my); }
+    const b1 = sxy/sxx, b0 = my - b1*mx;
+    return { b0, b1, mx, sxx };
+  }
+
+  /* --- scatter panels --- */
+  function scatter(svg, pts, xr, yr, xlab, ylab, xticks, yticks, yfmt, sdFn){
+    const L = 54, R = 308, T = 14, B = 196;
+    const X = v => L + (v - xr[0]) / (xr[1] - xr[0]) * (R - L);
+    const Y = v => B - (v - yr[0]) / (yr[1] - yr[0]) * (B - T);
+    let s = "";
+    yticks.forEach(t => s += `<line x1="${L}" y1="${Y(t)}" x2="${R}" y2="${Y(t)}" stroke="#dfedf7"/><text x="${L-6}" y="${Y(t)+3.5}" font-size="10" text-anchor="end" fill="#63698b">${yfmt(t)}</text>`);
+    xticks.forEach(t => s += `<text x="${X(t)}" y="${B+14}" font-size="10" text-anchor="middle" fill="#63698b">${t}</text>`);
+    s += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#232845" stroke-width="1.5"/><line x1="${L}" y1="${T}" x2="${L}" y2="${B}" stroke="#232845" stroke-width="1.5"/>`;
+    s += `<text x="${(L+R)/2}" y="${B+32}" font-size="11.5" text-anchor="middle" fill="#232845">${xlab}</text>`;
+    s += `<text transform="translate(13 ${(T+B)/2}) rotate(-90)" font-size="11.5" text-anchor="middle" fill="#232845">${ylab}</text>`;
+    pts.forEach(([x,y]) => { if (y >= yr[0] && y <= yr[1]) s += `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="2.4" fill="#095489" fill-opacity=".55"/>`; });
+    const f = ols(pts.map(p=>p[0]), pts.map(p=>p[1]));
+    if (sdFn){
+      const clampY = v => Math.max(T, Math.min(B, Y(v)));
+      [-2, 2].forEach(k => {
+        let d = "";
+        for (let j=0;j<=40;j++){ const xv = xr[0] + (xr[1]-xr[0])*j/40; d += (j ? "L" : "M") + X(xv).toFixed(1) + "," + clampY(f.b0 + f.b1*xv + k*sdFn(xv)).toFixed(1); }
+        s += `<path d="${d}" fill="none" stroke="#232845" stroke-width="1.4" stroke-dasharray="6 5"/>`;
+      });
+    }
+    s += `<line x1="${X(xr[0])}" y1="${Y(f.b0+f.b1*xr[0])}" x2="${X(xr[1])}" y2="${Y(f.b0+f.b1*xr[1])}" stroke="#be123c" stroke-width="2.5"/>`;
+    svg.innerHTML = s;
+  }
+  // spending (in $1,000s) vs age: SD grows with age
+  const spendSD = age => 0.05 + 0.0016 * (age - 18) ** 2;
+  const spend = (age, g) => 0.4 + 0.07 * age + spendSD(age) * g;
+  let r = makeRng(21), pts = [];
+  for (let i=0;i<260;i++){ const a = 20 + r.u()*60; pts.push([a, Math.max(0, spend(a, r.g()))]); }
+  scatter(fan, pts, [20,80], [0,14], "Age (years)", "Medical spending ($1,000s / year)", [20,30,40,50,60,70,80], [0,2,4,6,8,10,12,14], t => t, spendSD);
+  // HbA1c (%) vs months on treatment: SD shrinks
+  r = makeRng(5); pts = [];
+  const a1cSD = m => 1.7*Math.exp(-m/8) + 0.25;
+  for (let i=0;i<260;i++){ const m = r.u()*24; pts.push([m, 9.2 - 0.09*m + a1cSD(m) * r.g()]); }
+  scatter(document.getElementById("hsNarrow"), pts, [0,24], [4,14], "Months on treatment", "HbA1c (%)", [0,6,12,18,24], [4,6,8,10,12,14], t => t, a1cSD);
+  // systolic blood pressure vs age: constant SD
+  r = makeRng(9); pts = [];
+  const bpSD = () => 7;
+  for (let i=0;i<260;i++){ const a = 20 + r.u()*60; pts.push([a, 100 + 0.6*a + bpSD() * r.g()]); }
+  scatter(document.getElementById("hsHomo"), pts, [20,80], [90,170], "Age (years)", "Systolic blood pressure (mmHg)", [20,30,40,50,60,70,80], [90,110,130,150,170], t => t, bpSD);
+
+  /* --- simulation: default vs robust SE, OLS vs WLS --- */
+  const TRUE = 0.07, N = 100, REPS = 2000;
+  function runSim(seed){
+    const R = makeRng(seed);
+    const bO = [], bW = []; let seSum = 0, covD = 0, covR = 0;
+    for (let rep=0; rep<REPS; rep++){
+      const x = [], y = [], w = [];
+      for (let i=0;i<N;i++){ const a = 20 + R.u()*60; x.push(a); y.push(spend(a, R.g())); w.push(1/spendSD(a)**2); }
+      const f = ols(x, y);
+      let ss = 0, meat = 0;
+      for (let i=0;i<N;i++){ const e = y[i] - f.b0 - f.b1*x[i]; ss += e*e; meat += (x[i]-f.mx)**2 * e*e; }
+      const seDef = Math.sqrt(ss/(N-2) / f.sxx);
+      const seRob = Math.sqrt(N/(N-2) * meat) / f.sxx;          // HC1
+      const tcrit = 1.984;                                         // t, 98 df
+      if (Math.abs(f.b1 - TRUE) <= tcrit*seDef) covD++;
+      if (Math.abs(f.b1 - TRUE) <= tcrit*seRob) covR++;
+      seSum += seDef; bO.push(f.b1);
+      // WLS slope with the true weights
+      const sw = w.reduce((a,b)=>a+b,0);
+      const mxw = x.reduce((a,v,i)=>a+w[i]*v,0)/sw, myw = y.reduce((a,v,i)=>a+w[i]*v,0)/sw;
+      let num = 0, den = 0;
+      for (let i=0;i<N;i++){ num += w[i]*(x[i]-mxw)*(y[i]-myw); den += w[i]*(x[i]-mxw)**2; }
+      bW.push(num/den);
+    }
+    const sd = a => { const m = a.reduce((p,q)=>p+q,0)/a.length; return Math.sqrt(a.reduce((p,q)=>p+(q-m)**2,0)/(a.length-1)); };
+    const fmt = v => "$" + Math.round(v*1000).toLocaleString() + " per year of age";
+    document.getElementById("simSdOls").textContent = fmt(sd(bO));
+    document.getElementById("simSeDef").textContent = fmt(seSum/REPS);
+    document.getElementById("simSdWls").textContent = fmt(sd(bW));
+    document.getElementById("simCovDef").textContent = (100*covD/REPS).toFixed(1) + "%";
+    document.getElementById("simCovRob").textContent = (100*covR/REPS).toFixed(1) + "%";
+  }
+  runSim(2024);
+  document.getElementById("simRun").addEventListener("click", () => runSim(1 + Math.floor(Math.random()*2147483000)));
+})();
+
+/* WLS popup figure: dot size = weight, OLS vs WLS line (seeded) */
+(function(){
+  const svg = document.getElementById("wlsPlot");
+  if (!svg) return;
+  let seed = 33;
+  const u = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const g = () => Math.sqrt(-2 * Math.log(u() + 1e-12)) * Math.cos(2 * Math.PI * u());
+  const sd = x => 0.25 + 0.035 * x * x;
+  const pts = [];
+  for (let i = 0; i < 70; i++){ const x = 0.5 + u() * 9.5; pts.push([x, 2 + 0.6 * x + sd(x) * g(), 1 / sd(x) ** 2]); }
+  // one extreme noisy point on the right to make the contrast visible
+  pts.push([9.6, 2 + 0.6 * 9.6 - 2.6 * sd(9.6), 1 / sd(9.6) ** 2]);
+  function fit(w){
+    const sw = pts.reduce((a, p, i) => a + w(p), 0);
+    const mx = pts.reduce((a, p) => a + w(p) * p[0], 0) / sw, my = pts.reduce((a, p) => a + w(p) * p[1], 0) / sw;
+    let num = 0, den = 0;
+    pts.forEach(p => { num += w(p) * (p[0] - mx) * (p[1] - my); den += w(p) * (p[0] - mx) ** 2; });
+    const b1 = num / den; return [my - b1 * mx, b1];
+  }
+  const ols = fit(() => 1), wls = fit(p => p[2]);
+  const L = 30, R = 450, T = 10, B = 236, xr = [0, 10.2], yr = [-1, 13];
+  const X = v => L + (v - xr[0]) / (xr[1] - xr[0]) * (R - L);
+  const Y = v => B - (v - yr[0]) / (yr[1] - yr[0]) * (B - T);
+  const wmax = Math.max(...pts.map(p => p[2]));
+  let s = `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#232845" stroke-width="1.5"/><line x1="${L}" y1="${T}" x2="${L}" y2="${B}" stroke="#232845" stroke-width="1.5"/>`;
+  s += `<text x="${R}" y="${B - 6}" font-size="11" text-anchor="end" fill="#63698b" font-style="italic">x</text><text x="${L + 6}" y="${T + 10}" font-size="11" fill="#63698b" font-style="italic">y</text>`;
+  pts.forEach(([x, y, w]) => {
+    if (y < yr[0] || y > yr[1]) return;
+    const r = 2.2 + 6 * Math.pow(w / wmax, 0.3);
+    s += `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="${r.toFixed(1)}" fill="#095489" fill-opacity="${(0.3 + 0.55 * Math.pow(w / wmax, 0.3)).toFixed(2)}"/>`;
+  });
+  const line = ([b0, b1], c, dash) => `<line x1="${X(xr[0])}" y1="${Y(b0)}" x2="${X(xr[1])}" y2="${Y(b0 + b1 * xr[1])}" stroke="${c}" stroke-width="2.6" ${dash ? 'stroke-dasharray="7 5"' : ""}/>`;
+  s += line(ols, "#be123c", true) + line(wls, "#047857", false);
+  svg.innerHTML = s;
+})();
+
+/* p-value popup: Student t density with shaded tails */
+(function(){
+  const svg = document.getElementById("pvPlot");
+  if (!svg) return;
+  const DF = 98;
+  const lgamma = z => {            // Lanczos approximation
+    const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+    let x = z, y = z, tmp = x + 5.5; tmp -= (x + 0.5) * Math.log(tmp);
+    let ser = 1.000000000190015; for (let j = 0; j < 6; j++) ser += c[j] / ++y;
+    return -tmp + Math.log(2.5066282746310005 * ser / x);
+  };
+  const C = Math.exp(lgamma((DF + 1) / 2) - lgamma(DF / 2)) / Math.sqrt(DF * Math.PI);
+  const dens = t => C * Math.pow(1 + t * t / DF, -(DF + 1) / 2);
+  const tail = t => {              // P(T >= t) for t >= 0, Simpson's rule from 0 to t
+    const n = 400, h = t / n; let sum = dens(0) + dens(t);
+    for (let i = 1; i < n; i++) sum += (i % 2 ? 4 : 2) * dens(i * h);
+    return 0.5 - sum * h / 3;
+  };
+  const L = 20, R = 440, B = 160, T = 12, XR = 4.5;
+  const X = v => L + (v + XR) / (2 * XR) * (R - L), Y = d => B - d / dens(0) * (B - T);
+  const slider = document.getElementById("pvSlider");
+  function draw(){
+    const t = +slider.value;
+    let curve = "", left = `M${X(-XR)},${B}`, right = `M${X(t)},${B}`;
+    for (let i = 0; i <= 200; i++){
+      const v = -XR + 2 * XR * i / 200, pt = `${X(v).toFixed(1)},${Y(dens(v)).toFixed(1)}`;
+      curve += (i ? "L" : "M") + pt;
+      if (v <= -t) left += "L" + pt;
+      if (v >= t) right += "L" + pt;
+    }
+    left += `L${X(-t)},${Y(dens(t))}L${X(-t)},${B}Z`;
+    right = `M${X(t)},${B}L${X(t)},${Y(dens(t))}` + right.slice(right.indexOf("L")) + `L${X(XR)},${B}Z`;
+    let s = `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#232845"/>`;
+    s += `<path d="${left}" fill="#b45309" fill-opacity=".45"/><path d="${right}" fill="#b45309" fill-opacity=".45"/>`;
+    s += `<path d="${curve}" fill="none" stroke="#095489" stroke-width="2.4"/>`;
+    [-4, -2, 0, 2, 4].forEach(v => s += `<text x="${X(v)}" y="${B + 16}" font-size="11" text-anchor="middle" fill="#63698b">${v}</text>`);
+    if (t > 0.05){
+      s += `<line x1="${X(t)}" y1="${T + 6}" x2="${X(t)}" y2="${B}" stroke="#be123c" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+      s += `<line x1="${X(-t)}" y1="${T + 6}" x2="${X(-t)}" y2="${B}" stroke="#be123c" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+      s += `<text x="${X(t) + 4}" y="${T + 14}" font-size="11" fill="#be123c" font-weight="700">t = ${t.toFixed(2)}</text>`;
+      s += `<text x="${X(-t) - 4}" y="${T + 14}" font-size="11" fill="#be123c" font-weight="700" text-anchor="end">−${t.toFixed(2)}</text>`;
+    }
+    s += `<text x="${X(0)}" y="${B + 30}" font-size="11" text-anchor="middle" fill="#232845">t-statistics in a world where β = 0</text>`;
+    const one = Math.max(0, tail(t)), fmtA = a => a < 0.001 ? "< 0.001" : a.toFixed(3);
+    if (t > 0.05){
+      s += `<text x="${Math.min(X(t) + 26, R - 30)}" y="${B - 30}" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">${fmtA(one)}</text>`;
+      s += `<text x="${Math.max(X(-t) - 26, L + 30)}" y="${B - 30}" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">${fmtA(one)}</text>`;
+      s += `<text x="${X(0)}" y="${B - 40}" font-size="11.5" font-weight="700" fill="#095489" text-anchor="middle">${(100 * (1 - 2 * one)).toFixed(1)}%</text>`;
+      s += `<text x="${X(0)}" y="${B - 26}" font-size="10" fill="#095489" text-anchor="middle">of studies land between</text>`;
+    }
+    svg.innerHTML = s;
+    const pval = Math.max(0, Math.min(1, 2 * tail(t)));
+    document.getElementById("pvT").textContent = t.toFixed(2);
+    const one2 = pval / 2, f3 = a => a < 0.001 ? "< 0.001" : a.toFixed(3);
+    document.getElementById("pvOut").textContent = f3(one2) + " + " + f3(one2) + " = " + f3(pval);
+    const v = document.getElementById("pvVerdict");
+    v.textContent = pval < 0.05 ? "Significant at the 5% level: reject H₀." : "Not significant at the 5% level.";
+    const row = document.querySelector("#tTable tr.tt-row");
+    if (row){
+      const cells = [...row.querySelectorAll("td")], heads = ["0.20", "0.10", "0.05", "0.02", "0.01", "0.001"];
+      cells.forEach(c => c.classList.remove("tt-lo", "tt-hi"));
+      const crit = cells.map(c => +c.dataset.crit);
+      const i = crit.findIndex(c => t < c);       // first critical value above t
+      const live = document.getElementById("ttLive"), ex = pval < 0.001 ? "< 0.001" : pval.toFixed(3);
+      if (i === 0){
+        cells[0].classList.add("tt-hi");
+        live.innerHTML = `Slider t = <b>${t.toFixed(2)}</b> (df 100 row) is below the first value, ${crit[0].toFixed(3)}, so <b>p &gt; 0.20</b>. Exact: ${ex}.`;
+      } else if (i === -1){
+        cells[cells.length - 1].classList.add("tt-lo");
+        live.innerHTML = `Slider t = <b>${t.toFixed(2)}</b> (df 100 row) is beyond the last value, ${crit[crit.length - 1].toFixed(3)}, so <b>p &lt; 0.001</b>. Exact: ${ex}.`;
+      } else {
+        cells[i - 1].classList.add("tt-lo"); cells[i].classList.add("tt-hi");
+        live.innerHTML = `Slider t = <b>${t.toFixed(2)}</b> (df 100 row) lies between ${crit[i - 1].toFixed(3)} and ${crit[i].toFixed(3)}, so <b>${heads[i]} &lt; p &lt; ${heads[i - 1]}</b>. Exact: ${ex}.`;
+      }
+    }
+    v.style.color = pval < 0.05 ? "#047857" : "#63698b";
+  }
+  svg.setAttribute("viewBox", "0 0 460 196");
+  slider.addEventListener("input", draw);
+  draw();
+})();
+
+/* ================================================================
+   ACTIVE SIDEBAR LINK ON SCROLL
+   ================================================================ */
+const links = [...document.querySelectorAll("#navList a")];
+const targets = links.map(a => document.querySelector(a.getAttribute("href")));
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting){
+      links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+    }
+  });
+}, { rootMargin: "-20% 0px -70% 0px" });
+targets.forEach(t => t && io.observe(t));
+</script>
+</body>
+</html>

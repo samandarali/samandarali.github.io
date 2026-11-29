@@ -379,6 +379,8 @@
   .prereq.internal:hover{background:#a7f3d0;}
   .prereq.external{color:var(--accent-ink); background:var(--accent-soft); border-color:#fbbf24;}
   .prereq.external:hover{background:#fcd34d;}
+  .prereq.page{color:#095489; background:#dfedf7; border-color:#5e9dca; font-weight:600;}
+  .prereq.page:hover{background:#bfdaed;}
   .prereq svg{width:10px; height:10px;}
 
   .also-in{font-size:12.5px; color:var(--ink-soft); margin-top:4px;}
@@ -1189,8 +1191,13 @@ const NAME_TO_ID = {};
 ALGORITHMS.forEach(a => { NAME_TO_ID[a.name.toLowerCase()] = a.id; });
 Object.keys(ALIASES).forEach(k => { NAME_TO_ID[k] = ALIASES[k]; });
 
+/* Prerequisites that have their own explainer page on this site */
+const PREREQ_PAGES = {
+  "linear algebra basics": "ols_regression.html"
+};
 function resolvePrereq(label){
   const key = label.toLowerCase().trim();
+  if(PREREQ_PAGES[key]) return {type:"page", url:PREREQ_PAGES[key]};
   if(NAME_TO_ID[key]) return {type:"internal", id:NAME_TO_ID[key]};
   return {type:"external", url:"https://www.youtube.com/results?search_query=" + encodeURIComponent(label + " explained")};
 }
@@ -1279,6 +1286,9 @@ function renderCard(a){
     const r = resolvePrereq(p);
     if(r.type==="internal"){
       return `<li><a class="prereq internal" data-jump="${r.id}">${ICON_LINK} ${p}</a></li>`;
+    }
+    if(r.type==="page"){
+      return `<li><a class="prereq page" href="${r.url}" target="_blank" rel="noopener">${ICON_LINK} ${p}</a></li>`;
     }
     return `<li><a class="prereq external" href="${r.url}" target="_blank" rel="noopener">${p} ↗</a></li>`;
   }).join("");
