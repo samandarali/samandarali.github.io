@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basic Statistics for Machine Learning</title>
+<link rel="stylesheet" href="../../styles/palette.css" />
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  /* Same "field map" tokens as ml_algorithms_roadmap.html */
+  :root{
+    --paper:#f4f4f4;
+    --paper-raised:#ffffff;
+    --ink:#232845;
+    --ink-soft:#4a5072;
+    --muted:#63698b;
+    --line:#bfdaed;
+    --line-soft:#dfedf7;
+    --navy:#151a3d;
+    --navy-soft:#232845;
+    --navy-line:#353a5a;
+    --brand:#095489;
+    --brand-soft:#f1f7fb;
+    --accent:#b45309;
+    --accent-soft:#fef3c7;
+    --accent-ink:#78350f;
+    --good:#047857;
+    --good-soft:#d1fae5;
+    --bad:#be123c;
+    --bad-soft:#ffe4e6;
+    --code-bg:#0b1030;
+    --radius:10px;
+    --mono:"SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --serif:"Iowan Old Style","Charter","Georgia",serif;
+    --ui:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; font-family:var(--ui); background:var(--paper); color:var(--ink); line-height:1.6;}
+  a{color:var(--brand);}
+
+  .app{display:grid; grid-template-columns:270px 1fr; min-height:100vh;}
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar{background:var(--navy); color:#bfdaed; padding:22px 16px 40px; position:sticky; top:0; height:100vh; overflow-y:auto;}
+  .brand-mark{font-family:var(--mono); color:var(--accent); font-weight:700; font-size:12px; letter-spacing:.08em;}
+  .brand-title{font-family:var(--serif); font-size:19px; font-weight:700; color:#fff; line-height:1.25; margin-top:4px;}
+  .brand-sub{font-size:11.5px; color:#9c9c9c; margin:6px 0 18px; font-family:var(--mono);}
+  .back-link{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:#91bede; text-decoration:none; margin-bottom:18px;}
+  .back-link:hover{color:#fff;}
+  .nav-list{list-style:none; margin:0; padding:0;}
+  .nav-list a{display:flex; gap:8px; color:#91bede; text-decoration:none; font-size:13.5px; padding:7px 10px; border-radius:7px;}
+  .nav-list a:hover{background:var(--navy-soft); color:#fff;}
+  .nav-list a.active{background:var(--navy-soft); color:#fff; box-shadow:inset 3px 0 0 var(--accent);}
+  .nav-list .n{font-family:var(--mono); color:var(--accent); font-size:11px; min-width:20px; padding-top:2px;}
+  .nav-sep{font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:#63698b; text-transform:uppercase; margin:14px 10px 6px;}
+
+  /* ---------- MAIN ---------- */
+  .main{padding:40px 56px 120px; width:100%; max-width:1280px; margin:0 auto; min-width:0;}
+  .eyebrow{font-family:var(--mono); font-size:12px; color:var(--accent); letter-spacing:.08em; text-transform:uppercase;}
+  h1{font-family:var(--serif); font-size:36px; line-height:1.15; margin:8px 0 12px; text-wrap:balance;}
+  .lede{font-size:17px; color:var(--ink-soft); max-width:68ch; margin:0;}
+
+  section.block{margin-top:56px; scroll-margin-top:90px;}
+  .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; border-bottom:2px solid var(--line); padding-bottom:10px; margin-bottom:18px;}
+  .sec-head h2{font-family:var(--serif); font-size:26px; margin:0; line-height:1.2;}
+  .sec-head .num{font-family:var(--mono); font-size:13px; color:var(--accent); display:block; margin-bottom:2px;}
+  h3{font-size:16px; margin:26px 0 8px; color:var(--ink);}
+  h4{font-size:13px; margin:18px 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-family:var(--mono); font-weight:600;}
+  p, li{max-width:90ch;}
+  .panel li, .callout, td{max-width:none;}
+  ul{padding-left:20px;}
+  li{margin-bottom:4px;}
+
+  /* language toggle */
+  .lang-toggle{display:inline-flex; background:var(--paper-raised); border:1px solid var(--line); border-radius:999px; padding:3px; gap:2px;}
+  .lang-toggle button{border:0; background:none; font:600 12.5px var(--ui); color:var(--ink-soft); padding:5px 14px; border-radius:999px; cursor:pointer;}
+  .lang-toggle button[aria-pressed="true"]{background:var(--brand); color:#fff;}
+  .lang-toggle button:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .lang-bar{position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+    margin:28px 0 0; padding:12px 18px; background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 4px 14px rgba(21,26,61,.06);}
+  .lang-bar strong{display:block; font-size:14px;}
+  .lang-bar span{font-size:13px; color:var(--muted);}
+  .lang-toggle button{padding:6px 18px; font-size:13.5px;}
+
+  /* cards & callouts */
+  .card{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin:14px 0;}
+  .callout{border-left:4px solid var(--brand); background:var(--brand-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0;}
+  .callout.warn{border-color:var(--accent); background:var(--accent-soft);}
+  .callout.good{border-color:var(--good); background:var(--good-soft);}
+  .callout strong{display:block; margin-bottom:2px;}
+  .math{overflow-x:auto; padding:4px 0;}
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .grid-2 > *, .grid-3 > *, .check-fix > *, .hs-grid > *{min-width:0;}
+  .tag{display:inline-block; font:600 11px var(--mono); padding:2px 8px; border-radius:999px; background:var(--line-soft); color:var(--brand); margin-right:4px;}
+  .tag.test{background:var(--accent-soft); color:var(--accent-ink);}
+
+  table{width:100%; border-collapse:collapse; font-size:14px; background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  th, td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line-soft); vertical-align:top;}
+  th{background:var(--brand-soft); font-size:12.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em;}
+  tr:last-child td{border-bottom:0;}
+  td .yes{color:var(--good); font-weight:700;}
+  td .no{color:#9c9c9c;}
+  .table-wrap{overflow-x:auto;}
+
+  /* check / fix columns */
+  .check-fix{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:12px;}
+  .panel{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px;}
+  .panel h4{margin-top:0;}
+  .panel.check h4{color:var(--brand);}
+  .panel.fix h4{color:var(--good);}
+  .panel ul{margin:0;}
+
+  /* code blocks */
+  .codebox{background:var(--code-bg); border-radius:var(--radius); margin:14px 0; overflow:hidden; border:1px solid #232845;}
+  .codebar{display:flex; justify-content:space-between; align-items:center; padding:7px 12px; background:#151a3d; border-bottom:1px solid #232845;}
+  .codebar .title{font:12px var(--mono); color:#91bede;}
+  .codebar .lang{font:700 10.5px var(--mono); color:var(--accent); letter-spacing:.08em; margin-right:10px;}
+  .copy-btn{border:1px solid #353a5a; background:none; color:#bfdaed; font:12px var(--ui); border-radius:6px; padding:3px 10px; cursor:pointer;}
+  .copy-btn:hover{background:#232845; color:#fff;}
+  pre{margin:0; padding:14px 16px; overflow-x:auto; font:13px/1.6 var(--mono); color:#e8e7e7; tab-size:4;}
+  pre .com{color:#9c9c9c; font-style:italic;}
+  pre .str{color:#fcd34d;}
+  pre .kw{color:#91bede;}
+  pre .fn{color:#a7f3d0;}
+  code{font-family:var(--mono); font-size:.92em; background:var(--line-soft); padding:1px 5px; border-radius:4px;}
+  pre code{background:none; padding:0; border-radius:0; font-size:inherit; color:inherit;}
+
+  /* residual pattern figures */
+  .patterns{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:14px 0;}
+  .pattern{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:10px 12px 12px;}
+  .pattern > svg{width:100%; height:auto; display:block;}
+  .pattern .cap{font-size:13px; margin-top:6px;}
+  .pattern .cap b{display:block;}
+  .pattern.ok b{color:var(--good);}
+  .pattern.badp b{color:var(--bad);}
+
+  .figure{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin:14px 0;}
+  .figure > svg{width:100%; height:auto; display:block; max-width:560px; margin:0 auto;}
+  .figure figcaption{font-size:13px; color:var(--muted); text-align:center; margin-top:8px;}
+
+  /* error-term figures */
+  .sse-demo{display:grid; grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr); gap:20px; align-items:center;}
+  .sse-demo > svg{max-width:none;}
+  .sse-controls label{display:block; font-size:14px; font-weight:600; margin-bottom:14px;}
+  .sse-controls output{font:600 13px var(--mono); color:var(--brand); float:right;}
+  .sse-controls input[type=range]{width:100%; accent-color:var(--brand); margin-top:6px;}
+  .sse-readout > div{display:flex; justify-content:space-between; gap:10px; font-size:13.5px; margin-bottom:6px;}
+  .sse-readout b{font-family:var(--mono);}
+  #sseNow{color:var(--accent);}
+  #sseMin{color:var(--good);}
+  .sse-bar{height:10px; background:var(--line-soft); border-radius:999px; overflow:hidden; margin:8px 0 12px !important; display:block !important;}
+  .sse-bar i{display:block; height:100%; background:var(--accent); border-radius:999px; transition:width .15s;}
+  .sse-btns{gap:8px; flex-wrap:wrap; justify-content:flex-start !important;}
+  .sse-btns button{border:1px solid var(--line); background:var(--paper-raised); color:var(--brand); font:600 13px var(--ui); padding:7px 12px; border-radius:8px; cursor:pointer;}
+  .sse-btns button:first-child{background:var(--brand); color:#fff; border-color:var(--brand);}
+  .sse-sum{display:block !important; font-size:12.5px; color:var(--muted); margin-top:10px;}
+  @media (max-width:900px){ .sse-demo{grid-template-columns:1fr;} }
+
+  /* clickable glossary terms + dialog */
+  .term{all:unset; cursor:pointer; color:var(--brand); font-weight:600; border-bottom:1.5px dashed #5e9dca; padding:0 1px;}
+  .term::after{content:"i"; display:inline-grid; place-items:center; width:14px; height:14px; margin-left:4px; border-radius:50%;
+    background:var(--brand); color:#fff; font:italic 700 10px/1 Georgia,serif; vertical-align:2px;}
+  .term:hover{background:#dfedf7; border-radius:4px;}
+  th .term{font-size:inherit; text-transform:inherit; letter-spacing:inherit;}
+  .term:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px;}
+
+  dialog.gloss{border:0; padding:0; border-radius:16px; width:min(720px, calc(100vw - 32px)); max-height:calc(100vh - 48px);
+    color:var(--ink); background:var(--paper-raised); box-shadow:0 24px 60px rgba(11,16,48,.35); overflow:hidden;}
+  dialog.gloss[open]{display:flex; flex-direction:column; animation:glossIn .18s ease-out;}
+  dialog.gloss::backdrop{background:rgba(11,16,48,.55); backdrop-filter:blur(3px);}
+  @keyframes glossIn{from{opacity:0; transform:translateY(10px) scale(.98);} to{opacity:1; transform:none;}}
+  .gloss-head{background:var(--navy); color:#fff; padding:20px 64px 18px 24px; position:relative; flex:none;}
+  .gloss-head .eyebrow{color:var(--accent); font-size:11px;}
+  .gloss-head h2{font-family:var(--serif); font-size:24px; margin:4px 0 0; line-height:1.2;}
+  .gloss-close{position:absolute; top:16px; right:16px; width:34px; height:34px; border-radius:50%; border:1px solid var(--navy-line);
+    background:var(--navy-soft); color:#bfdaed; font-size:20px; line-height:1; cursor:pointer;}
+  .gloss-close:hover{color:#fff; background:#353a5a;}
+  .gloss-body{padding:20px 24px 24px; overflow-y:auto;}
+  .gloss-body p{margin:0 0 12px;}
+  .gloss-lead{font-size:16.5px;}
+  .gloss-body h3{margin:18px 0 6px; font-size:12.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-family:var(--mono);}
+  .clt-viz{display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center; margin:8px 0 6px;}
+  .clt-viz figure{margin:0; background:var(--brand-soft); border:1px solid var(--line); border-radius:10px; padding:10px 10px 8px;}
+  .clt-viz figure > svg{width:100%; height:auto; display:block;}
+  .clt-viz figcaption{font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:4px;}
+  .clt-viz figcaption b{display:block; color:var(--ink);}
+  .clt-arrow{font-size:22px; color:var(--accent);}
+  .clt-note{font-size:13.5px; color:var(--ink-soft); background:var(--paper); border-radius:8px; padding:10px 12px; margin:10px 0 0 !important;}
+  @media (max-width:600px){ .clt-viz{grid-template-columns:1fr;} .clt-arrow{transform:rotate(90deg); justify-self:center;} }
+
+  /* heteroskedasticity example */
+  .hs-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin:14px 0;}
+  .hs-fig.ok figcaption b{color:var(--good);}
+  .hs-fig:not(.ok) figcaption b{color:var(--bad);}
+  .hs-fig{margin:0; background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px;}
+  .hs-fig > svg{width:100%; height:auto; display:block;}
+  .hs-fig figcaption{font-size:13px; color:var(--ink-soft); margin-top:6px;}
+  .hs-fig figcaption b{display:block; color:var(--ink); margin-bottom:2px;}
+  .sim-table td:nth-child(2){font:700 14px var(--mono); color:var(--brand); white-space:nowrap;}
+  .sim-table td[rowspan]{color:var(--ink-soft); font-size:13px; vertical-align:middle;}
+  .sim .sse-btns button{border:1px solid var(--brand); background:var(--brand); color:#fff; font:600 13px var(--ui); padding:7px 12px; border-radius:8px; cursor:pointer;}
+  @media (max-width:1100px){ .hs-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:700px){ .hs-grid{grid-template-columns:1fr;} }
+
+  .wls-fig{background:var(--brand-soft); border:1px solid var(--line); border-radius:10px; padding:10px 12px;}
+  .wls-fig > svg{width:100%; height:auto; display:block;}
+  .wls-legend{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12.5px; color:var(--ink-soft); margin-top:6px;}
+  .wls-legend span{display:inline-flex; align-items:center; gap:6px;}
+  .wls-legend i{display:inline-block; border-radius:50%;}
+  .wls-legend i.ln{width:20px; height:0; border-radius:0; border-top:3px solid;}
+  .wls-legend i.ln.dash{border-top-style:dashed;}
+
+  .pv-fig{background:var(--brand-soft); border:1px solid var(--line); border-radius:10px; padding:10px 14px 12px;}
+  .pv-fig > svg{width:100%; height:auto; display:block;}
+  .pv-ctl{display:block; font-size:14px; font-weight:600; margin-top:6px;}
+  .pv-ctl output{font:600 13px var(--mono); color:var(--brand); float:right;}
+  .pv-ctl input{width:100%; accent-color:var(--brand); margin-top:6px;}
+  .pv-read{display:flex; justify-content:space-between; gap:10px; font-size:13.5px; margin-top:8px;}
+  .pv-read b{font-family:var(--mono); color:var(--accent);}
+  .pv-verdict{font-size:13px; margin-top:4px; font-weight:600;}
+  .pv-steps{padding-left:22px; margin:6px 0 10px;}
+  .pv-steps li{margin-bottom:10px;}
+  .pv-steps .math{margin-top:4px;}
+
+  .reg-out td:nth-child(2), .reg-out td:nth-child(3), .reg-out td:nth-child(4), .reg-out td:nth-child(5){font-family:var(--mono); white-space:nowrap;}
+  .reg-out td:last-child{font-size:13px; color:var(--ink-soft);}
+  .reg-out .sig{color:var(--good);}
+  .reg-out .nsig{color:var(--muted);}
+
+  .ttable{font-size:13px; text-align:center;}
+  .ttable th, .ttable td{text-align:center; padding:6px 8px;}
+  .ttable tbody th{background:var(--brand-soft); font-family:var(--mono); color:var(--ink);}
+  .ttable td{font-family:var(--mono);}
+  .ttable thead tr:nth-child(2) th{color:var(--brand); font-family:var(--mono); font-size:12.5px; text-transform:none;}
+  .ttable .one-row th{font-size:11px; color:var(--muted); text-transform:none; font-family:var(--mono); background:#fff; font-weight:500;}
+  .ttable tr.tt-row td, .ttable tr.tt-row th{background:#fef3c7;}
+  .ttable td.tt-lo, .ttable td.tt-hi{outline:2px solid var(--accent); outline-offset:-2px; font-weight:700; color:var(--accent-ink);}
+  .tt-live{font-size:13.5px; background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:0 8px 8px 0; padding:8px 12px; margin:8px 0 14px !important;}
+
+  .learn-more{display:block; text-decoration:none; color:var(--ink); background:var(--paper-raised); border:1px solid var(--line);
+    border-left:4px solid var(--brand); border-radius:0 var(--radius) var(--radius) 0; padding:12px 16px; margin:14px 0 18px; transition:background .15s, box-shadow .15s;}
+  .learn-more:hover{background:var(--brand-soft); box-shadow:0 4px 14px rgba(21,26,61,.08);}
+  .learn-more:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .lm-eyebrow{display:block; font:700 11px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--accent);}
+  .lm-title{display:block; font-family:var(--serif); font-size:18px; font-weight:700; color:var(--brand); margin:2px 0;}
+  .lm-sub{display:block; font-size:13.5px; color:var(--ink-soft);}
+
+  footer{margin-top:80px; font-size:12.5px; color:var(--muted);}
+
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr;}
+    .sidebar{position:static; height:auto;}
+    .main{padding:28px 20px 80px;}
+    .grid-2, .check-fix{grid-template-columns:1fr;}
+    .patterns{grid-template-columns:1fr;}
+    h1{font-size:30px;}
+  }
+</style>
+<style>
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:14px 0;}
+  table.mini{max-width:420px;}
+  table.mini td, table.mini th{font-family:var(--mono); text-align:right;}
+  table.mini td:first-child, table.mini th:first-child{text-align:left;}
+  @media (max-width:900px){ .grid-3{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <a class="back-link" href="ml_algorithms_roadmap.html">&larr; ML Algorithms Roadmap</a>
+    <div class="brand-mark">FOUNDATIONS</div>
+    <div class="brand-title">Basic Statistics</div>
+    <div class="brand-sub">describe · relate · infer</div>
+    <ul class="nav-list" id="navList">
+      <li><a href="#data-types"><span class="n">01</span>Data &amp; variables</a></li>
+      <li><a href="#center"><span class="n">02</span>Center: mean, median, mode</a></li>
+      <li><a href="#spread"><span class="n">03</span>Spread: variance &amp; SD</a></li>
+      <li><a href="#normal"><span class="n">04</span>Distributions &amp; the normal</a></li>
+      <li><a href="#covariance"><span class="n">05</span>Covariance &amp; correlation</a></li>
+      <li><a href="#probability"><span class="n">06</span>Probability basics</a></li>
+      <li><a href="#bayes"><span class="n">07</span>Bayes' theorem</a></li>
+      <li><a href="#sampling"><span class="n">08</span>Samples &amp; standard error</a></li>
+      <li><a href="#inference"><span class="n">09</span>From data to conclusions</a></li>
+      <li><a href="#code"><span class="n">10</span>All of it in code</a></li>
+    </ul>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <header>
+      <div class="eyebrow">Foundations for machine learning</div>
+      <h1>Basic statistics: describing data and reasoning about uncertainty</h1>
+      <p class="lede">Before any model, you need to summarise data, describe how variables relate, and reason about chance. This page covers the essentials, each with a worked example, an interactive picture where it helps, and Python and R code.</p>
+    </header>
+
+    <div class="lang-bar">
+      <div>
+        <strong>Code language</strong>
+        <span>Every code example on this page switches to the language you pick.</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Code language">
+        <button type="button" data-lang="py">Python</button>
+        <button type="button" data-lang="r">R</button>
+      </div>
+    </div>
+
+    <!-- ========== 01 DATA ========== -->
+    <section class="block" id="data-types">
+      <div class="sec-head"><h2><span class="num">01</span>Data and variables</h2></div>
+      <div class="grid-2">
+        <div class="card" style="margin:0"><h4 style="margin-top:0">Population vs sample</h4><p style="margin:0">The <b>population</b> is everyone you care about (all customers). A <b>sample</b> is the part you actually observe (1,000 surveyed customers). Statistics uses the sample to learn about the population.</p></div>
+        <div class="card" style="margin:0"><h4 style="margin-top:0">Parameter vs statistic</h4><p style="margin:0">A <b>parameter</b> describes the population and is usually unknown, e.g. the true mean \(\mu\). A <b>statistic</b> is computed from the sample, e.g. the sample mean \(\bar x\), and estimates it.</p></div>
+      </div>
+      <h3>Types of variables</h3>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Type</th><th></th><th>Examples</th><th>Typical summary</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="2"><b>Numerical</b></td><td>Continuous</td><td>height, income, temperature</td><td>mean, median, SD, histogram</td></tr>
+          <tr><td>Discrete</td><td>number of children, page visits</td><td>mean, median, counts</td></tr>
+          <tr><td rowspan="2"><b>Categorical</b></td><td>Nominal (no order)</td><td>country, colour, product type</td><td>counts, proportions, mode</td></tr>
+          <tr><td>Ordinal (ordered)</td><td>satisfaction 1–5, education level</td><td>median, proportions</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>The type decides which summaries and models make sense: an "average country" is meaningless, and ordinal scores should not be treated as exact distances without thought.</p>
+    </section>
+
+    <!-- ========== 02 CENTER ========== -->
+    <section class="block" id="center">
+      <div class="sec-head"><h2><span class="num">02</span>Center: mean, median and mode</h2></div>
+      <div class="grid-3">
+        <div class="card" style="margin:0"><h4 style="margin-top:0">Mean</h4><div class="math">\[ \bar x = \frac{1}{n}\sum_{i=1}^n x_i \]</div><p style="margin:0">The balance point. Uses every value, so it is pulled by extremes.</p></div>
+        <div class="card" style="margin:0"><h4 style="margin-top:0">Median</h4><p>The middle value after sorting (average of the two middle values if \(n\) is even).</p><p style="margin:0">Robust: extreme values barely move it.</p></div>
+        <div class="card" style="margin:0"><h4 style="margin-top:0">Mode</h4><p>The most frequent value.</p><p style="margin:0">The only "center" for categorical data, e.g. the most common product.</p></div>
+      </div>
+      <h3>Try it: one very high income</h3>
+      <p>Seven people's yearly incomes (in $1,000s). Move the slider to change the richest person's income and watch the mean and the median.</p>
+      <div class="figure">
+        <svg id="centerPlot" viewBox="0 0 640 150" role="img" aria-label="Seven incomes on a number line with the mean and median marked; a large income pulls the mean but not the median"></svg>
+        <label class="pv-ctl">Richest person's income ($1,000s) <output id="richOut"></output>
+          <input type="range" id="richSlider" min="50" max="500" step="10" value="50"></label>
+        <div class="pv-read"><span>Mean</span><b id="meanOut" style="color:#be123c"></b></div>
+        <div class="pv-read"><span>Median</span><b id="medOut" style="color:#047857"></b></div>
+      </div>
+      <div class="callout"><strong>Which to use?</strong>For symmetric data the mean and median agree. For skewed data (incomes, house prices, waiting times) the median describes a "typical" value better, while the mean is pulled toward the long tail.</div>
+    </section>
+
+    <!-- ========== 03 SPREAD ========== -->
+    <section class="block" id="spread">
+      <div class="sec-head"><h2><span class="num">03</span>Spread: range, variance and standard deviation</h2></div>
+      <p>Two datasets can have the same mean and look nothing alike. Spread measures how far values typically are from the center.</p>
+      <div class="math">\[ s^2 = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar x)^2 \qquad\qquad s = \sqrt{s^2} \]</div>
+      <p>The <b>variance</b> \(s^2\) is the average squared distance from the mean; the <b>standard deviation</b> \(s\) brings it back to the original units.</p>
+      <h3>Worked example</h3>
+      <p>Data: 4, 8, 6, 5, 7. Mean \(\bar x = 30/5 = 6\).</p>
+      <div class="table-wrap">
+      <table class="mini">
+        <thead><tr><th>\(x_i\)</th><th>\(x_i - \bar x\)</th><th>\((x_i - \bar x)^2\)</th></tr></thead>
+        <tbody>
+          <tr><td>4</td><td>−2</td><td>4</td></tr>
+          <tr><td>8</td><td>2</td><td>4</td></tr>
+          <tr><td>6</td><td>0</td><td>0</td></tr>
+          <tr><td>5</td><td>−1</td><td>1</td></tr>
+          <tr><td>7</td><td>1</td><td>1</td></tr>
+          <tr><th>sum</th><th>0</th><th>10</th></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="math">\[ s^2 = \frac{10}{5-1} = 2.5, \qquad s = \sqrt{2.5} \approx 1.58 \]</div>
+      <div class="grid-2">
+        <div class="callout" style="margin:0"><strong>Why divide by n − 1?</strong>Deviations are measured from \(\bar x\), which is itself fitted to the same data, so they come out slightly too small. Dividing by \(n-1\) instead of \(n\) corrects this and makes \(s^2\) an unbiased estimate of the population variance.</div>
+        <div class="callout" style="margin:0"><strong>Robust alternative: IQR</strong>The <b>interquartile range</b> is \(Q_3 - Q_1\), the width of the middle 50% of the data. Like the median, it ignores extremes. It is what a boxplot shows, and it is the basis of the 1.5 × IQR outlier rule.</div>
+      </div>
+    </section>
+
+    <!-- ========== 04 NORMAL ========== -->
+    <section class="block" id="normal">
+      <div class="sec-head"><h2><span class="num">04</span>Distributions and the normal distribution</h2></div>
+      <p>A <b>distribution</b> describes how often each value occurs; a histogram is its picture. Three things to read from it: <b>center</b>, <b>spread</b> and <b>shape</b> (symmetric, right-skewed with a long right tail, or left-skewed).</p>
+      <h3>The normal distribution</h3>
+      <p>The bell curve \(N(\mu, \sigma^2)\) is symmetric around its mean \(\mu\), with spread set by \(\sigma\). Many measurements are roughly normal, and averages of many values tend toward it (the central limit theorem). Its density is</p>
+      <div class="math">\[ f(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x-\mu)^2}{2\sigma^2}} \]</div>
+      <figure class="figure">
+        <svg id="normalPlot" viewBox="0 0 620 250" role="img" aria-label="Normal curve with bands at one, two and three standard deviations containing about 68, 95 and 99.7 percent of values"></svg>
+        <figcaption>The 68–95–99.7 rule: about 68% of values lie within 1 SD of the mean, 95% within 2, and 99.7% within 3.</figcaption>
+      </figure>
+      <h3>z-scores: how unusual is a value?</h3>
+      <div class="math">\[ z = \frac{x - \mu}{\sigma} \]</div>
+      <p>A z-score counts how many standard deviations a value lies from the mean. If adult heights have \(\mu = 170\) cm and \(\sigma = 10\) cm, a height of 185 cm has \(z = (185-170)/10 = 1.5\): taller than about 93% of people. Standardising features to z-scores (mean 0, SD 1) is also a standard preprocessing step in ML.</p>
+    </section>
+
+    <!-- ========== 05 COVARIANCE ========== -->
+    <section class="block" id="covariance">
+      <div class="sec-head"><h2><span class="num">05</span>Covariance and correlation: how two variables move together</h2></div>
+      <div class="math">\[ \operatorname{cov}(x,y) = \frac{1}{n-1}\sum_{i=1}^n (x_i-\bar x)(y_i-\bar y) \qquad\qquad r = \frac{\operatorname{cov}(x,y)}{s_x\, s_y} \]</div>
+      <ul>
+        <li><b>Covariance</b> is positive when \(x\) and \(y\) tend to be above (or below) their means together, negative when one is high while the other is low. Its size depends on the units, so it is hard to read on its own. Note that \(\operatorname{cov}(x,x) = s_x^2\): variance is a covariance of a variable with itself.</li>
+        <li><b>Correlation</b> \(r\) rescales covariance to lie between −1 and +1, so it is unit-free and comparable.</li>
+      </ul>
+      <div class="hs-grid">
+        <figure class="hs-fig"><svg id="corrPos" viewBox="0 0 220 180" role="img" aria-label="Strong positive correlation scatter"></svg><figcaption><b>Strong positive</b>Points rise together along a line.</figcaption></figure>
+        <figure class="hs-fig"><svg id="corrNone" viewBox="0 0 220 180" role="img" aria-label="No correlation scatter"></svg><figcaption><b>No linear relation</b>A shapeless cloud.</figcaption></figure>
+        <figure class="hs-fig"><svg id="corrNeg" viewBox="0 0 220 180" role="img" aria-label="Moderate negative correlation scatter"></svg><figcaption><b>Moderate negative</b>One rises as the other falls.</figcaption></figure>
+      </div>
+      <div class="grid-2">
+        <div class="callout warn" style="margin:0"><strong>Correlation is not causation</strong>Ice-cream sales and drownings are correlated because both rise in summer. A third variable (temperature) drives both. See <a href="ols_regression.html#exogeneity">omitted variables</a> on the OLS page.</div>
+        <div class="callout warn" style="margin:0"><strong>r only measures straight-line relations</strong>A perfect U-shape can have \(r \approx 0\). Always plot the data before trusting a correlation.</div>
+      </div>
+      <h3 id="covariance-matrix">The covariance matrix</h3>
+      <p>With several variables, all variances and covariances are collected in one symmetric matrix: variances on the diagonal, covariances off it. For two variables:</p>
+      <div class="math">\[ \Sigma = \begin{bmatrix} \operatorname{var}(x_1) & \operatorname{cov}(x_1,x_2) \\ \operatorname{cov}(x_2,x_1) & \operatorname{var}(x_2) \end{bmatrix} \]</div>
+      <p>It is the input to PCA (its <a href="linear_algebra_basics.html#eigen">eigenvectors</a> are the principal components), to Gaussian models, and to many anomaly-detection methods.</p>
+    </section>
+
+    <!-- ========== 06 PROBABILITY ========== -->
+    <section class="block" id="probability">
+      <div class="sec-head"><h2><span class="num">06</span>Probability basics</h2></div>
+      <p>A <b>probability</b> \(P(A)\) is a number between 0 (impossible) and 1 (certain) giving how likely an event \(A\) is. Read it as a long-run frequency: \(P(\text{heads}) = 0.5\) means about half of many coin flips.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Rule</th><th>Formula</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Complement</td><td>\(P(\text{not } A) = 1 - P(A)\)</td><td>\(P(\text{rain}) = 0.3 \Rightarrow P(\text{no rain}) = 0.7\)</td></tr>
+          <tr><td>Or (addition)</td><td>\(P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B)\)</td><td>Drawing a heart or a king: \(13/52 + 4/52 - 1/52 = 16/52\)</td></tr>
+          <tr><td>Conditional</td><td>\(P(A \mid B) = \dfrac{P(A \text{ and } B)}{P(B)}\)</td><td>Probability of \(A\) once we know \(B\) happened</td></tr>
+          <tr><td>And (multiplication)</td><td>\(P(A \text{ and } B) = P(A \mid B)\,P(B)\)</td><td>\(P(\text{two aces}) = \tfrac{4}{52}\cdot\tfrac{3}{51} \approx 0.0045\)</td></tr>
+          <tr><td>Independence</td><td>\(P(A \text{ and } B) = P(A)\,P(B)\)</td><td>Two coin flips: \(0.5 \times 0.5 = 0.25\)</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h3>Random variables and expected value</h3>
+      <p>A <b>random variable</b> assigns a number to each outcome (the result of a die roll). Its <b>expected value</b> is the long-run average, each value weighted by its probability:</p>
+      <div class="math">\[ E[X] = \sum_x x\, P(X = x), \qquad E[\text{die}] = \tfrac{1}{6}(1+2+3+4+5+6) = 3.5 \]</div>
+      <p>Machine learning uses expected values everywhere: a model's "expected loss" is the average error it would make on new data.</p>
+    </section>
+
+    <!-- ========== 07 BAYES ========== -->
+    <section class="block" id="bayes">
+      <div class="sec-head"><h2><span class="num">07</span>Bayes' theorem: updating beliefs with evidence</h2></div>
+      <div class="math">\[ P(A \mid B) = \frac{P(B \mid A)\, P(A)}{P(B)} \]</div>
+      <p>It flips a conditional probability around: from "how likely is the evidence if \(A\) is true" to "how likely is \(A\) given the evidence". \(P(A)\) is the <b>prior</b> (before the evidence), \(P(A \mid B)\) the <b>posterior</b> (after).</p>
+      <h3>Example: a positive medical test</h3>
+      <p>A disease affects 1% of people. The test catches 99% of sick people, but also flags 5% of healthy people. You test positive: how likely is it that you are sick? Picture 10,000 people:</p>
+      <figure class="figure">
+        <svg id="bayesPlot" viewBox="0 0 640 230" role="img" aria-label="Frequency tree: of 10,000 people, 100 are sick and 99 of them test positive; 9,900 are healthy and 495 of them test positive; so 99 of 594 positives are sick"></svg>
+      </figure>
+      <div class="math">\[ P(\text{sick} \mid +) = \frac{0.99 \times 0.01}{0.99 \times 0.01 + 0.05 \times 0.99} = \frac{99}{99 + 495} = \frac{99}{594} \approx 16.7\% \]</div>
+      <div class="callout"><strong>Why so low?</strong>Healthy people vastly outnumber sick ones, so even a small false-positive rate produces more false alarms (495) than true cases (99). Ignoring the prior is called the <em>base-rate fallacy</em>. Naive Bayes classifiers apply exactly this rule to every feature of an email or document.</div>
+    </section>
+
+    <!-- ========== 08 SAMPLING ========== -->
+    <section class="block" id="sampling">
+      <div class="sec-head"><h2><span class="num">08</span>Samples, sampling distributions and the standard error</h2></div>
+      <p>Take a sample, compute its mean, and you get one number. Take a different sample and you get a slightly different number. The distribution of those sample means across many samples is the <b>sampling distribution</b>, and its standard deviation is the <b>standard error</b>:</p>
+      <div class="math">\[ \operatorname{SE}(\bar x) = \frac{\sigma}{\sqrt n} \;\approx\; \frac{s}{\sqrt n} \]</div>
+      <p>The standard error measures how precise an estimate is. It shrinks with the square root of the sample size: four times more data halves the SE.</p>
+      <div class="figure">
+        <svg id="sePlot" viewBox="0 0 620 220" role="img" aria-label="Distribution of individual values compared with the much narrower distribution of sample means"></svg>
+        <label class="pv-ctl">Sample size n <output id="nOut"></output>
+          <input type="range" id="nSlider" min="1" max="200" step="1" value="25"></label>
+        <div class="pv-read"><span>SE of the mean (σ = 10)</span><b id="seOut"></b></div>
+      </div>
+      <div class="callout good"><strong>Central limit theorem</strong>Whatever the shape of the original data, the sampling distribution of the mean becomes approximately normal as \(n\) grows. That is why so many tests and confidence intervals can use the normal or t-distribution.</div>
+    </section>
+
+    <!-- ========== 09 INFERENCE ========== -->
+    <section class="block" id="inference">
+      <div class="sec-head"><h2><span class="num">09</span>From data to conclusions</h2></div>
+      <div class="grid-2">
+        <div class="card" style="margin:0">
+          <h4 style="margin-top:0">Confidence interval</h4>
+          <p>A range of plausible values for a parameter:</p>
+          <div class="math">\[ \bar x \pm t^{*} \times \operatorname{SE} \]</div>
+          <p style="margin-bottom:0">A 95% interval is built by a method that captures the true value in 95% of samples.</p>
+        </div>
+        <div class="card" style="margin:0">
+          <h4 style="margin-top:0">Hypothesis test</h4>
+          <p>Start from a "no effect" null hypothesis, measure how far the data are from it in standard errors (the t-statistic), and convert that into a <b>p-value</b>: the chance of data at least this extreme if the null were true.</p>
+          <p style="margin-bottom:0">Small p (below 0.05) → reject the null.</p>
+        </div>
+      </div>
+      <a class="learn-more" href="t_and_p_values.html">
+        <span class="lm-eyebrow">Learn more</span>
+        <span class="lm-title">t-values and p-values, explained on one page &rarr;</span>
+        <span class="lm-sub">The t-distribution, step-by-step p-values, reading a t table, confidence intervals, and common mistakes.</span>
+      </a>
+    </section>
+
+    <!-- ========== 10 CODE ========== -->
+    <section class="block" id="code">
+      <div class="sec-head"><h2><span class="num">10</span>All of it in code</h2></div>
+      <div class="codebox" data-code="describe" data-title="Describe data: center, spread, z-scores"></div>
+      <div class="codebox" data-code="relate" data-title="Covariance, correlation and the covariance matrix"></div>
+      <div class="codebox" data-code="prob" data-title="Normal probabilities, Bayes and the standard error"></div>
+    </section>
+
+    <footer>&copy; 2026 Mojgan Samandar. <a href="ml_algorithms_roadmap.html">Back to the ML Algorithms Roadmap</a></footer>
+  </main>
+</div>
+
+<script>
+const CODE = {
+describe: {
+py: `import numpy as np
+import pandas as pd
+from scipy import stats
+
+x = np.array([4, 8, 6, 5, 7])
+x.mean()                    # 6.0
+np.median(x)                # 6.0
+x.var(ddof=1)               # 2.5   (ddof=1 -> divide by n - 1)
+x.std(ddof=1)               # 1.58
+np.percentile(x, 75) - np.percentile(x, 25)   # IQR: 2.0
+
+incomes = pd.Series([28, 32, 35, 38, 41, 45, 500])
+incomes.mean(), incomes.median()              # 102.7 vs 38: the mean is pulled
+incomes.mode()                                # most frequent value(s)
+
+stats.zscore(x, ddof=1)     # (x - mean) / sd
+pd.Series(x).describe()     # count, mean, std, min, quartiles, max`,
+r: `x <- c(4, 8, 6, 5, 7)
+mean(x)                     # 6
+median(x)                   # 6
+var(x)                      # 2.5   (R divides by n - 1)
+sd(x)                       # 1.58
+IQR(x)                      # 2
+
+incomes <- c(28, 32, 35, 38, 41, 45, 500)
+mean(incomes); median(incomes)                # 102.7 vs 38: the mean is pulled
+names(which.max(table(incomes)))              # mode
+
+scale(x)                    # z-scores: (x - mean) / sd
+summary(x)                  # min, quartiles, mean, max`
+},
+relate: {
+py: `import numpy as np
+import pandas as pd
+
+df = pd.DataFrame({
+    "sqft":  [1500, 2100,  900, 1750, 1200],
+    "price": [ 300,  420,  190,  350,  260],
+    "age":   [  20,    5,   45,   12,   30],
+})
+
+np.cov(df["sqft"], df["price"])[0, 1]         # covariance
+df["sqft"].corr(df["price"])                  # Pearson correlation r
+df.corr(method="spearman")                    # rank correlation (robust)
+
+df.cov()                                      # covariance matrix
+df.corr()                                     # correlation matrix`,
+r: `df <- data.frame(
+  sqft  = c(1500, 2100,  900, 1750, 1200),
+  price = c( 300,  420,  190,  350,  260),
+  age   = c(  20,    5,   45,   12,   30)
+)
+
+cov(df$sqft, df$price)                        # covariance
+cor(df$sqft, df$price)                        # Pearson correlation r
+cor(df, method = "spearman")                  # rank correlation (robust)
+
+cov(df)                                       # covariance matrix
+cor(df)                                       # correlation matrix`
+},
+prob: {
+py: `import numpy as np
+from scipy import stats
+
+# normal distribution: share within 1, 2, 3 SD of the mean
+for k in (1, 2, 3):
+    print(k, stats.norm.cdf(k) - stats.norm.cdf(-k))   # 0.683, 0.954, 0.997
+
+stats.norm.cdf(185, loc=170, scale=10)        # share shorter than 185 cm: 0.933
+
+# Bayes: positive medical test
+prior, sens, false_pos = 0.01, 0.99, 0.05
+p_pos = sens * prior + false_pos * (1 - prior)
+sens * prior / p_pos                          # 0.167
+
+# standard error of a mean
+sample = np.random.default_rng(1).normal(50, 10, size=25)
+sample.std(ddof=1) / np.sqrt(len(sample))     # about 10 / 5 = 2
+stats.sem(sample)                             # same thing`,
+r: `# normal distribution: share within 1, 2, 3 SD of the mean
+for (k in 1:3) print(pnorm(k) - pnorm(-k))    # 0.683, 0.954, 0.997
+
+pnorm(185, mean = 170, sd = 10)               # share shorter than 185 cm: 0.933
+
+# Bayes: positive medical test
+prior <- 0.01; sens <- 0.99; false_pos <- 0.05
+p_pos <- sens * prior + false_pos * (1 - prior)
+sens * prior / p_pos                          # 0.167
+
+# standard error of a mean
+set.seed(1)
+sample <- rnorm(25, mean = 50, sd = 10)
+sd(sample) / sqrt(length(sample))             # about 10 / 5 = 2`
+}
+};
+/* ================================================================
+   SHARED: syntax highlighter, Python/R switch, sidebar highlight
+   ================================================================ */
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+const KW = {
+  py: /\b(import|from|as|def|return|if|else|elif|for|in|not|and|or|with|lambda|True|False|None|print|range)\b/g,
+  r:  /\b(library|function|return|if|else|for|in|TRUE|FALSE|NULL|NA)\b/g
+};
+function highlightLine(line, lang){
+  let inS = null, cut = -1;
+  for (let i = 0; i < line.length; i++){
+    const ch = line[i];
+    if (inS){ if (ch === inS) inS = null; }
+    else if (ch === '"' || ch === "'") inS = ch;
+    else if (ch === "#"){ cut = i; break; }
+  }
+  let code = cut >= 0 ? line.slice(0, cut) : line;
+  const com = cut >= 0 ? '<span class="com">' + esc(line.slice(cut)) + '</span>' : "";
+  const parts = code.split(/("[^"]*"|'[^']*')/g);
+  code = parts.map((p, i) => {
+    if (i % 2 === 1) return '<span class="str">' + esc(p) + '</span>';
+    let t = esc(p);
+    t = t.replace(KW[lang], '<span class="kw">$1</span>');
+    t = t.replace(/\b([A-Za-z_][\w.]*)(?=\()/g, '<span class="fn">$1</span>');
+    return t;
+  }).join("");
+  return code + com;
+}
+function highlight(src, lang){ return src.split("\n").map(l => highlightLine(l, lang)).join("\n"); }
+
+const LANG_NAME = { py: "PYTHON", r: "R" };
+let currentLang = localStorage.getItem("ols-code-lang") || "py";
+function renderCode(){
+  document.querySelectorAll(".codebox").forEach(box => {
+    const entry = CODE[box.dataset.code];
+    if (!entry) return;
+    const src = entry[currentLang];
+    box.innerHTML =
+      '<div class="codebar"><span><span class="lang">' + LANG_NAME[currentLang] + '</span>' +
+      '<span class="title">' + esc(box.dataset.title || "") + '</span></span>' +
+      '<button type="button" class="copy-btn">Copy</button></div>' +
+      '<pre><code>' + highlight(src, currentLang) + '</code></pre>';
+    box.querySelector(".copy-btn").addEventListener("click", e => {
+      navigator.clipboard.writeText(src);
+      e.target.textContent = "Copied";
+      setTimeout(() => e.target.textContent = "Copy", 1400);
+    });
+  });
+  document.querySelectorAll(".lang-toggle button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === currentLang)));
+}
+document.querySelectorAll(".lang-toggle button").forEach(b => {
+  b.addEventListener("click", () => {
+    if (b.dataset.lang === currentLang) return;
+    const before = b.getBoundingClientRect().top;
+    currentLang = b.dataset.lang;
+    localStorage.setItem("ols-code-lang", currentLang);
+    renderCode();
+    window.scrollBy(0, b.getBoundingClientRect().top - before);
+  });
+});
+renderCode();
+
+(function(){
+  const links = [...document.querySelectorAll("#navList a")];
+  const targets = links.map(a => document.querySelector(a.getAttribute("href")));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  targets.forEach(t => t && io.observe(t));
+})();
+
+/* seeded random numbers, so figures look the same on every visit */
+function makeRng(seed){
+  let s = seed;
+  const u = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  return { u, g: () => Math.sqrt(-2 * Math.log(u() + 1e-12)) * Math.cos(2 * Math.PI * u()) };
+}
+
+
+/* ---------- mean vs median ---------- */
+(function(){
+  const base = [28, 32, 35, 38, 41, 45], svg = document.getElementById("centerPlot"), slider = document.getElementById("richSlider");
+  const L = 30, R = 620, Y = 80, X = v => L + v / 520 * (R - L);
+  function draw(){
+    const data = base.concat(+slider.value), mean = data.reduce((a, b) => a + b, 0) / data.length;
+    const med = [...data].sort((a, b) => a - b)[3];
+    let s = `<line x1="${L}" y1="${Y}" x2="${R}" y2="${Y}" stroke="#232845" stroke-width="1.5"/>`;
+    [0, 100, 200, 300, 400, 500].forEach(v => s += `<line x1="${X(v)}" y1="${Y - 4}" x2="${X(v)}" y2="${Y + 4}" stroke="#232845"/><text x="${X(v)}" y="${Y + 20}" font-size="11" text-anchor="middle" fill="#63698b">${v}</text>`);
+    data.forEach((v, i) => s += `<circle cx="${X(v)}" cy="${Y - 12 - (i % 2) * 10}" r="6" fill="#095489" fill-opacity=".75"/>`);
+    s += `<line x1="${X(med)}" y1="${Y - 52}" x2="${X(med)}" y2="${Y + 30}" stroke="#047857" stroke-width="2.5"/>`;
+    s += `<text x="${X(med) - 6}" y="${Y - 56}" font-size="12" font-weight="700" fill="#047857" text-anchor="end">median ${med}</text>`;
+    s += `<line x1="${X(mean)}" y1="${Y - 52}" x2="${X(mean)}" y2="${Y + 30}" stroke="#be123c" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+    s += `<text x="${X(mean) + 6}" y="${Y - 56}" font-size="12" font-weight="700" fill="#be123c">mean ${mean.toFixed(1)}</text>`;
+    s += `<text x="${(L + R) / 2}" y="${Y + 44}" font-size="11.5" text-anchor="middle" fill="#232845">income ($1,000s per year)</text>`;
+    svg.innerHTML = s;
+    document.getElementById("richOut").textContent = slider.value;
+    document.getElementById("meanOut").textContent = mean.toFixed(1);
+    document.getElementById("medOut").textContent = med;
+  }
+  slider.addEventListener("input", draw); draw();
+})();
+
+/* ---------- normal curve with 68-95-99.7 bands ---------- */
+(function(){
+  const svg = document.getElementById("normalPlot"), L = 30, R = 590, B = 200, T = 20;
+  const X = z => L + (z + 3.6) / 7.2 * (R - L), f = z => Math.exp(-z * z / 2), Y = d => B - d * (B - T - 30);
+  const band = (k, col) => { let d = `M${X(-k)},${B}`; for (let i = 0; i <= 80; i++){ const z = -k + 2 * k * i / 80; d += `L${X(z).toFixed(1)},${Y(f(z)).toFixed(1)}`; } return `<path d="${d}L${X(k)},${B}Z" fill="${col}"/>`; };
+  let s = band(3, "#dfedf7") + band(2, "#bfdaed") + band(1, "#91bede");
+  let c = ""; for (let i = 0; i <= 200; i++){ const z = -3.6 + 7.2 * i / 200; c += (i ? "L" : "M") + X(z).toFixed(1) + "," + Y(f(z)).toFixed(1); }
+  s += `<path d="${c}" fill="none" stroke="#095489" stroke-width="2.4"/><line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#232845"/>`;
+  ["μ−3σ", "μ−2σ", "μ−σ", "μ", "μ+σ", "μ+2σ", "μ+3σ"].forEach((t, i) => s += `<text x="${X(i - 3)}" y="${B + 16}" font-size="11" text-anchor="middle" fill="#63698b">${t}</text>`);
+  [[1, "68%", 120], [2, "95%", 160], [3, "99.7%", 186]].forEach(([k, t, y]) => {
+    s += `<line x1="${X(-k)}" y1="${y}" x2="${X(k)}" y2="${y}" stroke="#232845" stroke-width="1.2"/>`;
+    s += `<line x1="${X(-k)}" y1="${y - 4}" x2="${X(-k)}" y2="${y + 4}" stroke="#232845"/><line x1="${X(k)}" y1="${y - 4}" x2="${X(k)}" y2="${y + 4}" stroke="#232845"/>`;
+    s += `<text x="${X(0)}" y="${y - 4}" font-size="12" font-weight="700" text-anchor="middle" fill="#052b45" paint-order="stroke" stroke="#ffffff" stroke-width="3">${t}</text>`;
+  });
+  svg.innerHTML = s;
+})();
+
+/* ---------- correlation scatters (r computed from the points) ---------- */
+(function(){
+  function scatter(id, rho, seed){
+    const R = makeRng(seed), pts = [];
+    for (let i = 0; i < 70; i++){ const a = R.g(), b = R.g(); pts.push([a, rho * a + Math.sqrt(1 - rho * rho) * b]); }
+    const n = pts.length, mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;
+    let sxy = 0, sxx = 0, syy = 0; pts.forEach(([x, y]) => { sxy += (x - mx) * (y - my); sxx += (x - mx) ** 2; syy += (y - my) ** 2; });
+    const r = sxy / Math.sqrt(sxx * syy), X = v => 110 + v * 32, Y = v => 88 - v * 28;
+    let s = `<rect x="10" y="8" width="200" height="160" fill="#f4f4f4" rx="6"/>`;
+    pts.forEach(([x, y]) => s += `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="3" fill="#095489" fill-opacity=".6"/>`);
+    s += `<text x="200" y="28" font-size="14" font-weight="700" text-anchor="end" fill="#b45309">r = ${r.toFixed(2)}</text>`;
+    document.getElementById(id).innerHTML = s;
+  }
+  scatter("corrPos", 0.92, 3); scatter("corrNone", 0, 7); scatter("corrNeg", -0.65, 5);
+})();
+
+/* ---------- Bayes frequency tree ---------- */
+(function(){
+  const svg = document.getElementById("bayesPlot");
+  const box = (x, y, w, t1, t2, fill, stroke) => `<rect x="${x - w / 2}" y="${y - 22}" width="${w}" height="44" rx="8" fill="${fill}" stroke="${stroke}"/><text x="${x}" y="${y - 3}" font-size="14" font-weight="700" text-anchor="middle" fill="#232845">${t1}</text><text x="${x}" y="${y + 14}" font-size="11" text-anchor="middle" fill="#4a5072">${t2}</text>`;
+  const line = (x1, y1, x2, y2, t) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#63698b" stroke-width="1.5"/><text x="${(x1 + x2) / 2 + (x2 > x1 ? 8 : -8)}" y="${(y1 + y2) / 2}" font-size="11" fill="#63698b" text-anchor="${x2 > x1 ? "start" : "end"}">${t}</text>`;
+  let s = box(320, 30, 150, "10,000 people", "", "#ffffff", "#232845");
+  s += line(290, 52, 170, 88, "1% sick") + line(350, 52, 470, 88, "99% healthy");
+  s += box(170, 110, 130, "100 sick", "", "#fef3c7", "#b45309") + box(470, 110, 140, "9,900 healthy", "", "#dfedf7", "#095489");
+  s += line(150, 132, 90, 168, "99% test +") + line(190, 132, 250, 168, "1% test −");
+  s += line(450, 132, 390, 168, "5% test +") + line(490, 132, 550, 168, "95% test −");
+  s += box(90, 190, 120, "99", "sick, positive", "#d1fae5", "#047857") + box(250, 190, 120, "1", "sick, negative", "#f4f4f4", "#9c9c9c");
+  s += box(390, 190, 120, "495", "healthy, positive", "#ffe4e6", "#be123c") + box(550, 190, 120, "9,405", "healthy, negative", "#f4f4f4", "#9c9c9c");
+  svg.innerHTML = s;
+})();
+
+/* ---------- standard error: individual values vs sample means ---------- */
+(function(){
+  const svg = document.getElementById("sePlot"), slider = document.getElementById("nSlider");
+  const L = 30, R = 590, B = 180, T = 16, SIG = 10, MU = 50;
+  const X = v => L + (v - 15) / 70 * (R - L);
+  const pdf = (v, sd) => Math.exp(-((v - MU) ** 2) / (2 * sd * sd)) / (sd * Math.sqrt(2 * Math.PI));
+  function draw(){
+    const n = +slider.value, se = SIG / Math.sqrt(n), peak = pdf(MU, se), Y = d => B - d / peak * (B - T);
+    const path = sd => { let d = ""; for (let i = 0; i <= 240; i++){ const v = 15 + 70 * i / 240; d += (i ? "L" : "M") + X(v).toFixed(1) + "," + Y(pdf(v, sd)).toFixed(1); } return d; };
+    let s = `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#232845"/>`;
+    [20, 30, 40, 50, 60, 70, 80].forEach(v => s += `<text x="${X(v)}" y="${B + 16}" font-size="11" text-anchor="middle" fill="#63698b">${v}</text>`);
+    s += `<path d="${path(SIG)}" fill="#9c9c9c" fill-opacity=".15" stroke="#9c9c9c" stroke-width="2" stroke-dasharray="6 4"/>`;
+    s += `<path d="${path(se)}" fill="#095489" fill-opacity=".18" stroke="#095489" stroke-width="2.4"/>`;
+    s += `<g font-size="11.5"><line x1="${L + 6}" y1="${T + 4}" x2="${L + 30}" y2="${T + 4}" stroke="#9c9c9c" stroke-width="2" stroke-dasharray="6 4"/><text x="${L + 36}" y="${T + 8}" fill="#232845">individual values (SD = 10)</text>`;
+    s += `<line x1="${L + 6}" y1="${T + 22}" x2="${L + 30}" y2="${T + 22}" stroke="#095489" stroke-width="2.4"/><text x="${L + 36}" y="${T + 26}" fill="#232845">means of samples of ${n} (SE = ${se.toFixed(2)})</text></g>`;
+    svg.innerHTML = s;
+    document.getElementById("nOut").textContent = n;
+    document.getElementById("seOut").textContent = `10 / √${n} = ${se.toFixed(2)}`;
+  }
+  slider.addEventListener("input", draw); draw();
+})();
+</script>
+</body>
+</html>
