@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handling Missing Data: A Step-by-Step Process</title>
+<meta name="description" content="A teaching walk-through of how to detect, classify and treat missing data, with a worked example on the Ames Housing dataset.">
+<style>
+/* Look and feel of an R Markdown html_document (theme: flatly, toc_float, code_folding: hide) */
+:root{
+  --primary:#2c3e50; --success:#18bc9c; --info:#3498db; --warning:#f39c12; --danger:#e74c3c;
+  --text:#2c3e50; --muted:#7b8a8b; --border:#dee2e6; --stripe:#f7f9f9; --code-bg:#f8f8f8;
+  --mono:Menlo,Monaco,Consolas,"Courier New",monospace;
+  --sans:Lato,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:15px;line-height:1.6;color:var(--text);background:#fff}
+a{color:var(--success);text-decoration:none}
+a:hover{text-decoration:underline;color:#0f7864}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:24px 24px 80px}
+
+/* floating table of contents */
+#toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;border:1px solid var(--border);border-radius:4px;font-size:14px}
+#toc ul{list-style:none;margin:0;padding:0}
+#toc a{display:block;padding:7px 14px;color:var(--text);border-bottom:1px solid var(--border);line-height:1.35}
+#toc a:hover{background:#ecf0f1;text-decoration:none}
+#toc li.sub a{padding-left:30px;font-size:13px}
+#toc li.sub{display:none}
+#toc li.sub.open{display:block}
+#toc a.active{background:var(--primary);color:#fff}
+#toc li:last-child a{border-bottom:none}
+
+/* title block */
+.crumb{font-size:13px;margin-bottom:14px}
+.title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1.title{font-size:38px;font-weight:700;line-height:1.15;margin:4px 0 6px}
+.subtitle{font-size:21px;color:var(--muted);margin:0 0 6px;font-weight:400}
+.author,.date{font-size:16px;color:var(--text);margin:2px 0}
+.title-block{border-bottom:1px solid var(--border);padding-bottom:18px;margin-bottom:26px}
+
+/* global code dropdown */
+.code-menu{position:relative;flex:0 0 auto;margin-top:12px}
+.btn{font-family:var(--sans);font-size:13px;border:1px solid #b4bcc2;background:#fff;color:var(--text);border-radius:3px;padding:4px 11px;cursor:pointer;line-height:1.4}
+.btn:hover{background:#ecf0f1}
+.btn-xs{font-size:12px;padding:1px 8px}
+.code-menu ul{display:none;position:absolute;right:0;top:100%;margin:4px 0 0;padding:5px 0;list-style:none;background:#fff;border:1px solid var(--border);border-radius:4px;box-shadow:0 6px 12px rgba(0,0,0,.12);min-width:160px;z-index:20}
+.code-menu.open ul{display:block}
+.code-menu li button{display:block;width:100%;text-align:left;background:none;border:none;padding:6px 16px;font:inherit;font-size:14px;color:var(--text);cursor:pointer}
+.code-menu li button:hover{background:var(--primary);color:#fff}
+
+/* headings & text */
+h2{font-size:28px;font-weight:700;margin:42px 0 12px;padding-top:6px}
+h3{font-size:21px;font-weight:700;margin:30px 0 10px}
+h2 .num,h3 .num{color:var(--text);margin-right:8px}
+.stepref{display:inline-block;vertical-align:middle;font-size:12px;font-weight:700;color:#fff;background:var(--primary);border-radius:10px;padding:2px 10px;margin-left:6px;letter-spacing:.02em}
+h2[data-step="6–8"] .stepref{background:var(--success)}
+p{margin:0 0 12px}
+ul.list,ol.list{margin:0 0 14px;padding-left:24px}
+ul.list li,ol.list li{margin-bottom:5px}
+code{font-family:var(--mono);font-size:88%;color:#c7254e;background:#f9f2f4;padding:1px 4px;border-radius:3px}
+
+/* code chunks */
+.chunk{margin:14px 0 18px}
+.chunk-bar{display:flex;justify-content:flex-end;margin-bottom:4px}
+.chunk pre.src{display:none;margin:0 0 8px;background:var(--code-bg);border:1px solid #ccc;border-radius:4px;padding:10px 12px;overflow:auto;font-family:var(--mono);font-size:13px;line-height:1.5;color:#333}
+.chunk.show pre.src{display:block}
+pre.out{margin:0 0 8px;background:#fff;border:1px solid #ccc;border-radius:4px;padding:10px 12px;overflow:auto;font-family:var(--mono);font-size:13px;line-height:1.45;color:#333;white-space:pre}
+.tag-template{display:inline-block;font-size:12px;color:#8a6d3b;background:#fcf8e3;border:1px solid #faebcc;border-radius:3px;padding:2px 8px;margin-right:auto}
+/* syntax colours (pandoc default) */
+.kw{color:#007020;font-weight:700}.st{color:#4070a0}.co{color:#60a0b0;font-style:italic}.dv{color:#40a070}.fu{color:#06287e}.bu{color:#007020}
+
+/* tables (kable striped hover condensed) */
+.tbl{overflow:auto;margin:0 0 16px;border:1px solid var(--border);border-radius:4px}
+.tbl.tall{max-height:420px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:5px 9px;text-align:left;border-top:1px solid var(--border);white-space:nowrap}
+td.wrap,th.wrap{white-space:normal;min-width:180px}
+thead th{background:#fff;border-top:none;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:1}
+tbody tr:nth-child(odd){background:var(--stripe)}
+tbody tr:hover{background:#ecf0f1}
+td.r,th.r{text-align:right}
+caption{caption-side:top;text-align:left;color:var(--muted);font-size:13px;padding:6px 9px}
+tr.hl td{background:#fff3cd !important}
+
+/* callouts */
+.callout{border-left:5px solid var(--info);background:#f1f8fd;padding:12px 16px;margin:16px 0;border-radius:0 4px 4px 0}
+.callout.warn{border-color:var(--warning);background:#fef7ec}
+.callout.danger{border-color:var(--danger);background:#fdf0ee}
+.callout.ok{border-color:var(--success);background:#eafaf6}
+.callout strong.h{display:block;margin-bottom:4px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+
+/* process diagram */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 8px;counter-reset:step}
+.step{border:1px solid var(--border);border-radius:6px;padding:12px 12px 10px;background:#fff;position:relative}
+.step.post{border-color:#9bd9cb;background:#f2fbf8}
+.step b{display:block;font-size:14px;margin-bottom:3px}
+.step span{font-size:13px;color:#566573;line-height:1.4;display:block}
+.step .n{position:absolute;top:-10px;left:10px;background:var(--primary);color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:1px 8px}
+.step.post .n{background:var(--success)}
+.split-line{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;color:var(--success);text-transform:uppercase;letter-spacing:.06em}
+.split-line:before,.split-line:after{content:"";flex:1;border-top:2px dashed #9bd9cb}
+.legend{font-size:13px;color:var(--muted);margin-bottom:14px}
+
+footer{text-align:center;padding:24px 16px;font-size:13px;color:#63698b;border-top:1px solid var(--border);margin-top:50px}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr;gap:10px;padding:16px 14px 60px}
+  #toc{position:static;max-height:none}
+  #toc li.sub{display:block}
+  h1.title{font-size:28px}
+  .flow{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav id="toc" aria-label="Contents"><ul id="tocList"></ul></nav>
+
+<main id="main">
+<div class="crumb"><a href="data_cleaning_validation.html">&larr; Data Cleaning &amp; Validation roadmap</a></div>
+<div class="title-block">
+  <div class="title-row">
+    <div>
+      <h1 class="title">Handling Missing Data: A Step-by-Step Process</h1>
+      <p class="subtitle">How to find, understand and treat missing values, with a worked example on the Ames Housing dataset</p>
+      <p class="author">by Mojgan Samandar Ali</p>
+      <p class="date">29 November 2026</p>
+    </div>
+    <div class="code-menu" id="codeMenu">
+      <button class="btn" id="codeMenuBtn" aria-haspopup="true">Code &#9662;</button>
+      <ul>
+        <li><button data-all="show">Show All Code</button></li>
+        <li><button data-all="hide">Hide All Code</button></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="intro">Why missing data needs a process</h2>
+<p>Almost every real dataset has gaps. A quick fix such as "drop every row with a blank" or "fill every blank with the average" is tempting, but it can throw away good data, hide real patterns, or leak information from the test set into the model.</p>
+<p>The goal of this page is to show a <strong>repeatable process</strong>: first understand <em>why</em> each value is missing, then choose a treatment that fits that reason. The code is hidden so the page reads like a report. Use the <strong>Code</strong> button above each step, or <strong>Code &#9662; &rarr; Show All Code</strong> at the top, to see the Python.</p>
+<div class="callout">
+  <strong class="h">What you will learn</strong>
+  <ul class="list">
+    <li>The four kinds of missing data and why the kind matters.</li>
+    <li>How to measure missingness by column and by row.</li>
+    <li>How to use related columns to tell "missing" apart from "does not exist".</li>
+    <li>Which steps are safe before the train/test split and which must wait until after.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="types">The four kinds of missing data</h2>
+<p>Before choosing a fix, ask: <em>does the fact that this value is missing depend on anything?</em> The answer puts each column into one of four groups.</p>
+<div class="tbl"><table>
+<thead><tr><th>Type</th><th class="wrap">Meaning</th><th class="wrap">Does missingness depend on the data?</th><th class="wrap">Example</th><th class="wrap">Usual treatment</th></tr></thead>
+<tbody>
+<tr><td><strong>MCAR</strong><br>Missing Completely at Random</td><td class="wrap">Missingness is entirely random.</td><td class="wrap">No</td><td class="wrap">A sensor randomly fails to record a value.</td><td class="wrap">Dropping rows is unbiased (but loses data); simple imputation is fine.</td></tr>
+<tr><td><strong>MAR</strong><br>Missing at Random</td><td class="wrap">Missingness depends on other observed variables, not on the missing value itself.</td><td class="wrap">Yes, on observed variables</td><td class="wrap">Older houses are less likely to have garage quality recorded.</td><td class="wrap">Impute using the related columns (group medians, KNN, model-based).</td></tr>
+<tr><td><strong>MNAR</strong><br>Missing Not at Random</td><td class="wrap">Missingness depends on the missing value itself.</td><td class="wrap">Yes, on the missing value</td><td class="wrap">High-income individuals choose not to report their income.</td><td class="wrap">Hardest case: add a "was missing" flag, use domain knowledge, collect more data.</td></tr>
+<tr><td><strong>Structural</strong></td><td class="wrap">The value does not exist because it is not applicable.</td><td class="wrap">Not really "missing"</td><td class="wrap">A house without a garage has no garage quality.</td><td class="wrap">Do not impute. Encode as a real category such as <code>"None"</code> (or 0 for counts/areas).</td></tr>
+</tbody></table></div>
+<div class="callout warn">
+  <strong class="h">The most common mistake</strong>
+  <p>Treating structural missingness as if it were MAR. If you fill "Garage Quality" with the most common value (<code>"TA"</code>) for a house that has no garage, you have just invented a garage.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="process">The process at a glance</h2>
+<p>The steps below are the ones followed in the worked example. Steps 1&ndash;5 learn nothing from the data distribution, so they can run on the full dataset. Steps 6&ndash;8 estimate values from the data, so they must be fitted on the training set only.</p>
+<div class="flow">
+  <div class="step"><span class="n">1</span><b>Measure</b><span>Count and percentage of missing values per column.</span></div>
+  <div class="step"><span class="n">2</span><b>Read the data dictionary</b><span>Which blanks does the documentation say mean "not applicable"?</span></div>
+  <div class="step"><span class="n">3</span><b>Group related columns</b><span>Pair each descriptive column with one that proves the feature exists (area, count, value).</span></div>
+  <div class="step"><span class="n">4</span><b>Classify</b><span>Structural, MCAR, MAR or MNAR, column by column.</span></div>
+  <div class="step"><span class="n">5</span><b>Encode structural</b><span>Fill only the confirmed "does not exist" cases with <code>"None"</code> / 0. Re-check.</span></div>
+  <div class="split-line">train / test split</div>
+  <div class="step post"><span class="n">6</span><b>Fit imputers on train</b><span>Medians, modes or models learned from the training rows only.</span></div>
+  <div class="step post"><span class="n">7</span><b>Apply to train and test</b><span>Use the same fitted values on both sets.</span></div>
+  <div class="step post"><span class="n">8</span><b>Validate</b><span>No NaN left, distributions still sensible, document every decision.</span></div>
+</div>
+<p class="legend">Dark steps: safe before the split. Green steps: after the split, to avoid data leakage.</p>
+
+<!-- ============================================================ -->
+<h2 id="example">Worked example: Ames Housing</h2>
+<p>The <a href="https://www.kaggle.com/datasets/prevek18/ames-housing-dataset/data" target="_blank" rel="noopener">Ames Housing dataset</a> describes 2,930 houses sold in Ames, Iowa, with 82 columns. It is a good teaching dataset because it has every kind of missingness, and its <a href="https://huggingface.co/datasets/cloderic/ames_iowa_housing/blob/main/originals/DataDocumentation.txt" target="_blank" rel="noopener">data dictionary</a> explains what many of the blanks mean.</p>
+<p>The code and outputs below come from my Kaggle notebook <a href="https://www.kaggle.com/code/mojgansamandar/house-price-prediction-an-end-to-end-machine-lear" target="_blank" rel="noopener">House Price Prediction: An End-to-End Machine Learning</a>.</p>
+
+<h3 id="load">Load the data</h3>
+<div class="chunk">
+<script type="text/x-python">
+# importing libraries
+import numpy as np   # linear algebra
+import pandas as pd  # data processing, CSV file I/O (e.g. pd.read_csv)
+
+# Setting display options for better readability
+pd.set_option('display.max_columns', None)
+
+# Loading the dataset
+df = pd.read_csv("/kaggle/input/datasets/prevek18/ames-housing-dataset/AmesHousing.csv")
+
+print(f'The data has {df.shape[0]} observations and {df.shape[1]} variables')
+df.head()
+</script>
+<script type="text/x-output">The data has 2930 observations and 82 variables</script>
+<script type="text/x-table" data-scroll="wide">
+|Order|PID|MS SubClass|MS Zoning|Lot Frontage|Lot Area|Street|Alley|Lot Shape|Land Contour|Utilities|Lot Config|Land Slope|Neighborhood|Condition 1|Condition 2|Bldg Type|House Style|Overall Qual|Overall Cond|Year Built|Year Remod/Add|Roof Style|Roof Matl|Exterior 1st|Exterior 2nd|Mas Vnr Type|Mas Vnr Area|Exter Qual|Exter Cond|Foundation|Bsmt Qual|Bsmt Cond|Bsmt Exposure|BsmtFin Type 1|BsmtFin SF 1|BsmtFin Type 2|BsmtFin SF 2|Bsmt Unf SF|Total Bsmt SF|Heating|Heating QC|Central Air|Electrical|1st Flr SF|2nd Flr SF|Low Qual Fin SF|Gr Liv Area|Bsmt Full Bath|Bsmt Half Bath|Full Bath|Half Bath|Bedroom AbvGr|Kitchen AbvGr|Kitchen Qual|TotRms AbvGrd|Functional|Fireplaces|Fireplace Qu|Garage Type|Garage Yr Blt|Garage Finish|Garage Cars|Garage Area|Garage Qual|Garage Cond|Paved Drive|Wood Deck SF|Open Porch SF|Enclosed Porch|3Ssn Porch|Screen Porch|Pool Area|Pool QC|Fence|Misc Feature|Misc Val|Mo Sold|Yr Sold|Sale Type|Sale Condition|SalePrice
+0|1|526301100|20|RL|141.0|31770|Pave|NaN|IR1|Lvl|AllPub|Corner|Gtl|NAmes|Norm|Norm|1Fam|1Story|6|5|1960|1960|Hip|CompShg|BrkFace|Plywood|Stone|112.0|TA|TA|CBlock|TA|Gd|Gd|BLQ|639.0|Unf|0.0|441.0|1080.0|GasA|Fa|Y|SBrkr|1656|0|0|1656|1.0|0.0|1|0|3|1|TA|7|Typ|2|Gd|Attchd|1960.0|Fin|2.0|528.0|TA|TA|P|210|62|0|0|0|0|NaN|NaN|NaN|0|5|2010|WD|Normal|215000
+1|2|526350040|20|RH|80.0|11622|Pave|NaN|Reg|Lvl|AllPub|Inside|Gtl|NAmes|Feedr|Norm|1Fam|1Story|5|6|1961|1961|Gable|CompShg|VinylSd|VinylSd|NaN|0.0|TA|TA|CBlock|TA|TA|No|Rec|468.0|LwQ|144.0|270.0|882.0|GasA|TA|Y|SBrkr|896|0|0|896|0.0|0.0|1|0|2|1|TA|5|Typ|0|NaN|Attchd|1961.0|Unf|1.0|730.0|TA|TA|Y|140|0|0|0|120|0|NaN|MnPrv|NaN|0|6|2010|WD|Normal|105000
+2|3|526351010|20|RL|81.0|14267|Pave|NaN|IR1|Lvl|AllPub|Corner|Gtl|NAmes|Norm|Norm|1Fam|1Story|6|6|1958|1958|Hip|CompShg|Wd Sdng|Wd Sdng|BrkFace|108.0|TA|TA|CBlock|TA|TA|No|ALQ|923.0|Unf|0.0|406.0|1329.0|GasA|TA|Y|SBrkr|1329|0|0|1329|0.0|0.0|1|1|3|1|Gd|6|Typ|0|NaN|Attchd|1958.0|Unf|1.0|312.0|TA|TA|Y|393|36|0|0|0|0|NaN|NaN|Gar2|12500|6|2010|WD|Normal|172000
+3|4|526353030|20|RL|93.0|11160|Pave|NaN|Reg|Lvl|AllPub|Corner|Gtl|NAmes|Norm|Norm|1Fam|1Story|7|5|1968|1968|Hip|CompShg|BrkFace|BrkFace|NaN|0.0|Gd|TA|CBlock|TA|TA|No|ALQ|1065.0|Unf|0.0|1045.0|2110.0|GasA|Ex|Y|SBrkr|2110|0|0|2110|1.0|0.0|2|1|3|1|Ex|8|Typ|2|TA|Attchd|1968.0|Fin|2.0|522.0|TA|TA|Y|0|0|0|0|0|0|NaN|NaN|NaN|0|4|2010|WD|Normal|244000
+4|5|527105010|60|RL|74.0|13830|Pave|NaN|IR1|Lvl|AllPub|Inside|Gtl|Gilbert|Norm|Norm|1Fam|2Story|5|5|1997|1998|Gable|CompShg|VinylSd|VinylSd|NaN|0.0|TA|TA|PConc|Gd|TA|No|GLQ|791.0|Unf|0.0|137.0|928.0|GasA|Gd|Y|SBrkr|928|701|0|1629|0.0|0.0|2|1|3|1|TA|6|Typ|1|TA|Attchd|1997.0|Fin|2.0|482.0|TA|TA|Y|212|34|0|0|0|0|NaN|MnPrv|NaN|0|3|2010|WD|Normal|189900
+</script>
+</div>
+<p>Already in the first five rows you can see <code>NaN</code> in <code>Alley</code>, <code>Pool QC</code>, <code>Fence</code> and <code>Misc Feature</code>. The question is whether these are real gaps or simply "this house has no alley / pool / fence".</p>
+
+<h3 id="duplicates">Check for duplicates first</h3>
+<p>Duplicates distort missing-value percentages, so remove them before measuring anything.</p>
+<div class="chunk">
+<script type="text/x-python">
+df.duplicated().sum()
+</script>
+<script type="text/x-output">np.int64(0)</script>
+</div>
+<p>No duplicate rows were found, so every row is a unique property and nothing needs to be removed.</p>
+
+<!-- ============================================================ -->
+<h2 id="measure" data-step="1">Measure missingness by column</h2>
+<p>A single summary table gives the data type, the number and percentage of missing values, and the number of distinct values for every column. Seeing the percentage (not just the count) and the data type together is what lets you start forming hypotheses.</p>
+<div class="chunk">
+<script type="text/x-python">
+pd.set_option('display.max_rows', None)
+
+summary = pd.DataFrame({
+    "Data Type": df.dtypes,
+    "Missing": df.isna().sum(),
+    "Missing %": (df.isna().mean() * 100).round(2),
+    "Unique Values": df.nunique()
+})
+print(f'number of variables with no missing observation: {(summary["Missing"] == 0).sum()}')
+print(f'number of variables with missing observation: {(summary["Missing"] > 0).sum()}')
+
+# Looking only at variables with missing values
+missing = summary[summary['Missing'] > 0].sort_values(by='Missing', ascending=False)
+missing
+</script>
+<script type="text/x-output">number of variables with no missing observation: 55
+number of variables with missing observation: 27</script>
+<script type="text/x-table" data-scroll="tall" data-caption="Columns with at least one missing value, before any treatment">
+|Data Type|Missing|Missing %|Unique Values
+Pool QC|object|2917|99.56|4
+Misc Feature|object|2824|96.38|5
+Alley|object|2732|93.24|2
+Fence|object|2358|80.48|4
+Mas Vnr Type|object|1775|60.58|4
+Fireplace Qu|object|1422|48.53|5
+Lot Frontage|float64|490|16.72|128
+Garage Qual|object|159|5.43|5
+Garage Cond|object|159|5.43|5
+Garage Yr Blt|float64|159|5.43|103
+Garage Finish|object|159|5.43|3
+Garage Type|object|157|5.36|6
+Bsmt Exposure|object|83|2.83|4
+BsmtFin Type 2|object|81|2.76|6
+Bsmt Cond|object|80|2.73|5
+Bsmt Qual|object|80|2.73|5
+BsmtFin Type 1|object|80|2.73|6
+Mas Vnr Area|float64|23|0.78|445
+Bsmt Full Bath|float64|2|0.07|4
+Bsmt Half Bath|float64|2|0.07|3
+BsmtFin SF 1|float64|1|0.03|995
+BsmtFin SF 2|float64|1|0.03|274
+Electrical|object|1|0.03|5
+Total Bsmt SF|float64|1|0.03|1058
+Bsmt Unf SF|float64|1|0.03|1137
+Garage Area|float64|1|0.03|603
+Garage Cars|float64|1|0.03|6
+</script>
+</div>
+<div class="callout">
+  <strong class="h">How to read this table</strong>
+  <ul class="list">
+    <li><strong>Very high percentages</strong> (Pool QC 99.56%, Misc Feature 96.38%, Alley 93.24%) are rarely random. Most houses simply do not have a pool or an alley.</li>
+    <li><strong>Columns with almost the same count</strong> (the garage columns at 157&ndash;159, the basement columns at 80&ndash;83) are a strong hint that they go missing <em>together</em>, for the same reason.</li>
+    <li><strong>Tiny counts</strong> (1&ndash;2 rows) are usually recording errors and can be imputed later.</li>
+  </ul>
+</div>
+<p>A rule such as "drop any column above 70% missing" would delete Pool QC, Misc Feature, Alley and Fence here. As the next steps show, those columns are mostly <em>not</em> missing at all, and they carry real information about the house.</p>
+
+<!-- ============================================================ -->
+<h2 id="dictionary" data-step="2">Check the data dictionary</h2>
+<p>According to the Ames Housing data dictionary, <code>NA</code> means the feature does not exist for these columns:</p>
+<ul class="list">
+  <li><code>Alley</code>, <code>Fence</code>, <code>Pool QC</code>, <code>Fireplace Qu</code>, <code>Misc Feature</code></li>
+  <li><code>Bsmt Qual</code>, <code>Bsmt Cond</code>, <code>Bsmt Exposure</code>, <code>BsmtFin Type 1</code>, <code>BsmtFin Type 2</code></li>
+  <li><code>Garage Type</code>, <code>Garage Finish</code>, <code>Garage Qual</code>, <code>Garage Cond</code></li>
+</ul>
+<p>The dictionary is a starting point, not proof. Exploration showed that some houses <em>do</em> have a garage or basement (a recorded area) while one of the descriptive columns is still blank. Those blanks are real gaps (MAR), not structural. That is why step 3 checks each group against the data.</p>
+
+<!-- ============================================================ -->
+<h2 id="related" data-step="3">Group related columns</h2>
+<p>For every descriptive column, find a column that <strong>proves whether the feature exists</strong>. If the proof column says "absent" (area = 0, count = 0, value = 0), the blank is structural. If it says "present", the blank is a genuine gap.</p>
+<div class="tbl"><table>
+<thead><tr><th>Descriptive column (missing %)</th><th>Proof column (missing %)</th><th class="wrap">Rule</th></tr></thead>
+<tbody>
+<tr><td>Pool QC (99.56%)</td><td>Pool Area (0%)</td><td class="wrap">Pool Area = 0 &rarr; no pool &rarr; <code>"None"</code></td></tr>
+<tr><td>Misc Feature (96.38%)</td><td>Misc Val (0%)</td><td class="wrap">Misc Val = 0 &rarr; no shed, tennis court, etc. &rarr; <code>"None"</code></td></tr>
+<tr><td>Mas Vnr Type (60.58%)</td><td>Mas Vnr Area (0.78%)</td><td class="wrap">Mas Vnr Area = 0 &rarr; no masonry veneer &rarr; <code>"None"</code></td></tr>
+<tr><td>Fireplace Qu (48.53%)</td><td>Fireplaces (0%)</td><td class="wrap">Fireplaces = 0 &rarr; no fireplace &rarr; <code>"None"</code></td></tr>
+<tr><td>Garage Type / Finish / Qual / Cond (5.36&ndash;5.43%)</td><td>Garage Area (0.03%)</td><td class="wrap">Garage Area = 0 &rarr; no garage &rarr; <code>"None"</code></td></tr>
+<tr><td>Bsmt Qual / Cond / Exposure, BsmtFin Type 1 / 2 (2.73&ndash;2.83%)</td><td>Basement area (0.03%)</td><td class="wrap">Basement area = 0 &rarr; no basement &rarr; <code>"None"</code></td></tr>
+<tr><td>Alley (93.24%), Fence (80.48%)</td><td>none available</td><td class="wrap">Rely on the data dictionary: <code>"None"</code></td></tr>
+</tbody></table></div>
+<p>If <em>every</em> column in a group is blank, including the proof column, the data alone cannot tell you whether the feature exists. In that case use the data dictionary and any other evidence, and write down the decision.</p>
+
+<!-- ============================================================ -->
+<h2 id="encode" data-step="4–5">Encode only the confirmed structural cases</h2>
+<p>Work on a copy so the raw data stays untouched, then apply the rules from step 3. Notice that each rule needs <strong>two</strong> conditions: the proof column says "absent" <em>and</em> the value is blank. A blank in a house that does have the feature is left for imputation.</p>
+
+<h3 id="simple-rules">Simple one-to-one rules</h3>
+<div class="chunk">
+<script type="text/x-python">
+# get a hard copy of the data
+my_df = df.copy()
+
+structural_rules = {
+    "Pool QC": ("Pool Area", 0),
+    "Misc Feature": ("Misc Val", 0),
+    "Mas Vnr Type": ("Mas Vnr Area", 0),
+    "Fireplace Qu": ("Fireplaces", 0),
+}
+
+for target_col, (reference_col, absence_value) in structural_rules.items():
+    condition = (
+        my_df[reference_col].eq(absence_value)
+        & my_df[target_col].isna()
+    )
+    my_df.loc[condition, target_col] = "None"
+</script>
+</div>
+
+<h3 id="garage">Garage group</h3>
+<div class="chunk">
+<script type="text/x-python">
+garage_cat = ['Garage Type', 'Garage Finish', 'Garage Qual', 'Garage Cond']
+
+# Garage Area = 0 means the house has no garage: replace missing
+# categorical garage attributes with "None".
+no_garage = my_df["Garage Area"] == 0
+
+my_df.loc[no_garage, garage_cat] = (
+    my_df.loc[no_garage, garage_cat].fillna("None")
+)
+
+# If all garage categorical variables AND Garage Area are missing,
+# classify the missing values as structural based on the data dictionary.
+garage_info_missing = (
+    my_df["Garage Area"].isna() &
+    my_df[garage_cat].isna().all(axis=1)
+)
+
+my_df.loc[garage_info_missing, garage_cat] = "None"
+my_df.loc[garage_info_missing, "Garage Area"] = 0
+
+# Garage Yr Blt is handled separately: "None" is not a valid value for a
+# numeric year, so it needs its own decision.
+</script>
+</div>
+
+<h3 id="basement">Basement group</h3>
+<div class="chunk">
+<script type="text/x-python">
+bsmt_cat = ["Bsmt Qual", "Bsmt Cond", "Bsmt Exposure", "BsmtFin Type 1", "BsmtFin Type 2"]
+
+# Properties with no basement
+no_basement = my_df["Bsmt Unf SF"] == 0
+
+my_df.loc[no_basement, bsmt_cat] = (
+    my_df.loc[no_basement, bsmt_cat].fillna("None")
+)
+
+# Properties where all basement information is missing
+basement_info_missing = (
+    my_df["Bsmt Unf SF"].isna() &
+    my_df[bsmt_cat].isna().all(axis=1)
+)
+
+my_df.loc[basement_info_missing, bsmt_cat] = "None"
+my_df.loc[basement_info_missing, "Bsmt Unf SF"] = 0
+</script>
+</div>
+<div class="callout danger">
+  <strong class="h">Pick the proof column carefully</strong>
+  <p>This cell uses <code>Bsmt Unf SF == 0</code> (unfinished basement area) as the sign of "no basement". But a house with a <em>fully finished</em> basement also has an unfinished area of 0. If such a house had a blank basement rating, this rule would wrongly label it <code>"None"</code>.</p>
+  <p>The safer proof column is <code>Total Bsmt SF == 0</code>, which is only 0 when there is no basement at all. When you write your own rules, always ask: <em>can this proof column be 0 even when the feature exists?</em></p>
+</div>
+
+<h3 id="recheck">Re-check what is left</h3>
+<p>Always measure again after a treatment. This confirms the rules did what you expected and shows exactly which gaps remain for imputation.</p>
+<div class="chunk">
+<script type="text/x-python">
+summary_2 = pd.DataFrame({
+    "Data Type": my_df.dtypes,
+    "Missing": my_df.isna().sum(),
+    "Missing %": (my_df.isna().mean() * 100).round(2),
+    "Unique Values": my_df.nunique()
+})
+
+summary_2[summary_2['Missing'] > 0].sort_values(by='Missing', ascending=False)
+</script>
+<script type="text/x-table" data-scroll="tall" data-caption="Remaining missing values after the structural rules above">
+|Data Type|Missing|Missing %|Unique Values
+Alley|object|2732|93.24|2
+Fence|object|2358|80.48|4
+Lot Frontage|float64|490|16.72|128
+Garage Yr Blt|float64|159|5.43|103
+Mas Vnr Type|object|30|1.02|5
+Mas Vnr Area|float64|23|0.78|445
+Bsmt Exposure|object|3|0.10|5
+Bsmt Half Bath|float64|2|0.07|3
+Garage Finish|object|2|0.07|4
+Bsmt Full Bath|float64|2|0.07|4
+Garage Cond|object|2|0.07|6
+Garage Qual|object|2|0.07|6
+Electrical|object|1|0.03|5
+BsmtFin SF 2|float64|1|0.03|274
+BsmtFin Type 2|object|1|0.03|7
+BsmtFin SF 1|float64|1|0.03|995
+Total Bsmt SF|float64|1|0.03|1058
+Garage Cars|float64|1|0.03|6
+Garage Area|float64|1|0.03|603
+</script>
+</div>
+<div class="callout ok">
+  <strong class="h">What changed</strong>
+  <ul class="list">
+    <li>Pool QC (2,917 blanks), Misc Feature (2,824) and Fireplace Qu (1,422) are now fully explained. They were 100% structural.</li>
+    <li>Mas Vnr Type dropped from 1,775 to 30 blanks. The other 1,745 were houses with no masonry veneer.</li>
+    <li>The garage and basement groups dropped from 80&ndash;159 blanks to at most 3.</li>
+    <li>Notice the <strong>Unique Values</strong> column grew by one for the treated columns (for example Garage Qual 5 &rarr; 6). That extra value is the new <code>"None"</code> category.</li>
+  </ul>
+</div>
+
+<h3 id="alley-fence">Alley and Fence</h3>
+<p>Alley and Fence are still almost entirely blank, and there is no proof column for them. So the data dictionary decides: every blank becomes <code>"None"</code>. Some of these could in reality be unrecorded values (MAR), and that assumption should be stated in the report.</p>
+<div class="chunk">
+<script type="text/x-python">
+my_df.loc[my_df['Alley'].isna(), 'Alley'] = "None"
+my_df.loc[my_df['Fence'].isna(), 'Fence'] = "None"
+</script>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="decide" data-step="5">Write a decision for every remaining column</h2>
+<p>Every remaining gap now gets a written decision. This table is the most useful thing to keep from the whole exercise: it documents <em>why</em> each column is treated the way it is.</p>
+<div class="tbl tall"><table>
+<thead><tr><th>Variable</th><th class="r">Missing %</th><th class="wrap">Interpretation</th><th class="wrap">Next step</th></tr></thead>
+<tbody>
+<tr><td>Alley</td><td class="r">93.24%</td><td class="wrap">The data dictionary says a blank means no alley access.</td><td class="wrap">&#9989; Structural &rarr; <code>"None"</code> (done above)</td></tr>
+<tr><td>Fence</td><td class="r">80.48%</td><td class="wrap">The data dictionary says a blank means no fence.</td><td class="wrap">&#9989; Structural &rarr; <code>"None"</code> (done above)</td></tr>
+<tr><td>Lot Frontage</td><td class="r">16.72%</td><td class="wrap">Length of street connected to the property. Every lot touches a street, so a blank is an unrecorded measurement, not zero. Likely related to lot configuration, lot area and neighbourhood (MAR).</td><td class="wrap">&#128736; Impute, e.g. neighbourhood median</td></tr>
+<tr><td>Garage Yr Blt</td><td class="r">5.43%</td><td class="wrap">Year the garage was built. Most blanks are houses with no garage, but a year cannot be "None".</td><td class="wrap">&#128736; Decide: keep NaN with a <code>HasGarage</code> flag, or use a sentinel value</td></tr>
+<tr><td>Mas Vnr Type</td><td class="r">1.02%</td><td class="wrap">23 rows are blank for both type and area; 7 rows have an area above 0 but no type. Since some blanks clearly hide a real veneer, all remaining blanks are treated as MAR.</td><td class="wrap">&#128736; Impute</td></tr>
+<tr><td>Mas Vnr Area</td><td class="r">0.78%</td><td class="wrap">Masonry veneer area (square feet); incomplete measurement.</td><td class="wrap">&#128736; Impute</td></tr>
+<tr><td>Bsmt Exposure</td><td class="r">0.10%</td><td class="wrap">These houses have a basement, so the blank is a real gap.</td><td class="wrap">&#128736; Impute</td></tr>
+<tr><td>Garage Finish, Garage Qual, Garage Cond</td><td class="r">0.07%</td><td class="wrap">Two houses with signs of a garage but no description.</td><td class="wrap">&#128736; Impute</td></tr>
+<tr><td>Bsmt Full Bath, Bsmt Half Bath</td><td class="r">0.07%</td><td class="wrap">Number of basement bathrooms.</td><td class="wrap">&#128736; Impute</td></tr>
+<tr><td>BsmtFin Type 2</td><td class="r">0.03%</td><td class="wrap">Rating of the second finished basement area; the house has a basement.</td><td class="wrap">&#128736; Impute</td></tr>
+<tr><td>Electrical</td><td class="r">0.03%</td><td class="wrap">Electrical system; every house has one.</td><td class="wrap">&#128736; Impute (most frequent)</td></tr>
+<tr><td>Total Bsmt SF, BsmtFin SF 1, BsmtFin SF 2</td><td class="r">0.03%</td><td class="wrap">Basement areas.</td><td class="wrap">&#128736; Impute</td></tr>
+<tr><td>Garage Cars, Garage Area</td><td class="r">0.03%</td><td class="wrap">Garage capacity and area.</td><td class="wrap">&#128736; Impute</td></tr>
+</tbody></table></div>
+
+<div class="callout warn">
+  <strong class="h">Validate values before you impute</strong>
+  <p>Imputation learns from the values that are present, so wrong values become wrong imputations. In this dataset <code>df.describe()</code> shows an impossible garage year:</p>
+  <div class="tbl" style="margin:8px 0 0;background:#fff"><table>
+    <thead><tr><th></th><th class="r">count</th><th class="r">mean</th><th class="r">std</th><th class="r">min</th><th class="r">25%</th><th class="r">50%</th><th class="r">75%</th><th class="r">max</th></tr></thead>
+    <tbody><tr class="hl"><td>Garage Yr Blt</td><td class="r">2771.00</td><td class="r">1978.13</td><td class="r">25.53</td><td class="r">1895.00</td><td class="r">1960.00</td><td class="r">1979.00</td><td class="r">2002.00</td><td class="r">2207.00</td></tr></tbody>
+  </table></div>
+  <p style="margin-top:10px">The houses were sold between 2006 and 2010, so 2207 is a typing error. Fix or set it to NaN first, then it will be imputed with everything else.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="split" data-step="6–8">Impute after the train/test split</h2>
+<p>Every remaining treatment <em>learns</em> something from the data: a median, a mode, or a model. If you compute those numbers on the full dataset, the test rows have influenced the training data. This is <strong>data leakage</strong>, and it makes the model look better than it will be on new data.</p>
+<p>The rule is simple: <strong>fit on train, apply to both.</strong> A scikit-learn <code>Pipeline</code> enforces this automatically, including inside cross-validation.</p>
+
+<div class="chunk">
+<span class="tag-template" data-template>Template for the next step of the notebook (not yet run, so no output)</span>
+<script type="text/x-python">
+from sklearn.model_selection import train_test_split
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
+
+X = my_df.drop(columns=["SalePrice", "Order", "PID"])
+y = my_df["SalePrice"]
+
+# 1. Split FIRST
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# 2. Group-wise imputation for Lot Frontage: medians learned from train only
+nbhd_median = X_train.groupby("Neighborhood")["Lot Frontage"].median()
+overall_median = X_train["Lot Frontage"].median()
+
+for part in (X_train, X_test):
+    part["Lot Frontage"] = (
+        part["Lot Frontage"]
+        .fillna(part["Neighborhood"].map(nbhd_median))
+        .fillna(overall_median)
+    )
+
+# 3. Simple imputers for the rest, wrapped in a ColumnTransformer
+num_cols = X_train.select_dtypes(include="number").columns
+cat_cols = X_train.select_dtypes(include="object").columns
+
+imputer = ColumnTransformer([
+    ("num", SimpleImputer(strategy="median"), num_cols),
+    ("cat", SimpleImputer(strategy="most_frequent"), cat_cols),
+])
+
+# fit() looks at the training rows only; transform() is applied to both
+X_train_imp = imputer.fit_transform(X_train)
+X_test_imp = imputer.transform(X_test)
+
+# In a full model, put the imputer inside a Pipeline with the encoder,
+# scaler and estimator, so cross-validation also fits it per fold.
+</script>
+</div>
+
+<div class="callout">
+  <strong class="h">Choosing an imputation method</strong>
+  <div class="tbl" style="margin:8px 0 0;background:#fff"><table>
+  <thead><tr><th>Method</th><th class="wrap">Good for</th><th class="wrap">Watch out for</th></tr></thead>
+  <tbody>
+  <tr><td>Median / most frequent</td><td class="wrap">A few scattered gaps (MCAR or weak MAR)</td><td class="wrap">Shrinks variance; ignores relationships between columns</td></tr>
+  <tr><td>Group median (e.g. by neighbourhood)</td><td class="wrap">MAR where one column explains the gap (Lot Frontage)</td><td class="wrap">Small groups give unstable medians; keep a fallback</td></tr>
+  <tr><td>KNN / iterative (model-based)</td><td class="wrap">MAR with several related columns</td><td class="wrap">Slower; must still be fitted on train only</td></tr>
+  <tr><td>Add a "was missing" flag</td><td class="wrap">Possible MNAR, or when missingness itself may predict the target</td><td class="wrap">Adds columns; combine with one of the methods above</td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="rows">Do not forget the rows</h2>
+<p>Everything above looked at columns. A second pass should look at <strong>rows</strong>: a house with 15 blank fields gives the model very little real information, and imputing all of them mostly adds guesses. Count blanks per row, look at the worst rows, and decide whether to keep or drop them. Note that a dropped row should be dropped for a stated reason, and the training/test split should be done after any row removal.</p>
+<div class="chunk">
+<span class="tag-template" data-template>Template (not yet run, so no output)</span>
+<script type="text/x-python">
+row_missing = my_df.isna().sum(axis=1)
+
+print(row_missing.value_counts().sort_index())   # how many rows have 0, 1, 2, ... blanks
+my_df.loc[row_missing >= 5]                         # inspect the worst rows by eye
+</script>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="checklist">Checklist</h2>
+<ol class="list">
+  <li>Remove duplicates, then measure missing count <strong>and</strong> percentage per column.</li>
+  <li>Read the data dictionary: which blanks mean "not applicable"?</li>
+  <li>Pair each descriptive column with a proof column, and check the proof column cannot be 0 when the feature exists.</li>
+  <li>Encode confirmed structural blanks as <code>"None"</code> (categories) or 0 (counts and areas). Do not impute them.</li>
+  <li>Re-measure, and write a decision for every remaining column.</li>
+  <li>Fix impossible values (like a garage built in 2207) before imputing.</li>
+  <li>Check rows with many blanks.</li>
+  <li>Split into train and test, fit imputers on train only, apply to both.</li>
+  <li>Confirm no NaN is left and keep the decision table with the project.</li>
+</ol>
+
+<h2 id="refs">Sources</h2>
+<ul class="list">
+  <li>Notebook: <a href="https://www.kaggle.com/code/mojgansamandar/house-price-prediction-an-end-to-end-machine-lear" target="_blank" rel="noopener">House Price Prediction: An End-to-End Machine Learning</a> (Kaggle)</li>
+  <li>Data: <a href="https://www.kaggle.com/datasets/prevek18/ames-housing-dataset/data" target="_blank" rel="noopener">Ames Housing Dataset</a> (Kaggle)</li>
+  <li>Data dictionary: <a href="https://huggingface.co/datasets/cloderic/ames_iowa_housing/blob/main/originals/DataDocumentation.txt" target="_blank" rel="noopener">DataDocumentation.txt</a></li>
+</ul>
+</main>
+</div>
+
+<footer>&copy; 2026 Mojgan Samandar. All rights reserved.</footer>
+
+<script>
+(function(){
+  /* ---------- Python highlighter ---------- */
+  var KW = /^(import|from|as|def|return|if|elif|else|for|while|in|not|and|or|is|class|with|lambda|try|except|finally|raise|pass|break|continue|None|True|False)$/;
+  var BU = /^(print|len|range|set|list|dict|str|int|float|sum|min|max|zip|enumerate)$/;
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function highlight(src){
+    var re = /(#[^\n]*)|([fFrRbB]?(?:'''[\s\S]*?'''|"""[\s\S]*?"""|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"))|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)(?=\s*\()|([A-Za-z_]\w*)/g;
+    var out = '', last = 0, m;
+    while ((m = re.exec(src))){
+      out += esc(src.slice(last, m.index));
+      if (m[1]) out += '<span class="co">'+esc(m[1])+'</span>';
+      else if (m[2]) out += '<span class="st">'+esc(m[2])+'</span>';
+      else if (m[3]) out += '<span class="dv">'+m[3]+'</span>';
+      else if (m[4]) out += KW.test(m[4]) ? '<span class="kw">'+m[4]+'</span>' : BU.test(m[4]) ? '<span class="bu">'+m[4]+'</span>' : '<span class="fu">'+m[4]+'</span>';
+      else if (m[5]) out += KW.test(m[5]) ? '<span class="kw">'+m[5]+'</span>' : m[5];
+      last = re.lastIndex;
+    }
+    return out + esc(src.slice(last));
+  }
+  function trimBlock(s){ return s.replace(/^\s*\n/, '').replace(/\s+$/, ''); }
+
+  /* ---------- pipe-separated table -> HTML ---------- */
+  function buildTable(txt, caption){
+    var lines = trimBlock(txt).split('\n');
+    var head = lines.shift().split('|');
+    var isNum = function(v){ return /^-?(\d+(\.\d+)?|NaN)$/.test(v); };
+    var h = '<table>' + (caption ? '<caption>'+esc(caption)+'</caption>' : '') + '<thead><tr>';
+    head.forEach(function(c, i){ h += '<th' + (i && lines[0] && isNum(lines[0].split('|')[i]) ? ' class="r"' : '') + '>' + esc(c) + '</th>'; });
+    h += '</tr></thead><tbody>';
+    lines.forEach(function(l){
+      h += '<tr>';
+      l.split('|').forEach(function(c, i){ h += i === 0 ? '<th>'+esc(c)+'</th>' : '<td'+(isNum(c) ? ' class="r"' : '')+'>'+esc(c)+'</td>'; });
+      h += '</tr>';
+    });
+    return h + '</tbody></table>';
+  }
+
+  /* ---------- build chunks ---------- */
+  document.querySelectorAll('.chunk').forEach(function(chunk){
+    var parts = Array.prototype.slice.call(chunk.children);
+    var frag = document.createDocumentFragment();
+    var bar = document.createElement('div'); bar.className = 'chunk-bar';
+    var tag = chunk.querySelector('[data-template]');
+    if (tag) bar.appendChild(tag);
+    var btn = document.createElement('button');
+    btn.className = 'btn btn-xs'; btn.type = 'button'; btn.textContent = 'Code';
+    btn.addEventListener('click', function(){ setChunk(chunk, !chunk.classList.contains('show')); });
+    bar.appendChild(btn); frag.appendChild(bar);
+    parts.forEach(function(el){
+      if (el.tagName !== 'SCRIPT') return;
+      var t = el.getAttribute('type');
+      if (t === 'text/x-python'){
+        var pre = document.createElement('pre'); pre.className = 'src';
+        pre.innerHTML = highlight(trimBlock(el.textContent)); frag.appendChild(pre);
+      } else if (t === 'text/x-output'){
+        var o = document.createElement('pre'); o.className = 'out';
+        o.textContent = trimBlock(el.textContent); frag.appendChild(o);
+      } else if (t === 'text/x-table'){
+        var d = document.createElement('div');
+        d.className = 'tbl' + (el.dataset.scroll === 'tall' ? ' tall' : '');
+        d.innerHTML = buildTable(el.textContent, el.dataset.caption); frag.appendChild(d);
+      }
+    });
+    chunk.innerHTML = ''; chunk.appendChild(frag);
+  });
+  function setChunk(chunk, show){
+    chunk.classList.toggle('show', show);
+    chunk.querySelector('.chunk-bar .btn').textContent = show ? 'Hide' : 'Code';
+  }
+
+  /* ---------- global Code menu ---------- */
+  var menu = document.getElementById('codeMenu');
+  document.getElementById('codeMenuBtn').addEventListener('click', function(e){ e.stopPropagation(); menu.classList.toggle('open'); });
+  document.addEventListener('click', function(){ menu.classList.remove('open'); });
+  menu.querySelectorAll('[data-all]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var show = b.dataset.all === 'show';
+      document.querySelectorAll('.chunk').forEach(function(c){ setChunk(c, show); });
+      menu.classList.remove('open');
+    });
+  });
+
+  /* ---------- numbered headings + floating TOC ---------- */
+  var tocList = document.getElementById('tocList');
+  var h2n = 0, h3n = 0, currentLi = null, links = [];
+  document.querySelectorAll('#main h2, #main h3').forEach(function(h){
+    var label;
+    if (h.tagName === 'H2'){ h2n++; h3n = 0; label = String(h2n); }
+    else { h3n++; label = h2n + '.' + h3n; }
+    var text = h.textContent;
+    h.insertAdjacentHTML('afterbegin', '<span class="num">' + label + '</span>');
+    if (h.dataset.step) h.insertAdjacentHTML('beforeend', ' <span class="stepref">Process step ' + h.dataset.step + '</span>');
+    var li = document.createElement('li');
+    if (h.tagName === 'H3'){ li.className = 'sub'; li.dataset.parent = currentLi.dataset.id; }
+    else { li.dataset.id = h.id; currentLi = li; }
+    var a = document.createElement('a'); a.href = '#' + h.id; a.textContent = label + ' ' + text;
+    li.appendChild(a); tocList.appendChild(li);
+    links.push({ h: h, a: a, li: li });
+  });
+  function spy(){
+    var cur = links[0];
+    links.forEach(function(l){ if (l.h.getBoundingClientRect().top <= 90) cur = l; });
+    var parentId = cur.li.classList.contains('sub') ? cur.li.dataset.parent : cur.li.dataset.id;
+    links.forEach(function(l){
+      l.a.classList.toggle('active', l === cur);
+      if (l.li.classList.contains('sub')) l.li.classList.toggle('open', l.li.dataset.parent === parentId);
+    });
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
+})();
+</script>
+</body>
+</html>
