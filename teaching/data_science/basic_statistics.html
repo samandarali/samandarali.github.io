@@ -377,7 +377,7 @@
       </div>
       <div class="math">\[ s^2 = \frac{10}{5-1} = 2.5, \qquad s = \sqrt{2.5} \approx 1.58 \]</div>
       <div class="grid-2">
-        <div class="callout" style="margin:0"><strong>Why divide by n − 1?</strong>Deviations are measured from \(\bar x\), which is itself fitted to the same data, so they come out slightly too small. Dividing by \(n-1\) instead of \(n\) corrects this and makes \(s^2\) an unbiased estimate of the population variance.</div>
+        <div class="callout" style="margin:0"><strong>Why divide by n − 1?</strong>Deviations are measured from \(\bar x\), which is itself fitted to the same data, so they come out slightly too small. Dividing by \(n-1\) instead of \(n\) corrects this and makes \(s^2\) an unbiased estimate of the population variance. <button type="button" class="term" data-dialog="nminus1Dialog" aria-haspopup="dialog">See why</button></div>
         <div class="callout" style="margin:0"><strong>Robust alternative: IQR</strong>The <b>interquartile range</b> is \(Q_3 - Q_1\), the width of the middle 50% of the data. Like the median, it ignores extremes. It is what a boxplot shows, and it is the basis of the 1.5 × IQR outlier rule.</div>
       </div>
     </section>
@@ -506,6 +506,37 @@
     <footer>&copy; 2026 Mojgan Samandar. <a href="ml_algorithms_roadmap.html">Back to the ML Algorithms Roadmap</a></footer>
   </main>
 </div>
+
+<dialog class="gloss" id="nminus1Dialog" aria-labelledby="nminus1Title">
+  <div class="gloss-head">
+    <div class="eyebrow">Key idea</div>
+    <h2 id="nminus1Title">Why the sample variance divides by n − 1</h2>
+    <button type="button" class="gloss-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="gloss-body">
+    <h3>Step 1: the sample mean is the closest possible centre</h3>
+    <p>For any sample \(x_1,\ldots,x_n\), and any proposed centre \(\mu\),</p>
+    <div class="math">\[ \sum (x_i-\mu)^2 \;=\; \sum (x_i-\bar{x})^2 \;+\; n(\bar{x}-\mu)^2. \]</div>
+    <p>Since the last term is never negative, the sum of squared distances is smallest when the centre is the sample mean \(\bar{x}\). So, in a particular sample, distances from the sample mean are no larger than distances from the true population mean.</p>
+
+    <div class="clt-note">
+      <b>Check with the example data</b> 4, 8, 6, 5, 7 (sample mean \(\bar x = 6\)). Suppose the true population mean is \(\mu = 5\):
+      <div class="math">\[ \underbrace{\textstyle\sum (x_i-5)^2}_{1+9+1+0+4\;=\;15} \;=\; \underbrace{\textstyle\sum (x_i-6)^2}_{10} \;+\; \underbrace{5\,(6-5)^2}_{5} \]</div>
+      Measured from \(\bar x\), the squared distances add up to 10. Measured from the true mean, they add up to 15. Using \(\bar x\) makes the spread look smaller than it really is.
+    </div>
+
+    <h3>Step 2: how much too small, on average</h3>
+    <p>If observations are independent and come from the same population, then across repeated samples:</p>
+    <div class="math">\[ E\!\left[\sum (X_i-\bar{X})^2\right]=(n-1)\sigma^2. \]</div>
+    <p>So the sum of squared deviations is, on average, worth \(n-1\) variances, not \(n\).</p>
+
+    <h3>Step 3: the fix</h3>
+    <div class="math">\[ E\!\left[\frac{1}{n-1}\sum (X_i-\bar{X})^2\right] = \sigma^2 \qquad\text{but}\qquad E\!\left[\frac{1}{n}\sum (X_i-\bar{X})^2\right] = \frac{n-1}{n}\,\sigma^2 < \sigma^2 \]</div>
+    <p>That is why dividing by \(n-1\) makes the sample variance average to the true population variance \(\sigma^2\). Dividing by \(n\) would make it too small on average.</p>
+
+    <div class="callout" style="margin-bottom:0"><strong>How big is the difference?</strong>The factor \(\frac{n-1}{n}\) matters for small samples: with \(n = 5\), dividing by \(n\) underestimates the variance by 20% on average. With \(n = 1{,}000\) the difference is 0.1%, so it hardly matters.</div>
+  </div>
+</dialog>
 
 <script>
 const CODE = {
@@ -686,6 +717,16 @@ function makeRng(seed){
   return { u, g: () => Math.sqrt(-2 * Math.log(u() + 1e-12)) * Math.cos(2 * Math.PI * u()) };
 }
 
+
+
+/* ---------- popups ---------- */
+document.querySelectorAll(".term[data-dialog]").forEach(btn => {
+  btn.addEventListener("click", () => document.getElementById(btn.dataset.dialog).showModal());
+});
+document.querySelectorAll("dialog.gloss").forEach(d => {
+  d.querySelector(".gloss-close").addEventListener("click", () => d.close());
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+});
 
 /* ---------- mean vs median ---------- */
 (function(){
