@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Algebra Basics for Machine Learning</title>
+<link rel="stylesheet" href="../../styles/palette.css" />
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  /* Same "field map" tokens as ml_algorithms_roadmap.html */
+  :root{
+    --paper:#f4f4f4;
+    --paper-raised:#ffffff;
+    --ink:#232845;
+    --ink-soft:#4a5072;
+    --muted:#63698b;
+    --line:#bfdaed;
+    --line-soft:#dfedf7;
+    --navy:#151a3d;
+    --navy-soft:#232845;
+    --navy-line:#353a5a;
+    --brand:#095489;
+    --brand-soft:#f1f7fb;
+    --accent:#b45309;
+    --accent-soft:#fef3c7;
+    --accent-ink:#78350f;
+    --good:#047857;
+    --good-soft:#d1fae5;
+    --bad:#be123c;
+    --bad-soft:#ffe4e6;
+    --code-bg:#0b1030;
+    --radius:10px;
+    --mono:"SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --serif:"Iowan Old Style","Charter","Georgia",serif;
+    --ui:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; font-family:var(--ui); background:var(--paper); color:var(--ink); line-height:1.6;}
+  a{color:var(--brand);}
+
+  .app{display:grid; grid-template-columns:270px 1fr; min-height:100vh;}
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar{background:var(--navy); color:#bfdaed; padding:22px 16px 40px; position:sticky; top:0; height:100vh; overflow-y:auto;}
+  .brand-mark{font-family:var(--mono); color:var(--accent); font-weight:700; font-size:12px; letter-spacing:.08em;}
+  .brand-title{font-family:var(--serif); font-size:19px; font-weight:700; color:#fff; line-height:1.25; margin-top:4px;}
+  .brand-sub{font-size:11.5px; color:#9c9c9c; margin:6px 0 18px; font-family:var(--mono);}
+  .back-link{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:#91bede; text-decoration:none; margin-bottom:18px;}
+  .back-link:hover{color:#fff;}
+  .nav-list{list-style:none; margin:0; padding:0;}
+  .nav-list a{display:flex; gap:8px; color:#91bede; text-decoration:none; font-size:13.5px; padding:7px 10px; border-radius:7px;}
+  .nav-list a:hover{background:var(--navy-soft); color:#fff;}
+  .nav-list a.active{background:var(--navy-soft); color:#fff; box-shadow:inset 3px 0 0 var(--accent);}
+  .nav-list .n{font-family:var(--mono); color:var(--accent); font-size:11px; min-width:20px; padding-top:2px;}
+  .nav-sep{font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:#63698b; text-transform:uppercase; margin:14px 10px 6px;}
+
+  /* ---------- MAIN ---------- */
+  .main{padding:40px 56px 120px; width:100%; max-width:1280px; margin:0 auto; min-width:0;}
+  .eyebrow{font-family:var(--mono); font-size:12px; color:var(--accent); letter-spacing:.08em; text-transform:uppercase;}
+  h1{font-family:var(--serif); font-size:36px; line-height:1.15; margin:8px 0 12px; text-wrap:balance;}
+  .lede{font-size:17px; color:var(--ink-soft); max-width:68ch; margin:0;}
+
+  section.block{margin-top:56px; scroll-margin-top:90px;}
+  .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; border-bottom:2px solid var(--line); padding-bottom:10px; margin-bottom:18px;}
+  .sec-head h2{font-family:var(--serif); font-size:26px; margin:0; line-height:1.2;}
+  .sec-head .num{font-family:var(--mono); font-size:13px; color:var(--accent); display:block; margin-bottom:2px;}
+  h3{font-size:16px; margin:26px 0 8px; color:var(--ink);}
+  h4{font-size:13px; margin:18px 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-family:var(--mono); font-weight:600;}
+  p, li{max-width:90ch;}
+  .panel li, .callout, td{max-width:none;}
+  ul{padding-left:20px;}
+  li{margin-bottom:4px;}
+
+  /* language toggle */
+  .lang-toggle{display:inline-flex; background:var(--paper-raised); border:1px solid var(--line); border-radius:999px; padding:3px; gap:2px;}
+  .lang-toggle button{border:0; background:none; font:600 12.5px var(--ui); color:var(--ink-soft); padding:5px 14px; border-radius:999px; cursor:pointer;}
+  .lang-toggle button[aria-pressed="true"]{background:var(--brand); color:#fff;}
+  .lang-toggle button:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .lang-bar{position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+    margin:28px 0 0; padding:12px 18px; background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 4px 14px rgba(21,26,61,.06);}
+  .lang-bar strong{display:block; font-size:14px;}
+  .lang-bar span{font-size:13px; color:var(--muted);}
+  .lang-toggle button{padding:6px 18px; font-size:13.5px;}
+
+  /* cards & callouts */
+  .card{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin:14px 0;}
+  .callout{border-left:4px solid var(--brand); background:var(--brand-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0;}
+  .callout.warn{border-color:var(--accent); background:var(--accent-soft);}
+  .callout.good{border-color:var(--good); background:var(--good-soft);}
+  .callout strong{display:block; margin-bottom:2px;}
+  .math{overflow-x:auto; padding:4px 0;}
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .tag{display:inline-block; font:600 11px var(--mono); padding:2px 8px; border-radius:999px; background:var(--line-soft); color:var(--brand); margin-right:4px;}
+  .tag.test{background:var(--accent-soft); color:var(--accent-ink);}
+
+  table{width:100%; border-collapse:collapse; font-size:14px; background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  th, td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line-soft); vertical-align:top;}
+  th{background:var(--brand-soft); font-size:12.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em;}
+  tr:last-child td{border-bottom:0;}
+  td .yes{color:var(--good); font-weight:700;}
+  td .no{color:#9c9c9c;}
+  .table-wrap{overflow-x:auto;}
+
+  /* check / fix columns */
+  .check-fix{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:12px;}
+  .panel{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px;}
+  .panel h4{margin-top:0;}
+  .panel.check h4{color:var(--brand);}
+  .panel.fix h4{color:var(--good);}
+  .panel ul{margin:0;}
+
+  /* code blocks */
+  .codebox{background:var(--code-bg); border-radius:var(--radius); margin:14px 0; overflow:hidden; border:1px solid #232845;}
+  .codebar{display:flex; justify-content:space-between; align-items:center; padding:7px 12px; background:#151a3d; border-bottom:1px solid #232845;}
+  .codebar .title{font:12px var(--mono); color:#91bede;}
+  .codebar .lang{font:700 10.5px var(--mono); color:var(--accent); letter-spacing:.08em; margin-right:10px;}
+  .copy-btn{border:1px solid #353a5a; background:none; color:#bfdaed; font:12px var(--ui); border-radius:6px; padding:3px 10px; cursor:pointer;}
+  .copy-btn:hover{background:#232845; color:#fff;}
+  pre{margin:0; padding:14px 16px; overflow-x:auto; font:13px/1.6 var(--mono); color:#e8e7e7; tab-size:4;}
+  pre .com{color:#9c9c9c; font-style:italic;}
+  pre .str{color:#fcd34d;}
+  pre .kw{color:#91bede;}
+  pre .fn{color:#a7f3d0;}
+  code{font-family:var(--mono); font-size:.92em; background:var(--line-soft); padding:1px 5px; border-radius:4px;}
+  pre code{background:none; padding:0; border-radius:0; font-size:inherit; color:inherit;}
+
+  /* residual pattern figures */
+  .patterns{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:14px 0;}
+  .pattern{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:10px 12px 12px;}
+  .pattern > svg{width:100%; height:auto; display:block;}
+  .pattern .cap{font-size:13px; margin-top:6px;}
+  .pattern .cap b{display:block;}
+  .pattern.ok b{color:var(--good);}
+  .pattern.badp b{color:var(--bad);}
+
+  .figure{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin:14px 0;}
+  .figure > svg{width:100%; height:auto; display:block; max-width:560px; margin:0 auto;}
+  .figure figcaption{font-size:13px; color:var(--muted); text-align:center; margin-top:8px;}
+
+  /* error-term figures */
+  .sse-demo{display:grid; grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr); gap:20px; align-items:center;}
+  .sse-demo > svg{max-width:none;}
+  .sse-controls label{display:block; font-size:14px; font-weight:600; margin-bottom:14px;}
+  .sse-controls output{font:600 13px var(--mono); color:var(--brand); float:right;}
+  .sse-controls input[type=range]{width:100%; accent-color:var(--brand); margin-top:6px;}
+  .sse-readout > div{display:flex; justify-content:space-between; gap:10px; font-size:13.5px; margin-bottom:6px;}
+  .sse-readout b{font-family:var(--mono);}
+  #sseNow{color:var(--accent);}
+  #sseMin{color:var(--good);}
+  .sse-bar{height:10px; background:var(--line-soft); border-radius:999px; overflow:hidden; margin:8px 0 12px !important; display:block !important;}
+  .sse-bar i{display:block; height:100%; background:var(--accent); border-radius:999px; transition:width .15s;}
+  .sse-btns{gap:8px; flex-wrap:wrap; justify-content:flex-start !important;}
+  .sse-btns button{border:1px solid var(--line); background:var(--paper-raised); color:var(--brand); font:600 13px var(--ui); padding:7px 12px; border-radius:8px; cursor:pointer;}
+  .sse-btns button:first-child{background:var(--brand); color:#fff; border-color:var(--brand);}
+  .sse-sum{display:block !important; font-size:12.5px; color:var(--muted); margin-top:10px;}
+  @media (max-width:900px){ .sse-demo{grid-template-columns:1fr;} }
+
+  /* clickable glossary terms + dialog */
+  .term{all:unset; cursor:pointer; color:var(--brand); font-weight:600; border-bottom:1.5px dashed #5e9dca; padding:0 1px;}
+  .term::after{content:"i"; display:inline-grid; place-items:center; width:14px; height:14px; margin-left:4px; border-radius:50%;
+    background:var(--brand); color:#fff; font:italic 700 10px/1 Georgia,serif; vertical-align:2px;}
+  .term:hover{background:#dfedf7; border-radius:4px;}
+  th .term{font-size:inherit; text-transform:inherit; letter-spacing:inherit;}
+  .term:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px;}
+
+  dialog.gloss{border:0; padding:0; border-radius:16px; width:min(720px, calc(100vw - 32px)); max-height:calc(100vh - 48px);
+    color:var(--ink); background:var(--paper-raised); box-shadow:0 24px 60px rgba(11,16,48,.35); overflow:hidden;}
+  dialog.gloss[open]{display:flex; flex-direction:column; animation:glossIn .18s ease-out;}
+  dialog.gloss::backdrop{background:rgba(11,16,48,.55); backdrop-filter:blur(3px);}
+  @keyframes glossIn{from{opacity:0; transform:translateY(10px) scale(.98);} to{opacity:1; transform:none;}}
+  .gloss-head{background:var(--navy); color:#fff; padding:20px 64px 18px 24px; position:relative; flex:none;}
+  .gloss-head .eyebrow{color:var(--accent); font-size:11px;}
+  .gloss-head h2{font-family:var(--serif); font-size:24px; margin:4px 0 0; line-height:1.2;}
+  .gloss-close{position:absolute; top:16px; right:16px; width:34px; height:34px; border-radius:50%; border:1px solid var(--navy-line);
+    background:var(--navy-soft); color:#bfdaed; font-size:20px; line-height:1; cursor:pointer;}
+  .gloss-close:hover{color:#fff; background:#353a5a;}
+  .gloss-body{padding:20px 24px 24px; overflow-y:auto;}
+  .gloss-body p{margin:0 0 12px;}
+  .gloss-lead{font-size:16.5px;}
+  .gloss-body h3{margin:18px 0 6px; font-size:12.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-family:var(--mono);}
+  .clt-viz{display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center; margin:8px 0 6px;}
+  .clt-viz figure{margin:0; background:var(--brand-soft); border:1px solid var(--line); border-radius:10px; padding:10px 10px 8px;}
+  .clt-viz figure > svg{width:100%; height:auto; display:block;}
+  .clt-viz figcaption{font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:4px;}
+  .clt-viz figcaption b{display:block; color:var(--ink);}
+  .clt-arrow{font-size:22px; color:var(--accent);}
+  .clt-note{font-size:13.5px; color:var(--ink-soft); background:var(--paper); border-radius:8px; padding:10px 12px; margin:10px 0 0 !important;}
+  @media (max-width:600px){ .clt-viz{grid-template-columns:1fr;} .clt-arrow{transform:rotate(90deg); justify-self:center;} }
+
+  /* heteroskedasticity example */
+  .hs-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin:14px 0;}
+  .hs-fig.ok figcaption b{color:var(--good);}
+  .hs-fig:not(.ok) figcaption b{color:var(--bad);}
+  .hs-fig{margin:0; background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px;}
+  .hs-fig > svg{width:100%; height:auto; display:block;}
+  .hs-fig figcaption{font-size:13px; color:var(--ink-soft); margin-top:6px;}
+  .hs-fig figcaption b{display:block; color:var(--ink); margin-bottom:2px;}
+  .sim-table td:nth-child(2){font:700 14px var(--mono); color:var(--brand); white-space:nowrap;}
+  .sim-table td[rowspan]{color:var(--ink-soft); font-size:13px; vertical-align:middle;}
+  .sim .sse-btns button{border:1px solid var(--brand); background:var(--brand); color:#fff; font:600 13px var(--ui); padding:7px 12px; border-radius:8px; cursor:pointer;}
+  @media (max-width:1100px){ .hs-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:700px){ .hs-grid{grid-template-columns:1fr;} }
+
+  .wls-fig{background:var(--brand-soft); border:1px solid var(--line); border-radius:10px; padding:10px 12px;}
+  .wls-fig > svg{width:100%; height:auto; display:block;}
+  .wls-legend{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12.5px; color:var(--ink-soft); margin-top:6px;}
+  .wls-legend span{display:inline-flex; align-items:center; gap:6px;}
+  .wls-legend i{display:inline-block; border-radius:50%;}
+  .wls-legend i.ln{width:20px; height:0; border-radius:0; border-top:3px solid;}
+  .wls-legend i.ln.dash{border-top-style:dashed;}
+
+  .pv-fig{background:var(--brand-soft); border:1px solid var(--line); border-radius:10px; padding:10px 14px 12px;}
+  .pv-fig > svg{width:100%; height:auto; display:block;}
+  .pv-ctl{display:block; font-size:14px; font-weight:600; margin-top:6px;}
+  .pv-ctl output{font:600 13px var(--mono); color:var(--brand); float:right;}
+  .pv-ctl input{width:100%; accent-color:var(--brand); margin-top:6px;}
+  .pv-read{display:flex; justify-content:space-between; gap:10px; font-size:13.5px; margin-top:8px;}
+  .pv-read b{font-family:var(--mono); color:var(--accent);}
+  .pv-verdict{font-size:13px; margin-top:4px; font-weight:600;}
+  .pv-steps{padding-left:22px; margin:6px 0 10px;}
+  .pv-steps li{margin-bottom:10px;}
+  .pv-steps .math{margin-top:4px;}
+
+  .reg-out td:nth-child(2), .reg-out td:nth-child(3), .reg-out td:nth-child(4), .reg-out td:nth-child(5){font-family:var(--mono); white-space:nowrap;}
+  .reg-out td:last-child{font-size:13px; color:var(--ink-soft);}
+  .reg-out .sig{color:var(--good);}
+  .reg-out .nsig{color:var(--muted);}
+
+  .ttable{font-size:13px; text-align:center;}
+  .ttable th, .ttable td{text-align:center; padding:6px 8px;}
+  .ttable tbody th{background:var(--brand-soft); font-family:var(--mono); color:var(--ink);}
+  .ttable td{font-family:var(--mono);}
+  .ttable thead tr:nth-child(2) th{color:var(--brand); font-family:var(--mono); font-size:12.5px; text-transform:none;}
+  .ttable .one-row th{font-size:11px; color:var(--muted); text-transform:none; font-family:var(--mono); background:#fff; font-weight:500;}
+  .ttable tr.tt-row td, .ttable tr.tt-row th{background:#fef3c7;}
+  .ttable td.tt-lo, .ttable td.tt-hi{outline:2px solid var(--accent); outline-offset:-2px; font-weight:700; color:var(--accent-ink);}
+  .tt-live{font-size:13.5px; background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:0 8px 8px 0; padding:8px 12px; margin:8px 0 14px !important;}
+
+  .learn-more{display:block; text-decoration:none; color:var(--ink); background:var(--paper-raised); border:1px solid var(--line);
+    border-left:4px solid var(--brand); border-radius:0 var(--radius) var(--radius) 0; padding:12px 16px; margin:14px 0 18px; transition:background .15s, box-shadow .15s;}
+  .learn-more:hover{background:var(--brand-soft); box-shadow:0 4px 14px rgba(21,26,61,.08);}
+  .learn-more:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .lm-eyebrow{display:block; font:700 11px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--accent);}
+  .lm-title{display:block; font-family:var(--serif); font-size:18px; font-weight:700; color:var(--brand); margin:2px 0;}
+  .lm-sub{display:block; font-size:13.5px; color:var(--ink-soft);}
+
+  footer{margin-top:80px; font-size:12.5px; color:var(--muted);}
+
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr;}
+    .sidebar{position:static; height:auto;}
+    .main{padding:28px 20px 80px;}
+    .grid-2, .check-fix{grid-template-columns:1fr;}
+    .patterns{grid-template-columns:1fr;}
+    h1{font-size:30px;}
+  }
+</style>
+<style>
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:14px 0;}
+  table.mini{max-width:420px;}
+  table.mini td, table.mini th{font-family:var(--mono); text-align:right;}
+  table.mini td:first-child, table.mini th:first-child{text-align:left;}
+  .mm-demo{padding:18px;}
+  .mm-hint{font-size:13px; color:var(--muted); margin:0 0 12px;}
+  .mm-row{display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap;}
+  .mm-block{text-align:center;}
+  .mm-label{font:600 12px var(--mono); color:var(--muted); margin-bottom:6px;}
+  .mm-grid{display:inline-grid; gap:4px; padding:6px; border-left:2px solid var(--ink); border-right:2px solid var(--ink); border-radius:6px;}
+  .mm-cell{width:46px; height:38px; display:grid; place-items:center; font:600 15px var(--mono); color:var(--ink); background:var(--paper); border-radius:6px; border:1px solid transparent;}
+  button.mm-cell{cursor:pointer; border:1px solid var(--line); background:var(--paper-raised);}
+  button.mm-cell:hover{border-color:var(--brand);}
+  button.mm-cell:focus-visible{outline:2px solid var(--accent); outline-offset:1px;}
+  .mm-cell.a.on{background:#dfedf7; border-color:var(--brand); color:var(--brand);}
+  .mm-cell.b.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-ink);}
+  .mm-cell.c.on{background:var(--good-soft); border-color:var(--good); color:var(--good);}
+  .mm-op{font-size:22px; color:var(--muted);}
+  .mm-explain{margin-top:14px; text-align:center; font:14px var(--mono); color:var(--ink);}
+  .mm-explain .res{color:var(--good); font-size:16px;}
+  .eig-demo{display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,1fr); gap:20px; align-items:center;}
+  .eig-demo > svg{width:100%; height:auto; display:block; max-width:420px; margin:0 auto;}
+  .eig-side p{font-size:14px;}
+  @media (max-width:900px){ .grid-3, .eig-demo{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <a class="back-link" href="ml_algorithms_roadmap.html">&larr; ML Algorithms Roadmap</a>
+    <div class="brand-mark">FOUNDATIONS</div>
+    <div class="brand-title">Linear Algebra Basics</div>
+    <div class="brand-sub">vectors · matrices · eigenvalues</div>
+    <ul class="nav-list" id="navList">
+      <li><a href="#data-as-matrix"><span class="n">01</span>Data as vectors &amp; matrices</a></li>
+      <li><a href="#vectors"><span class="n">02</span>Vector operations</a></li>
+      <li><a href="#matrices"><span class="n">03</span>Matrix operations</a></li>
+      <li><a href="#inverse"><span class="n">04</span>Inverse &amp; determinant</a></li>
+      <li><a href="#rank"><span class="n">05</span>Linear independence &amp; rank</a></li>
+      <li><a href="#systems"><span class="n">06</span>Solving Ax = b</a></li>
+      <li><a href="#eigen"><span class="n">07</span>Eigenvalues &amp; eigenvectors</a></li>
+      <li><a href="#in-ml"><span class="n">08</span>Where it shows up in ML</a></li>
+      <li><a href="#code"><span class="n">09</span>All of it in code</a></li>
+    </ul>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <header>
+      <div class="eyebrow">Foundations for machine learning</div>
+      <h1>Linear algebra basics: the language of data</h1>
+      <p class="lede">A dataset is a matrix, an observation is a vector, and most machine learning models are a few matrix operations. This page covers the pieces you need, each with a small worked example, a picture, and Python and R code.</p>
+    </header>
+
+    <div class="lang-bar">
+      <div>
+        <strong>Code language</strong>
+        <span>Every code example on this page switches to the language you pick.</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Code language">
+        <button type="button" data-lang="py">Python</button>
+        <button type="button" data-lang="r">R</button>
+      </div>
+    </div>
+
+    <!-- ========== 01 DATA AS MATRIX ========== -->
+    <section class="block" id="data-as-matrix">
+      <div class="sec-head"><h2><span class="num">01</span>Data as vectors and matrices</h2></div>
+      <div class="grid-3">
+        <div class="card" style="margin:0"><h4 style="margin-top:0">Scalar</h4><p style="margin:0">A single number, e.g. a price \(a = 250{,}000\). Written in plain lowercase.</p></div>
+        <div class="card" style="margin:0"><h4 style="margin-top:0">Vector</h4><p style="margin:0">An ordered list of numbers, e.g. one house: \(\mathbf{x} = (1500, 20, 3)\). Written in bold lowercase. Its <b>length</b> \(n\) is the number of entries.</p></div>
+        <div class="card" style="margin:0"><h4 style="margin-top:0">Matrix</h4><p style="margin:0">A table of numbers with \(m\) rows and \(n\) columns: an <b>\(m \times n\)</b> matrix. Written in capitals, e.g. \(X\).</p></div>
+      </div>
+      <p>A dataset is a matrix: <b>each row is one observation</b> (a vector) and <b>each column is one feature</b>.</p>
+      <div class="grid-2" style="align-items:center">
+        <div class="table-wrap">
+        <table class="mini">
+          <thead><tr><th>house</th><th>sqft</th><th>age</th><th>rooms</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>1500</td><td>20</td><td>3</td></tr>
+            <tr><td>2</td><td>2100</td><td>5</td><td>4</td></tr>
+            <tr><td>3</td><td>900</td><td>45</td><td>2</td></tr>
+            <tr><td>4</td><td>1750</td><td>12</td><td>3</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="math">\[ X = \begin{bmatrix} 1500 & 20 & 3 \\ 2100 & 5 & 4 \\ 900 & 45 & 2 \\ 1750 & 12 & 3 \end{bmatrix} \quad (4 \times 3) \]</div>
+      </div>
+      <p>The entry in row \(i\), column \(j\) is \(x_{ij}\). Here \(x_{21} = 2100\): house 2's size. Always check <b>shapes</b> first; most errors in ML code are shape mismatches.</p>
+    </section>
+
+    <!-- ========== 02 VECTORS ========== -->
+    <section class="block" id="vectors">
+      <div class="sec-head"><h2><span class="num">02</span>Vector operations</h2></div>
+      <h3>Addition and scalar multiplication</h3>
+      <p>Done entry by entry. Vectors must have the same length to be added.</p>
+      <div class="math">\[ \begin{bmatrix}3\\4\end{bmatrix} + \begin{bmatrix}1\\-2\end{bmatrix} = \begin{bmatrix}4\\2\end{bmatrix} \qquad 2\begin{bmatrix}3\\4\end{bmatrix} = \begin{bmatrix}6\\8\end{bmatrix} \]</div>
+
+      <h3>Dot product</h3>
+      <p>Multiply matching entries and add them up. The result is a single number.</p>
+      <div class="math">\[ \mathbf{a}\cdot\mathbf{b} = \sum_i a_i b_i, \qquad \begin{bmatrix}3\\4\end{bmatrix}\cdot\begin{bmatrix}4\\3\end{bmatrix} = 3\cdot4 + 4\cdot3 = 24 \]</div>
+      <p>It measures how much two vectors point in the same direction. A linear model's prediction is a dot product: \(\hat y = \mathbf{w}\cdot\mathbf{x} + b\), the features weighted by the coefficients.</p>
+
+      <h3>Length (norm), distance and angle</h3>
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <div class="math">\[ \|\mathbf{a}\| = \sqrt{\mathbf{a}\cdot\mathbf{a}} = \sqrt{3^2+4^2} = 5 \]</div>
+          <div class="math">\[ \text{distance}(\mathbf{a},\mathbf{b}) = \|\mathbf{a}-\mathbf{b}\| = \sqrt{(3-4)^2+(4-3)^2} \approx 1.41 \]</div>
+          <div class="math">\[ \cos\theta = \frac{\mathbf{a}\cdot\mathbf{b}}{\|\mathbf{a}\|\,\|\mathbf{b}\|} = \frac{24}{5\cdot5} = 0.96 \]</div>
+          <p>The distance is the <b>Euclidean distance</b> used by KNN and K-Means. \(\cos\theta\) is the <b>cosine similarity</b> used in text and recommender systems: 1 means same direction, 0 means perpendicular (unrelated).</p>
+        </div>
+        <figure class="figure" style="margin:0">
+          <svg id="vecPlot" viewBox="0 0 360 280" role="img" aria-label="Two vectors a = (3,4) and b = (4,3) drawn from the origin, the small angle between them, and the dashed distance between their tips"></svg>
+          <figcaption>Two vectors of length 5 with a small angle between them: cosine similarity 0.96.</figcaption>
+        </figure>
+      </div>
+      <div class="codebox" data-code="vectors" data-title="Vectors: dot product, norm, distance, cosine"></div>
+    </section>
+
+    <!-- ========== 03 MATRICES ========== -->
+    <section class="block" id="matrices">
+      <div class="sec-head"><h2><span class="num">03</span>Matrix operations</h2></div>
+      <h3>Transpose</h3>
+      <p>Flip rows and columns: an \(m\times n\) matrix becomes \(n\times m\).</p>
+      <div class="math">\[ A = \begin{bmatrix}1 & 2 & 0\\ 3 & 1 & 4\end{bmatrix} \quad\Longrightarrow\quad A^\top = \begin{bmatrix}1 & 3\\ 2 & 1\\ 0 & 4\end{bmatrix} \]</div>
+
+      <h3>Matrix multiplication</h3>
+      <p>Each entry of \(C = AB\) is the <b>dot product of a row of \(A\) with a column of \(B\)</b>: \(c_{ij} = \sum_k a_{ik} b_{kj}\). It only works when the inner sizes match:</p>
+      <div class="math">\[ \underbrace{A}_{m\times \color{#b45309}{n}}\;\underbrace{B}_{\color{#b45309}{n}\times p} = \underbrace{C}_{m\times p} \]</div>
+      <div class="figure mm-demo">
+        <p class="mm-hint">Click any cell of the result \(C\) to see how it is computed.</p>
+        <div class="mm-row">
+          <div class="mm-block"><div class="mm-label">A (2×3)</div><div class="mm-grid" id="mmA"></div></div>
+          <div class="mm-op">×</div>
+          <div class="mm-block"><div class="mm-label">B (3×2)</div><div class="mm-grid" id="mmB"></div></div>
+          <div class="mm-op">=</div>
+          <div class="mm-block"><div class="mm-label">C = AB (2×2)</div><div class="mm-grid" id="mmC"></div></div>
+        </div>
+        <div class="mm-explain" id="mmExplain"></div>
+      </div>
+      <div class="callout warn"><strong>Order matters</strong>In general \(AB \ne BA\); often \(BA\) doesn't even exist. Useful rules: \((AB)^\top = B^\top A^\top\), and the <b>identity matrix</b> \(I\) (ones on the diagonal, zeros elsewhere) leaves any matrix unchanged: \(AI = IA = A\).</div>
+      <p>In regression, \(X^\top X\) is a matrix product you will see constantly: for a \(n\times p\) data matrix it gives a \(p\times p\) matrix that summarises how the features vary together.</p>
+      <div class="codebox" data-code="matrices" data-title="Matrices: transpose, product, identity"></div>
+    </section>
+
+    <!-- ========== 04 INVERSE ========== -->
+    <section class="block" id="inverse">
+      <div class="sec-head"><h2><span class="num">04</span>Inverse and determinant</h2></div>
+      <p>The <b>inverse</b> \(A^{-1}\) of a square matrix "undoes" it: \(A^{-1}A = AA^{-1} = I\). It plays the role of division. For a \(2\times2\) matrix:</p>
+      <div class="math">\[ A = \begin{bmatrix}a & b\\ c & d\end{bmatrix}, \qquad \det(A) = ad - bc, \qquad A^{-1} = \frac{1}{\det(A)}\begin{bmatrix}d & -b\\ -c & a\end{bmatrix} \]</div>
+      <p>Example:</p>
+      <div class="math">\[ A = \begin{bmatrix}4 & 7\\ 2 & 6\end{bmatrix}, \quad \det(A) = 4\cdot6 - 7\cdot2 = 10, \quad A^{-1} = \frac{1}{10}\begin{bmatrix}6 & -7\\ -2 & 4\end{bmatrix} = \begin{bmatrix}0.6 & -0.7\\ -0.2 & 0.4\end{bmatrix} \]</div>
+      <div class="grid-2">
+        <div class="callout" style="margin:0"><strong>What the determinant means</strong>\(|\det(A)|\) is how much \(A\) scales areas (volumes in higher dimensions). \(\det = 10\) means the unit square becomes a shape with area 10.</div>
+        <div class="callout warn" style="margin:0"><strong>No inverse when det = 0</strong>Then \(A\) squashes space flat, information is lost, and it can't be undone. Such a matrix is called <b>singular</b>. This is exactly what perfect multicollinearity does to \(X^\top X\) in regression.</div>
+      </div>
+      <div class="codebox" data-code="inverse" data-title="Determinant and inverse"></div>
+    </section>
+
+    <!-- ========== 05 RANK ========== -->
+    <section class="block" id="rank">
+      <div class="sec-head"><h2><span class="num">05</span>Linear independence and rank</h2></div>
+      <p>A set of vectors is <b>linearly independent</b> if none of them can be built from the others by scaling and adding. The <b>rank</b> of a matrix is the number of linearly independent columns: how many columns carry genuinely new information.</p>
+      <p>Example: house size in square feet and in square metres. The second column is just \(0.0929\times\) the first, so it adds nothing new:</p>
+      <div class="math">\[ X = \begin{bmatrix} 1 & 1000 & 92.9\\ 1 & 1500 & 139.4\\ 1 & 2000 & 185.8 \end{bmatrix} \qquad 3 \text{ columns, but } \operatorname{rank}(X) = 2 \]</div>
+      <ul>
+        <li><b>Full column rank</b> (rank = number of columns): every column adds information, and \(X^\top X\) can be inverted.</li>
+        <li><b>Rank deficient</b>: some column is redundant, \(X^\top X\) is singular, and models like linear regression have no unique solution.</li>
+      </ul>
+      <div class="codebox" data-code="rank" data-title="Check the rank of a matrix"></div>
+    </section>
+
+    <!-- ========== 06 SYSTEMS ========== -->
+    <section class="block" id="systems">
+      <div class="sec-head"><h2><span class="num">06</span>Solving systems of equations: Ax = b</h2></div>
+      <p>Many problems reduce to "find \(\mathbf{x}\) such that \(A\mathbf{x} = \mathbf{b}\)". Two equations in two unknowns, written as a matrix:</p>
+      <div class="math">\[ \begin{cases} 4x_1 + 7x_2 = 15\\ 2x_1 + 6x_2 = 10 \end{cases} \quad\Longleftrightarrow\quad \begin{bmatrix}4 & 7\\ 2 & 6\end{bmatrix}\begin{bmatrix}x_1\\ x_2\end{bmatrix} = \begin{bmatrix}15\\ 10\end{bmatrix} \]</div>
+      <p>If \(A\) is invertible, multiply both sides by \(A^{-1}\):</p>
+      <div class="math">\[ \mathbf{x} = A^{-1}\mathbf{b} = \begin{bmatrix}0.6 & -0.7\\ -0.2 & 0.4\end{bmatrix}\begin{bmatrix}15\\ 10\end{bmatrix} = \begin{bmatrix}2\\ 1\end{bmatrix} \]</div>
+      <p>Check: \(4\cdot2 + 7\cdot1 = 15\) and \(2\cdot2 + 6\cdot1 = 10\). ✓</p>
+      <div class="callout good"><strong>This is how linear regression is solved</strong>OLS solves the <em>normal equations</em> \((X^\top X)\,\boldsymbol\beta = X^\top \mathbf{y}\), a system of the form \(A\mathbf{x} = \mathbf{b}\), giving \(\hat{\boldsymbol\beta} = (X^\top X)^{-1}X^\top\mathbf{y}\). See it worked out on the <a href="ols_regression.html#linear-algebra">OLS regression page</a>.</div>
+      <p>In code, prefer a <b>solver</b> over computing the inverse explicitly: it is faster and more accurate.</p>
+      <div class="codebox" data-code="solve" data-title="Solve Ax = b"></div>
+    </section>
+
+    <!-- ========== 07 EIGEN ========== -->
+    <section class="block" id="eigen">
+      <div class="sec-head"><h2><span class="num">07</span>Eigenvalues and eigenvectors</h2></div>
+      <p>A matrix transforms vectors: it usually rotates <em>and</em> stretches them. An <b>eigenvector</b> is a special direction that the matrix only <b>stretches</b>, without turning it. The stretch factor is the <b>eigenvalue</b> \(\lambda\):</p>
+      <div class="math">\[ A\mathbf{v} = \lambda \mathbf{v} \]</div>
+      <p>Example: \(A = \begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}\) has eigenvalues \(\lambda_1 = 3\) with \(\mathbf{v}_1 = (1, 1)\) and \(\lambda_2 = 1\) with \(\mathbf{v}_2 = (1, -1)\). Check: \(A\begin{bmatrix}1\\1\end{bmatrix} = \begin{bmatrix}3\\3\end{bmatrix} = 3\begin{bmatrix}1\\1\end{bmatrix}\). ✓</p>
+      <div class="figure eig-demo">
+        <svg id="eigPlot" viewBox="0 0 360 300" role="img" aria-label="The unit circle and its image under the matrix, an ellipse; the eigenvector directions are stretched without turning, by the eigenvalues"></svg>
+        <div class="eig-side">
+          <p style="margin-top:0">The blue circle is all vectors of length 1. The matrix turns it into the orange ellipse. Grey arrows are ordinary vectors: they change direction. The two eigenvector directions stay on their own line and are only stretched.</p>
+          <label class="pv-ctl">Off-diagonal entry \(b\) in \(A = \begin{bmatrix}2 & b\\ b & 2\end{bmatrix}\) <output id="eigB"></output>
+            <input type="range" id="eigSlider" min="0" max="1.8" step="0.05" value="1"></label>
+          <div class="pv-read"><span>Eigenvalues</span><b id="eigVals"></b></div>
+        </div>
+      </div>
+      <div class="callout good"><strong>Why ML cares</strong>The eigenvectors of a data set's covariance matrix are the directions in which the data vary most, and the eigenvalues say how much. Keeping the top few is <b>Principal Component Analysis (PCA)</b>. Eigen-decompositions also drive spectral clustering, and the closely related SVD powers recommender systems.</div>
+      <div class="codebox" data-code="eigen" data-title="Eigenvalues and eigenvectors"></div>
+    </section>
+
+    <!-- ========== 08 IN ML ========== -->
+    <section class="block" id="in-ml">
+      <div class="sec-head"><h2><span class="num">08</span>Where it shows up in machine learning</h2></div>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Concept</th><th>Used in</th><th>How</th></tr></thead>
+        <tbody>
+          <tr><td>Dot product</td><td>Linear &amp; logistic regression, neural networks, SVM</td><td>Every prediction or neuron computes \(\mathbf{w}\cdot\mathbf{x} + b\).</td></tr>
+          <tr><td>Norm &amp; distance</td><td>KNN, K-Means, regularization</td><td>Euclidean distance finds neighbours; \(\|\mathbf{w}\|^2\) is the ridge (L2) penalty.</td></tr>
+          <tr><td>Cosine similarity</td><td>Text search, embeddings, recommenders</td><td>Similar documents or items point in similar directions.</td></tr>
+          <tr><td>Matrix multiplication</td><td>Neural networks, all of linear modelling</td><td>A whole layer for a whole batch is one product \(XW\).</td></tr>
+          <tr><td>Inverse, rank, solving \(A\mathbf{x}=\mathbf{b}\)</td><td>Linear regression, ridge regression</td><td>\(\hat{\boldsymbol\beta} = (X^\top X)^{-1}X^\top\mathbf{y}\); ridge adds \(\lambda I\) so the inverse always exists.</td></tr>
+          <tr><td>Eigenvalues &amp; eigenvectors</td><td>PCA, spectral clustering, SVD</td><td>Directions of greatest variance; low-rank structure in data.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <a class="learn-more" href="ols_regression.html">
+        <span class="lm-eyebrow">See it applied</span>
+        <span class="lm-title">Ordinary least squares, built with linear algebra &rarr;</span>
+        <span class="lm-sub">The matrix form of regression, the normal equations, rank and invertibility, projection, and how to check the OLS assumptions.</span>
+      </a>
+    </section>
+
+    <!-- ========== 09 CODE ========== -->
+    <section class="block" id="code">
+      <div class="sec-head"><h2><span class="num">09</span>All of it in code</h2></div>
+      <p>One script with every example from this page. Python uses NumPy; R needs no extra packages.</p>
+      <div class="codebox" data-code="all" data-title="Linear algebra basics, all examples"></div>
+    </section>
+
+    <footer>&copy; 2026 Mojgan Samandar. <a href="ml_algorithms_roadmap.html">Back to the ML Algorithms Roadmap</a></footer>
+  </main>
+</div>
+
+<script>
+/* ================================================================
+   CODE SNIPPETS
+   ================================================================ */
+const CODE = {
+vectors: {
+py: `import numpy as np
+
+a = np.array([3, 4])
+b = np.array([4, 3])
+
+a + b                     # array([7, 7])
+2 * a                     # array([6, 8])
+a @ b                     # dot product: 24
+np.linalg.norm(a)         # length: 5.0
+np.linalg.norm(a - b)     # Euclidean distance: 1.414
+(a @ b) / (np.linalg.norm(a) * np.linalg.norm(b))   # cosine similarity: 0.96`,
+r: `a <- c(3, 4)
+b <- c(4, 3)
+
+a + b                     # 7 7
+2 * a                     # 6 8
+sum(a * b)                # dot product: 24
+sqrt(sum(a^2))            # length: 5
+sqrt(sum((a - b)^2))      # Euclidean distance: 1.414
+sum(a * b) / (sqrt(sum(a^2)) * sqrt(sum(b^2)))   # cosine similarity: 0.96`
+},
+matrices: {
+py: `import numpy as np
+
+A = np.array([[1, 2, 0],
+              [3, 1, 4]])          # 2 x 3
+B = np.array([[2, 1],
+              [0, 3],
+              [1, 5]])             # 3 x 2
+
+A.shape                            # (2, 3)
+A.T                                # transpose, 3 x 2
+A @ B                              # [[ 2,  7], [10, 26]]
+B @ A                              # 3 x 3: a different matrix
+np.eye(2)                          # 2 x 2 identity`,
+r: `A <- matrix(c(1, 2, 0,
+              3, 1, 4), nrow = 2, byrow = TRUE)   # 2 x 3
+B <- matrix(c(2, 1,
+              0, 3,
+              1, 5), nrow = 3, byrow = TRUE)      # 3 x 2
+
+dim(A)                             # 2 3
+t(A)                               # transpose, 3 x 2
+A %*% B                            # [ 2  7 ; 10 26 ]
+B %*% A                            # 3 x 3: a different matrix
+diag(2)                            # 2 x 2 identity`
+},
+inverse: {
+py: `import numpy as np
+
+A = np.array([[4, 7],
+              [2, 6]])
+
+np.linalg.det(A)                   # 10.0
+A_inv = np.linalg.inv(A)           # [[ 0.6, -0.7], [-0.2,  0.4]]
+A_inv @ A                          # identity (up to rounding)
+
+S = np.array([[1, 2],
+              [2, 4]])             # second row = 2 x first row
+np.linalg.det(S)                   # 0.0 -> singular, inv(S) raises an error`,
+r: `A <- matrix(c(4, 7,
+              2, 6), nrow = 2, byrow = TRUE)
+
+det(A)                             # 10
+A_inv <- solve(A)                  # [ 0.6 -0.7 ; -0.2 0.4 ]
+A_inv %*% A                        # identity (up to rounding)
+
+S <- matrix(c(1, 2,
+              2, 4), nrow = 2, byrow = TRUE)   # second row = 2 x first row
+det(S)                             # 0 -> singular, solve(S) gives an error`
+},
+rank: {
+py: `import numpy as np
+
+sqft = np.array([1000, 1500, 2000])
+X = np.column_stack([np.ones(3), sqft, 0.0929 * sqft])   # intercept, sqft, sqm
+
+np.linalg.matrix_rank(X)           # 2, not 3: one column is redundant
+np.linalg.det(X.T @ X)             # ~0: X'X cannot be inverted`,
+r: `sqft <- c(1000, 1500, 2000)
+X <- cbind(1, sqft, sqm = 0.0929 * sqft)                  # intercept, sqft, sqm
+
+qr(X)$rank                         # 2, not 3: one column is redundant
+det(t(X) %*% X)                    # ~0: X'X cannot be inverted`
+},
+solve: {
+py: `import numpy as np
+
+A = np.array([[4, 7],
+              [2, 6]])
+b = np.array([15, 10])
+
+x = np.linalg.solve(A, b)          # array([2., 1.])  - preferred
+x_inv = np.linalg.inv(A) @ b       # same answer, slower and less accurate
+A @ x                              # back to [15, 10]`,
+r: `A <- matrix(c(4, 7,
+              2, 6), nrow = 2, byrow = TRUE)
+b <- c(15, 10)
+
+x <- solve(A, b)                   # 2 1  - preferred
+x_inv <- solve(A) %*% b            # same answer, slower and less accurate
+A %*% x                            # back to 15 10`
+},
+eigen: {
+py: `import numpy as np
+
+A = np.array([[2, 1],
+              [1, 2]])
+
+values, vectors = np.linalg.eig(A)
+values                             # [3., 1.]
+vectors                            # columns: (0.707, 0.707) and (-0.707, 0.707)
+
+v = vectors[:, 0]
+A @ v, 3 * v                       # identical: A v = lambda v
+
+# symmetric matrices (like covariance matrices): use eigh, it is faster and sorted
+np.linalg.eigh(A)`,
+r: `A <- matrix(c(2, 1,
+              1, 2), nrow = 2, byrow = TRUE)
+
+e <- eigen(A)
+e$values                           # 3 1
+e$vectors                          # columns: (0.707, 0.707) and (-0.707, 0.707)
+
+v <- e$vectors[, 1]
+A %*% v; 3 * v                     # identical: A v = lambda v`
+},
+all: {
+py: `import numpy as np
+
+# 01 data as a matrix: rows = houses, columns = sqft, age, rooms
+X = np.array([[1500, 20, 3],
+              [2100,  5, 4],
+              [ 900, 45, 2],
+              [1750, 12, 3]])
+print("shape:", X.shape)
+
+# 02 vectors
+a, b = np.array([3, 4]), np.array([4, 3])
+print("dot:", a @ b, " norm:", np.linalg.norm(a), " dist:", round(np.linalg.norm(a - b), 3),
+      " cos:", (a @ b) / (np.linalg.norm(a) * np.linalg.norm(b)))
+
+# 03 matrices
+A = np.array([[1, 2, 0], [3, 1, 4]])
+B = np.array([[2, 1], [0, 3], [1, 5]])
+print("AB =\\n", A @ B)
+
+# 04 inverse
+M = np.array([[4, 7], [2, 6]])
+print("det:", round(np.linalg.det(M), 6), " inverse:\\n", np.linalg.inv(M))
+
+# 05 rank
+sqft = np.array([1000, 1500, 2000])
+print("rank:", np.linalg.matrix_rank(np.column_stack([np.ones(3), sqft, 0.0929 * sqft])))
+
+# 06 solve Ax = b
+print("x:", np.linalg.solve(M, np.array([15, 10])))
+
+# 07 eigen
+vals, vecs = np.linalg.eigh(np.array([[2, 1], [1, 2]]))
+print("eigenvalues:", vals)`,
+r: `# 01 data as a matrix: rows = houses, columns = sqft, age, rooms
+X <- matrix(c(1500, 20, 3,
+              2100,  5, 4,
+               900, 45, 2,
+              1750, 12, 3), ncol = 3, byrow = TRUE)
+cat("shape:", dim(X), "\\n")
+
+# 02 vectors
+a <- c(3, 4); b <- c(4, 3)
+cat("dot:", sum(a * b), " norm:", sqrt(sum(a^2)), " dist:", round(sqrt(sum((a - b)^2)), 3),
+    " cos:", sum(a * b) / (sqrt(sum(a^2)) * sqrt(sum(b^2))), "\\n")
+
+# 03 matrices
+A <- matrix(c(1, 2, 0, 3, 1, 4), nrow = 2, byrow = TRUE)
+B <- matrix(c(2, 1, 0, 3, 1, 5), nrow = 3, byrow = TRUE)
+print(A %*% B)
+
+# 04 inverse
+M <- matrix(c(4, 7, 2, 6), nrow = 2, byrow = TRUE)
+cat("det:", det(M), "\\n"); print(solve(M))
+
+# 05 rank
+sqft <- c(1000, 1500, 2000)
+cat("rank:", qr(cbind(1, sqft, 0.0929 * sqft))$rank, "\\n")
+
+# 06 solve Ax = b
+cat("x:", solve(M, c(15, 10)), "\\n")
+
+# 07 eigen
+print(eigen(matrix(c(2, 1, 1, 2), nrow = 2))$values)`
+}
+};
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+const KW = {
+  py: /\b(import|from|as|def|return|if|else|for|in|not|and|or|with|lambda|True|False|None|print)\b/g,
+  r:  /\b(library|function|return|if|else|for|in|TRUE|FALSE|NULL|NA)\b/g
+};
+function highlightLine(line, lang){
+  let inS = null, cut = -1;
+  for (let i = 0; i < line.length; i++){
+    const ch = line[i];
+    if (inS){ if (ch === inS) inS = null; }
+    else if (ch === '"' || ch === "'") inS = ch;
+    else if (ch === "#"){ cut = i; break; }
+  }
+  let code = cut >= 0 ? line.slice(0, cut) : line;
+  const com = cut >= 0 ? '<span class="com">' + esc(line.slice(cut)) + '</span>' : "";
+  const parts = code.split(/("[^"]*"|'[^']*')/g);
+  code = parts.map((p, i) => {
+    if (i % 2 === 1) return '<span class="str">' + esc(p) + '</span>';
+    let t = esc(p);
+    t = t.replace(KW[lang], '<span class="kw">$1</span>');
+    t = t.replace(/\b([A-Za-z_][\w.]*)(?=\()/g, '<span class="fn">$1</span>');
+    return t;
+  }).join("");
+  return code + com;
+}
+function highlight(src, lang){ return src.split("\n").map(l => highlightLine(l, lang)).join("\n"); }
+
+const LANG_NAME = { py: "PYTHON", r: "R" };
+let currentLang = localStorage.getItem("ols-code-lang") || "py";
+function renderCode(){
+  document.querySelectorAll(".codebox").forEach(box => {
+    const entry = CODE[box.dataset.code];
+    if (!entry) return;
+    const src = entry[currentLang];
+    box.innerHTML =
+      '<div class="codebar"><span><span class="lang">' + LANG_NAME[currentLang] + '</span>' +
+      '<span class="title">' + esc(box.dataset.title || "") + '</span></span>' +
+      '<button type="button" class="copy-btn">Copy</button></div>' +
+      '<pre><code>' + highlight(src, currentLang) + '</code></pre>';
+    box.querySelector(".copy-btn").addEventListener("click", e => {
+      navigator.clipboard.writeText(src);
+      e.target.textContent = "Copied";
+      setTimeout(() => e.target.textContent = "Copy", 1400);
+    });
+  });
+  document.querySelectorAll(".lang-toggle button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === currentLang)));
+}
+document.querySelectorAll(".lang-toggle button").forEach(b => {
+  b.addEventListener("click", () => {
+    if (b.dataset.lang === currentLang) return;
+    const before = b.getBoundingClientRect().top;
+    currentLang = b.dataset.lang;
+    localStorage.setItem("ols-code-lang", currentLang);
+    renderCode();
+    window.scrollBy(0, b.getBoundingClientRect().top - before);
+  });
+});
+renderCode();
+
+/* ---------- vector picture ---------- */
+(function(){
+  const svg = document.getElementById("vecPlot"), U = 50, O = [40, 250];
+  const P = (x, y) => [O[0] + x * U, O[1] - y * U];
+  let s = `<defs><marker id="vArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <marker id="vArrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#095489"/></marker>
+    <marker id="vArrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker></defs>`;
+  for (let i = 0; i <= 5; i++){
+    s += `<line x1="${P(i,0)[0]}" y1="${P(i,0)[1]}" x2="${P(i,4.6)[0]}" y2="${P(i,4.6)[1]}" stroke="#dfedf7"/>`;
+    s += `<line x1="${P(0,i)[0]}" y1="${P(0,i)[1]}" x2="${P(5,i)[0]}" y2="${P(5,i)[1]}" stroke="#dfedf7"/>`;
+    s += `<text x="${P(i,0)[0]}" y="${P(i,0)[1] + 15}" font-size="10" text-anchor="middle" fill="#63698b">${i}</text>`;
+    if (i && i < 5) s += `<text x="${P(0,i)[0] - 8}" y="${P(0,i)[1] + 4}" font-size="10" text-anchor="end" fill="#63698b">${i}</text>`;
+  }
+  const [ax, ay] = P(3, 4), [bx, by] = P(4, 3), [ox, oy] = P(0, 0);
+  s += `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#be123c" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+  s += `<text x="${(ax + bx) / 2 + 8}" y="${(ay + by) / 2 - 6}" font-size="12" fill="#be123c" font-weight="700">distance ≈ 1.41</text>`;
+  s += `<line x1="${ox}" y1="${oy}" x2="${ax}" y2="${ay}" stroke="#095489" stroke-width="3" marker-end="url(#vArrB)"/>`;
+  s += `<line x1="${ox}" y1="${oy}" x2="${bx}" y2="${by}" stroke="#b45309" stroke-width="3" marker-end="url(#vArrO)"/>`;
+  s += `<text x="${ax - 6}" y="${ay - 8}" font-size="13" fill="#095489" font-weight="700" text-anchor="end">a = (3, 4)</text>`;
+  s += `<text x="${bx + 6}" y="${by + 4}" font-size="13" fill="#b45309" font-weight="700">b = (4, 3)</text>`;
+  const r = 40, t1 = Math.atan2(3, 4), t2 = Math.atan2(4, 3);
+  s += `<path d="M${ox + r * Math.cos(t1)},${oy - r * Math.sin(t1)} A${r},${r} 0 0 0 ${ox + r * Math.cos(t2)},${oy - r * Math.sin(t2)}" fill="none" stroke="#232845" stroke-width="1.5"/>`;
+  s += `<text x="${ox + 50}" y="${oy - 36}" font-size="12" fill="#232845">θ</text>`;
+  svg.innerHTML = s;
+})();
+
+/* ---------- interactive matrix multiplication ---------- */
+(function(){
+  const A = [[1, 2, 0], [3, 1, 4]], B = [[2, 1], [0, 3], [1, 5]];
+  const C = A.map(row => B[0].map((_, j) => row.reduce((s, a, k) => s + a * B[k][j], 0)));
+  const grid = (el, M, cls) => {
+    el.style.gridTemplateColumns = `repeat(${M[0].length}, 46px)`;
+    el.innerHTML = M.map((row, i) => row.map((v, j) => `<${cls === "c" ? "button type=\"button\"" : "div"} class="mm-cell ${cls}" data-i="${i}" data-j="${j}">${v}</${cls === "c" ? "button" : "div"}>`).join("")).join("");
+  };
+  const eA = document.getElementById("mmA"), eB = document.getElementById("mmB"), eC = document.getElementById("mmC");
+  grid(eA, A, "a"); grid(eB, B, "b"); grid(eC, C, "c");
+  const ex = document.getElementById("mmExplain");
+  function pick(i, j){
+    document.querySelectorAll(".mm-cell").forEach(c => c.classList.remove("on"));
+    eA.querySelectorAll(`[data-i="${i}"]`).forEach(c => c.classList.add("on"));
+    eB.querySelectorAll(`[data-j="${j}"]`).forEach(c => c.classList.add("on"));
+    eC.querySelector(`[data-i="${i}"][data-j="${j}"]`).classList.add("on");
+    const terms = A[i].map((a, k) => `<b>${a}</b>×<b>${B[k][j]}</b>`).join(" + ");
+    ex.innerHTML = `c<sub>${i + 1}${j + 1}</sub> = (row ${i + 1} of A) · (column ${j + 1} of B) = ${terms} = <b class="res">${C[i][j]}</b>`;
+  }
+  eC.querySelectorAll(".mm-cell").forEach(c => c.addEventListener("click", () => pick(+c.dataset.i, +c.dataset.j)));
+  pick(1, 1);
+})();
+
+/* ---------- eigenvectors: unit circle -> ellipse ---------- */
+(function(){
+  const svg = document.getElementById("eigPlot"), slider = document.getElementById("eigSlider");
+  const S = 34, O = [180, 150];
+  const P = (x, y) => [O[0] + x * S, O[1] - y * S];
+  const arrow = (x, y, col, w, mk) => { const [px, py] = P(x, y); return `<line x1="${O[0]}" y1="${O[1]}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${col}" stroke-width="${w}" marker-end="url(#${mk})"/>`; };
+  function draw(){
+    const b = +slider.value, A = [[2, b], [b, 2]], l1 = 2 + b, l2 = 2 - b;
+    const T = (x, y) => [A[0][0] * x + A[0][1] * y, A[1][0] * x + A[1][1] * y];
+    let s = `<defs>${["eG:#9c9c9c", "eO:#b45309", "eB:#095489", "eR:#047857"].map(d => { const [id, c] = d.split(":"); return `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`; }).join("")}</defs>`;
+    s += `<line x1="0" y1="${O[1]}" x2="360" y2="${O[1]}" stroke="#dfedf7"/><line x1="${O[0]}" y1="0" x2="${O[0]}" y2="300" stroke="#dfedf7"/>`;
+    let circ = "", ell = "";
+    for (let k = 0; k <= 120; k++){
+      const t = 2 * Math.PI * k / 120, x = Math.cos(t), y = Math.sin(t), [tx, ty] = T(x, y);
+      circ += (k ? "L" : "M") + P(x, y).map(v => v.toFixed(1)).join(",");
+      ell += (k ? "L" : "M") + P(tx, ty).map(v => v.toFixed(1)).join(",");
+    }
+    s += `<path d="${circ}" fill="#dfedf7" fill-opacity=".6" stroke="#095489" stroke-width="1.6"/>`;
+    s += `<path d="${ell}" fill="none" stroke="#b45309" stroke-width="2"/>`;
+    // an ordinary vector and its image
+    const u = [1, 0], [ux, uy] = T(...u);
+    s += arrow(u[0], u[1], "#9c9c9c", 2, "eG") + arrow(ux, uy, "#9c9c9c", 2, "eG");
+    const [pux, puy] = P(ux, uy);
+    s += `<text x="${pux + 4}" y="${puy + 14}" font-size="10.5" fill="#63698b">A·(1,0) turns</text>`;
+    // eigenvectors and their images
+    const r = Math.SQRT1_2;
+    [[r, r, l1], [r, -r, l2]].forEach(([x, y, l], k) => {
+      s += arrow(x * l, y * l, "#047857", 3.2, "eR");
+      s += arrow(x, y, "#095489", 2.4, "eB");
+      const [lx, ly] = P(x * l, y * l);
+      s += `<text x="${lx + (k ? 6 : 6)}" y="${ly + (k ? 14 : -4)}" font-size="11.5" fill="#047857" font-weight="700">λ${k + 1} = ${l.toFixed(2)}</text>`;
+    });
+    svg.innerHTML = s;
+    document.getElementById("eigB").textContent = b.toFixed(2);
+    document.getElementById("eigVals").textContent = `λ₁ = ${l1.toFixed(2)},  λ₂ = ${l2.toFixed(2)}`;
+  }
+  slider.addEventListener("input", draw);
+  draw();
+})();
+
+/* ================================================================
+   ACTIVE SIDEBAR LINK ON SCROLL
+   ================================================================ */
+const links = [...document.querySelectorAll("#navList a")];
+const targets = links.map(a => document.querySelector(a.getAttribute("href")));
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting){
+      links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+    }
+  });
+}, { rootMargin: "-20% 0px -70% 0px" });
+targets.forEach(t => t && io.observe(t));
+</script>
+</body>
+</html>

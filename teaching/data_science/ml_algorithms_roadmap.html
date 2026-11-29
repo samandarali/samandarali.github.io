@@ -527,7 +527,7 @@ const ALGORITHMS = [
 {id:"linear-regression", name:"Linear Regression", category:"Linear Models", subcategory:"Regression",
  explanation:"Fits a straight line (or hyperplane) through data to predict a continuous number from one or more input variables.",
  useCase:"Regression", difficulty:"Beginner",
- prereqs:["Basic statistics","Linear algebra basics","Gradient descent"]},
+ prereqs:["Basic statistics","Linear algebra basics","Ordinary least squares (OLS)","Gradient descent"]},
 
 {id:"ridge-regression", name:"Ridge Regression (L2)", category:"Linear Models", subcategory:"Regression",
  explanation:"Linear regression with an added penalty on large coefficients (L2 regularization), which reduces overfitting.",
@@ -1193,7 +1193,11 @@ Object.keys(ALIASES).forEach(k => { NAME_TO_ID[k] = ALIASES[k]; });
 
 /* Prerequisites that have their own explainer page on this site */
 const PREREQ_PAGES = {
-  "linear algebra basics": "ols_regression.html"
+  "linear algebra basics": "linear_algebra_basics.html",
+  "matrix algebra": "linear_algebra_basics.html#matrices",
+  "eigenvalues and eigenvectors": "linear_algebra_basics.html#eigen",
+  "distance metrics (euclidean distance)": "linear_algebra_basics.html#vectors",
+  "ordinary least squares (ols)": "ols_regression.html"
 };
 function resolvePrereq(label){
   const key = label.toLowerCase().trim();
