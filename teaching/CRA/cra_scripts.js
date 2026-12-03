@@ -399,20 +399,23 @@
 
       if (isNaN(pd) || isNaN(lgd) || isNaN(ead)) {
         elResult.classList.add('visible');
-        document.getElementById('el-result-value').textContent = 'Enter PD, LGD, and EAD to calculate.';
-        document.getElementById('el-result-pct').textContent = '';
+        document.getElementById('el-result-value').textContent = '–';
+        document.getElementById('el-result-pct').textContent = '–';
+        const missing = document.getElementById('el-result-note');
+        if (missing) missing.textContent = 'Enter PD, LGD and EAD to calculate.';
         return;
       }
 
       const expectedLoss = (pd / 100) * (lgd / 100) * ead;
       const pctOfExposure = ead !== 0 ? (expectedLoss / ead) * 100 : null;
 
-      document.getElementById('el-result-value').textContent =
-        'Expected Loss = $' + expectedLoss.toLocaleString(undefined, { maximumFractionDigits: 2 });
+      const fmt = n => n.toLocaleString(undefined, { maximumFractionDigits: 0 });
+      document.getElementById('el-result-value').textContent = '$' + fmt(expectedLoss);
       document.getElementById('el-result-pct').textContent =
-        pctOfExposure !== null
-          ? 'Expected Loss as % of Exposure = ' + pctOfExposure.toFixed(2) + '%'
-          : 'Not meaningful — exposure is zero.';
+        pctOfExposure !== null ? pctOfExposure.toFixed(2) + '%' : 'n/a';
+      const note = document.getElementById('el-result-note');
+      if (note) note.textContent = pd + '% × ' + lgd + '% × $' + fmt(ead) + ' = $' + fmt(expectedLoss) +
+        '. On a large group of similar loans, the bank expects to lose about this much per year.';
       elResult.classList.add('visible');
     });
   }
@@ -1332,6 +1335,7 @@
     'financial-statements-section',
     'financial-ratios-section',
     'credit-assessment-section',
+    'portfolio-section',
     'practice-section'
   ];
 
@@ -1526,3 +1530,27 @@
   select(0, false);
 })();
 
+
+/* Four Main Financial Statements: "Learn more" popups */
+(function () {
+  const dialog = document.getElementById('stmt-dialog');
+  if (!dialog) return;
+  const body = dialog.querySelector('.stmt-dialog-body');
+  let opener = null;
+
+  document.querySelectorAll('.stmt-learn-btn[data-stmt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tpl = document.getElementById('stmt-tpl-' + btn.dataset.stmt);
+      if (!tpl) return;
+      body.replaceChildren(tpl.content.cloneNode(true));
+      dialog.dataset.stmt = btn.dataset.stmt;
+      opener = btn;
+      dialog.showModal();
+      body.scrollTop = 0;
+    });
+  });
+
+  dialog.querySelector('.stmt-dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { if (opener) opener.focus(); });
+})();

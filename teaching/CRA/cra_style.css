@@ -7700,3 +7700,221 @@ body.cra-platform {
     grid-column: 1 / -1;
   }
 }
+
+/* ===== Four Main Financial Statements: "Learn more" button + popup ===== */
+.stmt-learn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 4px;
+  padding: 8px 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.overview-card.balance-sheet .stmt-learn-btn { color: var(--balance-sheet); }
+.overview-card.cash-flow-statement .stmt-learn-btn { color: var(--cash-flow); }
+.overview-card.income-statement .stmt-learn-btn { color: var(--income-statement); }
+.overview-card.equity .stmt-learn-btn { color: var(--equity-statement); }
+
+.stmt-learn-btn:hover,
+.stmt-learn-btn:focus-visible {
+  background: var(--accent-soft);
+}
+
+.stmt-learn-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.stmt-dialog {
+  --stmt-color: var(--accent);
+  width: min(94%, 820px);
+  max-height: 90vh;
+  padding: 0;
+  border: 0;
+  border-top: 6px solid var(--stmt-color);
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 22%);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.stmt-dialog[data-stmt="balance"] { --stmt-color: var(--balance-sheet); }
+.stmt-dialog[data-stmt="cashflow"] { --stmt-color: var(--cash-flow); }
+.stmt-dialog[data-stmt="income"] { --stmt-color: var(--income-statement); }
+.stmt-dialog[data-stmt="equity"] { --stmt-color: var(--equity-statement); }
+
+.stmt-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.stmt-dialog-body {
+  max-height: calc(90vh - 6px);
+  overflow-y: auto;
+  padding: 1.5rem 1.8rem 1.8rem;
+  line-height: 1.55;
+}
+
+.stmt-dialog-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.9rem;
+  border: 0;
+  background: transparent;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.stmt-kicker {
+  margin: 0 0 0.2rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--stmt-color);
+}
+
+.stmt-dialog h3 {
+  margin: 0 0 0.7rem;
+  padding-right: 2rem;
+  color: var(--stmt-color);
+}
+
+.stmt-dialog h4 {
+  margin: 1.4rem 0 0.5rem;
+  color: var(--navy);
+}
+
+.stmt-dialog h5 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  color: var(--stmt-color);
+}
+
+.stmt-dialog p { margin: 0 0 0.7rem; }
+.stmt-dialog ul { margin: 0 0 0.7rem; padding-left: 1.2rem; }
+.stmt-dialog li { margin-bottom: 0.4rem; }
+
+.stmt-formula {
+  padding: 0.6rem;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  text-align: center;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.stmt-table {
+  width: 100%;
+  margin: 0.3rem 0 0.8rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.stmt-table th,
+.stmt-table td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.stmt-table th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.stmt-table td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.stmt-table tr.total td {
+  font-weight: 700;
+  border-top: 1px solid var(--paper-border);
+}
+
+.stmt-table--compact td { padding: 5px 8px; }
+
+.stmt-muted { color: var(--muted); font-size: 0.88em; }
+.stmt-small { font-size: 0.88rem; }
+
+.stmt-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0.5rem 0 0.5rem;
+}
+
+.stmt-compare-col {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.stmt-lens {
+  margin-top: 1.2rem;
+  padding: 0.8rem 1rem;
+  border-left: 4px solid var(--stmt-color);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  font-size: 0.93rem;
+}
+
+@media (max-width: 640px) {
+  .stmt-compare { grid-template-columns: 1fr; }
+  .stmt-dialog-body { padding: 1.2rem 1rem 1.4rem; }
+  .stmt-table { font-size: 0.84rem; }
+  .stmt-table th, .stmt-table td { padding: 5px 5px; }
+}
+
+/* ===== Portfolio tab ===== */
+.pf-analyst {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--c-blue);
+  border-radius: 8px;
+  background: var(--c-pale);
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+#portfolio-section .regulatory-topic h3,
+#portfolio-section .learning-body > h3 {
+  margin-top: 22px;
+  color: var(--navy);
+}
+
+#portfolio-section .risk-role-table th {
+  background: var(--c-pale);
+  color: var(--c-navy);
+}
+
+#portfolio-section .summary-number {
+  font-size: 0.72rem;
+}
+
+#portfolio-section .reg-formula {
+  font-size: 1.05rem;
+}
+
+.pf-key-takeaways h3 {
+  color: var(--navy);
+}
+
+@media (max-width: 800px) {
+  #portfolio-section .regulatory-summary {
+    grid-template-columns: 1fr;
+  }
+}

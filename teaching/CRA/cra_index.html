@@ -24,6 +24,7 @@
         <a href="#financial-statements-section" data-nav-section="financial-statements">Statements</a>
         <a href="#financial-ratios-section" data-nav-section="financial-ratios">Ratios</a>
         <a href="#credit-assessment-section" data-nav-section="credit-assessment">Assessment</a>
+        <a href="#portfolio-section" data-nav-section="portfolio">Portfolio</a>
         <a href="#practice-section" data-nav-section="practice">Practice</a>
       </nav>
       <div class="platform-progress-compact" aria-live="polite">
@@ -276,6 +277,18 @@
                 </a>
               </li>
               <li class="ci-step">
+                <a class="ci-step-link" href="#portfolio-section">
+                  <span class="ci-step-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" focusable="false">
+                      <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+                    </svg>
+                    <span class="ci-step-num">6</span>
+                  </span>
+                  <strong>Portfolio view</strong>
+                  <span class="ci-step-desc">See how each loan affects the bank’s losses, capital, pricing and portfolio risk.</span>
+                </a>
+              </li>
+              <li class="ci-step">
                 <a class="ci-step-link" href="#practice-section">
                   <span class="ci-step-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="24" height="24" focusable="false">
@@ -283,7 +296,7 @@
                       <circle cx="12" cy="12" r="5" />
                       <circle cx="12" cy="12" r="1.2" />
                     </svg>
-                    <span class="ci-step-num">6</span>
+                    <span class="ci-step-num">7</span>
                   </span>
                   <strong>Practice case</strong>
                   <span class="ci-step-desc">Apply what you’ve learned to a realistic business scenario.</span>
@@ -766,6 +779,7 @@
                   and
                   financially
                   strong is the borrower?</div>
+                <button type="button" class="stmt-learn-btn" data-stmt="balance" aria-haspopup="dialog">Learn more about the Balance Sheet <span aria-hidden="true">→</span></button>
                 <figure style="text-align: center; max-width: 900px; margin: 10px auto 0 auto;">
                   <img src="images/statements/balance-sheet.webp" style="width: 100%; height: auto;" alt="Balance Sheet">
                   <figcaption style="font-size: 0.9em; color: var(--c-muted); margin-top: 8px;">
@@ -782,6 +796,7 @@
                   enough cash to service its debt?</div>
                 <p><strong>Important:</strong> A profitable company can still experience repayment problems if its
                   operations do not generate sufficient cash.</p>
+                <button type="button" class="stmt-learn-btn" data-stmt="cashflow" aria-haspopup="dialog">Learn more about the Cash Flow Statement <span aria-hidden="true">→</span></button>
                 <figure style="text-align: center; max-width: 900px; margin: 10px auto 0 auto;">
                   <img src="images/statements/cash-flow-statement.webp" style="width: 100%; height: auto;"
                     alt="Cash Flow Statement">
@@ -802,6 +817,7 @@
                   sufficient
                   and sustainable earnings?</div>
 
+                <button type="button" class="stmt-learn-btn" data-stmt="income" aria-haspopup="dialog">Learn more about the Income Statement <span aria-hidden="true">→</span></button>
                 <figure style="text-align: center; max-width: 900px; margin: 10px auto 0 auto;">
                   <img src="images/statements/income-statement.webp" style="width: 100%; height: auto;" alt="Income Statement">
                   <figcaption style="font-size: 0.9em; color: var(--c-muted); margin-top: 8px;">
@@ -818,6 +834,7 @@
                   financial
                   interest in the business to increase or decrease?</div>
 
+                <button type="button" class="stmt-learn-btn" data-stmt="equity" aria-haspopup="dialog">Learn more about the Statement of Changes in Equity <span aria-hidden="true">→</span></button>
                 <figure style="text-align: center; max-width: 900px; margin: 10px auto 0 auto;">
                   <img src="images/statements/changes-in-equity.webp" style="width: 100%; height: auto;"
                     alt="Statement of Changes in Equity">
@@ -826,6 +843,241 @@
                 </figure>
               </article>
             </div>
+
+            <!-- "LEARN MORE" POPUPS FOR THE FOUR STATEMENTS -->
+            <dialog class="stmt-dialog" id="stmt-dialog" aria-labelledby="stmt-dialog-title">
+              <button type="button" class="stmt-dialog-close" aria-label="Close">×</button>
+              <div class="stmt-dialog-body"></div>
+            </dialog>
+
+            <!-- Balance sheet -->
+            <template id="stmt-tpl-balance">
+              <p class="stmt-kicker">Learn more</p>
+              <h3 id="stmt-dialog-title">The Balance Sheet</h3>
+              <p>The balance sheet (also called the <strong>statement of financial position</strong>) is a snapshot
+                at a single date, usually the last day of the fiscal year. It lists what the business <strong>owns</strong>,
+                what it <strong>owes</strong>, and what is left for the <strong>owners</strong>. It always balances:</p>
+              <p class="stmt-formula">Assets = Liabilities + Shareholders’ Equity</p>
+
+              <h4>The main sections</h4>
+              <table class="stmt-table">
+                <thead><tr><th>Section</th><th>What it contains</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Current assets</strong></td><td>Cash, accounts receivable, inventory, prepaid expenses. Expected to turn into cash within 12 months (or one operating cycle).</td></tr>
+                  <tr><td><strong>Non-current assets</strong></td><td>Property, plant and equipment, long-term investments, intangible assets and goodwill. Used in the business for more than a year.</td></tr>
+                  <tr><td><strong>Current liabilities</strong></td><td>Accounts payable, accrued expenses, short-term borrowings and the current portion of long-term debt. Due within 12 months.</td></tr>
+                  <tr><td><strong>Non-current liabilities</strong></td><td>Long-term debt, lease liabilities, deferred taxes. Due after more than 12 months.</td></tr>
+                  <tr><td><strong>Shareholders’ equity</strong></td><td>Share capital paid in by the owners plus retained earnings (profits kept in the business) and other reserves.</td></tr>
+                </tbody>
+              </table>
+
+              <h4>Things to keep in mind</h4>
+              <ul>
+                <li><strong>Book value is not market or liquidation value.</strong> Assets are mostly recorded at historical cost less depreciation. A building may be worth much more, and specialised equipment much less, than the amount shown.</li>
+                <li><strong>A single date can be misleading.</strong> A seasonal business may show very different cash or inventory a few months later. Compare several year-ends.</li>
+                <li><strong>Not every asset can support a loan.</strong> Goodwill and other intangibles often have little value if the business fails, so lenders look at <em>tangible net worth</em> (equity minus intangibles).</li>
+              </ul>
+
+              <div class="stmt-lens"><strong>Credit lens:</strong> The balance sheet answers <em>how liquid</em>
+                (current ratio, quick ratio), <em>how leveraged</em> (debt-to-equity, debt-to-tangible net worth) and
+                <em>what collateral</em> is available. It is also where most covenants are tested, such as a minimum
+                working capital or a maximum leverage ratio.</div>
+            </template>
+
+            <!-- Cash flow statement -->
+            <template id="stmt-tpl-cashflow">
+              <p class="stmt-kicker">Learn more</p>
+              <h3 id="stmt-dialog-title">The Cash Flow Statement</h3>
+              <p>The income statement is prepared on an <strong>accrual basis</strong>: revenue is recorded when it is
+                earned and expenses when they are incurred, not when cash moves. The cash flow statement fixes this by
+                showing the <strong>actual cash</strong> that came in and went out during the period, grouped in three
+                sections:</p>
+              <table class="stmt-table">
+                <tbody>
+                  <tr><td><strong>Operating activities</strong><br><span class="stmt-muted">Core activities</span></td><td>Cash from running the business: collecting from customers, paying suppliers, employees, interest and taxes.</td></tr>
+                  <tr><td><strong>Investing activities</strong><br><span class="stmt-muted">Outside core activities</span></td><td>Buying and selling long-term assets and investments (capital expenditure, acquisitions, securities).</td></tr>
+                  <tr><td><strong>Financing activities</strong><br><span class="stmt-muted">Funding the business</span></td><td>Cash with lenders (borrowing, repaying debt) and owners (issuing shares, dividends, buybacks).</td></tr>
+                </tbody>
+              </table>
+              <p>The three sections add up to the <strong>net increase or decrease in cash</strong>, which must equal the
+                change between opening and closing cash on the balance sheet.</p>
+
+              <h4>Two ways to present operating cash flow</h4>
+              <p>There are two methods: the <strong>direct</strong> method and the <strong>indirect</strong> method.
+                They differ <em>only</em> in how the operating section is presented. Investing and financing are the same
+                under both, and both give exactly the same operating cash flow total.</p>
+
+              <div class="stmt-compare">
+                <div class="stmt-compare-col">
+                  <h5>Direct method</h5>
+                  <p>Lists the actual cash receipts and payments by type, so it reads like a
+                    <strong>cash-basis income statement</strong>.</p>
+                  <table class="stmt-table stmt-table--compact">
+                    <tbody>
+                      <tr><td>Cash receipts from customers</td><td class="num">X</td></tr>
+                      <tr><td>Cash paid to suppliers</td><td class="num">(X)</td></tr>
+                      <tr><td>Cash paid to employees</td><td class="num">(X)</td></tr>
+                      <tr><td>Interest paid</td><td class="num">(X)</td></tr>
+                      <tr><td>Taxes paid</td><td class="num">(X)</td></tr>
+                      <tr class="total"><td>Net cash from operating activities</td><td class="num">X / (X)</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="stmt-small"><strong>Strength:</strong> easy to understand; shows where cash really
+                    comes from and goes to.<br><strong>Weakness:</strong> the company must track every cash payment and
+                    receipt by category, and it does not show why cash differs from profit.</p>
+                </div>
+                <div class="stmt-compare-col">
+                  <h5>Indirect method</h5>
+                  <p>Starts with <strong>net income</strong> and adjusts it back to cash, step by step.</p>
+                  <table class="stmt-table stmt-table--compact">
+                    <tbody>
+                      <tr><td>Net income</td><td class="num">X</td></tr>
+                      <tr><td>+ Depreciation and amortization</td><td class="num">X</td></tr>
+                      <tr><td>+ Other non-cash expenses (impairments, share-based pay)</td><td class="num">X</td></tr>
+                      <tr><td>± Gains / losses on sale of assets</td><td class="num">X / (X)</td></tr>
+                      <tr><td>± Changes in working capital</td><td class="num">X / (X)</td></tr>
+                      <tr class="total"><td>Net cash from operating activities</td><td class="num">X / (X)</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="stmt-small"><strong>Strength:</strong> built from data the company already has; explains
+                    the gap between profit and cash.<br><strong>Weakness:</strong> harder for non-specialists to read;
+                    does not show actual amounts received from customers or paid to suppliers.</p>
+                </div>
+              </div>
+
+              <h4>Working capital adjustments (indirect method)</h4>
+              <table class="stmt-table">
+                <thead><tr><th>Change during the year</th><th>Effect on cash</th><th>Why</th></tr></thead>
+                <tbody>
+                  <tr><td>Increase in a current asset (e.g. receivables, inventory)</td><td><strong>Subtract</strong></td><td>Sales were recorded but cash not yet collected, or cash is tied up in stock.</td></tr>
+                  <tr><td>Decrease in a current asset</td><td><strong>Add</strong></td><td>Cash was released, e.g. customers paid old invoices.</td></tr>
+                  <tr><td>Increase in a current liability (e.g. payables)</td><td><strong>Add</strong></td><td>Expenses were recorded but not yet paid, so cash stayed in the business.</td></tr>
+                  <tr><td>Decrease in a current liability</td><td><strong>Subtract</strong></td><td>Cash was used to pay suppliers or other obligations.</td></tr>
+                </tbody>
+              </table>
+
+              <h4>Why most businesses use the indirect method</h4>
+              <p>Accounting standards (IFRS and US GAAP) <em>encourage</em> the direct method, yet the large majority of
+                companies, including Apple, use the indirect method. The main reasons:</p>
+              <ul>
+                <li><strong>It uses information already available.</strong> Accounting systems are built on accrual
+                  accounting. The indirect method only needs the income statement and the opening and closing balance
+                  sheets. The direct method needs every cash transaction classified (customer, supplier, employee…),
+                  which most systems do not do automatically.</li>
+                <li><strong>Lower cost and effort.</strong> Because the data already exists, it is quicker and cheaper
+                  to prepare and to audit.</li>
+                <li><strong>A reconciliation is needed anyway.</strong> Under US GAAP, a company that uses the direct
+                  method must still provide a reconciliation from net income to operating cash flow, which is the
+                  indirect method. Many companies therefore prepare only the indirect version.</li>
+                <li><strong>It shows the link between profit and cash.</strong> Analysts and lenders want to see why
+                  cash differs from net income: non-cash expenses, receivables growing faster than sales, inventory
+                  building up. The indirect method shows this directly.</li>
+                <li><strong>Habit and comparability.</strong> Since almost everyone uses it, users are familiar with it
+                  and statements are easier to compare across companies.</li>
+              </ul>
+
+              <div class="stmt-lens"><strong>Credit lens:</strong> Operating cash flow is the main source of loan
+                repayment. Compare it with net income over several years: if profit is consistently much higher than
+                operating cash flow, look at receivables and inventory. Lenders also look at <strong>free cash
+                  flow</strong> (operating cash flow minus capital expenditure) and at whether dividends, buybacks or
+                debt repayments are paid from operations or from new borrowing. A profitable company can still fail to
+                repay its loans if it does not generate cash.</div>
+            </template>
+
+            <!-- Income statement -->
+            <template id="stmt-tpl-income">
+              <p class="stmt-kicker">Learn more</p>
+              <h3 id="stmt-dialog-title">The Income Statement</h3>
+              <p>The income statement (also called the <strong>profit and loss statement</strong> or
+                <strong>statement of operations</strong>) shows performance <strong>over a period</strong>, usually a
+                year or a quarter. It is prepared on an <strong>accrual basis</strong>: revenue is recorded when it is
+                earned and expenses when they are incurred, whether or not cash has moved yet.</p>
+
+              <h4>From revenue to net income</h4>
+              <table class="stmt-table stmt-table--compact">
+                <tbody>
+                  <tr><td>Revenue (sales)</td><td class="stmt-muted">What customers were billed for goods and services</td></tr>
+                  <tr><td>− Cost of goods sold (COGS)</td><td class="stmt-muted">Direct cost of what was sold: materials, direct labour</td></tr>
+                  <tr class="total"><td>= Gross profit</td><td class="stmt-muted">Profit on the product itself</td></tr>
+                  <tr><td>− Operating expenses</td><td class="stmt-muted">Selling, general and administrative costs, R&amp;D, depreciation</td></tr>
+                  <tr class="total"><td>= Operating income (EBIT)</td><td class="stmt-muted">Profit from core operations before financing and tax</td></tr>
+                  <tr><td>− Interest expense</td><td class="stmt-muted">Cost of the company’s debt</td></tr>
+                  <tr class="total"><td>= Earnings before tax (EBT)</td><td></td></tr>
+                  <tr><td>− Income tax</td><td></td></tr>
+                  <tr class="total"><td>= Net income</td><td class="stmt-muted">Profit available to the owners</td></tr>
+                </tbody>
+              </table>
+
+              <h4>Useful measures built from it</h4>
+              <ul>
+                <li><strong>EBITDA</strong> = EBIT + depreciation and amortization. Not an official accounting line,
+                  but widely used by lenders as a rough measure of cash earnings available for debt service.</li>
+                <li><strong>Margins</strong> (gross, operating, net) = each profit level ÷ revenue. The trend matters
+                  more than a single year.</li>
+                <li><strong>Interest coverage</strong> = EBIT (or EBITDA) ÷ interest expense: how many times profits
+                  cover the interest bill.</li>
+              </ul>
+
+              <h4>Things to keep in mind</h4>
+              <ul>
+                <li><strong>Profit is not cash.</strong> A sale on credit increases revenue today, but the cash may
+                  arrive months later, or never.</li>
+                <li><strong>Watch for one-off items.</strong> Gains on asset sales, restructuring costs or legal
+                  settlements distort a single year. Lenders “normalize” earnings by removing them.</li>
+                <li><strong>Management choices matter.</strong> Depreciation methods, inventory valuation and revenue
+                  recognition judgements all affect reported profit.</li>
+              </ul>
+
+              <div class="stmt-lens"><strong>Credit lens:</strong> The question is whether earnings are
+                <em>sufficient</em> and <em>sustainable</em>. Lenders look at revenue growth and stability, margin
+                trends, interest coverage and EBITDA-based ratios such as debt-to-EBITDA, and always compare profit with
+                operating cash flow.</div>
+            </template>
+
+            <!-- Statement of changes in equity -->
+            <template id="stmt-tpl-equity">
+              <p class="stmt-kicker">Learn more</p>
+              <h3 id="stmt-dialog-title">The Statement of Changes in Equity</h3>
+              <p>This statement explains <strong>why shareholders’ equity changed</strong> between the start and the
+                end of the period. It connects the income statement (profit) with the balance sheet (equity) and with
+                the financing section of the cash flow statement (dividends, share issues and buybacks).</p>
+
+              <h4>The basic roll-forward</h4>
+              <table class="stmt-table stmt-table--compact">
+                <tbody>
+                  <tr><td>Opening shareholders’ equity</td><td class="num">X</td></tr>
+                  <tr><td>+ Net income (or − net loss)</td><td class="num">X / (X)</td></tr>
+                  <tr><td>± Other comprehensive income</td><td class="num">X / (X)</td></tr>
+                  <tr><td>+ New shares issued</td><td class="num">X</td></tr>
+                  <tr><td>− Share repurchases (buybacks)</td><td class="num">(X)</td></tr>
+                  <tr><td>− Dividends declared</td><td class="num">(X)</td></tr>
+                  <tr class="total"><td>Closing shareholders’ equity</td><td class="num">X</td></tr>
+                </tbody>
+              </table>
+
+              <h4>The main components of equity</h4>
+              <ul>
+                <li><strong>Share capital / paid-in capital:</strong> money the owners invested by buying shares.</li>
+                <li><strong>Retained earnings:</strong> all past profits minus all dividends paid. A negative balance
+                  is called an <em>accumulated deficit</em>.</li>
+                <li><strong>Accumulated other comprehensive income (AOCI):</strong> gains and losses that bypass the
+                  income statement, such as currency translation or unrealized gains on some investments.</li>
+              </ul>
+
+              <h4>Things to keep in mind</h4>
+              <ul>
+                <li>Equity falls when the business makes losses <em>or</em> when it returns cash to owners. The reason
+                  matters: losses are a weakness; large buybacks by a very profitable company (like Apple) are a
+                  financial policy choice.</li>
+                <li>For private companies, owner withdrawals and dividends can quickly reduce the capital cushion that
+                  protects the lender.</li>
+              </ul>
+
+              <div class="stmt-lens"><strong>Credit lens:</strong> Equity is the lender’s cushion: losses are absorbed
+                by the owners before the lender. Check whether retained earnings are growing, whether distributions are
+                larger than profits, and whether equity stays above any <strong>minimum tangible net worth</strong>
+                covenant. Many loan agreements also limit dividends and buybacks for this reason.</div>
+            </template>
 
             <div class="together">
               <h3>Why lenders analyze the statements together</h3>
@@ -7025,11 +7277,381 @@
 
 
 
-    <!-- ============ SECTION  5.  ractise With a Credit Case ================================= -->
+    <!-- ============ SECTION  6.  PORTFOLIO: COMMERCIAL LENDING IN THE BANK'S RISK PORTFOLIO ======== -->
+
+    <details id="portfolio-section" class="learning-section stage-assessment stage-regulatory" data-section="portfolio">
+      <summary class="learning-summary stage-summary stage-summary-assessment" aria-expanded="false">
+        <span class="stage-number stage-number-assessment">6</span>
+        <h2>Commercial Lending in the Bank’s Portfolio</h2>
+      </summary>
+
+      <div class="learning-body">
+
+        <p class="section-intro">
+          So far we have looked at <strong>one borrower and one loan</strong>. Once a loan is approved, it becomes part
+          of the bank’s <strong>credit portfolio</strong>, alongside thousands of other loans. This section steps back
+          to the bank’s point of view: how your risk rating is turned into numbers, how the bank sets aside provisions
+          and capital, how loans are priced for risk, and how the whole portfolio is managed.
+        </p>
+
+        <aside class="central-question" aria-labelledby="portfolio-question-title">
+          <div class="central-question-icon" aria-hidden="true">?</div>
+          <div class="central-question-content">
+            <h4 id="portfolio-question-title">Central Question</h4>
+            <p>How does one credit decision affect the bank’s losses, capital, profitability and overall risk?</p>
+          </div>
+        </aside>
+
+        <!-- A. WHERE COMMERCIAL LENDING SITS -->
+        <details class="learning-section subsection-card" data-section="portfolio-bank">
+          <summary class="learning-summary subsection-summary" aria-expanded="false">
+            <h2>A. Where Commercial Lending Sits in the Bank</h2>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="learning-body">
+            <p>A bank’s largest asset is usually its <strong>loan book</strong>, and its largest risk is usually
+              <strong>credit risk</strong>: the risk that borrowers do not repay. Commercial lending is one part of
+              that loan book, next to personal lending (mortgages, cards, personal loans) and corporate or wholesale
+              lending to large companies.</p>
+
+            <div class="risk-role-table-wrap">
+              <table class="risk-role-table">
+                <thead>
+                  <tr><th>Business line</th><th>Typical clients</th><th>How credit is assessed</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Personal / retail</strong></td><td>Individuals</td><td>Mostly automated credit scores and policy rules; loans managed in large pools.</td></tr>
+                  <tr><td><strong>Small business</strong></td><td>Very small businesses and owners</td><td>Scorecards plus the owner’s personal credit; often handled like retail pools.</td></tr>
+                  <tr><td><strong>Commercial banking</strong></td><td>Established small and medium-sized businesses</td><td>Individual analysis of each borrower by a credit analyst, a risk rating and an approval by someone with lending authority.</td></tr>
+                  <tr><td><strong>Corporate / wholesale</strong></td><td>Large and listed companies</td><td>Detailed analysis, often external credit ratings, syndicated or capital-markets financing.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>The three lines of defence</h3>
+            <p>Banks separate the people who <em>sell</em> credit from the people who <em>approve and control</em> it:</p>
+            <div class="regulatory-summary">
+              <div><span class="summary-number">1</span><p><strong>The business</strong> (relationship managers
+                  and their teams) owns the client relationship and the first assessment of risk.</p></div>
+              <div><span class="summary-number">2</span><p><strong>Risk management</strong> (credit adjudication,
+                  portfolio risk, compliance) independently challenges and approves credit and sets limits.</p></div>
+              <div><span class="summary-number">3</span><p><strong>Internal audit</strong> checks that the first two
+                  lines follow policy and that controls work.</p></div>
+              <div><span class="summary-number">+</span><p><strong>Regulators and external auditors</strong> review
+                  the bank’s provisions, capital and risk models from outside.</p></div>
+            </div>
+
+            <div class="pf-analyst"><strong>What this means for you as an analyst:</strong> your credit memo is
+              not only read by the approver. Auditors, portfolio managers and regulators may review it later, so
+              every risk rating must be clearly supported by the analysis.</div>
+          </div>
+        </details>
+
+        <!-- B. FROM RISK RATING TO PD, LGD, EAD -->
+        <details class="learning-section subsection-card" data-section="portfolio-parameters">
+          <summary class="learning-summary subsection-summary" aria-expanded="false">
+            <h2>B. From Your Risk Rating to PD, LGD and EAD</h2>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="learning-body">
+            <p>For a typical commercial loan, the analyst does not calculate risk parameters by hand. Instead, the
+              analyst assigns <strong>risk ratings</strong>, and the bank’s systems translate those ratings into three
+              numbers that describe the risk of every loan in the same way:</p>
+
+            <div class="airb-parameters">
+              <article class="airb-card">
+                <div class="airb-symbol">PD</div>
+                <h4>Probability of Default</h4>
+                <p>How likely is the borrower to default within the next 12 months?</p>
+              </article>
+              <article class="airb-card">
+                <div class="airb-symbol">LGD</div>
+                <h4>Loss Given Default</h4>
+                <p>If the borrower defaults, what share of the exposure will the bank lose after recoveries?</p>
+              </article>
+              <article class="airb-card">
+                <div class="airb-symbol">EAD</div>
+                <h4>Exposure at Default</h4>
+                <p>How much will the borrower owe the bank at the moment of default?</p>
+              </article>
+            </div>
+
+            <div class="risk-role-table-wrap">
+              <table class="risk-role-table">
+                <thead>
+                  <tr><th>Parameter</th><th>Comes from</th><th>Driven by your analysis in…</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>PD</strong></td>
+                    <td>The <strong>borrower risk rating</strong> (BRR). Each rating grade maps to a PD.</td>
+                    <td>Business and management, financial performance, ratios, cash flow and debt service, stress
+                      testing, industry risk (assessment steps 1–9).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>LGD</strong></td>
+                    <td>The <strong>facility or security rating</strong>: type and quality of collateral, guarantees,
+                      seniority of the loan.</td>
+                    <td>Collateral and guarantees (step 10) and capital structure and debt priority (step 11).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>EAD</strong></td>
+                    <td>The amount drawn plus an estimate of how much of any <strong>undrawn limit</strong> will be
+                      used before default.</td>
+                    <td>Facility type and amount (step 2) and facility terms (step 11).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="worked-example">
+              <h4>Why EAD can be larger than today’s balance</h4>
+              <p>A borrower has a <strong>$500,000 revolving line</strong> and has drawn <strong>$200,000</strong>.
+                Businesses in difficulty tend to draw on their lines before they default, so the bank assumes part
+                of the unused $300,000 will also be drawn. With an assumed conversion factor of 50%:</p>
+              <p class="reg-formula">\( EAD = 200{,}000 + 50\% \times 300{,}000 = 350{,}000 \)</p>
+            </div>
+
+            <div class="pf-analyst"><strong>What this means for you as an analyst:</strong> a one-notch change in
+              your borrower rating changes the PD, and a weaker collateral position changes the LGD. Your ratings feed
+              directly into the bank’s provisions, capital and pricing.</div>
+          </div>
+        </details>
+
+        <!-- C. EXPECTED LOSS -->
+        <details class="learning-section subsection-card" data-section="portfolio-expected-loss">
+          <summary class="learning-summary subsection-summary" aria-expanded="false">
+            <h2>C. Expected Loss (EL)</h2>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="learning-body">
+            <p>Combining the three parameters gives the <strong>expected loss</strong>: the average loss the bank
+              expects on a loan over one year.</p>
+
+            <p class="reg-formula">\( EL = PD \times LGD \times EAD \)</p>
+            <p class="formula-note">Expected loss is an average across many similar loans. An individual loan either
+              defaults or it does not; EL is what the bank should expect to lose on a large group of loans like it.</p>
+
+            <div class="worked-example">
+              <h4>Worked example: how collateral changes expected loss</h4>
+              <p>A <strong>$1,000,000 term loan</strong> to a borrower with a <strong>2% PD</strong>.</p>
+              <div class="risk-role-table-wrap">
+                <table class="risk-role-table">
+                  <thead><tr><th>Scenario</th><th>PD</th><th>LGD</th><th>EAD</th><th>Expected loss</th></tr></thead>
+                  <tbody>
+                    <tr><td>Secured by equipment and real estate</td><td>2%</td><td>40%</td><td>$1,000,000</td><td><strong>$8,000</strong> (0.8%)</td></tr>
+                    <tr><td>Unsecured</td><td>2%</td><td>75%</td><td>$1,000,000</td><td><strong>$15,000</strong> (1.5%)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Same borrower, same PD. Good collateral almost halves the expected loss. This is why collateral
+                matters even when the bank expects to be repaid from cash flow.</p>
+            </div>
+
+            <h3>Expected vs. unexpected loss</h3>
+            <div class="regulatory-summary">
+              <div><span class="summary-number">EL</span><p><strong>Expected loss</strong> is a normal cost of
+                  lending. The bank covers it through the <strong>interest margin</strong> it charges and the
+                  <strong>provisions</strong> it books.</p></div>
+              <div><span class="summary-number">UL</span><p><strong>Unexpected loss</strong> is the extra loss in a
+                  bad year (a recession, a large default). The bank covers it with <strong>capital</strong>.</p></div>
+            </div>
+
+            <h3>Try it: expected loss calculator</h3>
+            <div class="calc-panel regulatory-calculator">
+              <div class="calc-grid">
+                <div class="calc-field"><label for="el-pd">PD (%)</label><input type="number" id="el-pd" min="0"
+                    max="100" step="0.01" placeholder="e.g. 2" /></div>
+                <div class="calc-field"><label for="el-lgd">LGD (%)</label><input type="number" id="el-lgd" min="0"
+                    max="100" step="0.1" placeholder="e.g. 40" /></div>
+                <div class="calc-field"><label for="el-ead">EAD ($)</label><input type="number" id="el-ead" min="0"
+                    step="1000" placeholder="e.g. 1000000" /></div>
+              </div>
+              <div class="calc-actions">
+                <button type="button" class="btn-primary" id="el-calc-btn">Calculate Expected Loss</button>
+                <button type="button" class="btn-secondary" id="el-clear-btn">Clear</button>
+              </div>
+              <div class="calc-result" id="el-result" aria-live="polite">
+                <div class="reg-result-grid">
+                  <div class="reg-result-item"><span>Expected loss</span><strong id="el-result-value">–</strong></div>
+                  <div class="reg-result-item"><span>As % of exposure</span><strong id="el-result-pct">–</strong></div>
+                </div>
+                <p class="cr-note" id="el-result-note"></p>
+              </div>
+            </div>
+
+            <div class="pf-analyst"><strong>In practice:</strong> for SME loans, the analyst rarely sees an EL
+              figure, and it is not part of the approval decision the way debt service coverage, leverage or
+              collateral cover are. EL is calculated by the bank’s systems from your ratings and used for provisions,
+              capital and pricing.</div>
+          </div>
+        </details>
+
+        <!-- D. PROVISIONS -->
+        <details class="learning-section subsection-card" data-section="portfolio-provisions">
+          <summary class="learning-summary subsection-summary" aria-expanded="false">
+            <h2>D. Provisions for Credit Losses (IFRS 9)</h2>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="learning-body">
+            <p>Banks must set aside a <strong>provision</strong> (an allowance for credit losses) for losses they
+              expect on their loans, <em>before</em> the losses happen. Under <strong>IFRS 9</strong>, loans are placed
+              in one of three stages:</p>
+
+            <div class="risk-role-table-wrap">
+              <table class="risk-role-table">
+                <thead><tr><th>Stage</th><th>Situation</th><th>Provision booked</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Stage 1</strong><br>Performing</td><td>Credit risk has not increased
+                      significantly since the loan was made.</td><td>Expected losses from defaults in the next
+                      <strong>12 months</strong>.</td></tr>
+                  <tr><td><strong>Stage 2</strong><br>Under-performing</td><td>Credit risk has
+                      <strong>increased significantly</strong> (e.g. a rating downgrade, payments more than 30 days
+                      late, placed on the watch list).</td><td>Expected losses over the <strong>whole remaining life</strong>
+                      of the loan.</td></tr>
+                  <tr><td><strong>Stage 3</strong><br>Credit-impaired</td><td>The borrower has defaulted or is very
+                      likely to (e.g. 90+ days past due, insolvency).</td><td>Lifetime expected losses, based on the
+                      expected recovery.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="formula-note">In the United States, the CECL standard requires lifetime expected losses from the
+              day a loan is made, without stages.</p>
+
+            <div class="worked-example">
+              <h4>Why a downgrade matters even before default</h4>
+              <p>When a borrower is downgraded and moves from Stage 1 to Stage 2, the provision jumps from 12 months of
+                expected loss to lifetime expected loss. For a five-year loan this can multiply the provision several
+                times. The increase is an expense in the bank’s income statement, so it reduces the bank’s profit
+                immediately, even though the borrower is still paying.</p>
+            </div>
+
+            <div class="pf-analyst"><strong>What this means for you as an analyst:</strong> early warning signs
+              (late financial statements, covenant breaches, falling coverage ratios) should lead to a timely rating
+              review. A late downgrade means provisions were too low and the bank’s results were overstated.</div>
+          </div>
+        </details>
+
+        <!-- E. CAPITAL AND PRICING -->
+        <details class="learning-section subsection-card" data-section="portfolio-capital">
+          <summary class="learning-summary subsection-summary" aria-expanded="false">
+            <h2>E. Capital and Risk-Based Pricing</h2>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="learning-body">
+            <h3>Capital: the cushion for unexpected losses</h3>
+            <p>Under the <strong>Basel</strong> framework, banks must hold capital in proportion to the risk of their
+              assets. Each loan is converted into <strong>risk-weighted assets (RWA)</strong>: riskier loans get a
+              higher risk weight, so they need more capital.</p>
+            <p class="reg-formula">\( \text{Capital ratio} = \dfrac{\text{Capital}}{\text{Risk-weighted assets}} \)</p>
+            <p class="formula-note">The Basel minimum total capital ratio is 8% of RWA, and regulators add buffers on
+              top of it.</p>
+
+            <div class="risk-role-table-wrap">
+              <table class="risk-role-table">
+                <thead><tr><th>Approach</th><th>How risk weights are set</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Standardized</strong></td><td>Fixed risk weights set by the regulator for each type of
+                      exposure. Used by most smaller banks and credit unions.</td></tr>
+                  <tr><td><strong>Internal ratings-based (IRB)</strong></td><td>Risk weights are calculated from the
+                      bank’s own PD (and, under the advanced approach, LGD and EAD) estimates, with regulatory approval.
+                      Used by large banks. This is where your risk ratings directly affect capital.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Pricing: what a loan must earn</h3>
+            <p>Because each loan uses capital and is expected to lose something, its interest rate must cover more than
+              the bank’s own cost of money. A simplified build-up of the minimum rate:</p>
+            <div class="connection-flow regulatory-flow" aria-label="Loan pricing build-up">
+              <div class="flow-item"><strong>Cost of funds</strong><span>What the bank pays for deposits and
+                  borrowing</span></div>
+              <div class="flow-item"><strong>+ Operating costs</strong><span>Staff, systems, monitoring</span></div>
+              <div class="flow-item"><strong>+ Expected loss</strong><span>PD × LGD as a % of the loan</span></div>
+              <div class="flow-item"><strong>+ Cost of capital</strong><span>Return required on the capital the loan
+                  uses</span></div>
+            </div>
+            <p>Many banks measure this with a <strong>risk-adjusted return on capital (RAROC)</strong>:</p>
+            <p class="reg-formula">\( RAROC = \dfrac{\text{Revenue} - \text{Costs} - EL}{\text{Capital allocated}} \)</p>
+            <p>A loan whose RAROC is below the bank’s target destroys value, unless the wider relationship (deposits,
+              cash management, other products) makes up for it.</p>
+
+            <div class="pf-analyst"><strong>What this means for you as an analyst:</strong> a weaker risk rating or
+              weaker security means more capital and a higher price. When a client asks why their rate is higher than a
+              competitor’s, the answer is often in the rating and the collateral.</div>
+          </div>
+        </details>
+
+        <!-- F. MANAGING THE PORTFOLIO -->
+        <details class="learning-section subsection-card" data-section="portfolio-management">
+          <summary class="learning-summary subsection-summary" aria-expanded="false">
+            <h2>F. Managing the Portfolio</h2>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="learning-body">
+            <p>Portfolio risk managers look at the loan book as a whole. A loan can be acceptable on its own and still
+              be declined, or approved only with conditions, because of how it fits in the portfolio.</p>
+
+            <div class="risk-role-table-wrap">
+              <table class="risk-role-table">
+                <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Risk appetite</strong></td><td>The board sets how much risk the bank is willing to
+                      take: target rating mix, maximum losses, sectors to grow or avoid.</td></tr>
+                  <tr><td><strong>Concentration limits</strong></td><td>Caps on exposure to a single borrower or group,
+                      an industry (e.g. commercial real estate), a region or a product.</td></tr>
+                  <tr><td><strong>Lending authority</strong></td><td>Larger or riskier loans need approval at a more
+                      senior level or by a credit committee.</td></tr>
+                  <tr><td><strong>Annual reviews and monitoring</strong></td><td>Every borrower is re-rated at least once
+                      a year; covenants and financial reporting are tracked between reviews.</td></tr>
+                  <tr><td><strong>Watch list</strong></td><td>Borrowers showing early warning signs get closer and more
+                      frequent monitoring.</td></tr>
+                  <tr><td><strong>Special loans / workout</strong></td><td>Seriously troubled loans move to a specialist
+                      team that restructures the debt or recovers it from collateral and guarantees.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>The life of a commercial loan in the portfolio</h3>
+            <div class="connection-flow regulatory-flow" aria-label="Loan life cycle in the portfolio">
+              <div class="flow-item"><strong>Approved</strong><span>Rated, priced, Stage 1</span></div>
+              <div class="flow-item"><strong>Monitored</strong><span>Annual review, covenants</span></div>
+              <div class="flow-item"><strong>Watch list</strong><span>Downgrade, Stage 2</span></div>
+              <div class="flow-item"><strong>Workout</strong><span>Default, Stage 3, recovery</span></div>
+            </div>
+            <p class="formula-note">Most loans stay in the first two boxes until they are repaid; the goal of good
+              credit analysis and monitoring is to keep it that way.</p>
+
+            <div class="pf-analyst"><strong>What this means for you as an analyst:</strong> before recommending a
+              loan, check whether it fits the bank’s risk appetite and limits (industry, size, borrower group). After
+              approval, your job continues: monitoring is how problems are caught early, while the bank still has
+              options.</div>
+          </div>
+        </details>
+
+        <div class="key-message pf-key-takeaways">
+          <h3>Key takeaways</h3>
+          <div class="regulatory-summary">
+            <div><span class="summary-number">1</span><p>Your risk ratings are translated into PD, LGD and EAD by the
+                bank’s systems.</p></div>
+            <div><span class="summary-number">2</span><p>EL = PD × LGD × EAD is covered by pricing and provisions;
+                unexpected loss is covered by capital.</p></div>
+            <div><span class="summary-number">3</span><p>Under IFRS 9, a downgrade can sharply increase provisions
+                before any default happens.</p></div>
+            <div><span class="summary-number">4</span><p>A good loan must also fit the bank’s risk appetite and
+                concentration limits.</p></div>
+          </div>
+        </div>
+
+      </div>
+    </details>
+
+
+    <!-- ============ SECTION  7.  Practise With a Credit Case ================================= -->
 
     <details id="practice-section" class="learning-section stage-practice" data-section="practice">
       <summary class="learning-summary stage-summary stage-summary-practice" aria-expanded="false">
-        <span class="stage-number stage-number-practice">6</span>
+        <span class="stage-number stage-number-practice">7</span>
         <h2>Practise With a Credit Case</h2>
       </summary>
 
