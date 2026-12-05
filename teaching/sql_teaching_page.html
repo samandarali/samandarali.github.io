@@ -689,6 +689,19 @@
       line-height: 1.7
     }
 
+    .popup-link {
+      display: inline-block;
+      margin: 0 0 1rem;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--blue-600);
+      border: 1px solid var(--blue-600);
+      border-radius: 7px;
+      padding: .35rem .8rem;
+      text-decoration: none
+    }
+    .popup-link:hover { background: #dfedf7 }
+
     .status-popup-close {
       position: absolute; top: 12px; right: 14px;
       background: none; border: none; font-size: 18px;
@@ -808,6 +821,9 @@
         <div class="popup-section-label">Example</div>
         <pre class="popup-example" id="popup-example"></pre>
       </div>
+
+      <!-- Link to a full walkthrough page, when the topic has one -->
+      <a class="popup-link" id="popup-link" target="_blank" style="display:none"></a>
 
       <div class="status-hint">How well do you know this topic?</div>
       <div class="status-buttons">
@@ -949,7 +965,7 @@
           { name: 'Core syntax',           concepts: ['SELECT','FROM','WHERE','ORDER BY','LIMIT','DISTINCT','AS (alias)'],                                                    ability: 'Retrieve and filter rows from a single table; sort and rename columns',                                    ex:{ready:false},ans:{ready:false},vid:{ready:false} },
           { name: 'Data types',            concepts: ['INT / BIGINT','VARCHAR / TEXT','DATE / DATETIME','BOOLEAN','NULL'],                                                    ability: 'Understand how data is stored and how NULL behaves in comparisons',                                         ex:{ready:false},ans:{ready:false},vid:{ready:false} },
           { name: 'Filtering operators',   concepts: ['= != < >','AND / OR / NOT','IN (...)','BETWEEN','LIKE / ILIKE','IS NULL / IS NOT NULL'],                               ability: 'Write precise WHERE clauses combining multiple conditions',                                                 ex:{ready:false},ans:{ready:false},vid:{ready:false} },
-          { name: 'Aggregate functions',   concepts: ['COUNT(*)','SUM()','AVG()','MIN()','MAX()','GROUP BY','HAVING'],                                                         ability: 'Summarize data by group; filter groups with HAVING',                                                        ex:{ready:false},ans:{ready:false},vid:{ready:false} },
+          { name: 'Aggregate functions',   concepts: ['COUNT(*)','COUNT(DISTINCT)','SUM()','AVG()','MIN()','MAX()','GROUP BY','HAVING'],                                                         ability: 'Summarize data by group; filter groups with HAVING',                                                        ex:{ready:false},ans:{ready:false},vid:{ready:false} },
           { name: 'Basic joins',           concepts: ['INNER JOIN','LEFT JOIN','RIGHT JOIN','ON clause'],                                                                      ability: 'Combine two tables; understand matched vs. unmatched rows',                                                 ex:{ready:false},ans:{ready:false},vid:{ready:false} },
           { name: 'Sorting & limiting',    concepts: ['ORDER BY ASC/DESC','LIMIT / TOP','OFFSET','FETCH FIRST'],                                                              ability: 'Paginate results; get top-N rows',                                                                          ex:{ready:false},ans:{ready:false},vid:{ready:false} },
         ],
@@ -960,7 +976,7 @@
         summary: 'Can write production queries — CTEs, subqueries, all join types, date and string manipulation.',
         video: { ready: false, label: 'Intermediate SQL — production query patterns', embedUrl: '' },
         categories: [
-          { name: 'Joins (advanced)',   concepts: ['FULL OUTER JOIN','CROSS JOIN','SELF JOIN','JOIN on multiple cols','non-equi joins'],                                       ability: 'Handle all join types; join a table to itself; join on expressions',                                       ex:{ready:false},ans:{ready:false},vid:{ready:false} },
+          { name: 'Joins (advanced)',   concepts: ['FULL OUTER JOIN','CROSS JOIN','SELF JOIN','JOIN on multiple cols','non-equi joins','CROSS / OUTER APPLY (LATERAL)'],                                    ability: 'Handle all join types; join a table to itself; join on expressions; run a subquery per row with APPLY / LATERAL',                                       ex:{ready:false},ans:{ready:false},vid:{ready:false} },
           { name: 'Set operations',     concepts: ['UNION / UNION ALL','INTERSECT','EXCEPT / MINUS'],                                                                         ability: 'Combine result sets; understand deduplication vs. UNION ALL',                                              ex:{ready:false},ans:{ready:false},vid:{ready:false} },
           { name: 'Subqueries',         concepts: ['Scalar subquery','Correlated subquery','IN / EXISTS / ANY / ALL','Subquery in FROM'],                                     ability: 'Use nested queries for filtering, computing, and deriving tables',                                          ex:{ready:false},ans:{ready:false},vid:{ready:false} },
           { name: 'String functions',   concepts: ['CONCAT / ||','UPPER / LOWER','TRIM / LTRIM','SUBSTRING','REPLACE','LENGTH','COALESCE','CASE WHEN'],                       ability: 'Clean, transform, and branch on text data',                                                                 ex:{ready:false},ans:{ready:false},vid:{ready:false} },
@@ -1156,7 +1172,7 @@
       'WHERE':         { desc: 'Filters rows before any grouping happens — only rows matching the condition are kept.', questions: ['Which customers are from Canada?', 'Which orders were placed after 2023?'], example: 'SELECT *\nFROM orders\nWHERE country = \'Canada\';' },
       'ORDER BY':      { desc: 'Sorts the result set by one or more columns, ascending (default) or descending.', questions: ['Who are my top-spending customers?', 'Show me the most recent orders first.'], example: 'SELECT name, revenue\nFROM customers\nORDER BY revenue DESC;' },
       'LIMIT':         { desc: 'Restricts the number of rows returned — useful for previewing data or getting top-N results.', questions: ['Show me just the first 10 rows.', 'Who are the top 5 earners?'], example: 'SELECT name, salary\nFROM employees\nORDER BY salary DESC\nLIMIT 5;' },
-      'DISTINCT':      { desc: 'Removes duplicate rows from the result, returning only unique values.', questions: ['What unique countries do my customers come from?', 'How many different product categories exist?'], example: 'SELECT DISTINCT country\nFROM customers;' },
+      'DISTINCT':      { desc: 'Removes duplicate rows from the result, returning only unique values. To count unique values, use COUNT(DISTINCT col), not SELECT DISTINCT COUNT(col) (see COUNT(DISTINCT) under Aggregate functions).', questions: ['What unique countries do my customers come from?', 'Which product categories exist?'], example: 'SELECT DISTINCT country\nFROM customers;' },
       'AS (alias)':    { desc: 'Renames a column or table within the query result — makes output more readable.', questions: ['Can I give this calculated column a friendlier name?'], example: 'SELECT price * quantity AS total_value\nFROM order_items;' },
 
       // ── Data types ──
@@ -1176,6 +1192,7 @@
 
       // ── Aggregate functions ──
       'COUNT(*)':  { desc: 'Counts the number of rows (or non-null values in a column) in a group.', questions: ['How many orders were placed this month?', 'How many users are in each country?'], example: 'SELECT country, COUNT(*) AS num_customers\nFROM customers\nGROUP BY country;' },
+      'COUNT(DISTINCT)': { desc: 'COUNT(DISTINCT col) counts the unique non-NULL values in a column. Do not confuse it with SELECT DISTINCT COUNT(col): there DISTINCT removes duplicate result rows, and since COUNT returns a single row, it changes nothing. You get the same number as COUNT(col), duplicates included.', questions: ['How many different countries do my customers come from?', 'How many unique customers placed an order this month?'], example: "-- customers: 1000 rows, 12 countries\n\n-- 1000: non-NULL values, duplicates kept\nSELECT COUNT(country) FROM customers;\n\n-- 12: unique values\nSELECT COUNT(DISTINCT country) FROM customers;\n\n-- 1000: DISTINCT acts on the single\n-- result row, so it has no effect\nSELECT DISTINCT COUNT(country) FROM customers;" },
       'SUM()':     { desc: 'Adds up all values in a numeric column within each group.', questions: ['What is total revenue per product?', 'How much did each salesperson sell?'], example: 'SELECT salesperson_id, SUM(amount) AS total_sales\nFROM orders\nGROUP BY salesperson_id;' },
       'AVG()':     { desc: 'Computes the mean of a numeric column, ignoring NULLs.', questions: ['What is the average order value?', 'What\'s the mean salary by department?'], example: 'SELECT department, AVG(salary) AS avg_salary\nFROM employees\nGROUP BY department;' },
       'MIN()':     { desc: 'Returns the smallest value in a column within each group.', questions: ['What was the earliest order date?', 'What is the cheapest product per category?'], example: 'SELECT category, MIN(price) AS cheapest\nFROM products\nGROUP BY category;' },
@@ -1201,6 +1218,7 @@
       'SELF JOIN':            { desc: 'Joins a table to itself — useful for hierarchies or comparing rows within the same table.', questions: ['Who reports to whom in an org chart?', 'Find pairs of employees in the same department.'], example: 'SELECT e.name, m.name AS manager\nFROM employees e\nJOIN employees m ON e.manager_id = m.id;' },
       'JOIN on multiple cols': { desc: 'Match rows using more than one column condition in the ON clause.', questions: ['Join orders to shipments matching on both order ID and region.'], example: 'SELECT *\nFROM orders o\nJOIN shipments s\n  ON o.id = s.order_id\n  AND o.region = s.region;' },
       'non-equi joins':       { desc: 'Join condition uses something other than equality (e.g., <, BETWEEN) — useful for range lookups.', questions: ['Which salary band does each employee fall into?'], example: 'SELECT e.name, b.band_name\nFROM employees e\nJOIN salary_bands b\n  ON e.salary BETWEEN b.min_sal AND b.max_sal;' },
+      'CROSS / OUTER APPLY (LATERAL)': { desc: "Runs a subquery (or table function) once for each row of the left table, and that subquery can use the left row's columns. CROSS APPLY keeps only left rows that return something (like INNER JOIN); OUTER APPLY keeps every left row, with NULLs (like LEFT JOIN). PostgreSQL and MySQL write it as CROSS JOIN LATERAL / LEFT JOIN LATERAL ... ON TRUE.", questions: ["What is each customer's most recent order?","What are the top 3 orders per customer?","How do I turn a comma-separated column into one row per value?"], example: "-- SQL Server: latest order per customer\nSELECT c.name, o.order_id, o.amount\nFROM customers c\nCROSS APPLY (\n  SELECT TOP 1 order_id, amount\n  FROM orders\n  WHERE customer_id = c.customer_id\n  ORDER BY order_date DESC\n) o;", link: { href: "sql/cross_apply.html", label: "Walkthrough & exercises" } },
 
       // ── Set operations ──
       'UNION / UNION ALL': { desc: 'Stacks result sets vertically. UNION removes duplicates; UNION ALL keeps them all (and is faster).', questions: ['Combine customers from two different region tables.', 'Stack this year\'s and last year\'s sales into one list.'], example: 'SELECT name FROM customers_us\nUNION ALL\nSELECT name FROM customers_eu;' },
@@ -1316,6 +1334,16 @@
         descSection.style.display = 'none';
         qSection.style.display    = 'none';
         exSection.style.display   = 'none';
+      }
+
+      // Walkthrough page link
+      const linkEl = document.getElementById('popup-link');
+      if (info && info.link) {
+        linkEl.href        = info.link.href;
+        linkEl.textContent = info.link.label + ' →';
+        linkEl.style.display = 'inline-block';
+      } else {
+        linkEl.style.display = 'none';
       }
 
       // Show login prompt if not authenticated
