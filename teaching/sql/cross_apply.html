@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CROSS APPLY and OUTER APPLY (LATERAL joins): Walkthrough and Exercises</title>
+<meta name="description" content="A teaching walk-through of CROSS APPLY / OUTER APPLY in SQL Server and LATERAL joins in PostgreSQL, with a small practice dataset, worked examples and exercises with answers.">
+<style>
+:root{
+  --primary:#2c3e50; --success:#18bc9c; --info:#3498db; --warning:#f39c12; --danger:#e74c3c;
+  --text:#2c3e50; --muted:#7b8a8b; --border:#dee2e6; --stripe:#f7f9f9; --code-bg:#f8f8f8;
+  --mono:Menlo,Monaco,Consolas,"Courier New",monospace;
+  --sans:Lato,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:15px;line-height:1.6;color:var(--text);background:#fff}
+a{color:var(--success);text-decoration:none}
+a:hover{text-decoration:underline;color:#0f7864}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:24px 24px 80px}
+
+/* floating table of contents */
+#toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;border:1px solid var(--border);border-radius:4px;font-size:14px}
+#toc ul{list-style:none;margin:0;padding:0}
+#toc a{display:block;padding:7px 14px;color:var(--text);border-bottom:1px solid var(--border);line-height:1.35}
+#toc a:hover{background:#ecf0f1;text-decoration:none}
+#toc li.sub a{padding-left:30px;font-size:13px}
+#toc li.sub{display:none}
+#toc li.sub.open{display:block}
+#toc a.active{background:var(--primary);color:#fff}
+#toc li:last-child a{border-bottom:none}
+
+/* title block */
+.crumb{font-size:13px;margin-bottom:14px}
+.title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1.title{font-size:38px;font-weight:700;line-height:1.15;margin:4px 0 6px}
+.subtitle{font-size:21px;color:var(--muted);margin:0 0 6px;font-weight:400}
+.author,.date{font-size:16px;color:var(--text);margin:2px 0}
+.title-block{border-bottom:1px solid var(--border);padding-bottom:18px;margin-bottom:26px}
+
+/* dialect switch */
+.dialect{flex:0 0 auto;margin-top:12px;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.dialect-label{font-size:12px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid #b4bcc2;border-radius:3px;overflow:hidden}
+.seg button{font-family:var(--sans);font-size:13px;border:none;background:#fff;color:var(--text);padding:4px 11px;cursor:pointer;line-height:1.4}
+.seg button+button{border-left:1px solid #b4bcc2}
+.seg button:hover{background:#ecf0f1}
+.seg button.on{background:var(--primary);color:#fff}
+
+/* headings & text */
+h2{font-size:28px;font-weight:700;margin:42px 0 12px;padding-top:6px}
+h3{font-size:21px;font-weight:700;margin:30px 0 10px}
+h2 .num,h3 .num{color:var(--text);margin-right:8px}
+p{margin:0 0 12px}
+ul.list,ol.list{margin:0 0 14px;padding-left:24px}
+ul.list li,ol.list li{margin-bottom:5px}
+code{font-family:var(--mono);font-size:88%;color:#c7254e;background:#f9f2f4;padding:1px 4px;border-radius:3px}
+
+/* code chunks */
+.chunk{margin:14px 0 18px}
+.chunk-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:12px;color:var(--muted)}
+.chunk pre.src{margin:0 0 8px;background:var(--code-bg);border:1px solid #ccc;border-radius:4px;padding:10px 12px;overflow:auto;font-family:var(--mono);font-size:13px;line-height:1.5;color:#333}
+.chunk pre.src[hidden]{display:none}
+.chunk .same{font-style:italic}
+.out-label{font-size:12px;color:var(--muted);margin:2px 0 4px}
+.kw{color:#007020;font-weight:700}.st{color:#4070a0}.co{color:#60a0b0;font-style:italic}.dv{color:#40a070}.fu{color:#06287e}
+
+/* tables */
+.tbl{overflow:auto;margin:0 0 16px;border:1px solid var(--border);border-radius:4px;max-width:640px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:5px 9px;text-align:left;border-top:1px solid var(--border);white-space:nowrap}
+thead th{background:#fff;border-top:none;border-bottom:2px solid var(--border)}
+tbody tr:nth-child(odd){background:var(--stripe)}
+tbody tr:hover{background:#ecf0f1}
+td.r,th.r{text-align:right}
+td.null{color:#a0a8ab;font-style:italic}
+caption{caption-side:top;text-align:left;color:var(--muted);font-size:13px;padding:6px 9px}
+tr.hl td{background:#fff3cd !important}
+.tables-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;max-width:900px}
+.tables-2 .tbl{max-width:none}
+.cmp{max-width:none}
+.cmp td{white-space:normal}
+
+/* callouts */
+.callout{border-left:5px solid var(--info);background:#f1f8fd;padding:12px 16px;margin:16px 0;border-radius:0 4px 4px 0}
+.callout.warn{border-color:var(--warning);background:#fef7ec}
+.callout.ok{border-color:var(--success);background:#eafaf6}
+.callout strong.h{display:block;margin-bottom:4px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+
+/* exercises */
+.ex{border:1px solid var(--border);border-radius:6px;padding:14px 16px 6px;margin:16px 0}
+.ex .q{font-weight:700;margin-bottom:6px}
+.ex .lvl{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--info);border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.ex .lvl.m{background:var(--warning)}
+.ex .lvl.h{background:var(--danger)}
+.ex details{margin:8px 0 10px}
+.ex summary{cursor:pointer;color:var(--success);font-weight:700;font-size:14px}
+.ex details[open] summary{margin-bottom:6px}
+.hint{font-size:14px;color:var(--muted)}
+
+footer{text-align:center;padding:24px 16px;font-size:13px;color:#63698b;border-top:1px solid var(--border);margin-top:50px}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px 14px 60px}
+  #toc{position:static;max-height:none}
+  #toc li.sub{display:block}
+  h1.title{font-size:28px}
+  .title-row{flex-direction:column}
+  .dialect{align-items:flex-start}
+  .tables-2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav id="toc" aria-label="Contents"><ul id="tocList"></ul></nav>
+
+<main id="main">
+<div class="crumb"><a href="../sql_teaching_page.html">&larr; SQL roadmap</a></div>
+<div class="title-block">
+  <div class="title-row">
+    <div>
+      <h1 class="title">CROSS APPLY and OUTER APPLY</h1>
+      <p class="subtitle">Running a subquery once per row, also known as a LATERAL join, with worked examples and exercises</p>
+      <p class="author">by Mojgan Samandar Ali</p>
+      <p class="date">3 December 2026</p>
+    </div>
+    <div class="dialect">
+      <span class="dialect-label">Show code for</span>
+      <div class="seg" role="group" aria-label="SQL dialect">
+        <button type="button" data-dialect="tsql" class="on">SQL Server</button>
+        <button type="button" data-dialect="pgsql">PostgreSQL</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="dataset">The practice dataset</h2>
+<p>Every query on this page uses the same two small tables from an imaginary online shop. They are small enough that you can check each result by eye, which is the best way to see what APPLY is doing.</p>
+
+<div class="tables-2">
+<div class="tbl">
+<table>
+<caption>customers</caption>
+<thead><tr><th class="r">customer_id</th><th>name</th><th>city</th><th>tags</th></tr></thead>
+<tbody>
+<tr><td class="r">1</td><td>Ana</td><td>Toronto</td><td>vip,newsletter</td></tr>
+<tr><td class="r">2</td><td>Ben</td><td>Montreal</td><td>newsletter</td></tr>
+<tr><td class="r">3</td><td>Chloe</td><td>Toronto</td><td>vip</td></tr>
+<tr><td class="r">4</td><td>Dev</td><td>Vancouver</td><td class="null">NULL</td></tr>
+</tbody>
+</table>
+</div>
+<div class="tbl">
+<table>
+<caption>orders</caption>
+<thead><tr><th class="r">order_id</th><th class="r">customer_id</th><th>order_date</th><th class="r">amount</th></tr></thead>
+<tbody>
+<tr><td class="r">101</td><td class="r">1</td><td>2026-01-05</td><td class="r">120.00</td></tr>
+<tr><td class="r">102</td><td class="r">1</td><td>2026-02-14</td><td class="r">45.50</td></tr>
+<tr><td class="r">103</td><td class="r">1</td><td>2026-03-02</td><td class="r">300.00</td></tr>
+<tr><td class="r">104</td><td class="r">2</td><td>2026-01-20</td><td class="r">80.00</td></tr>
+<tr><td class="r">105</td><td class="r">2</td><td>2026-03-15</td><td class="r">210.00</td></tr>
+<tr><td class="r">106</td><td class="r">3</td><td>2026-02-01</td><td class="r">60.00</td></tr>
+<tr><td class="r">107</td><td class="r">3</td><td>2026-03-28</td><td class="r">150.00</td></tr>
+<tr><td class="r">108</td><td class="r">3</td><td>2026-04-02</td><td class="r">25.00</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<p>Things to notice before you start:</p>
+<ul class="list">
+  <li>Ana and Chloe have three orders each, Ben has two.</li>
+  <li><strong>Dev has no orders and no tags.</strong> Dev is the row that shows the difference between CROSS APPLY and OUTER APPLY.</li>
+  <li><code>tags</code> holds several values in one comma-separated column. We will split it into rows in <a href="#split">section 7</a>.</li>
+</ul>
+
+<h3 id="setup">Create the tables yourself</h3>
+<p>Run this script once in an empty database to follow along. It works in both SQL Server and PostgreSQL.</p>
+<div class="chunk">
+<script type="text/x-sql">
+CREATE TABLE customers (
+  customer_id INT PRIMARY KEY,
+  name        VARCHAR(50),
+  city        VARCHAR(50),
+  tags        VARCHAR(100)
+);
+
+CREATE TABLE orders (
+  order_id    INT PRIMARY KEY,
+  customer_id INT REFERENCES customers (customer_id),
+  order_date  DATE,
+  amount      DECIMAL(8, 2)
+);
+
+INSERT INTO customers (customer_id, name, city, tags) VALUES
+  (1, 'Ana',   'Toronto',   'vip,newsletter'),
+  (2, 'Ben',   'Montreal',  'newsletter'),
+  (3, 'Chloe', 'Toronto',   'vip'),
+  (4, 'Dev',   'Vancouver', NULL);
+
+INSERT INTO orders (order_id, customer_id, order_date, amount) VALUES
+  (101, 1, '2026-01-05', 120.00),
+  (102, 1, '2026-02-14',  45.50),
+  (103, 1, '2026-03-02', 300.00),
+  (104, 2, '2026-01-20',  80.00),
+  (105, 2, '2026-03-15', 210.00),
+  (106, 3, '2026-02-01',  60.00),
+  (107, 3, '2026-03-28', 150.00),
+  (108, 3, '2026-04-02',  25.00);
+</script>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="problem">The problem APPLY solves</h2>
+<p>Question: <em>what is each customer's most recent order?</em></p>
+<p>A normal join cannot answer this directly. <code>JOIN orders ON ...</code> matches <em>every</em> order of a customer, and the right-hand side of a join cannot say "only the newest one <em>for this customer</em>". A derived table in <code>FROM</code> does not help either, because it is evaluated once for the whole query and cannot see the current customer's columns:</p>
+<div class="chunk">
+<script type="text/x-sql">
+-- Does NOT work: the subquery cannot refer to c.customer_id
+SELECT c.name, o.order_id
+FROM customers c
+JOIN (
+  SELECT order_id, customer_id
+  FROM orders
+  WHERE customer_id = c.customer_id   -- error: c is not visible here
+) o ON o.customer_id = c.customer_id;
+</script>
+</div>
+<p>APPLY removes exactly that limit. The subquery on the right runs <strong>once for every row on the left</strong>, and it is allowed to use that row's columns.</p>
+
+<div class="callout">
+<strong class="h">The mental model</strong>
+<p>For each row of the left table: plug its values into the right-hand subquery, run it, and attach every row it returns to the left row.</p>
+<ul class="list">
+  <li><strong>CROSS APPLY</strong>: if the subquery returns no rows, the left row is dropped (like <code>INNER JOIN</code>).</li>
+  <li><strong>OUTER APPLY</strong>: if the subquery returns no rows, the left row is kept, with NULLs (like <code>LEFT JOIN</code>).</li>
+</ul>
+</div>
+
+<div class="tbl cmp">
+<table>
+<caption>The same feature has different names</caption>
+<thead><tr><th>Database</th><th>Keeps only matches</th><th>Keeps every left row</th></tr></thead>
+<tbody>
+<tr><td>SQL Server, Azure SQL</td><td><code>CROSS APPLY</code></td><td><code>OUTER APPLY</code></td></tr>
+<tr><td>Oracle 12c+</td><td><code>CROSS APPLY</code> or <code>CROSS JOIN LATERAL</code></td><td><code>OUTER APPLY</code> or <code>LEFT JOIN LATERAL</code></td></tr>
+<tr><td>PostgreSQL 9.3+, MySQL 8.0.14+</td><td><code>CROSS JOIN LATERAL</code></td><td><code>LEFT JOIN LATERAL ... ON TRUE</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Use the switch at the top of the page to see every query in SQL Server or PostgreSQL syntax.</p>
+
+<!-- ============================================================ -->
+<h2 id="cross">CROSS APPLY: latest order per customer</h2>
+<div class="chunk">
+<script type="text/x-tsql">
+SELECT c.name, o.order_id, o.order_date, o.amount
+FROM customers c
+CROSS APPLY (
+  SELECT TOP 1 order_id, order_date, amount
+  FROM orders
+  WHERE orders.customer_id = c.customer_id   -- uses the current customer
+  ORDER BY order_date DESC
+) o
+ORDER BY c.name;
+</script>
+<script type="text/x-pgsql">
+SELECT c.name, o.order_id, o.order_date, o.amount
+FROM customers c
+CROSS JOIN LATERAL (
+  SELECT order_id, order_date, amount
+  FROM orders
+  WHERE orders.customer_id = c.customer_id   -- uses the current customer
+  ORDER BY order_date DESC
+  LIMIT 1
+) o
+ORDER BY c.name;
+</script>
+<script type="text/x-table">
+name|order_id|order_date|amount
+Ana|103|2026-03-02|300.00
+Ben|105|2026-03-15|210.00
+Chloe|108|2026-04-02|25.00
+</script>
+</div>
+<p>Step by step, for Ana (<code>customer_id = 1</code>) the subquery becomes <code>SELECT TOP 1 ... WHERE customer_id = 1 ORDER BY order_date DESC</code>, which returns order 103. The same happens for Ben and Chloe.</p>
+<p>For Dev the subquery returns nothing, so <strong>CROSS APPLY drops Dev</strong>. Notice there is no <code>ON</code> clause: the matching happens in the subquery's <code>WHERE</code>.</p>
+
+<!-- ============================================================ -->
+<h2 id="outer">OUTER APPLY: keep customers with no orders</h2>
+<p>Change one word and Dev comes back:</p>
+<div class="chunk">
+<script type="text/x-tsql">
+SELECT c.name, o.order_id, o.order_date, o.amount
+FROM customers c
+OUTER APPLY (
+  SELECT TOP 1 order_id, order_date, amount
+  FROM orders
+  WHERE orders.customer_id = c.customer_id
+  ORDER BY order_date DESC
+) o
+ORDER BY c.name;
+</script>
+<script type="text/x-pgsql">
+SELECT c.name, o.order_id, o.order_date, o.amount
+FROM customers c
+LEFT JOIN LATERAL (
+  SELECT order_id, order_date, amount
+  FROM orders
+  WHERE orders.customer_id = c.customer_id
+  ORDER BY order_date DESC
+  LIMIT 1
+) o ON TRUE          -- LEFT JOIN needs an ON; TRUE keeps every row
+ORDER BY c.name;
+</script>
+<script type="text/x-table" data-hl="4">
+name|order_id|order_date|amount
+Ana|103|2026-03-02|300.00
+Ben|105|2026-03-15|210.00
+Chloe|108|2026-04-02|25.00
+Dev|NULL|NULL|NULL
+</script>
+</div>
+<p>Choose between them with the same question you ask for INNER vs LEFT JOIN: <em>should a left row with nothing to attach still appear?</em></p>
+
+<!-- ============================================================ -->
+<h2 id="topn">Top N per group</h2>
+<p>This is the most common real-world use of APPLY. Because the subquery runs per customer, <code>TOP 2</code> / <code>LIMIT 2</code> means "two per customer", not "two in total".</p>
+<p>Question: <em>what are each customer's two largest orders?</em></p>
+<div class="chunk">
+<script type="text/x-tsql">
+SELECT c.name, o.order_id, o.amount
+FROM customers c
+CROSS APPLY (
+  SELECT TOP 2 order_id, amount
+  FROM orders
+  WHERE orders.customer_id = c.customer_id
+  ORDER BY amount DESC
+) o
+ORDER BY c.name, o.amount DESC;
+</script>
+<script type="text/x-pgsql">
+SELECT c.name, o.order_id, o.amount
+FROM customers c
+CROSS JOIN LATERAL (
+  SELECT order_id, amount
+  FROM orders
+  WHERE orders.customer_id = c.customer_id
+  ORDER BY amount DESC
+  LIMIT 2
+) o
+ORDER BY c.name, o.amount DESC;
+</script>
+<script type="text/x-table">
+name|order_id|amount
+Ana|103|300.00
+Ana|101|120.00
+Ben|105|210.00
+Ben|104|80.00
+Chloe|107|150.00
+Chloe|106|60.00
+</script>
+</div>
+<p>One customer row on the left became two rows in the result. APPLY can return any number of rows per left row, just like a join.</p>
+
+<div class="callout ok">
+<strong class="h">The same answer with a window function</strong>
+<p>You can also solve top-N per group with <code>ROW_NUMBER()</code>, which works in every modern database. Which is faster depends on your indexes: with an index on <code>orders (customer_id, amount)</code>, APPLY can read just two rows per customer, while <code>ROW_NUMBER()</code> numbers every order first.</p>
+</div>
+<div class="chunk">
+<script type="text/x-sql">
+SELECT name, order_id, amount
+FROM (
+  SELECT c.name, o.order_id, o.amount,
+         ROW_NUMBER() OVER (PARTITION BY c.customer_id ORDER BY o.amount DESC) AS rn
+  FROM customers c
+  JOIN orders o ON o.customer_id = c.customer_id
+) ranked
+WHERE rn <= 2
+ORDER BY name, amount DESC;
+</script>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="agg">Per-row aggregates, and a trap</h2>
+<p>Question: <em>how many orders has each customer placed, and how much have they spent?</em></p>
+<div class="chunk">
+<script type="text/x-tsql">
+SELECT c.name, s.order_count, s.total_spent
+FROM customers c
+CROSS APPLY (
+  SELECT COUNT(*)    AS order_count,
+         SUM(amount) AS total_spent
+  FROM orders
+  WHERE orders.customer_id = c.customer_id
+) s
+ORDER BY c.name;
+</script>
+<script type="text/x-pgsql">
+SELECT c.name, s.order_count, s.total_spent
+FROM customers c
+CROSS JOIN LATERAL (
+  SELECT COUNT(*)    AS order_count,
+         SUM(amount) AS total_spent
+  FROM orders
+  WHERE orders.customer_id = c.customer_id
+) s
+ORDER BY c.name;
+</script>
+<script type="text/x-table" data-hl="4">
+name|order_count|total_spent
+Ana|3|465.50
+Ben|2|290.00
+Chloe|3|235.00
+Dev|0|NULL
+</script>
+</div>
+
+<div class="callout warn">
+<strong class="h">Why is Dev here, when this is a CROSS APPLY?</strong>
+<p>An aggregate query without <code>GROUP BY</code> <strong>always returns exactly one row</strong>, even when no rows match. For Dev it returns <code>COUNT(*) = 0</code> and <code>SUM(amount) = NULL</code>. The subquery did return a row, so CROSS APPLY keeps Dev.</p>
+<p>If you want to exclude customers with no orders here, filter the result: <code>WHERE s.order_count &gt; 0</code>. If you want <code>0</code> instead of NULL for the total, use <code>COALESCE(SUM(amount), 0)</code>.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="split">Turning one value into many rows</h2>
+<p>APPLY also works with <em>table-valued functions</em>: functions that return a set of rows. A typical example is splitting the comma-separated <code>tags</code> column into one row per tag.</p>
+<div class="chunk">
+<script type="text/x-tsql">
+-- STRING_SPLIT needs SQL Server 2016+; it returns a column called "value"
+SELECT c.name, t.value AS tag
+FROM customers c
+CROSS APPLY STRING_SPLIT(c.tags, ',') t
+ORDER BY c.name, tag;
+</script>
+<script type="text/x-pgsql">
+SELECT c.name, t.tag
+FROM customers c
+CROSS JOIN LATERAL unnest(string_to_array(c.tags, ',')) AS t(tag)
+ORDER BY c.name, t.tag;
+</script>
+<script type="text/x-table">
+name|tag
+Ana|newsletter
+Ana|vip
+Ben|newsletter
+Chloe|vip
+</script>
+</div>
+<p>Dev's tags are NULL, so the function returns no rows and CROSS APPLY drops Dev. Use OUTER APPLY (or <code>LEFT JOIN LATERAL ... ON TRUE</code>) to keep Dev. You will do exactly that in exercise 6.</p>
+<div class="callout">
+<strong class="h">Same idea for JSON</strong>
+<p>In SQL Server, JSON arrays are flattened the same way: <code>CROSS APPLY OPENJSON(c.json_column)</code>. In PostgreSQL you would use <code>CROSS JOIN LATERAL jsonb_array_elements(...)</code>.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="when">When to use APPLY</h2>
+<div class="tbl cmp">
+<table>
+<thead><tr><th>You want...</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>To match rows on equal keys, all matches</td><td>a normal <code>JOIN</code></td></tr>
+<tr><td>The first / latest / top N rows <em>for each</em> left row</td><td><code>CROSS APPLY</code> / <code>OUTER APPLY</code>, or <code>ROW_NUMBER()</code></td></tr>
+<tr><td>Several aggregates per left row, computed by one subquery</td><td><code>CROSS APPLY</code> with an aggregate</td></tr>
+<tr><td>To call a table-valued function with columns of each row (split, JSON)</td><td><code>CROSS APPLY</code> / <code>OUTER APPLY</code></td></tr>
+<tr><td>The previous / next row's value only</td><td><code>LAG()</code> / <code>LEAD()</code> is simpler (see exercise 5)</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout">
+<strong class="h">Rules to remember</strong>
+<ul class="list">
+  <li>The right side of APPLY can use columns from the left; the left side cannot use columns from the right.</li>
+  <li>CROSS APPLY keeps a left row only if the right side returns at least one row. OUTER APPLY keeps every left row.</li>
+  <li>An aggregate subquery without <code>GROUP BY</code> always returns one row, so CROSS APPLY keeps every left row.</li>
+  <li>APPLY has no <code>ON</code>. In PostgreSQL, <code>LEFT JOIN LATERAL</code> needs <code>ON TRUE</code>.</li>
+</ul>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="exercises">Exercises</h2>
+<p>All exercises use the <a href="#dataset">practice dataset</a>. Write your query first, run it, and compare with the expected result before opening the answer. Answers follow the dialect switch at the top of the page.</p>
+
+<div class="ex" id="ex1">
+<div class="q">1. Each customer's first order <span class="lvl">easy</span></div>
+<p>For every customer who has ordered, show their earliest order: name, order_id, order_date and amount.</p>
+<details><summary>Show answer</summary>
+<div class="chunk">
+<script type="text/x-tsql">
+SELECT c.name, o.order_id, o.order_date, o.amount
+FROM customers c
+CROSS APPLY (
+  SELECT TOP 1 order_id, order_date, amount
+  FROM orders
+  WHERE orders.customer_id = c.customer_id
+  ORDER BY order_date ASC
+) o
+ORDER BY c.name;
+</script>
+<script type="text/x-pgsql">
+SELECT c.name, o.order_id, o.order_date, o.amount
+FROM customers c
+CROSS JOIN LATERAL (
+  SELECT order_id, order_date, amount
+  FROM orders
+  WHERE orders.customer_id = c.customer_id
+  ORDER BY order_date ASC
+  LIMIT 1
+) o
+ORDER BY c.name;
+</script>
+<script type="text/x-table">
+name|order_id|order_date|amount
+Ana|101|2026-01-05|120.00
+Ben|104|2026-01-20|80.00
+Chloe|106|2026-02-01|60.00
+</script>
+</div>
+</details>
+</div>
+
+<div class="ex" id="ex2">
+<div class="q">2. Include customers who never ordered <span class="lvl">easy</span></div>
+<p>Change exercise 1 so that every customer appears, with NULLs when they have no orders.</p>
+<details><summary>Show answer</summary>
+<div class="chunk">
+<script type="text/x-tsql">
+SELECT c.name, o.order_id, o.order_date, o.amount
+FROM customers c
+OUTER APPLY (
+  SELECT TOP 1 order_id, order_date, amount
+  FROM orders
+  WHERE orders.customer_id = c.customer_id
+  ORDER BY order_date ASC
+) o
+ORDER BY c.name;
+</script>
+<script type="text/x-pgsql">
+SELECT c.name, o.order_id, o.order_date, o.amount
+FROM customers c
+LEFT JOIN LATERAL (
+  SELECT order_id, order_date, amount
+  FROM orders
+  WHERE orders.customer_id = c.customer_id
+  ORDER BY order_date ASC
+  LIMIT 1
+) o ON TRUE
+ORDER BY c.name;
+</script>
+<script type="text/x-table" data-hl="4">
+name|order_id|order_date|amount
+Ana|101|2026-01-05|120.00
+Ben|104|2026-01-20|80.00
+Chloe|106|2026-02-01|60.00
+Dev|NULL|NULL|NULL
+</script>
+</div>
+</details>
+</div>
+
+<div class="ex" id="ex3">
+<div class="q">3. Two most recent orders per customer <span class="lvl m">medium</span></div>
+<p>Show each customer's two most recent orders, newest first within each customer.</p>
+<details><summary>Show answer</summary>
+<div class="chunk">
+<script type="text/x-tsql">
+SELECT c.name, o.order_id, o.order_date, o.amount
+FROM customers c
+CROSS APPLY (
+  SELECT TOP 2 order_id, order_date, amount
+  FROM orders
+  WHERE orders.customer_id = c.customer_id
+  ORDER BY order_date DESC
+) o
+ORDER BY c.name, o.order_date DESC;
+</script>
+<script type="text/x-pgsql">
+SELECT c.name, o.order_id, o.order_date, o.amount
+FROM customers c
+CROSS JOIN LATERAL (
+  SELECT order_id, order_date, amount
+  FROM orders
+  WHERE orders.customer_id = c.customer_id
+  ORDER BY order_date DESC
+  LIMIT 2
+) o
+ORDER BY c.name, o.order_date DESC;
+</script>
+<script type="text/x-table">
+name|order_id|order_date|amount
+Ana|103|2026-03-02|300.00
+Ana|102|2026-02-14|45.50
+Ben|105|2026-03-15|210.00
+Ben|104|2026-01-20|80.00
+Chloe|108|2026-04-02|25.00
+Chloe|107|2026-03-28|150.00
+</script>
+</div>
+</details>
+</div>
+
+<div class="ex" id="ex4">
+<div class="q">4. Large orders per customer <span class="lvl m">medium</span></div>
+<p>For every customer, show how many of their orders are above 100 and the total amount of those orders. Customers with none should show <code>0</code> and <code>0.00</code>, not NULL.</p>
+<p class="hint">Hint: remember the trap in <a href="#agg">section 6</a>.</p>
+<details><summary>Show answer</summary>
+<div class="chunk">
+<script type="text/x-tsql">
+SELECT c.name, s.big_orders, s.big_total
+FROM customers c
+CROSS APPLY (
+  SELECT COUNT(*)                 AS big_orders,
+         COALESCE(SUM(amount), 0.00) AS big_total
+  FROM orders
+  WHERE orders.customer_id = c.customer_id
+    AND amount > 100
+) s
+ORDER BY c.name;
+</script>
+<script type="text/x-pgsql">
+SELECT c.name, s.big_orders, s.big_total
+FROM customers c
+CROSS JOIN LATERAL (
+  SELECT COUNT(*)                 AS big_orders,
+         COALESCE(SUM(amount), 0.00) AS big_total
+  FROM orders
+  WHERE orders.customer_id = c.customer_id
+    AND amount > 100
+) s
+ORDER BY c.name;
+</script>
+<script type="text/x-table">
+name|big_orders|big_total
+Ana|2|420.00
+Ben|1|210.00
+Chloe|1|150.00
+Dev|0|0.00
+</script>
+</div>
+<p>CROSS APPLY is enough here: the aggregate always returns one row, so Dev is kept. <code>COALESCE</code> turns Dev's NULL total into 0.</p>
+</details>
+</div>
+
+<div class="ex" id="ex5">
+<div class="q">5. Each order next to the customer's previous order <span class="lvl m">medium</span></div>
+<p>For every order, show order_id, customer_id, order_date, amount, and the amount of the <em>same customer's</em> previous order (NULL for their first order). Use APPLY.</p>
+<details><summary>Show answer</summary>
+<div class="chunk">
+<script type="text/x-tsql">
+SELECT o.order_id, o.customer_id, o.order_date, o.amount,
+       p.amount AS previous_amount
+FROM orders o
+OUTER APPLY (
+  SELECT TOP 1 amount
+  FROM orders prev
+  WHERE prev.customer_id = o.customer_id
+    AND prev.order_date  < o.order_date
+  ORDER BY prev.order_date DESC
+) p
+ORDER BY o.order_id;
+</script>
+<script type="text/x-pgsql">
+SELECT o.order_id, o.customer_id, o.order_date, o.amount,
+       p.amount AS previous_amount
+FROM orders o
+LEFT JOIN LATERAL (
+  SELECT amount
+  FROM orders prev
+  WHERE prev.customer_id = o.customer_id
+    AND prev.order_date  < o.order_date
+  ORDER BY prev.order_date DESC
+  LIMIT 1
+) p ON TRUE
+ORDER BY o.order_id;
+</script>
+<script type="text/x-table">
+order_id|customer_id|order_date|amount|previous_amount
+101|1|2026-01-05|120.00|NULL
+102|1|2026-02-14|45.50|120.00
+103|1|2026-03-02|300.00|45.50
+104|2|2026-01-20|80.00|NULL
+105|2|2026-03-15|210.00|80.00
+106|3|2026-02-01|60.00|NULL
+107|3|2026-03-28|150.00|60.00
+108|3|2026-04-02|25.00|150.00
+</script>
+</div>
+<p>It must be OUTER APPLY: with CROSS APPLY each customer's first order (101, 104, 106) would disappear. In practice <code>LAG(amount) OVER (PARTITION BY customer_id ORDER BY order_date)</code> gives the same column more simply; APPLY becomes the better tool when you need several columns from the previous row, or a condition LAG cannot express.</p>
+</details>
+</div>
+
+<div class="ex" id="ex6">
+<div class="q">6. One row per tag, keeping untagged customers <span class="lvl m">medium</span></div>
+<p>List every customer with each of their tags on its own row. Customers with no tags should appear once, with the tag shown as <code>(no tags)</code>.</p>
+<details><summary>Show answer</summary>
+<div class="chunk">
+<script type="text/x-tsql">
+SELECT c.name, COALESCE(t.value, '(no tags)') AS tag
+FROM customers c
+OUTER APPLY STRING_SPLIT(c.tags, ',') t
+ORDER BY c.name, tag;
+</script>
+<script type="text/x-pgsql">
+SELECT c.name, COALESCE(t.tag, '(no tags)') AS tag
+FROM customers c
+LEFT JOIN LATERAL unnest(string_to_array(c.tags, ',')) AS t(tag) ON TRUE
+ORDER BY c.name, tag;
+</script>
+<script type="text/x-table" data-hl="5">
+name|tag
+Ana|newsletter
+Ana|vip
+Ben|newsletter
+Chloe|vip
+Dev|(no tags)
+</script>
+</div>
+</details>
+</div>
+
+<div class="ex" id="ex7">
+<div class="q">7. Same result without APPLY <span class="lvl h">harder</span></div>
+<p>Rewrite exercise 3 (two most recent orders per customer) without APPLY or LATERAL, using a window function. Your result must match exercise 3 exactly.</p>
+<details><summary>Show answer</summary>
+<div class="chunk">
+<script type="text/x-sql">
+SELECT name, order_id, order_date, amount
+FROM (
+  SELECT c.name, o.order_id, o.order_date, o.amount,
+         ROW_NUMBER() OVER (PARTITION BY c.customer_id
+                            ORDER BY o.order_date DESC) AS rn
+  FROM customers c
+  JOIN orders o ON o.customer_id = c.customer_id
+) ranked
+WHERE rn <= 2
+ORDER BY name, order_date DESC;
+</script>
+<script type="text/x-table">
+name|order_id|order_date|amount
+Ana|103|2026-03-02|300.00
+Ana|102|2026-02-14|45.50
+Ben|105|2026-03-15|210.00
+Ben|104|2026-01-20|80.00
+Chloe|108|2026-04-02|25.00
+Chloe|107|2026-03-28|150.00
+</script>
+</div>
+<p>You cannot put <code>WHERE rn &lt;= 2</code> in the same query that computes <code>rn</code>: <code>WHERE</code> runs before window functions. That is why the ranking goes in a subquery (or a CTE).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="refs">Sources</h2>
+<ul class="list">
+  <li>Microsoft, <a href="https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql" target="_blank" rel="noopener">FROM clause plus JOIN, APPLY, PIVOT (Transact-SQL)</a></li>
+  <li>Microsoft, <a href="https://learn.microsoft.com/en-us/sql/t-sql/functions/string-split-transact-sql" target="_blank" rel="noopener">STRING_SPLIT (Transact-SQL)</a></li>
+  <li>PostgreSQL documentation, <a href="https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL" target="_blank" rel="noopener">LATERAL subqueries</a></li>
+</ul>
+</main>
+</div>
+
+<footer>&copy; 2026 Mojgan Samandar. All rights reserved.</footer>
+
+<script>
+(function(){
+  /* ---------- SQL highlighter ---------- */
+  var KW = /^(SELECT|FROM|WHERE|AND|OR|NOT|AS|ON|JOIN|INNER|LEFT|RIGHT|FULL|OUTER|CROSS|APPLY|LATERAL|ORDER|BY|GROUP|HAVING|TOP|LIMIT|ASC|DESC|NULL|TRUE|FALSE|IS|IN|OVER|PARTITION|CREATE|TABLE|PRIMARY|KEY|REFERENCES|INSERT|INTO|VALUES|INT|VARCHAR|DATE|DECIMAL)$/i;
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function highlight(src){
+    var re = /(--[^\n]*)|('(?:''|[^'])*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)(?=\s*\()|([A-Za-z_]\w*)/g;
+    var out = '', last = 0, m;
+    while ((m = re.exec(src))){
+      out += esc(src.slice(last, m.index));
+      if (m[1]) out += '<span class="co">'+esc(m[1])+'</span>';
+      else if (m[2]) out += '<span class="st">'+esc(m[2])+'</span>';
+      else if (m[3]) out += '<span class="dv">'+m[3]+'</span>';
+      else if (m[4]) out += KW.test(m[4]) ? '<span class="kw">'+m[4]+'</span>' : '<span class="fu">'+m[4]+'</span>';
+      else if (m[5]) out += KW.test(m[5]) ? '<span class="kw">'+m[5]+'</span>' : m[5];
+      last = re.lastIndex;
+    }
+    return out + esc(src.slice(last));
+  }
+  function trimBlock(s){ return s.replace(/^\s*\n/, '').replace(/\s+$/, ''); }
+
+  /* ---------- pipe-separated result -> HTML table ---------- */
+  function buildTable(txt, hlRow){
+    var lines = trimBlock(txt).split('\n');
+    var head = lines.shift().split('|');
+    var isNum = function(v){ return /^-?\d+(\.\d+)?$/.test(v); };
+    var numCol = head.map(function(_, i){ return lines.some(function(l){ return isNum(l.split('|')[i]); }) && lines.every(function(l){ var v = l.split('|')[i]; return isNum(v) || v === 'NULL'; }); });
+    var h = '<table><thead><tr>';
+    head.forEach(function(c, i){ h += '<th' + (numCol[i] ? ' class="r"' : '') + '>' + esc(c) + '</th>'; });
+    h += '</tr></thead><tbody>';
+    lines.forEach(function(l, r){
+      h += '<tr' + (hlRow && r + 1 === hlRow ? ' class="hl"' : '') + '>';
+      l.split('|').forEach(function(c, i){
+        var cls = c === 'NULL' ? 'null' : (numCol[i] ? 'r' : '');
+        h += '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(c) + '</td>';
+      });
+      h += '</tr>';
+    });
+    return h + '</tbody></table>';
+  }
+
+  /* ---------- build chunks ---------- */
+  document.querySelectorAll('.chunk').forEach(function(chunk){
+    var parts = Array.prototype.slice.call(chunk.children);
+    var frag = document.createDocumentFragment();
+    parts.forEach(function(el){
+      if (el.tagName !== 'SCRIPT') return;
+      var t = el.getAttribute('type');
+      if (t === 'text/x-sql' || t === 'text/x-tsql' || t === 'text/x-pgsql'){
+        var pre = document.createElement('pre'); pre.className = 'src';
+        if (t !== 'text/x-sql') pre.dataset.dialect = t.slice(7);
+        pre.innerHTML = highlight(trimBlock(el.textContent)); frag.appendChild(pre);
+      } else if (t === 'text/x-table'){
+        var lab = document.createElement('div'); lab.className = 'out-label'; lab.textContent = 'Result';
+        var d = document.createElement('div'); d.className = 'tbl';
+        d.innerHTML = buildTable(el.textContent, +el.dataset.hl || 0);
+        frag.appendChild(lab); frag.appendChild(d);
+      }
+    });
+    chunk.innerHTML = ''; chunk.appendChild(frag);
+  });
+
+  /* ---------- dialect switch (remembered between visits) ---------- */
+  var KEY = 'sql-dialect';
+  function setDialect(d){
+    document.querySelectorAll('pre.src[data-dialect]').forEach(function(p){ p.hidden = p.dataset.dialect !== d; });
+    document.querySelectorAll('.seg button').forEach(function(b){ b.classList.toggle('on', b.dataset.dialect === d); });
+    try { localStorage.setItem(KEY, d); } catch (e) {}
+  }
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click', function(){ setDialect(b.dataset.dialect); });
+  });
+  var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+  setDialect(saved === 'pgsql' ? 'pgsql' : 'tsql');
+
+  /* ---------- numbered headings + floating TOC ---------- */
+  var tocList = document.getElementById('tocList');
+  var h2n = 0, h3n = 0, currentLi = null, links = [];
+  document.querySelectorAll('#main h2, #main h3').forEach(function(h){
+    var label;
+    if (h.tagName === 'H2'){ h2n++; h3n = 0; label = String(h2n); }
+    else { h3n++; label = h2n + '.' + h3n; }
+    var text = h.textContent;
+    h.insertAdjacentHTML('afterbegin', '<span class="num">' + label + '</span>');
+    var li = document.createElement('li');
+    if (h.tagName === 'H3'){ li.className = 'sub'; li.dataset.parent = currentLi.dataset.id; }
+    else { li.dataset.id = h.id; currentLi = li; }
+    var a = document.createElement('a'); a.href = '#' + h.id; a.textContent = label + ' ' + text;
+    li.appendChild(a); tocList.appendChild(li);
+    links.push({ h: h, a: a, li: li });
+  });
+  function spy(){
+    var cur = links[0];
+    links.forEach(function(l){ if (l.h.getBoundingClientRect().top <= 90) cur = l; });
+    var parentId = cur.li.classList.contains('sub') ? cur.li.dataset.parent : cur.li.dataset.id;
+    links.forEach(function(l){
+      l.a.classList.toggle('active', l === cur);
+      if (l.li.classList.contains('sub')) l.li.classList.toggle('open', l.li.dataset.parent === parentId);
+    });
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
+})();
+</script>
+</body>
+</html>
