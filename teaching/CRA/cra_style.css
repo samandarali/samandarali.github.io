@@ -31,7 +31,7 @@
      which statement a value comes from (cards, viewers, formulas) */
   --c-stmt-balance: #2a74ab;   --c-stmt-balance-soft: #dfedf7;   /* Balance Sheet: blue */
   --c-stmt-income: #047857;    --c-stmt-income-soft: #d1fae5;    /* Income Statement: green */
-  --c-stmt-cashflow: #095489;  --c-stmt-cashflow-soft: #dfedf7;  /* Cash Flow Statement: plum */
+  --c-stmt-cashflow: #6d3fa6;  --c-stmt-cashflow-soft: #ede4f8;  /* Cash Flow Statement: purple */
   --c-stmt-equity: #b45309;    --c-stmt-equity-soft: #fef3c7;    /* Changes in Equity: burnt orange */
 }
 
@@ -4610,12 +4610,25 @@ details.purpose-of-financing>.table-wrapper {
   border: 2px solid var(--document-color);
 }
 
+/* Box background for each statement (matches its picture's theme) */
+.overview-card.balance-sheet { background: #aeccd9; }        /* blue */
+.overview-card.cash-flow-statement { background: #e0d3f4; }  /* purple */
+.overview-card.income-statement { background: #c3e1c1; }     /* green */
+.overview-card.equity { background: #e5d9cb; }               /* brown */
+
+/* Darker text so it stays readable on the coloured boxes */
+.overview-card:is(.balance-sheet, .cash-flow-statement, .income-statement, .equity) p {
+  color: #343a52;
+}
+
 /* Apply each article's colour to its heading */
 .overview-card.balance-sheet h3,
 .overview-card.income-statement h3,
 .overview-card.cash-flow-statement h3,
+.overview-card.equity h3,
 .overview-card.financial-notes h3 {
-  color: var(--document-color);
+  /* a little darker than the border so it reads well on the coloured box */
+  color: color-mix(in srgb, var(--document-color) 70%, #000);
 }
 
 /* Apply the same colour to the credit-question left border */
@@ -7716,6 +7729,24 @@ body.cra-platform {
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* In the four statement boxes the button sits right on top of the image:
+   pushed to the bottom with the figure, so all four line up across the row. */
+.overview-card .stmt-learn-btn {
+  align-self: center;
+  margin: auto 0 0;
+  padding: 8px 18px;
+  white-space: nowrap;
+}
+.overview-card .stmt-learn-btn + figure {
+  margin-top: 10px !important;
+  padding-top: 0;
+}
+/* The four pictures differ in shape by under 1%; one shared shape keeps the buttons level */
+.overview-card .stmt-learn-btn + figure img {
+  aspect-ratio: 54 / 100;
+  object-fit: cover;
 }
 
 .overview-card.balance-sheet .stmt-learn-btn { color: var(--balance-sheet); }
