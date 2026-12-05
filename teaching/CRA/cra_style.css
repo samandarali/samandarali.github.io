@@ -602,6 +602,21 @@ tr.linked.active td {
   font-size: .72rem;
 }
 
+/* "Why lenders analyze the statements together": same colours as the Apple statement cards */
+.flow-item[data-stmt="balance"]  { --document-color: var(--c-stmt-balance);  --document-background: var(--c-stmt-balance-soft); }
+.flow-item[data-stmt="cashflow"] { --document-color: var(--c-stmt-cashflow); --document-background: var(--c-stmt-cashflow-soft); }
+.flow-item[data-stmt="income"]   { --document-color: var(--c-stmt-income);   --document-background: var(--c-stmt-income-soft); }
+.flow-item[data-stmt="equity"]   { --document-color: var(--c-stmt-equity);   --document-background: var(--c-stmt-equity-soft); }
+
+.flow-item[data-stmt] {
+  background: var(--document-background);
+  border: 2px solid var(--document-color);
+}
+
+.flow-item[data-stmt] strong {
+  color: var(--document-color);
+}
+
 .flow-item:not(:last-child)::after {
   content: "→";
   position: absolute;
@@ -2842,12 +2857,6 @@ tr.flash-highlight td {
 
 .callout-box-ratio h4 {
   color: var(--c-blue);
-}
-
-/* More readable educational copy. */
-.ratio-field p,
-.ratio-field ul {
-  max-width: 75ch;
 }
 
 .ratio-field p,
@@ -5347,7 +5356,6 @@ details.purpose-of-financing>.table-wrapper {
 }
 
 .bk .bk-panel-lead {
-  max-width: 52ch;
   color: var(--c-muted);
   font-size: 0.92rem;
   line-height: 1.55;
@@ -7125,7 +7133,6 @@ body.cra-platform {
 }
 
 .ci-intro .ci-growth-text p {
-  max-width: 54ch;
   color: var(--ci-muted);
   font-size: 0.95rem;
   line-height: 1.65;
@@ -7634,7 +7641,6 @@ body.cra-platform {
 
 .cra-platform {
   --page-max: 1180px;
-  --prose-max: 78ch;
 }
 
 @media (min-width: 1600px) {
@@ -7668,19 +7674,8 @@ body.cra-platform {
   max-width: calc(var(--page-max) - 80px);
 }
 
-/* Wider column must not mean longer lines: cap running text */
+/* Wide-screen layout tweaks (paragraphs are not width-capped: they fill their box) */
 @media (min-width: 1280px) {
-  .cra-platform .learning-body p,
-  .cra-platform .learning-body li {
-    max-width: var(--prose-max);
-  }
-
-  /* centred lines stay centred under the cap */
-  .cra-platform .learning-body .page-head p,
-  .cra-platform .learning-body p.source {
-    margin-inline: auto;
-  }
-
   /* intro artwork keeps a fixed ceiling; extra width goes to the text */
   .ci-intro .ci-growth {
     grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
