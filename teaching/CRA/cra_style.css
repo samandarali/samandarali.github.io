@@ -6090,6 +6090,35 @@ body.cra-platform {
   }
 }
 
+/* Mobile: no progress bar; every section tab visible and tappable (wraps to two rows) */
+@media (max-width: 720px) {
+  .cra-platform {
+    --header-h: 88px;
+  }
+
+  .platform-header-inner {
+    padding: 6px 10px;
+  }
+
+  .platform-brand,
+  .platform-progress-compact {
+    display: none;
+  }
+
+  .platform-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    overflow: visible;
+  }
+
+  .platform-nav a {
+    padding: 7px 11px;
+    font-size: 0.76rem;
+    background: var(--bank-accent-soft);
+  }
+}
+
 .cra-platform .section-nav {
   display: none;
 }
