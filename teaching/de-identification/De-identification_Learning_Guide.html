@@ -5202,14 +5202,23 @@ html[data-theme="dark"] .to-top{color:#0b1220}
                 <tr><td>Rare values and outliers</td><td>Which values point to a few people (very old ages, rare areas)?</td><td><a href="#" data-hs-step="2">Step 2</a></td></tr>
                 <tr><td>Duplicates and orphan records</td><td>Are rows repeated, and do linked tables match (<code>LEFT JOIN</code>)?</td><td><a href="#" data-hs-step="2">Step 2</a></td></tr>
                 <tr><td>Classify the columns and set the parameters</td><td>Which columns are direct, quasi or sensitive? What threshold and probability of attack fit the release and the recipient?</td><td><a href="#" data-hs-step="3">Step 3</a></td></tr>
-                <tr><td>Pseudonymize</td><td>Are the direct identifiers removed or replaced?</td><td><a href="#" data-hs-step="4">Step 4</a></td></tr>
+                <tr><td>Pseudonymize, mask, tokenize, encrypt, fake names</td><td>Which way of hiding the direct identifiers fits: drop, keyed hash, mask, token vault, encryption or surrogates?</td><td><a href="#" data-hs-step="4">Step 4</a></td></tr>
+                <tr><td>Scrub free text; other data types</td><td>Are identifiers hidden in notes? How are images, audio, location and genomes handled?</td><td><a href="#" data-hs-step="4">Step 4</a></td></tr>
                 <tr><td>Equivalence classes and risk</td><td>How unique are people? What are the maximum and average vulnerability and the risk?</td><td><a href="#" data-hs-step="5">Step 5</a></td></tr>
                 <tr><td>Which quasi-identifier drives the risk</td><td>Which fields need generalizing first?</td><td><a href="#" data-hs-step="5">Step 5</a></td></tr>
+                <tr><td>Population risk and special uniques</td><td>How risky is a record in the whole population, and how few fields single it out?</td><td><a href="#" data-hs-step="5">Step 5</a></td></tr>
                 <tr><td>Generalize and compare options</td><td>Which level of detail passes while keeping the data useful?</td><td><a href="#" data-hs-step="6">Step 6</a></td></tr>
-                <tr><td>Suppress, and list small classes</td><td>Which records are still unique, and which classes are below k (for example 11)?</td><td><a href="#" data-hs-step="7">Step 7</a></td></tr>
-                <tr><td>Re-measure, and check attribute disclosure</td><td>Does it pass now? Could an attacker learn a diagnosis without finding the person (l-diversity)?</td><td><a href="#" data-hs-step="8">Step 8</a></td></tr>
-                <tr><td>Data utility</td><td>Does the data still answer the client's questions?</td><td><a href="#" data-hs-step="9">Step 9</a></td></tr>
+                <tr><td>Local recoding, top-coding, coarsening, date shifting</td><td>Can I widen only risky values, cap tails, merge rare categories or hide real dates?</td><td><a href="#" data-hs-step="6">Step 6</a></td></tr>
+                <tr><td>Microaggregation and sampling</td><td>Can values be averaged in small groups, or only part of the data released?</td><td><a href="#" data-hs-step="6">Step 6</a></td></tr>
+                <tr><td>Perturbation: noise, swapping, shuffling, PRAM</td><td>Can values be changed slightly instead of made broader?</td><td><a href="#" data-hs-step="6">Step 6</a></td></tr>
+                <tr><td>Suppress, list small classes, cell and column suppression</td><td>Which records are still unique, which classes are below k, and can I blank cells or drop a column instead?</td><td><a href="#" data-hs-step="7">Step 7</a></td></tr>
+                <tr><td>Re-measure, records above the threshold, l-diversity</td><td>Does it pass now? How many records are still risky on their own? Could a diagnosis be learned?</td><td><a href="#" data-hs-step="8">Step 8</a></td></tr>
+                <tr><td>Linkage attack and attribute inference</td><td>What happens when someone actually tries to re-identify people or guess a diagnosis?</td><td><a href="#" data-hs-step="8">Step 8</a></td></tr>
+                <tr><td>Rule-based check (HIPAA Safe Harbor)</td><td>Does the release meet a fixed list of rules?</td><td><a href="#" data-hs-step="8">Step 8</a></td></tr>
+                <tr><td>Data utility, information loss, correlations</td><td>Does the data still answer the client's questions, and how much detail was lost?</td><td><a href="#" data-hs-step="9">Step 9</a></td></tr>
                 <tr><td>Release, report and small cells</td><td>What goes out, how is it documented, and are small counts hidden in summary tables?</td><td><a href="#" data-hs-step="10">Step 10</a></td></tr>
+                <tr><td>Complementary suppression, random rounding, differencing</td><td>Can hidden cells be worked out, and can two tables be combined to reveal a group?</td><td><a href="#" data-hs-step="10">Step 10</a></td></tr>
+                <tr><td>Differential privacy, synthetic data, audit logging</td><td>How do noisy counts, a privacy budget, synthetic records and access logs protect a release?</td><td><a href="#" data-hs-step="10">Step 10</a></td></tr>
                 <tr><td>Re-assess</td><td>Is the assessment still valid after time or changes?</td><td><a href="#" data-hs-step="11">Step 11</a></td></tr>
               </tbody>
             </table>
@@ -7074,6 +7083,412 @@ FROM scores AS s CROSS JOIN cfg AS c;</code></pre>
           </div>
             </div>
           </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">02</span><span class="hs-t"><b>Local recoding</b><small>Widen values only for the records still at risk</small></span></summary>
+            <div class="hs-sec-body">
+            <p><b>Global recoding</b>, used above, changes every record. <b>Local recoding</b> widens values only for
+              the records that are still at risk, so the rest keep their detail. Here the 2 records still unique after
+              level 2 get a wider area and admission period, which removes the uniqueness and keeps all 300 records,
+              instead of deleting 2 in step 7. The cost: the same column now mixes detailed and wide values, which
+              analysts must handle.
+              The code works on a copy, so the release built in steps 6 and 7 is unchanged.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>level2 = generalize(pseudo, 2)
+k = level2.groupby(NEW_QI)["sex"].transform("size")
+local = level2.copy()
+local.loc[k == 1, ["area", "admitted"]] = ["Toronto", "2024-2025"]   # widen two fields, only for the unique records
+print("records recoded:", int((k == 1).sum()))
+print("uniqueness: before", measure(level2, NEW_QI)["uniqueness"], "| after", measure(local, NEW_QI)["uniqueness"])
+print("records kept:", len(local), "(suppression in step 7 would keep", len(level2) - int((k == 1).sum()), ")")</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">records recoded: 2
+uniqueness: before 0.007 | after 0.0
+records kept: 300 (suppression in step 7 would keep 298 )</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>SELECT * INTO #local FROM dbo.patients_deid;                 -- work on a copy
+ALTER TABLE #local ALTER COLUMN admitted varchar(9);
+
+WITH g AS (
+  SELECT area, admitted, COUNT(*) OVER (PARTITION BY age_band, sex, area, admitted) AS k
+  FROM #local
+)
+UPDATE g SET area = 'Toronto', admitted = '2024-2025'          -- widen two fields, only where unique
+WHERE k = 1;
+SELECT @@ROWCOUNT AS records_recoded;
+
+SELECT CAST(AVG(CASE WHEN k = 1 THEN 1.0 ELSE 0 END) AS decimal(5,3)) AS uniqueness_after,
+       COUNT(*) AS records_kept
+FROM (SELECT COUNT(*) OVER (PARTITION BY age_band, sex, area, admitted) AS k FROM #local) AS x;</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out"> records_recoded
+               2
+
+uniqueness_after  records_kept
+           0.000           300</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">03</span><span class="hs-t"><b>Top-coding and binning</b><small>Cap rare high values and group exact numbers into ranges</small></span></summary>
+            <div class="hs-sec-body">
+            <p><b>Top-coding</b> replaces values in a sparse tail with one label, such as "80+", so the few very old
+              patients can't be singled out (bottom-coding does the same at the low end). <b>Binning</b> groups exact
+              numbers into ranges, here length of stay into weeks. Both are forms of generalization for numbers.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>age = ((pseudo["admission_date"] - pseudo["date_of_birth"]).dt.days / 365.25).astype(int)
+top = age.astype(str).where(age &lt; 80, "80+")                          # top-code: 80 and over
+weeks = pd.cut(pseudo["length_of_stay"], bins=[0, 7, 14, 21], labels=["1-7", "8-14", "15-21"])   # bin into weeks
+print("ages coded 80+:", int((age &gt;= 80).sum()), "| distinct ages:", age.nunique(), "-&gt;", top.nunique())
+print("stays:", pseudo["length_of_stay"].nunique(), "distinct values -&gt;", weeks.value_counts(sort=False).to_dict())</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">ages coded 80+: 24 | distinct ages: 66 -&gt; 62
+stays: 21 distinct values -&gt; {'1-7': 108, '8-14': 95, '15-21': 97}</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>WITH a AS (
+  SELECT FLOOR(DATEDIFF(day, date_of_birth, admission_date) / 365.25) AS age, length_of_stay
+  FROM dbo.patients_pseudo
+)
+SELECT SUM(CASE WHEN age &gt;= 80 THEN 1 ELSE 0 END)                                   AS ages_coded_80_plus,
+       COUNT(DISTINCT age)                                                           AS distinct_ages,
+       COUNT(DISTINCT CASE WHEN age &gt;= 80 THEN '80+' ELSE CAST(age AS varchar(3)) END) AS after_top_coding,
+       SUM(CASE WHEN length_of_stay &lt;= 7 THEN 1 ELSE 0 END)                         AS stay_1_7,
+       SUM(CASE WHEN length_of_stay BETWEEN 8 AND 14 THEN 1 ELSE 0 END)             AS stay_8_14,
+       SUM(CASE WHEN length_of_stay &gt;= 15 THEN 1 ELSE 0 END)                        AS stay_15_21
+FROM a;</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out"> ages_coded_80_plus  distinct_ages  after_top_coding  stay_1_7  stay_8_14  stay_15_21
+                 24             66                62       108         95          97</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">04</span><span class="hs-t"><b>Coarsen rare categories</b><small>Merge categories with few people into a broader one</small></span></summary>
+            <div class="hs-sec-body">
+            <p>Categories with few people point at those people. Merging them into a broader group (category
+              recoding) makes each remaining category large. Here the two diagnoses with fewer than 30 patients become
+              "Other tumour". The cost is detail: a study of those two tumours could no longer use the data.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>counts = pseudo["diagnosis"].value_counts()
+rare = counts[counts &lt; 30].index                                   # categories with fewer than 30 patients
+coarse = pseudo["diagnosis"].where(~pseudo["diagnosis"].isin(rare), "Other tumour")
+print(coarse.value_counts().to_string())</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">diagnosis
+Meningioma           110
+Glioblastoma          53
+Other tumour          53
+Pituitary adenoma     46
+Astrocytoma           38</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>WITH c AS (
+  SELECT diagnosis, COUNT(*) OVER (PARTITION BY diagnosis) AS n   -- patients per diagnosis
+  FROM dbo.patients_pseudo
+)
+SELECT CASE WHEN n &lt; 30 THEN 'Other tumour' ELSE diagnosis END AS diagnosis, COUNT(*) AS patients
+FROM c
+GROUP BY CASE WHEN n &lt; 30 THEN 'Other tumour' ELSE diagnosis END
+ORDER BY patients DESC, diagnosis;</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">        diagnosis  patients
+       Meningioma       110
+     Glioblastoma        53
+     Other tumour        53
+Pituitary adenoma        46
+      Astrocytoma        38</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">05</span><span class="hs-t"><b>Date shifting</b><small>Move each patient's dates by the same random number of days</small></span></summary>
+            <div class="hs-sec-body">
+            <p>Date shifting moves every date of one patient by the same random offset. The real dates are hidden,
+              but intervals within the patient stay exact, such as age at admission or days between visits, which is
+              what most clinical studies need. The offset must be kept secret: anyone who learns one true date of a
+              patient can undo the shift for all of that patient's dates.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>rng = np.random.default_rng(11)
+offset = pd.to_timedelta(rng.integers(-30, 31, len(pseudo)), unit="D")   # one offset per patient, ±30 days
+shifted = pseudo[["date_of_birth", "admission_date"]].add(pd.Series(offset, index=pseudo.index), axis=0)
+before = pseudo["admission_date"] - pseudo["date_of_birth"]
+after = shifted["admission_date"] - shifted["date_of_birth"]
+print(pd.DataFrame({"admitted": pseudo["admission_date"].dt.date,
+                    "shifted": shifted["admission_date"].dt.date}).head(3).to_string(index=False))
+print("age at admission unchanged for everyone:", (before == after).all())</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">  admitted    shifted
+2024-09-02 2024-08-11
+2025-06-09 2025-05-17
+2024-04-02 2024-04-20
+age at admission unchanged for everyone: True</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>-- One offset per patient (-30 to +30 days), the same for all of that patient's dates
+SELECT TOP 3 admission_date AS admitted,
+       DATEADD(day, CAST(SUBSTRING(HASHBYTES('SHA2_256', CONCAT('shift', patient_id)), 1, 1) AS int) % 61 - 30,
+               admission_date) AS shifted
+FROM dbo.patients
+ORDER BY patient_id;
+
+SELECT SUM(CASE WHEN DATEDIFF(day, DATEADD(day, s.offset_days, s.date_of_birth), DATEADD(day, s.offset_days, s.admission_date))
+                   = DATEDIFF(day, s.date_of_birth, s.admission_date) THEN 1 ELSE 0 END) AS age_unchanged,
+       COUNT(*) AS records
+FROM (SELECT date_of_birth, admission_date,
+             CAST(SUBSTRING(HASHBYTES('SHA2_256', CONCAT('shift', patient_id)), 1, 1) AS int) % 61 - 30 AS offset_days
+      FROM dbo.patients) AS s;</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">  admitted    shifted
+2024-09-02 2024-10-02
+2025-06-09 2025-05-26
+2024-04-02 2024-04-24
+
+ age_unchanged  records
+           300      300</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">06</span><span class="hs-t"><b>Microaggregation</b><small>Replace values with the average of small groups of similar records</small></span></summary>
+            <div class="hs-sec-body">
+            <p>Microaggregation sorts the records, forms groups of at least k neighbours (here k = 5), and publishes
+              each group's average instead of the exact value. Every published value is shared by at least 5 people,
+              and the overall average is kept. It works best on numbers; with many fields, groups are formed on
+              several variables at once.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>k = 5
+order = pseudo["length_of_stay"].sort_values(kind="stable")
+group = pd.Series(np.arange(len(order)) // k, index=order.index)     # groups of 5 neighbouring values
+micro = order.groupby(group).transform("mean").reindex(pseudo.index).round(1)
+print("mean stay:", round(pseudo["length_of_stay"].mean(), 2), "-&gt;", round(micro.mean(), 2))
+print("groups:", group.nunique(), "| fewest records sharing a published value:", micro.value_counts().min())</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">mean stay: 10.87 -&gt; 10.87
+groups: 60 | fewest records sharing a published value: 5</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>WITH g AS (
+  SELECT length_of_stay, (ROW_NUMBER() OVER (ORDER BY length_of_stay) - 1) / 5 AS grp   -- groups of 5 neighbours
+  FROM dbo.patients_pseudo
+),
+m AS (
+  SELECT grp, length_of_stay, ROUND(AVG(1.0 * length_of_stay) OVER (PARTITION BY grp), 1) AS micro
+  FROM g
+)
+SELECT CAST(AVG(1.0 * length_of_stay) AS decimal(5,2)) AS mean_before,
+       CAST(AVG(micro) AS decimal(5,2))                 AS mean_after,
+       COUNT(DISTINCT grp)                              AS groups,
+       (SELECT MIN(n) FROM (SELECT COUNT(*) AS n FROM m GROUP BY micro) AS x) AS fewest_sharing_a_value
+FROM m;</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">mean_before mean_after  groups  fewest_sharing_a_value
+      10.87      10.87      60                       5</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">07</span><span class="hs-t"><b>Sampling</b><small>Release a random subset, so no one can be sure a person is included</small></span></summary>
+            <div class="hs-sec-body">
+            <p>Releasing a sample instead of everyone means an attacker who knows a patient can't be sure that
+              patient is in the file at all, which lowers membership risk. With half the records released, any known
+              patient is in the release with a probability of only 0.5. Sampling alone is not enough: a person who is
+              in the sample can still be unique.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>sample = pseudo.sample(frac=0.5, random_state=1)    # release a random half
+print(len(sample), "of", len(pseudo), "records released")
+print("chance a known patient is in the release:", len(sample) / len(pseudo))</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">150 of 300 records released
+chance a known patient is in the release: 0.5</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>SELECT COUNT(*) AS released, (SELECT COUNT(*) FROM dbo.patients) AS total
+FROM dbo.patients
+WHERE CAST(SUBSTRING(HASHBYTES('SHA2_256', CONCAT('sample', patient_id)), 1, 1) AS int) &lt; 128;   -- about half, by a hash</code></pre>
+                <p class="out-label">Output <span>(a hash picks about half, so the count is close to, but not exactly, 150)</span></p>
+<pre class="out"> released  total
+      136    300</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">08</span><span class="hs-t"><b>Noise addition</b><small>Add random noise to numbers while keeping the averages</small></span></summary>
+            <div class="hs-sec-body">
+            <p><b>Perturbation</b> changes values a little so an exact value can't be matched to outside data, while
+              averages and distributions stay close. Here each length of stay gets Laplace noise with a scale of 1 day
+              and is rounded back to whole days. The mean barely moves, but more than half of the individual values
+              change. More noise gives more protection and less accuracy.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>rng = np.random.default_rng(3)
+noise = rng.laplace(loc=0, scale=1.0, size=len(pseudo))            # Laplace noise, scale 1 day
+noisy = (pseudo["length_of_stay"] + noise).round().clip(lower=1)
+print("mean stay:", round(pseudo["length_of_stay"].mean(), 2), "-&gt;", round(noisy.mean(), 2))
+print("share of stays changed:", round((noisy != pseudo["length_of_stay"]).mean(), 2))</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">mean stay: 10.87 -&gt; 10.94
+share of stays changed: 0.55</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>WITH u AS (   -- a uniform value between -0.5 and 0.5 for each patient
+  SELECT length_of_stay,
+         (CAST(SUBSTRING(HASHBYTES('SHA2_256', CONCAT('noise', patient_id)), 1, 2) AS int) + 0.5) / 65536.0 - 0.5 AS u
+  FROM dbo.patients
+),
+n AS (        -- Laplace noise with a scale of 1 day: -b * sign(u) * ln(1 - 2|u|)
+  SELECT length_of_stay, -1.0 * SIGN(u) * LOG(1 - 2 * ABS(u)) AS noise
+  FROM u
+),
+r AS (
+  SELECT length_of_stay, CASE WHEN ROUND(length_of_stay + noise, 0) &lt; 1 THEN 1
+                              ELSE ROUND(length_of_stay + noise, 0) END AS noisy
+  FROM n
+)
+SELECT CAST(AVG(1.0 * length_of_stay) AS decimal(5,2))                           AS mean_before,
+       CAST(AVG(noisy) AS decimal(5,2))                                          AS mean_after,
+       CAST(AVG(CASE WHEN noisy &lt;&gt; length_of_stay THEN 1.0 ELSE 0 END) AS decimal(4,2)) AS share_changed
+FROM r;</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">mean_before mean_after share_changed
+      10.87      10.85          0.63</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">09</span><span class="hs-t"><b>Swapping and shuffling</b><small>Exchange values between records, so totals stay exact</small></span></summary>
+            <div class="hs-sec-body">
+            <p><b>Rank swapping</b> exchanges a value with a near neighbour in sorted order, so every value still
+              appears exactly as often but no longer sits with its original record. Only 14 stays change here because
+              many neighbours share the same number of days. <b>Shuffling</b> mixes a sensitive value among the
+              records of one look-alike group: each group keeps its mix of diagnoses, but a diagnosis can no longer
+              be tied to one record.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code># Rank swapping: swap each value with its neighbour in sorted order
+order = pseudo["length_of_stay"].sort_values(kind="stable").index
+first, second = order[0:-1:2], order[1::2]
+swapped = pseudo["length_of_stay"].copy()
+swapped[first], swapped[second] = pseudo.loc[second, "length_of_stay"].values, pseudo.loc[first, "length_of_stay"].values
+print("same values overall:", sorted(swapped) == sorted(pseudo["length_of_stay"]),
+      "| records changed:", int((swapped != pseudo["length_of_stay"]).sum()))
+
+# Shuffling: mix the diagnoses within each look-alike group of the level-2 table
+shuffled = deid.groupby(NEW_QI)["diagnosis"].transform(lambda s: s.sample(frac=1, random_state=5).values)
+print("diagnosis mix per group unchanged; records whose diagnosis moved:", int((shuffled != deid["diagnosis"]).sum()))</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">same values overall: True | records changed: 14
+diagnosis mix per group unchanged; records whose diagnosis moved: 156</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>-- Rank swapping: swap each value with its neighbour in sorted order
+WITH r AS (
+  SELECT ROW_NUMBER() OVER (ORDER BY length_of_stay, patient_id) AS rn, length_of_stay
+  FROM dbo.patients
+),
+s AS (
+  SELECT length_of_stay,
+         CASE WHEN rn % 2 = 1 THEN LEAD(length_of_stay) OVER (ORDER BY rn)
+              ELSE LAG(length_of_stay) OVER (ORDER BY rn) END AS swapped
+  FROM r
+)
+SELECT SUM(CASE WHEN swapped &lt;&gt; length_of_stay THEN 1 ELSE 0 END) AS records_changed FROM s;
+
+-- Shuffling: mix the diagnoses within each look-alike group of the level-2 table
+WITH a AS (
+  SELECT age_band, sex, area, admitted, diagnosis,
+         ROW_NUMBER() OVER (PARTITION BY age_band, sex, area, admitted ORDER BY study_id) AS rn,
+         ROW_NUMBER() OVER (PARTITION BY age_band, sex, area, admitted
+                            ORDER BY HASHBYTES('SHA2_256', study_id)) AS shuffled_rn
+  FROM dbo.patients_deid
+)
+SELECT SUM(CASE WHEN a.diagnosis &lt;&gt; b.diagnosis THEN 1 ELSE 0 END) AS diagnosis_moved
+FROM a
+JOIN a AS b ON b.age_band = a.age_band AND b.sex = a.sex AND b.area = a.area
+           AND b.admitted = a.admitted AND b.shuffled_rn = a.rn;</code></pre>
+                <p class="out-label">Output <span>(the study IDs are random, so your shuffle count will differ)</span></p>
+<pre class="out"> records_changed
+              14
+
+ diagnosis_moved
+             211</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">10</span><span class="hs-t"><b>PRAM: randomized categories</b><small>Randomly reassign some categories with known probabilities</small></span></summary>
+            <div class="hs-sec-body">
+            <p>The <b>post-randomization method (PRAM)</b> keeps each category with a known probability (here 85%)
+              and otherwise moves it to another category. Nobody can be sure a recorded diagnosis is the real one,
+              yet because the probabilities are published, analysts can correct their counts for the
+              randomization.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>rng = np.random.default_rng(8)
+cats = sorted(pseudo["diagnosis"].unique())
+keep = rng.random(len(pseudo)) &lt; 0.85                              # keep 85%; otherwise pick another category
+other = [rng.choice([c for c in cats if c != v]) for v in pseudo["diagnosis"]]
+pram = pseudo["diagnosis"].where(keep, other)
+print(pd.DataFrame({"before": pseudo["diagnosis"].value_counts(), "after": pram.value_counts()}).to_string())
+print("records changed:", int((pram != pseudo["diagnosis"]).sum()))</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">                   before  after
+diagnosis                       
+Astrocytoma            38     36
+Glioblastoma           53     55
+Meningioma            110    103
+Oligodendroglioma      26     33
+Pituitary adenoma      46     43
+Schwannoma             27     30
+records changed: 39</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>WITH cats AS (   -- the 6 categories, numbered 0 to 5
+  SELECT diagnosis AS cat, ROW_NUMBER() OVER (ORDER BY diagnosis) - 1 AS i
+  FROM (SELECT DISTINCT diagnosis FROM dbo.patients) AS d
+),
+h AS (
+  SELECT p.diagnosis, c.i, HASHBYTES('SHA2_256', CONCAT('pram', p.patient_id)) AS hb
+  FROM dbo.patients AS p JOIN cats AS c ON c.cat = p.diagnosis
+),
+pram AS (        -- keep about 85% (218 of 256); otherwise move to one of the other 5 categories
+  SELECT h.diagnosis,
+         CASE WHEN CAST(SUBSTRING(hb, 1, 1) AS int) &lt; 218 THEN h.diagnosis
+              ELSE (SELECT cat FROM cats WHERE cats.i = (h.i + 1 + CAST(SUBSTRING(hb, 2, 1) AS int) % 5) % 6)
+         END AS after_pram
+  FROM h
+)
+SELECT c.cat AS diagnosis,
+       (SELECT COUNT(*) FROM pram WHERE pram.diagnosis = c.cat)  AS before,
+       (SELECT COUNT(*) FROM pram WHERE pram.after_pram = c.cat) AS after
+FROM cats AS c
+ORDER BY c.cat;</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">        diagnosis  before  after
+      Astrocytoma      38     46
+     Glioblastoma      53     60
+       Meningioma     110     99
+Oligodendroglioma      26     29
+Pituitary adenoma      46     39
+       Schwannoma      27     27</pre>
+              </div>
+            </div>
+            </div>
+          </details>
           </div>
         </article>
 
@@ -7181,6 +7596,103 @@ age_band sex         area admitted  k
      80+   F         West     2024  2
      80+   M      Central     2025  2
      80+   M North &amp; East     2024  2</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">03</span><span class="hs-t"><b>Cell suppression</b><small>Blank a few values instead of deleting whole records</small></span></summary>
+            <div class="hs-sec-body">
+            <p>Deleting a record loses everything in it. <b>Cell (local) suppression</b> blanks only the values that
+              make it risky and keeps the rest of the row. Here the 2 unique records lose their area and admission
+              year (4 cells), become a group of 2, and all 300 rows stay. A blank is treated as its own value, the
+              safe assumption, because an attacker can see which records were blanked. The code rebuilds the
+              level-2 table, so it gives the same result before or after the deletion above.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>level2 = generalize(pseudo, 2)
+k = level2.groupby(NEW_QI)["sex"].transform("size")
+cells = level2.copy()
+cells.loc[k == 1, ["area", "admitted"]] = "*"        # blank two fields in the risky records; keep the rows
+print("cells blanked:", int((k == 1).sum()) * 2, "| records kept:", len(cells))
+print("uniqueness after:", measure(cells, NEW_QI)["uniqueness"])</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">cells blanked: 4 | records kept: 300
+uniqueness after: 0.0</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>WITH level2 AS (   -- the level-2 table from step 6, rebuilt so this works before or after the deletion above
+  SELECT CASE WHEN a.age &lt; 40 THEN '&lt;40' WHEN a.age &lt; 60 THEN '40-59'
+              WHEN a.age &lt; 80 THEN '60-79' ELSE '80+' END AS age_band,
+         sex,
+         CASE WHEN LEFT(postal_code, 2) IN ('M1', 'M2', 'M3') THEN 'North &amp; East'
+              WHEN LEFT(postal_code, 2) IN ('M4', 'M5') THEN 'Central' ELSE 'West' END AS area,
+         CAST(YEAR(admission_date) AS char(4)) AS admitted
+  FROM dbo.patients_pseudo
+  CROSS APPLY (SELECT FLOOR(DATEDIFF(day, date_of_birth, admission_date) / 365.25) AS age) AS a
+)
+SELECT * INTO #cells FROM level2;                     -- work on a copy
+
+WITH g AS (
+  SELECT area, admitted, COUNT(*) OVER (PARTITION BY age_band, sex, area, admitted) AS k
+  FROM #cells
+)
+UPDATE g SET area = '*', admitted = '*'               -- blank two fields in the risky records; keep the rows
+WHERE k = 1;
+SELECT @@ROWCOUNT * 2 AS cells_blanked, (SELECT COUNT(*) FROM #cells) AS records_kept;
+
+SELECT CAST(AVG(CASE WHEN k = 1 THEN 1.0 ELSE 0 END) AS decimal(5,3)) AS uniqueness_after
+FROM (SELECT COUNT(*) OVER (PARTITION BY age_band, sex, area, admitted) AS k FROM #cells) AS x;</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out"> cells_blanked  records_kept
+             4           300
+
+uniqueness_after
+           0.000</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">04</span><span class="hs-t"><b>Column suppression</b><small>Drop a whole quasi-identifier when it adds risk and little value</small></span></summary>
+            <div class="hs-sec-body">
+            <p>If a field adds a lot of risk and the study doesn't need it, remove the column. Dropping the admission
+              year leaves three quasi-identifiers: groups grow and the average risk halves (0.047 → 0.024), with no
+              record deleted. Ask the recipient first: here the cost is losing any analysis by year.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>without = [q for q in NEW_QI if q != "admitted"]      # drop the admission year column entirely
+scores = measure(generalize(pseudo, 2).drop(columns="admitted"), without)
+print("quasi-identifiers left:", without)
+print(scores, strict_average(scores))</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">quasi-identifiers left: ['age_band', 'sex', 'area']
+{'records': 300, 'uniqueness': 0.0, 'average_vulnerability': 0.08, 'max_vulnerability': 0.5, 'smallest_group': 2} (0.024, True)</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>WITH level2 AS (   -- the level-2 table from step 6, rebuilt so this works before or after the deletion above
+  SELECT CASE WHEN a.age &lt; 40 THEN '&lt;40' WHEN a.age &lt; 60 THEN '40-59'
+              WHEN a.age &lt; 80 THEN '60-79' ELSE '80+' END AS age_band,
+         sex,
+         CASE WHEN LEFT(postal_code, 2) IN ('M1', 'M2', 'M3') THEN 'North &amp; East'
+              WHEN LEFT(postal_code, 2) IN ('M4', 'M5') THEN 'Central' ELSE 'West' END AS area,
+         CAST(YEAR(admission_date) AS char(4)) AS admitted
+  FROM dbo.patients_pseudo
+  CROSS APPLY (SELECT FLOOR(DATEDIFF(day, date_of_birth, admission_date) / 365.25) AS age) AS a
+),
+groups AS (        -- drop the admission year: group on the other three quasi-identifiers only
+  SELECT COUNT(*) OVER (PARTITION BY age_band, sex, area) AS k
+  FROM level2
+)
+SELECT COUNT(*)                                                         AS records,
+       CAST(AVG(CASE WHEN k = 1 THEN 1.0 ELSE 0 END) AS decimal(5,3))   AS uniqueness,
+       CAST(AVG(1.0 / k) AS decimal(5,3))                               AS average_vulnerability,
+       MIN(k)                                                           AS smallest_group,
+       CAST(AVG(1.0 / k) * 0.30 AS decimal(5,3))                        AS average_risk
+FROM groups;</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out"> records uniqueness average_vulnerability  smallest_group average_risk
+     300      0.000                 0.080               2        0.024</pre>
               </div>
             </div>
             </div>
@@ -7317,6 +7829,201 @@ WHERE l = 1 OR top_share &gt;= 0.8;</code></pre>
             </div>
             </div>
           </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">03</span><span class="hs-t"><b>Share of records above the threshold</b><small>Check each record, not only the average</small></span></summary>
+            <div class="hs-sec-body">
+            <p>An average can pass while some records are still risky. This counts the records whose own risk
+              (1 ÷ group size × probability of attack) is above the threshold. Here 30 records (10%) are in groups of
+              2 or 3, above 0.075 on their own. The strict average still passes; reporting this share tells the
+              reviewer how the risk is spread.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>k = deid.groupby(NEW_QI)["sex"].transform("size")
+record_risk = (1 / k) * P_ATTACK                           # each record's own risk
+above = record_risk &gt; THRESHOLD
+print("records above the", THRESHOLD, "threshold:", int(above.sum()), "of", len(deid), f"({above.mean():.0%})")</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">records above the 0.075 threshold: 30 of 298 (10%)</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>WITH g AS (
+  SELECT COUNT(*) OVER (PARTITION BY age_band, sex, area, admitted) AS k
+  FROM dbo.patients_deid
+)
+SELECT SUM(CASE WHEN (1.0 / g.k) * c.p_attack &gt; c.threshold THEN 1 ELSE 0 END) AS records_above_threshold,
+       COUNT(*) AS records
+FROM g
+CROSS JOIN (SELECT threshold, GREATEST(p_deliberate, p_inadvertent, p_breach) AS p_attack
+            FROM dbo.deid_config) AS c;</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out"> records_above_threshold  records
+                      30      298</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">04</span><span class="hs-t"><b>Simulate a linkage attack</b><small>Try to match people you "know" to the release</small></span></summary>
+            <div class="hs-sec-body">
+            <p>An empirical test plays the attacker. Take 40 people the attacker knows (birth date, sex, postal code
+              and the year they were admitted), convert them to the released format and look for their group. None is
+              alone in a group, the typical group has about 10 candidates, and guessing at random would identify only
+              about 6 of the 40. A real test uses outside sources such as voter or property lists, and also counts
+              wrong matches.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code># The attacker's list: 40 people they know, with birth date, sex, postal code and the year they were admitted
+targets = df.sample(40, random_state=2)[["full_name", "date_of_birth", "sex", "postal_code", "admission_date"]]
+known = generalize(targets.assign(study_id=None), 2)[["full_name"] + NEW_QI]   # turn them into the released format
+
+sizes = deid.groupby(NEW_QI).size().rename("candidates").reset_index()
+matched = known.merge(sizes, on=NEW_QI, how="left").fillna({"candidates": 0})
+found = matched[matched["candidates"] &gt; 0]
+print("targets:", len(targets), "| found a matching group:", len(found),
+      "| only one candidate:", int((found["candidates"] == 1).sum()))
+print("median candidates per target:", found["candidates"].median())
+print("expected correct guesses:", round((1 / found["candidates"]).sum(), 1), "of", len(targets))</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">targets: 40 | found a matching group: 40 | only one candidate: 0
+median candidates per target: 10.0
+expected correct guesses: 6.4 of 40</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>WITH targets AS (   -- the attacker's list: 40 people they know
+  SELECT TOP 40 full_name, date_of_birth, sex, postal_code, admission_date
+  FROM dbo.patients
+  ORDER BY HASHBYTES('SHA2_256', CONCAT('target', patient_id))
+),
+known AS (          -- turned into the released format, exactly as in step 6
+  SELECT CASE WHEN a.age &lt; 40 THEN '&lt;40' WHEN a.age &lt; 60 THEN '40-59'
+              WHEN a.age &lt; 80 THEN '60-79' ELSE '80+' END AS age_band,
+         sex,
+         CASE WHEN LEFT(postal_code, 2) IN ('M1', 'M2', 'M3') THEN 'North &amp; East'
+              WHEN LEFT(postal_code, 2) IN ('M4', 'M5') THEN 'Central' ELSE 'West' END AS area,
+         CAST(YEAR(admission_date) AS char(4)) AS admitted
+  FROM targets
+  CROSS APPLY (SELECT FLOOR(DATEDIFF(day, date_of_birth, admission_date) / 365.25) AS age) AS a
+),
+sizes AS (
+  SELECT age_band, sex, area, admitted, COUNT(*) AS candidates
+  FROM dbo.patients_deid
+  GROUP BY age_band, sex, area, admitted
+)
+SELECT COUNT(*)                                                  AS targets,
+       SUM(CASE WHEN s.candidates IS NOT NULL THEN 1 ELSE 0 END) AS found_a_group,
+       SUM(CASE WHEN s.candidates = 1 THEN 1 ELSE 0 END)         AS only_one_candidate,
+       CAST(SUM(1.0 / s.candidates) AS decimal(5,1))             AS expected_correct
+FROM known AS k
+LEFT JOIN sizes AS s ON s.age_band = k.age_band AND s.sex = k.sex
+                    AND s.area = k.area AND s.admitted = k.admitted;</code></pre>
+                <p class="out-label">Output <span>(SQL picks a different 40 people, so the numbers differ slightly from Python)</span></p>
+<pre class="out"> targets  found_a_group  only_one_candidate expected_correct
+      40             40                   0              6.2</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">05</span><span class="hs-t"><b>Attribute inference</b><small>Can the release be used to guess a diagnosis?</small></span></summary>
+            <div class="hs-sec-body">
+            <p>Even without finding a person's record, an attacker can guess a sensitive value from the group the
+              person falls into. Guessing the group's most common diagnosis is right 42% of the time; guessing the
+              most common diagnosis overall, without the data, is right 37%. The release adds about 5 points of
+              knowledge, the <b>attribute disclosure</b> from Start Here. The test is optimistic for the attacker, as it
+              is scored on the same data it learns from.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code># Guess each person's diagnosis as the most common one in their look-alike group
+group_best = deid.groupby(NEW_QI)["diagnosis"].agg(lambda s: s.value_counts().iloc[0]).sum()
+accuracy = group_best / len(deid)
+baseline = deid["diagnosis"].value_counts(normalize=True).iloc[0]   # guessing without the data
+print(f"guess from the group: {accuracy:.0%} correct | guess the most common diagnosis overall: {baseline:.0%}")</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">guess from the group: 42% correct | guess the most common diagnosis overall: 37%</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>WITH dx AS (        -- patients per diagnosis in each look-alike group
+  SELECT age_band, sex, area, admitted, diagnosis, COUNT(*) AS n
+  FROM dbo.patients_deid
+  GROUP BY age_band, sex, area, admitted, diagnosis
+),
+best AS (           -- guessing the group's most common diagnosis is right this many times
+  SELECT MAX(n) AS n FROM dx GROUP BY age_band, sex, area, admitted
+)
+SELECT CAST(100.0 * (SELECT SUM(n) FROM best) / COUNT(*) AS decimal(4,0)) AS pct_correct_from_group,
+       CAST(100.0 * (SELECT TOP 1 COUNT(*) FROM dbo.patients_deid GROUP BY diagnosis ORDER BY COUNT(*) DESC)
+            / COUNT(*) AS decimal(4,0))                                    AS pct_correct_overall
+FROM dbo.patients_deid;</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">pct_correct_from_group pct_correct_overall
+                    42                  37</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">06</span><span class="hs-t"><b>Rule-based check: HIPAA Safe Harbor</b><small>Test the release against a fixed list of rules</small></span></summary>
+            <div class="hs-sec-body">
+            <p>Some laws offer a rule-based route. The US HIPAA <b>Safe Harbor</b> method lists 18 identifiers that
+              must be removed, including dates more precise than the year, ages over 89 and small geographic areas.
+              It is a US rule, applied here only as a teaching example. It catches one difference between the two
+              languages: the Python study ID is a keyed hash <b>computed from</b> the patient ID, which Safe Harbor
+              doesn't allow for re-identification codes, while the SQL study ID is random.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>REGIONS = {"North &amp; East", "Central", "West"}
+checks = pd.Series({
+    "names, contact details and ID numbers removed":
+        not {"full_name", "health_card", "phone", "email", "patient_id"} &amp; set(deid.columns),
+    "study ID not derived from an identifier":
+        False,   # the HMAC study ID in step 4 is computed from patient_id
+    "no date element more precise than the year": deid["admitted"].str.fullmatch(r"\d{4}").all(),
+    "ages 90 and over grouped together": deid["age_band"].isin(["&lt;40", "40-59", "60-79", "80+"]).all(),
+    "geography coarser than a 3-digit postal area": deid["area"].isin(REGIONS).all(),
+}).map({True: "pass", False: "FAIL"})
+print(checks.to_string())</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">names, contact details and ID numbers removed    pass
+study ID not derived from an identifier          FAIL
+no date element more precise than the year       pass
+ages 90 and over grouped together                pass
+geography coarser than a 3-digit postal area     pass</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>SELECT rule_name, result
+FROM (
+  SELECT 1 AS pos, 'names, contact details and ID numbers removed' AS rule_name,
+         CASE WHEN EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
+                           WHERE TABLE_NAME = 'patients_deid'
+                             AND COLUMN_NAME IN ('full_name', 'health_card', 'phone', 'email', 'patient_id'))
+              THEN 'FAIL' ELSE 'pass' END AS result
+  UNION ALL
+  SELECT 2, 'study ID not derived from an identifier', 'pass'     -- random IDs from NEWID() in step 4
+  UNION ALL
+  SELECT 3, 'no date element more precise than the year',
+         CASE WHEN EXISTS (SELECT 1 FROM dbo.patients_deid WHERE admitted NOT LIKE '[0-9][0-9][0-9][0-9]')
+              THEN 'FAIL' ELSE 'pass' END
+  UNION ALL
+  SELECT 4, 'ages 90 and over grouped together',
+         CASE WHEN EXISTS (SELECT 1 FROM dbo.patients_deid WHERE age_band NOT IN ('&lt;40', '40-59', '60-79', '80+'))
+              THEN 'FAIL' ELSE 'pass' END
+  UNION ALL
+  SELECT 5, 'geography coarser than a 3-digit postal area',
+         CASE WHEN EXISTS (SELECT 1 FROM dbo.patients_deid WHERE area NOT IN ('North &amp; East', 'Central', 'West'))
+              THEN 'FAIL' ELSE 'pass' END
+) AS checks
+ORDER BY pos;</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">                                    rule_name result
+names, contact details and ID numbers removed   pass
+      study ID not derived from an identifier   pass
+   no date element more precise than the year   pass
+            ages 90 and over grouped together   pass
+ geography coarser than a 3-digit postal area   pass</pre>
+              </div>
+            </div>
+            </div>
+          </details>
           </div>
         </article>
 
@@ -7391,6 +8098,141 @@ Pituitary adenoma      15.33     15.10  -0.23
 Oligodendroglioma       8.67      8.72   0.06</pre>
             </div>
           </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">02</span><span class="hs-t"><b>Information-loss metrics</b><small>How much detail did the transformations cost?</small></span></summary>
+            <div class="hs-sec-body">
+            <p><b>Information-loss</b> metrics put a number on lost detail, so different options can be compared. The
+              <b>discernibility metric</b> adds up the square of every group size and charges each deleted record the
+              size of the whole file: lower means more detail kept (the original, with everyone unique, scores 300).
+              The table shows how many distinct values each quasi-identifier kept.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>classes = deid.groupby(NEW_QI).size()
+suppressed = len(df) - len(deid)
+dm = int((classes ** 2).sum() + suppressed * len(df))   # discernibility metric: lower = more detail kept
+print("discernibility metric:", dm, "(original data, every record unique:", len(df), ")")
+print("average class size:", round(classes.mean(), 1))
+detail = pd.DataFrame({"distinct before": [pseudo[c].nunique() for c in QUASI],
+                       "distinct after": [deid[c].nunique() for c in NEW_QI]},
+                      index=[f"{a} -&gt; {b}" for a, b in zip(QUASI, NEW_QI)])
+print(detail.to_string())</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">discernibility metric: 3218 (original data, every record unique: 300 )
+average class size: 6.6
+                            distinct before  distinct after
+date_of_birth -&gt; age_band               297               4
+sex -&gt; sex                                2               2
+postal_code -&gt; area                     295               3
+admission_date -&gt; admitted              240               2</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>WITH c AS (
+  SELECT COUNT(*) AS k FROM dbo.patients_deid GROUP BY age_band, sex, area, admitted
+)
+SELECT SUM(k * k) + ((SELECT COUNT(*) FROM dbo.patients) - SUM(k)) * (SELECT COUNT(*) FROM dbo.patients)
+         AS discernibility_metric,                     -- lower = more detail kept; deleted rows cost N each
+       CAST(AVG(1.0 * k) AS decimal(4,1)) AS average_class_size
+FROM c;
+
+SELECT 'date_of_birth -&gt; age_band' AS field,
+       (SELECT COUNT(DISTINCT date_of_birth) FROM dbo.patients_pseudo) AS distinct_before,
+       (SELECT COUNT(DISTINCT age_band) FROM dbo.patients_deid)        AS distinct_after
+UNION ALL SELECT 'sex -&gt; sex', (SELECT COUNT(DISTINCT sex) FROM dbo.patients_pseudo),
+                 (SELECT COUNT(DISTINCT sex) FROM dbo.patients_deid)
+UNION ALL SELECT 'postal_code -&gt; area', (SELECT COUNT(DISTINCT postal_code) FROM dbo.patients_pseudo),
+                 (SELECT COUNT(DISTINCT area) FROM dbo.patients_deid)
+UNION ALL SELECT 'admission_date -&gt; admitted', (SELECT COUNT(DISTINCT admission_date) FROM dbo.patients_pseudo),
+                 (SELECT COUNT(DISTINCT admitted) FROM dbo.patients_deid);</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out"> discernibility_metric average_class_size
+                  3218                6.6
+
+                     field  distinct_before  distinct_after
+ date_of_birth -&gt; age_band              297               4
+                sex -&gt; sex                2               2
+       postal_code -&gt; area              295               3
+admission_date -&gt; admitted              240               2</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">03</span><span class="hs-t"><b>Compare relationships</b><small>Do correlations survive the transformation?</small></span></summary>
+            <div class="hs-sec-body">
+            <p>Utility is more than single columns: analyses depend on relationships between variables. Here the
+              correlation between age and length of stay is compared before (exact age) and after (the middle of each
+              20-year band). Both are close to zero and almost equal, so this relationship is preserved; a strong
+              relationship is more likely to weaken after generalization.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>age = (df["admission_date"] - df["date_of_birth"]).dt.days / 365.25
+band_mid = deid["age_band"].map({"&lt;40": 30, "40-59": 50, "60-79": 70, "80+": 85})   # middle of each band
+print("correlation of age and length of stay:",
+      "original", round(age.corr(df["length_of_stay"]), 3), "| released", round(band_mid.corr(deid["length_of_stay"]), 3))</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">correlation of age and length of stay: original 0.076 | released 0.08</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>WITH o AS (   -- original: exact age
+  SELECT DATEDIFF(day, date_of_birth, admission_date) / 365.25 AS x, 1.0 * length_of_stay AS y FROM dbo.patients
+),
+r AS (        -- released: middle of each age band
+  SELECT CASE age_band WHEN '&lt;40' THEN 30.0 WHEN '40-59' THEN 50.0 WHEN '60-79' THEN 70.0 ELSE 85.0 END AS x,
+         1.0 * length_of_stay AS y
+  FROM dbo.patients_deid
+)
+SELECT CAST((SELECT (AVG(x * y) - AVG(x) * AVG(y)) / (STDEVP(x) * STDEVP(y)) FROM o) AS decimal(5,3)) AS original,
+       CAST((SELECT (AVG(x * y) - AVG(x) * AVG(y)) / (STDEVP(x) * STDEVP(y)) FROM r) AS decimal(5,3)) AS released;</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">original released
+   0.076    0.080</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">04</span><span class="hs-t"><b>Re-run the planned analysis</b><small>The best utility test: do the study's results change?</small></span></summary>
+            <div class="hs-sec-body">
+            <p>The most convincing check is to run the analysis the recipient plans on both versions and compare.
+              Average length of stay by tumour type changes by at most about 0.1 day, so the study's conclusions would
+              be the same.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>compare = pd.DataFrame({"original": df.groupby("diagnosis")["length_of_stay"].mean(),
+                        "released": deid.groupby("diagnosis")["length_of_stay"].mean()}).round(2)
+compare["difference"] = (compare["released"] - compare["original"]).round(2)
+print(compare.to_string())</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">                   original  released  difference
+diagnosis                                        
+Astrocytoma           10.87     10.87        0.00
+Glioblastoma          10.92     10.92        0.00
+Meningioma            10.90     10.89       -0.01
+Oligodendroglioma     11.50     11.50        0.00
+Pituitary adenoma     10.65     10.76        0.11
+Schwannoma            10.41     10.41        0.00</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>SELECT o.diagnosis,
+       CAST(o.mean_stay AS decimal(5,2))                 AS original,
+       CAST(r.mean_stay AS decimal(5,2))                 AS released,
+       CAST(r.mean_stay - o.mean_stay AS decimal(5,2))   AS difference
+FROM (SELECT diagnosis, AVG(1.0 * length_of_stay) AS mean_stay FROM dbo.patients GROUP BY diagnosis) AS o
+JOIN (SELECT diagnosis, AVG(1.0 * length_of_stay) AS mean_stay FROM dbo.patients_deid GROUP BY diagnosis) AS r
+  ON r.diagnosis = o.diagnosis
+ORDER BY o.diagnosis;</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">        diagnosis original released difference
+      Astrocytoma    10.87    10.87       0.00
+     Glioblastoma    10.92    10.92       0.00
+       Meningioma    10.90    10.89      -0.01
+Oligodendroglioma    11.50    11.50       0.00
+Pituitary adenoma    10.65    10.76       0.10
+       Schwannoma    10.41    10.41       0.00</pre>
+              </div>
+            </div>
             </div>
           </details>
           </div>
@@ -7545,6 +8387,282 @@ ORDER BY diagnosis;</code></pre>
 Oligodendroglioma   8    11     5  &lt;5
 Pituitary adenoma  13    17    12  &lt;5
        Schwannoma  12    &lt;5     7  &lt;5</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">03</span><span class="hs-t"><b>Complementary suppression</b><small>Hide extra cells so hidden ones can't be worked out from totals</small></span></summary>
+            <div class="hs-sec-body">
+            <p>If a row or column has only one hidden cell, anyone with the total can subtract the visible cells and
+              recover it. <b>Complementary (secondary) suppression</b> hides at least one more cell in every such line,
+              usually the smallest. Here the 6 primary cells grow to 11. Dedicated tools such as τ-Argus choose the
+              extra cells so that as little as possible is lost.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>table = pd.crosstab(deid["diagnosis"], deid["age_band"])[["&lt;40", "40-59", "60-79", "80+"]]
+hide = (table &gt; 0) &amp; (table &lt; 5)                    # primary suppression: cells with 1 to 4 patients
+primary = int(hide.to_numpy().sum())
+changed = True
+while changed:                                      # a row or column with exactly one hidden cell can be
+    changed = False                                 # recovered from its total, so hide one more cell there
+    for axis in (1, 0):                             # axis 1 = rows, axis 0 = columns
+        for label, n in hide.sum(axis=axis).items():
+            if n != 1:
+                continue
+            line = table.loc[label] if axis == 1 else table[label]
+            shown = line[~(hide.loc[label] if axis == 1 else hide[label]) &amp; (line &gt; 0)]
+            pick = shown.idxmin()                   # hide the smallest visible cell
+            if axis == 1:
+                hide.loc[label, pick] = True
+            else:
+                hide.loc[pick, label] = True
+            changed = True
+print("hidden cells: primary", primary, "| with complementary suppression", int(hide.to_numpy().sum()))
+print(table.astype(str).mask(hide, "x").to_string())</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">hidden cells: primary 6 | with complementary suppression 11
+age_band          &lt;40 40-59 60-79 80+
+diagnosis                            
+Astrocytoma         x    15    13   x
+Glioblastoma        x    20    17   x
+Meningioma         31    35    35   8
+Oligodendroglioma   8     x     x   x
+Pituitary adenoma  13    17     x   x
+Schwannoma         12     x     7   x</pre>
+              </div>
+              <div data-pane="sql" hidden><p class="rm-nosql">Complementary suppression repeats a check until nothing changes, which is awkward in a single
+                query. Run it in Python or with a tool such as τ-Argus, then load the protected table.</p></div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">04</span><span class="hs-t"><b>Random rounding</b><small>Round every count to a multiple of 5, up or down at random</small></span></summary>
+            <div class="hs-sec-body">
+            <p>Instead of hiding cells, <b>random rounding</b> publishes every count as a multiple of 5 (Statistics
+              Canada uses base-5 random rounding for census tables). A count rounds up with a probability equal to its
+              remainder ÷ 5, so on average the counts are unbiased. Totals and cells are rounded separately, so they
+              may not add up exactly. The Python code uses <code>table</code> from the section above.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>rng = np.random.default_rng(9)
+def random_round(c, base=5):
+    """Unbiased random rounding: round up with probability (c mod base) / base, else down."""
+    low = c - c % base
+    return low + base if rng.random() &lt; (c % base) / base else low
+rounded = table.map(random_round)
+print(rounded.to_string())</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">age_band           &lt;40  40-59  60-79  80+
+diagnosis                                
+Astrocytoma          5     15     15    5
+Glioblastoma        15     20     15    0
+Meningioma          30     35     35   10
+Oligodendroglioma    5     10      5    0
+Pituitary adenoma   10     15     15    0
+Schwannoma          10      5      5    0</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>WITH t AS (
+  SELECT diagnosis, age_band, COUNT(*) AS n
+  FROM dbo.patients_deid
+  GROUP BY diagnosis, age_band
+),
+r AS (        -- unbiased random rounding to base 5: round up with probability (n mod 5) / 5
+  SELECT diagnosis, age_band,
+         n - n % 5 + CASE WHEN CAST(SUBSTRING(HASHBYTES('SHA2_256', CONCAT(diagnosis, age_band)), 1, 1) AS int) / 256.0
+                               &lt; (n % 5) / 5.0 THEN 5 ELSE 0 END AS rounded
+  FROM t
+)
+SELECT diagnosis,
+       COALESCE(MAX(CASE WHEN age_band = '&lt;40'   THEN rounded END), 0) AS [&lt;40],
+       COALESCE(MAX(CASE WHEN age_band = '40-59' THEN rounded END), 0) AS [40-59],
+       COALESCE(MAX(CASE WHEN age_band = '60-79' THEN rounded END), 0) AS [60-79],
+       COALESCE(MAX(CASE WHEN age_band = '80+'   THEN rounded END), 0) AS [80+]
+FROM r
+GROUP BY diagnosis
+ORDER BY diagnosis;</code></pre>
+                <p class="out-label">Output <span>(the rounding is random, so some cells differ from the Python result)</span></p>
+<pre class="out">        diagnosis  &lt;40  40-59  60-79  80+
+      Astrocytoma    5     15     10    5
+     Glioblastoma   15     20     20    5
+       Meningioma   35     35     35    5
+Oligodendroglioma    5     10      5    0
+Pituitary adenoma   10     15     15    5
+       Schwannoma   15      0      5    5</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">05</span><span class="hs-t"><b>Test a differencing attack</b><small>Two safe-looking tables can reveal a small group</small></span></summary>
+            <div class="hs-sec-body">
+            <p>Each table can pass the small-cell rule and still leak when combined with another. An attacker who
+              sees "patients by diagnosis" and "patients under 80 by diagnosis" subtracts one from the other and gets
+              the 80+ group, where one cell is a single patient. Before publishing several tables, check the
+              differences between them as well as each table on its own.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>everyone = deid["diagnosis"].value_counts()
+under_80 = deid.loc[deid["age_band"] != "80+", "diagnosis"].value_counts()
+revealed = (everyone - under_80).astype(int)          # the attacker subtracts one published table from the other
+print(pd.DataFrame({"all ages": everyone, "under 80": under_80, "difference = 80+": revealed}).to_string())
+print("smallest published cell:", int(min(everyone.min(), under_80.min())), "| smallest revealed group:", int(revealed.min()))</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">                   all ages  under 80  difference = 80+
+diagnosis                                              
+Astrocytoma              38        34                 4
+Glioblastoma             53        52                 1
+Meningioma              109       101                 8
+Oligodendroglioma        26        24                 2
+Pituitary adenoma        45        42                 3
+Schwannoma               27        23                 4
+smallest published cell: 23 | smallest revealed group: 1</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>SELECT a.diagnosis, a.n AS all_ages, u.n AS under_80, a.n - u.n AS difference_80_plus
+FROM (SELECT diagnosis, COUNT(*) AS n FROM dbo.patients_deid GROUP BY diagnosis) AS a
+JOIN (SELECT diagnosis, COUNT(*) AS n FROM dbo.patients_deid WHERE age_band &lt;&gt; '80+' GROUP BY diagnosis) AS u
+  ON u.diagnosis = a.diagnosis
+ORDER BY a.n DESC;</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">        diagnosis  all_ages  under_80  difference_80_plus
+       Meningioma       109       101                   8
+     Glioblastoma        53        52                   1
+Pituitary adenoma        45        42                   3
+      Astrocytoma        38        34                   4
+       Schwannoma        27        23                   4
+Oligodendroglioma        26        24                   2</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">06</span><span class="hs-t"><b>Differential privacy and the privacy budget</b><small>Add calibrated noise to published counts and track ε</small></span></summary>
+            <div class="hs-sec-body">
+            <p><b>Differential privacy</b> adds noise sized to how much one person can change the answer. For a count
+              that is 1, so the Laplace noise has scale 1/ε: a smaller ε means more noise and more privacy. A histogram
+              costs ε only once, because each person is in one bar. Every further query spends more of the
+              <b>privacy budget</b>: two queries at ε = 0.5 use a budget of 1.0, and then the data is closed to further
+              questions. Production work uses audited libraries such as OpenDP rather than hand-written noise.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>rng = np.random.default_rng(21)
+def dp_count(true_count, epsilon):
+    """Laplace mechanism: one person changes a count by at most 1 (sensitivity 1), so the noise scale is 1/epsilon."""
+    return true_count + rng.laplace(0, 1 / epsilon)
+
+budget, spent = 1.0, 0.0
+true = deid["diagnosis"].value_counts()
+noisy = true.map(lambda c: round(dp_count(c, epsilon=0.5)))   # query 1: a histogram costs epsilon once,
+spent += 0.5                                                   # because each person is in only one bar
+by_area = deid["area"].value_counts().map(lambda c: round(dp_count(c, epsilon=0.5)))   # query 2
+spent += 0.5
+print(pd.DataFrame({"true": true, "with DP noise": noisy}).to_string())
+print("privacy budget spent:", spent, "of", budget, "-&gt; no further queries on this data")</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">                   true  with DP noise
+diagnosis                             
+Meningioma          109            111
+Glioblastoma         53             53
+Pituitary adenoma    45             46
+Astrocytoma          38             35
+Schwannoma           27             28
+Oligodendroglioma    26             33
+privacy budget spent: 1.0 of 1.0 -&gt; no further queries on this data</pre>
+              </div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>DECLARE @epsilon float = 0.5, @budget float = 1.0, @spent float = 0;
+WITH t AS (
+  SELECT diagnosis, COUNT(*) AS n FROM dbo.patients_deid GROUP BY diagnosis
+),
+u AS (        -- a uniform value between -0.5 and 0.5 for each bar
+  SELECT diagnosis, n,
+         (CAST(SUBSTRING(HASHBYTES('SHA2_256', CONCAT('dp', diagnosis)), 1, 2) AS int) + 0.5) / 65536.0 - 0.5 AS u
+  FROM t
+)
+SELECT diagnosis, n AS true_count,
+       CAST(ROUND(n - (1 / @epsilon) * SIGN(u) * LOG(1 - 2 * ABS(u)), 0) AS int) AS with_dp_noise   -- Laplace, scale 1/epsilon
+FROM u
+ORDER BY n DESC;
+SET @spent += @epsilon;   -- query 1: a histogram costs epsilon once
+SET @spent += @epsilon;   -- query 2 (for example, counts by area) costs another 0.5
+SELECT @spent AS budget_spent, @budget AS budget;</code></pre>
+                <p class="out-label">Output <span>(the noise is random, so the noisy counts differ from Python)</span></p>
+<pre class="out">        diagnosis  true_count  with_dp_noise
+       Meningioma         109            112
+     Glioblastoma          53             50
+Pituitary adenoma          45             44
+      Astrocytoma          38             38
+       Schwannoma          27             31
+Oligodendroglioma          26             23
+
+ budget_spent  budget
+          1.0     1.0</pre>
+              </div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">07</span><span class="hs-t"><b>Synthetic data and its privacy check</b><small>Generate artificial records, then test that they don't copy real ones</small></span></summary>
+            <div class="hs-sec-body">
+            <p><b>Synthetic data</b> replaces real records with generated ones that keep the patterns. This very simple
+              generator draws each field from its own distribution, and the diagnosis given the age band; real
+              projects use models such as CART (synthpop), Bayesian networks or CTGAN. Always run a privacy check: the
+              <b>distance to the closest record</b> (DCR) counts how many fields differ from the nearest real row. Here
+              29 of 298 synthetic rows are exact copies of real records, because the data is coarse. Those rows need
+              removing or a better generator, followed by a membership-inference test.</p>
+            <div class="rm-code">
+              <div data-pane="py">
+<pre class="code"><button type="button" class="copy">Copy</button><code>rng = np.random.default_rng(4)
+cols = ["age_band", "sex", "area", "admitted", "diagnosis", "length_of_stay"]
+real = deid[cols].reset_index(drop=True)
+# A very simple generator: draw diagnosis given age band, everything else from its own distribution
+synthetic = pd.DataFrame({c: rng.choice(real[c].values, len(real)) for c in ["age_band", "sex", "area", "admitted", "length_of_stay"]})
+synthetic["diagnosis"] = [rng.choice(real.loc[real["age_band"] == a, "diagnosis"].values) for a in synthetic["age_band"]]
+synthetic = synthetic[cols]
+
+# Distance to the closest real record (DCR): how many of the 6 fields differ from the nearest real row
+diffs = (synthetic.to_numpy()[:, None, :] != real.to_numpy()[None, :, :]).sum(axis=2)
+dcr = diffs.min(axis=1)
+print("exact copies of a real record:", int((dcr == 0).sum()), "of", len(synthetic))
+print("synthetic rows by fields that differ from the closest real row:", pd.Series(dcr).value_counts().sort_index().to_dict())</code></pre>
+                <p class="out-label">Output</p>
+<pre class="out">exact copies of a real record: 29 of 298
+synthetic rows by fields that differ from the closest real row: {0: 29, 1: 239, 2: 30}</pre>
+              </div>
+              <div data-pane="sql" hidden><p class="rm-nosql">Generating synthetic data needs a statistical model, which is done in Python (for example synthpop,
+                SDV or CTGAN) or R. SQL can then compare the synthetic and real tables, for example counting exact
+                copies with <code>INTERSECT</code>.</p></div>
+            </div>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">08</span><span class="hs-t"><b>Context control: audit logging</b><small>Record who reads the released table</small></span></summary>
+            <div class="hs-sec-body">
+            <p>Context controls lower risk without changing the data: access rights (above), agreements, secure
+              environments, output checking and <b>audit logs</b>. A log of every read of the released table lets the
+              custodian detect misuse and supports the data sharing agreement. The SQL needs server-level permissions,
+              so it isn't run in this guide; ask your database administrator.</p>
+            <div class="rm-code">
+              <div data-pane="py"><p class="rm-nosql">Audit logging belongs to the database or the secure environment that holds the data, not to the
+                analysis code. See the SQL tab for SQL Server Audit.</p></div>
+              <div data-pane="sql" hidden>
+<pre class="code"><button type="button" class="copy">Copy</button><code>-- Run by a database administrator (needs server-level permissions)
+USE master;
+CREATE SERVER AUDIT deid_audit TO FILE (FILEPATH = 'C:\SQLAudit\');
+ALTER SERVER AUDIT deid_audit WITH (STATE = ON);
+
+USE YourDatabase;   -- the database that holds dbo.patients_deid
+CREATE DATABASE AUDIT SPECIFICATION deid_reads
+  FOR SERVER AUDIT deid_audit
+  ADD (SELECT ON OBJECT::dbo.patients_deid BY public)
+  WITH (STATE = ON);
+
+-- Later: who read the table, and when
+SELECT event_time, server_principal_name, statement
+FROM sys.fn_get_audit_file('C:\SQLAudit\*', DEFAULT, DEFAULT)
+ORDER BY event_time DESC;</code></pre>
               </div>
             </div>
             </div>
