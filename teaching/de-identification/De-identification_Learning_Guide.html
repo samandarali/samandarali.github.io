@@ -403,6 +403,43 @@
     color: var(--teal)
   }
 
+  /* the rule box in hands-on step 3, and highlighted table rows or cells ("ours") */
+  .hs-rule {
+    margin: 14px 0 4px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--teal);
+    border-radius: 10px;
+    background: var(--teal-soft)
+  }
+
+  .hs-rule p {
+    margin: 0 0 6px
+  }
+
+  .hs-rule p:last-child {
+    margin: 0
+  }
+
+  .hs-rule-k {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--teal)
+  }
+
+  .hs-rule-f {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 14.5px
+  }
+
+  .tbl tr.hl td,
+  .tbl td.hl {
+    background: var(--teal-soft);
+    font-weight: 700
+  }
+
   /* group heading rows inside a table (e.g. Table 2.1: identity / attribute / membership) */
   .tbl tr.grp td {
     background: var(--teal-soft);
@@ -6302,24 +6339,52 @@ patient_id admission_date  copies
           <div class="rm-kicker">Step 3 of 11 · IPC 6.2, 6.3, 6.5 and 6.7</div>
           <h3>Set the parameters</h3>
           <div class="rm-two">
-            <div><h4>What this step does</h4><p>Several IPC steps are decisions rather than calculations: the release
-                model, which columns are identifiers, the risk threshold and the probability of attack. Here they are
-                written down <b>as code</b>, in one place. Every later step reads them, so changing one value and
-                re-running is enough to test a different scenario.</p></div>
+            <div><h4>What this step does</h4><p>Before measuring anything, a project answers <b>four questions</b>:
+                who receives the data, which columns can identify someone, how much risk is acceptable, and how likely
+                an attack is. The answers become <b>two numbers</b> that steps 5 and 8 use to decide whether the data
+                passes. In real work these are decisions from the governance practice; here they are written down as
+                code, so changing one value and re-running tests a different scenario.</p></div>
             <div><h4>In our example</h4>
               <ul>
-                <li><b>Release model:</b> non-public, to a research partner under a data sharing agreement
-                  (<a href="#r-context">why it matters</a>).</li>
-                <li><b>Classes:</b> see the table below; the profile from step 2 supports them.</li>
-                <li><b>Threshold:</b> invasion of privacy is medium, so 0.075 (<a href="#r-id-threshold">IPC Figure
-                    11</a>).</li>
-                <li><b>Probability of attack:</b> the highest of deliberate (controls and motives both medium: 0.30),
-                  inadvertent (0.072) and breach (0.027), so <b>0.30</b>.</li>
+                <li><b>Who receives it:</b> a research partner, under a data sharing agreement (non-public).</li>
+                <li><b>Columns:</b> 5 direct identifiers, 4 quasi-identifiers, 1 sensitive field.</li>
+                <li><b>Acceptable risk:</b> invasion of privacy is medium, so the threshold is <b>0.075</b>.</li>
+                <li><b>Chance of an attack:</b> <b>0.30</b>.</li>
               </ul></div>
+          </div>
+          <div class="hs-rule">
+            <p class="hs-rule-k">The rule the data must pass (steps 5 and 8)</p>
+            <p class="hs-rule-f">average vulnerability &times; probability of attack &le; threshold<br>
+              ours: average vulnerability &times; <b>0.30</b> &le; <b>0.075</b></p>
+            <p>So the average vulnerability must be at most <b>0.25</b>: roughly, people must share their
+              quasi-identifiers with 4 or more others on average. A second check: at most 5% of records may be
+              unique.</p>
           </div>
           <div class="hs-secs">
           <details class="hs-sec">
-            <summary><span class="hs-n">01</span><span class="hs-t"><b>Classify the columns</b><small>Direct, quasi-identifier, sensitive or other, with an example of each</small></span></summary>
+            <summary><span class="hs-n">01</span><span class="hs-t"><b>Who receives the data? (release model)</b><small>Public, or shared with a known recipient: this decides how strict the test is</small></span></summary>
+            <div class="hs-sec-body">
+            <p>The <b>release model</b> describes who gets the data and under what conditions. It decides how risk is
+              measured:</p>
+            <div class="tbl">
+              <table>
+                <thead><tr><th style="width:18%">Release model</th><th style="width:32%">Example</th><th>How risk is measured</th></tr></thead>
+                <tbody>
+                  <tr><td>Public</td><td>Open data posted on a website</td><td>Assume anyone may attack: the
+                      <b>maximum</b> vulnerability, with a probability of attack of 1.</td></tr>
+                  <tr class="hl"><td>Non-public (ours)</td><td>A research partner who signs a data sharing agreement</td>
+                    <td>The <b>average</b> vulnerability, times a probability of attack that reflects this recipient
+                      (question 4).</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><b>Ours:</b> non-public (<a href="#r-context">why it matters</a>). The purpose and the agreement are
+              decided in <a href="#" data-gv-step="1">Governance step 1</a> and
+              <a href="#" data-gv-step="6">step 6</a>.</p>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">02</span><span class="hs-t"><b>Which columns can identify someone?</b><small>Direct identifier, quasi-identifier, sensitive or other, with an example of each</small></span></summary>
             <div class="hs-sec-body">
           <div class="tbl">
             <table>
@@ -6341,7 +6406,58 @@ patient_id admission_date  copies
             </div>
           </details>
           <details class="hs-sec">
-            <summary><span class="hs-n">02</span><span class="hs-t"><b>Write the parameters as code</b><small>Column classes, threshold and probability of attack in one place</small></span></summary>
+            <summary><span class="hs-n">03</span><span class="hs-t"><b>How much risk is acceptable? (threshold)</b><small>The more harm a re-identification would do, the lower the threshold</small></span></summary>
+            <div class="hs-sec-body">
+            <p>The threshold depends on the <b>invasion of privacy</b>: how much harm a re-identification would cause,
+              judged from how sensitive and detailed the data is, how many people it covers and whether they
+              consented. IPC Figure 11 turns the rating into a threshold:</p>
+            <div class="tbl">
+              <table>
+                <thead><tr><th>Invasion of privacy</th><th>Threshold</th><th>Roughly</th></tr></thead>
+                <tbody>
+                  <tr><td>Low</td><td>0.09</td><td>1 in 11</td></tr>
+                  <tr class="hl"><td>Medium (ours)</td><td>0.075</td><td>1 in 13</td></tr>
+                  <tr><td>High</td><td>0.05</td><td>1 in 20</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><b>Ours:</b> rated medium in <a href="#" data-gv-step="3">Governance step 3</a>, so the threshold is
+              <b>0.075</b> (<a href="#r-id-threshold">more on thresholds</a>). The strict average also requires
+              uniqueness of at most 0.05, the ISO/IEC 27559 default.</p>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">04</span><span class="hs-t"><b>How likely is an attack? (probability of attack)</b><small>Three ways an attack can happen; the highest one counts</small></span></summary>
+            <div class="hs-sec-body">
+            <p>Data is only at risk if someone tries, or stumbles on a person. IPC estimates three routes and uses the
+              <b>highest</b>:</p>
+            <ul>
+              <li><b>Deliberate attack:</b> the recipient tries on purpose. This depends on the recipient's
+                <b>controls</b> (security, contracts, training) and their <b>motives and capacity</b>; see the table
+                below (<a href="#" data-gv-step="4">Governance steps 4</a> and <a href="#" data-gv-step="5">5</a>).</li>
+              <li><b>Inadvertent recognition:</b> a researcher recognizes someone they know by accident. About 1 in
+                2,000 people has a brain tumour (0.0005), and a researcher knows about 150 people, so the chance that
+                at least one of them is in the data is 1 &minus; (1 &minus; 0.0005)<sup>150</sup> = <b>0.072</b>.</li>
+              <li><b>Data breach:</b> the data leaks from the recipient. This uses the yearly breach rate in the
+                recipient's sector: <b>0.027</b>.</li>
+            </ul>
+            <p class="tbl-cap">Deliberate attack (IPC Figure 26): recipient's controls &times; motives and capacity</p>
+            <div class="tbl">
+              <table>
+                <thead><tr><th>Controls &darr; &nbsp;/&nbsp; Motives and capacity &rarr;</th><th>Low</th><th>Medium</th><th>High</th></tr></thead>
+                <tbody>
+                  <tr><td>High</td><td>0.15</td><td>0.20</td><td>0.25</td></tr>
+                  <tr><td>Medium</td><td>0.25</td><td class="hl">0.30 (ours)</td><td>0.40</td></tr>
+                  <tr><td>Low</td><td>0.40</td><td>0.50</td><td>0.60</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><b>Ours:</b> controls medium and motives medium give 0.30 for a deliberate attack. The highest of 0.30,
+              0.072 and 0.027 is <b>0.30</b>, the probability of attack.</p>
+            </div>
+          </details>
+          <details class="hs-sec">
+            <summary><span class="hs-n">05</span><span class="hs-t"><b>Put the decisions in code</b><small>The four answers in one place; every later step reads them</small></span></summary>
             <div class="hs-sec-body">
           <div class="rm-code">
             <div data-pane="py">
@@ -10465,6 +10581,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return;
       const panel = el.closest('section.panel'); if (!panel) return;
       if (PRACTICE.includes(panel.id) && !FOCUS) { e.preventDefault(); window.openPractice(panel.id, +a.dataset.hsStep || 0); return; }
+      if (FOCUS && !PRACTICE.includes(panel.id)) { e.preventDefault(); const w = window.open(location.pathname + '#' + el.id, 'deid-guide'); if (w) w.focus(); return; }   // a practice window opens other tabs in the full guide
       e.preventDefault(); show(panel.id, false); el.scrollIntoView({ behavior: 'smooth' });
     });
     const h = location.hash.slice(1);
@@ -10874,7 +10991,8 @@ document.addEventListener('DOMContentLoaded', function () {
     next.addEventListener('click', function(){ go(current+1, true); });
     root.addEventListener('click', function(e){
       var t=e.target.closest('.hs-lang button'); if(t){ setLang(t.dataset.lang); return; }
-      var sl=e.target.closest('a[data-hs-step]'); if(sl){ e.preventDefault(); go(+sl.dataset.hsStep, true); return; }   /* links in the analyses overview */
+      var sl=e.target.closest('a[data-hs-step]'); if(sl){ e.preventDefault(); go(+sl.dataset.hsStep, true); return; }
+      var gl=e.target.closest('a[data-gv-step]'); if(gl){ e.preventDefault(); window.openPractice('governance', +gl.dataset.gvStep); return; }   /* decisions made in the governance practice */   /* links in the analyses overview */
       var rb=e.target.closest('.rm-result-btn'); if(rb){ openResult(rb.parentElement); return; }
       var c=e.target.closest('.copy');
       if(c){ var code=c.parentElement.querySelector('code'); navigator.clipboard.writeText(code.textContent).then(function(){ c.textContent='Copied'; setTimeout(function(){ c.textContent='Copy'; },1500); }); }
