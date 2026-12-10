@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How a commercial credit analyst draws and reads a borrower's organizational (corporate structure) chart, with worked examples.">
+  <title>Drawing the Borrower's Organizational Chart | Commercial Credit Risk Analysis</title>
+  <link rel="stylesheet" href="../../styles/palette.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+  <style>
+    :root {
+      --navy: #151a3d;
+      --ink: #232845;
+      --muted: #63698b;
+      --blue: #095489;
+      --blue-mid: #2a74ab;
+      --blue-soft: #dfedf7;
+      --blue-pale: #f1f7fb;
+      --line: #bfdaed;
+      --line-strong: #91bede;
+      --page: #f4f4f4;
+      --white: #fff;
+      --green: #047857;  --green-soft: #d1fae5;
+      --amber: #b45309;  --amber-soft: #fef3c7;
+      --red: #be123c;    --red-soft: #fff1f2;
+      --grey: #9c9c9c;   --grey-soft: #e8e7e7;
+      --shadow: 0 12px 30px rgba(35, 40, 69, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    a { color: var(--blue); }
+
+    .page-shell { max-width: 1180px; margin: 0 auto; padding: 18px 20px 60px; }
+
+    /* ---------- top bar ---------- */
+    .topbar {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      background: var(--white); border: 1px solid var(--line); border-radius: 999px;
+      padding: 8px 10px; margin-bottom: 18px; box-shadow: var(--shadow);
+    }
+    .topbar .back {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+      border: 1.5px solid var(--blue); border-radius: 999px; color: var(--blue);
+      font-weight: 600; font-size: .92rem; text-decoration: none;
+    }
+    .topbar .back:hover { background: var(--blue); color: var(--white); }
+    .topbar .crumb { color: var(--muted); font-size: .92rem; font-weight: 500; }
+    .topbar nav { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+    .topbar nav a {
+      text-decoration: none; color: var(--ink); font-size: .86rem; font-weight: 600;
+      padding: 6px 11px; border-radius: 999px;
+    }
+    .topbar nav a:hover { background: var(--blue-pale); color: var(--blue); }
+
+    /* ---------- hero ---------- */
+    .hero {
+      background: linear-gradient(135deg, #052b45 0%, #095489 60%, #2a74ab 100%);
+      color: var(--white); border-radius: 22px; padding: 38px 40px; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 30px; align-items: center;
+    }
+    .eyebrow {
+      margin: 0 0 8px; font-size: .78rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: #bfdaed;
+    }
+    .hero h1 {
+      font-family: "Source Serif 4", Georgia, serif; font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+      line-height: 1.15; margin: 0 0 14px;
+    }
+    .hero p { margin: 0 0 12px; color: #e6f0f8; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .hero-pills span {
+      font-size: .8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28);
+    }
+    .hero-figure {
+      background: rgba(255,255,255,.96); border-radius: 16px; padding: 10px;
+    }
+
+    /* ---------- sections ---------- */
+    section.block {
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 30px 32px; margin-top: 22px; box-shadow: var(--shadow);
+    }
+    section.block > h2 {
+      font-family: "Source Serif 4", Georgia, serif; color: var(--navy);
+      font-size: 1.6rem; margin: 0 0 6px; display: flex; align-items: center; gap: 12px;
+    }
+    .num {
+      flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px;
+      border-radius: 50%; background: var(--blue); color: var(--white);
+      font-family: "DM Sans", sans-serif; font-size: .95rem; font-weight: 700;
+    }
+    .lede { color: var(--muted); margin: 0 0 18px; font-size: 1.02rem; }
+    h3 { color: var(--navy); font-size: 1.12rem; margin: 22px 0 8px; }
+    h4 { color: var(--navy); font-size: 1rem; margin: 0 0 6px; }
+
+    .callout {
+      background: var(--blue-pale); border: 1px solid var(--line); border-left: 5px solid var(--blue);
+      border-radius: 12px; padding: 14px 18px; margin: 16px 0;
+    }
+    .callout.warn { background: var(--amber-soft); border-color: #fcd34d; border-left-color: var(--amber); }
+    .callout.good { background: var(--green-soft); border-color: #6ee7b7; border-left-color: var(--green); }
+    .callout p { margin: 0; }
+    .callout p + p { margin-top: 6px; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .card {
+      border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--white);
+    }
+    .card .tag {
+      display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--blue); background: var(--blue-soft);
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .card p { margin: 0; font-size: .94rem; }
+    .card.meaning-yes { border: 2px solid var(--blue); background: var(--blue-pale); }
+
+    ul.tidy { margin: 6px 0 0; padding-left: 20px; }
+    ul.tidy li { margin: 4px 0; }
+
+    /* ---------- legend ---------- */
+    .legend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .legend-item {
+      display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center;
+      border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+    }
+    .legend-item p { margin: 0; font-size: .9rem; }
+    .legend-item strong { display: block; color: var(--navy); font-size: .95rem; }
+    .sw {
+      height: 44px; border-radius: 8px; border: 2px solid var(--line-strong); background: var(--white);
+      display: grid; place-items: center; font-size: .62rem; font-weight: 800; letter-spacing: .06em;
+    }
+    .sw.person { border-radius: 22px; background: #f4f4f4; border-color: #63698b; }
+    .sw.borrower { border: 3px solid var(--blue); background: var(--blue-pale); color: var(--blue); }
+    .sw.guarantor { border-color: var(--green); color: var(--green); }
+    .sw.related { border: 2px dashed var(--amber); color: var(--amber); }
+    .sw.connected { border: 2px dashed var(--blue-mid); color: var(--blue-mid); }
+    .sw.third { border: 2px dashed var(--grey); color: var(--muted); background: #fafafa; }
+    .legend-item svg { width: 96px; height: 44px; }
+
+    /* ---------- steps ---------- */
+    ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 10px; }
+    ol.steps li {
+      counter-increment: s; position: relative; padding: 12px 14px 12px 58px;
+      border: 1px solid var(--line); border-radius: 12px; background: var(--white);
+    }
+    ol.steps li::before {
+      content: counter(s); position: absolute; left: 14px; top: 12px; width: 30px; height: 30px;
+      border-radius: 50%; background: var(--blue-soft); color: var(--blue); font-weight: 800;
+      display: grid; place-items: center;
+    }
+    ol.steps li strong { color: var(--navy); }
+
+    /* ---------- builder ---------- */
+    .builder { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 18px; }
+    .builder-top { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: stretch; }
+    .builder-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    .bstep {
+      text-align: left; font: inherit; cursor: pointer; border: 1px solid var(--line);
+      background: var(--white); border-radius: 12px; padding: 10px 12px; color: var(--ink);
+      display: grid; grid-template-columns: 1fr; gap: 6px; align-content: start;
+    }
+    .bstep span.n {
+      width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--blue-soft); color: var(--blue); font-weight: 800; font-size: .85rem;
+    }
+    .bstep b { display: block; font-size: .93rem; color: var(--navy); }
+    .bstep small { color: var(--muted); font-size: .82rem; line-height: 1.4; display: block; }
+    .bstep[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-pale); }
+    .bstep[aria-pressed="true"] span.n { background: var(--blue); color: var(--white); }
+    .bstep.done span.n { background: var(--blue); color: var(--white); }
+    .builder-controls { display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+    .btn {
+      font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; border-radius: 999px;
+      padding: 8px 16px; border: 1.5px solid var(--blue); background: var(--blue); color: var(--white);
+    }
+    .btn.ghost { background: var(--white); color: var(--blue); }
+    .btn:disabled { opacity: .4; cursor: default; }
+    .builder-caption {
+      margin-top: 10px; background: var(--blue-pale); border: 1px solid var(--line);
+      border-radius: 12px; padding: 12px 16px; font-size: .95rem;
+    }
+
+    /* ---------- chart frame ---------- */
+    .chart-frame {
+      border: 1px solid var(--line); border-radius: 14px; background:
+        radial-gradient(circle, #dfe9f1 1px, transparent 1.2px) 0 0 / 18px 18px, #fbfdff;
+      padding: 8px; overflow-x: auto;
+    }
+    .chart-frame svg { display: block; width: 100%; height: auto; min-width: 640px; }
+    .chart-hint { font-size: .82rem; color: var(--muted); margin: 6px 2px 0; }
+
+    svg .node { cursor: pointer; }
+    svg .node:focus { outline: none; }
+    svg .node:focus .shape, svg .node.active .shape { filter: drop-shadow(0 0 0 rgba(0,0,0,0)); stroke-width: 3.5; }
+    svg .node.active .halo, svg .node:focus .halo { opacity: 1; }
+    svg .halo { opacity: 0; transition: opacity .15s; }
+    svg .fade-in { animation: fadeIn .45s ease both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { svg .fade-in { animation: none; } }
+
+    .node-note {
+      margin-top: 10px; border: 1px dashed var(--line-strong); border-radius: 12px; padding: 12px 16px;
+      font-size: .93rem; background: var(--white); min-height: 48px;
+    }
+    .node-note .who { font-weight: 700; color: var(--navy); }
+
+    /* ---------- examples ---------- */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 18px; }
+    .tab {
+      font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; padding: 9px 16px;
+      border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--white); color: var(--ink);
+    }
+    .tab small { display: block; font-weight: 500; font-size: .74rem; color: var(--muted); }
+    .tab[aria-selected="true"] { background: var(--blue); border-color: var(--blue); color: var(--white); }
+    .tab[aria-selected="true"] small { color: #dfedf7; }
+    .example-panel[hidden] { display: none; }
+    .example-head { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; }
+    .level {
+      font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue);
+      white-space: nowrap;
+    }
+    .facts {
+      border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; background: #fbfdff;
+      margin: 10px 0 16px; font-size: .94rem;
+    }
+    .facts ul { margin: 4px 0 0; padding-left: 20px; }
+    .facts li { margin: 3px 0; }
+    .reading { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; margin-top: 16px; }
+    .reading .card ul { margin: 4px 0 0; padding-left: 18px; font-size: .93rem; }
+    .reading .card li { margin: 4px 0; }
+
+    table.exposure { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    table.exposure th, table.exposure td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+    table.exposure th { font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+    table.exposure td.amt, table.exposure th.amt { text-align: right; font-variant-numeric: tabular-nums; }
+    table.exposure tr.ext td { color: var(--muted); font-style: italic; }
+    table.exposure tr.total td { font-weight: 800; color: var(--navy); border-top: 2px solid var(--navy); border-bottom: none; }
+
+    table.plain { width: 100%; border-collapse: collapse; font-size: .92rem; margin-top: 8px; }
+    table.plain th, table.plain td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    table.plain th { background: var(--blue-pale); color: var(--navy); font-size: .82rem; }
+    td.flag-yes { color: var(--green); font-weight: 700; }
+    td.flag-no { color: var(--muted); }
+
+    /* ---------- practice ---------- */
+    .reveal-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+    .solution[hidden] { display: none; }
+
+    /* ---------- interview ---------- */
+    .script {
+      background: var(--navy); color: #e6edf5; border-radius: 14px; padding: 18px 22px;
+      font-size: .98rem; line-height: 1.7;
+    }
+    .script b { color: #fff; }
+    .script .lbl { display: block; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: #91bede; font-weight: 700; margin-bottom: 6px; }
+
+    dl.gloss { display: grid; grid-template-columns: 240px 1fr; gap: 0; margin: 0; }
+    dl.gloss dt, dl.gloss dd { padding: 10px 12px; border-bottom: 1px solid var(--line); margin: 0; }
+    dl.gloss dt { font-weight: 700; color: var(--navy); }
+
+    footer.end { text-align: center; margin-top: 28px; color: var(--muted); font-size: .9rem; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 28px 24px; }
+      .two-col, .reading, .builder-top { grid-template-columns: 1fr; }
+      .builder-steps { grid-template-columns: repeat(2, 1fr); }
+      .builder-controls { flex-direction: row; }
+      section.block { padding: 22px 18px; }
+      .topbar { border-radius: 18px; }
+      .topbar nav { margin-left: 0; }
+      dl.gloss { grid-template-columns: 1fr; }
+      dl.gloss dt { border-bottom: none; padding-bottom: 0; }
+    }
+    @media print {
+      .topbar, .tabs, .builder-steps, .reveal-row { display: none; }
+      .example-panel[hidden], .solution[hidden] { display: block; }
+      section.block, .hero { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-shell">
+
+    <div class="topbar">
+      <a class="back" href="cra_index.html#assessment-step-1">← Credit course</a>
+      <span class="crumb">Step 1 · Understand the Borrower › Organizational chart</span>
+      <nav aria-label="On this page">
+        <a href="#what">What</a>
+        <a href="#symbols">Symbols</a>
+        <a href="#build">Build it</a>
+        <a href="#examples">Examples</a>
+        <a href="#practice">Practice</a>
+        <a href="#interview">Interview</a>
+      </nav>
+    </div>
+
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Commercial Credit · Borrower Analysis</p>
+        <h1>Drawing the Borrower's Organizational Chart</h1>
+        <p>
+          In commercial lending, the "organizational chart" is the borrower's <strong>corporate structure
+          chart</strong>. It shows who owns the borrower, which related companies sit around it, and how
+          money, guarantees and security connect them.
+        </p>
+        <p>
+          The credit memo includes one, and interviewers often ask candidates to sketch one from a short
+          description. This page shows how to draw it and, more importantly, how to read it like a credit analyst.
+        </p>
+        <div class="hero-pills">
+          <span>Borrower vs. related parties</span><span>Ownership %</span><span>Guarantees</span>
+          <span>Connected exposure</span><span>Beneficial ownership</span>
+        </div>
+      </div>
+      <div class="hero-figure" aria-label="Example of a corporate structure chart">
+        <div data-chart="hero"></div>
+      </div>
+    </header>
+
+    <!-- ================= 1. WHAT ================= -->
+    <section class="block" id="what">
+      <h2><span class="num">1</span>What the chart is, and why credit cares</h2>
+      <p class="lede">
+        A credit adjudicator who has never met the client should understand the whole group in about ten
+        seconds by looking at the chart: who borrows, who owns it, and who supports the loan.
+      </p>
+
+      <div class="two-col">
+        <div class="card meaning-yes">
+          <span class="tag">What they usually mean</span>
+          <h4>The borrower's corporate / ownership structure</h4>
+          <p>
+            Boxes for the individuals, holding companies, operating companies and property companies; lines
+            for ownership (with %); and markers for the borrower, guarantors and the bank's facilities. This
+            is the chart in the credit application.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">Less common meaning</span>
+          <h4>The bank's internal reporting structure</h4>
+          <p>
+            Sometimes an interviewer means the bank's own structure, for example Relationship Manager ↔
+            Credit Analyst / Associate → Credit Adjudication (Risk Management), with Account Managers on
+            servicing. If you're unsure, ask: <em>"Do you mean the client's corporate structure?"</em>
+          </p>
+        </div>
+      </div>
+
+      <h3>Five things the chart tells the lender</h3>
+      <div class="card-grid">
+        <div class="card"><span class="tag">Borrower</span><p><strong>Who exactly is borrowing.</strong> The legal entity that signs the loan agreement, owns the assets and earns the cash flow.</p></div>
+        <div class="card"><span class="tag">Exposure</span><p><strong>The connected group.</strong> Companies under common control count as one borrowing group, so the bank adds up all its loans to them.</p></div>
+        <div class="card"><span class="tag">Support</span><p><strong>Who can guarantee.</strong> The owners, the holding company and sister companies with assets can support the loan through guarantees and security.</p></div>
+        <div class="card"><span class="tag">Leakage</span><p><strong>Where cash can leave.</strong> Rent, management fees, dividends and intercompany loans can take cash out of the borrower and away from the bank.</p></div>
+        <div class="card"><span class="tag">KYC</span><p><strong>Beneficial owners.</strong> These are the individuals who own or control 25% or more, directly or indirectly. They must be identified for anti-money-laundering rules.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= 2. SYMBOLS ================= -->
+    <section class="block" id="symbols">
+      <h2><span class="num">2</span>The visual language</h2>
+      <p class="lede">
+        No single standard exists, but bank charts use the same simple conventions. Keep the meaning of
+        each shape and line consistent, and add a legend.
+      </p>
+
+      <div class="legend-grid">
+        <div class="legend-item"><div class="sw person">PERSON</div><div><strong>Individual</strong><p>Rounded shape. An owner, shareholder or personal guarantor.</p></div></div>
+        <div class="legend-item"><div class="sw">COMPANY</div><div><strong>Company / trust / partnership</strong><p>Rectangle. Include its full legal name, not the trade name.</p></div></div>
+        <div class="legend-item"><div class="sw borrower">BORROWER</div><div><strong>The borrower</strong><p>Thick blue border. Exactly one per credit request, unless there are co-borrowers.</p></div></div>
+        <div class="legend-item"><div class="sw guarantor">GUARANTOR</div><div><strong>Guarantor</strong><p>Green. A person or company that guarantees the borrower's debt.</p></div></div>
+        <div class="legend-item"><div class="sw related">RELATED</div><div><strong>Related, not supporting</strong><p>Dashed amber. Part of the family but gives no guarantee: a leakage risk.</p></div></div>
+        <div class="legend-item"><div class="sw connected">CONNECTED</div><div><strong>Connected borrower</strong><p>Dashed blue. Borrows separately from the bank under the same control.</p></div></div>
+        <div class="legend-item"><div class="sw third">3RD PARTY</div><div><strong>Outside party</strong><p>Dashed grey. A minority partner or other lender, outside the group.</p></div></div>
+        <div class="legend-item">
+          <svg viewBox="0 0 96 44" aria-hidden="true"><path d="M48 2 V18 H20 V42" fill="none" stroke="#4a5072" stroke-width="2"/><rect x="2" y="22" width="36" height="16" rx="8" fill="#fff" stroke="#095489"/><text x="20" y="34" font-size="10" font-weight="700" fill="#095489" text-anchor="middle">60%</text></svg>
+          <div><strong>Ownership line</strong><p>Solid, from owner down to the company owned, labelled with %.</p></div>
+        </div>
+        <div class="legend-item">
+          <svg viewBox="0 0 96 44" aria-hidden="true"><defs><marker id="lg-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#047857"/></marker></defs><path d="M4 22 H88" stroke="#047857" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#lg-g)"/></svg>
+          <div><strong>Guarantee</strong><p>Dashed green arrow from guarantor to the borrower it supports.</p></div>
+        </div>
+        <div class="legend-item">
+          <svg viewBox="0 0 96 44" aria-hidden="true"><defs><marker id="lg-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker></defs><path d="M4 22 H88" stroke="#b45309" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round" marker-end="url(#lg-f)"/></svg>
+          <div><strong>Cash flow between entities</strong><p>Dotted arrow in the direction the money moves: rent, fees, loans.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. BUILD ================= -->
+    <section class="block" id="build">
+      <h2><span class="num">3</span>How to draw it, step by step</h2>
+      <p class="lede">
+        Always work <strong>top-down</strong>: people at the top, then holding companies, then the operating
+        and property companies. Click through the six steps to watch the chart for
+        <em>Harbourview Marine Supply Ltd.</em> come together.
+      </p>
+
+      <div class="builder">
+        <div class="builder-top">
+          <div class="builder-steps" id="builder-steps"></div>
+          <div class="builder-controls">
+            <button class="btn" id="b-next" type="button">Next step →</button>
+            <button class="btn ghost" id="b-prev" type="button">← Back</button>
+          </div>
+        </div>
+        <div>
+          <div class="chart-frame"><div data-chart="builder"></div></div>
+          <div class="builder-caption" id="builder-caption" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <h3>Checklist before you call it finished</h3>
+      <ul class="tidy">
+        <li>Every box carries the <strong>full legal name</strong>, exactly as it appears in the corporate registry.</li>
+        <li>Every ownership line has a <strong>%</strong>, and the percentages into each company add up to 100%.</li>
+        <li>The <strong>borrower</strong> is unmistakable, and each <strong>guarantor</strong> is marked, with any limit (e.g. "limited to $300k").</li>
+        <li>The bank's <strong>facilities</strong> are shown in the entity that owes them, and debt owed to other lenders is flagged.</li>
+        <li><strong>Intercompany flows</strong> are shown: rent, management fees, shareholder loans, amounts due to or from related companies.</li>
+        <li>The chart is <strong>dated</strong> and the source is noted (corporate profile report, share register, client).</li>
+      </ul>
+    </section>
+
+    <!-- ================= 4. EXAMPLES ================= -->
+    <section class="block" id="examples">
+      <h2><span class="num">4</span>Worked examples</h2>
+      <p class="lede">
+        Five structures, from the simplest to ones that are trickier for credit. Click any box in a chart to see why it matters.
+        Examples 1 and 2 use the borrowers from the course's practice exercises.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Worked examples">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="ex1" id="tab-ex1">1 · Owner-managed<small>Cedar Valley Foods</small></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="ex2" id="tab-ex2">2 · Sister PropCo<small>Maple Ridge Manufacturing</small></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="ex3" id="tab-ex3">3 · HoldCo / OpCo / PropCo<small>Harbourview Marine</small></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="ex4" id="tab-ex4">4 · Group with subsidiaries<small>Northern Steel</small></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="ex5" id="tab-ex5">5 · Indirect &amp; connected<small>Prairie Fresh Grocers</small></button>
+      </div>
+
+      <!-- ---------- Example 1 ---------- -->
+      <div class="example-panel" role="tabpanel" id="ex1" aria-labelledby="tab-ex1">
+        <div class="example-head">
+          <h3 style="margin-top:0">Example 1 · Two owners, one operating company</h3>
+          <span class="level">Basic</span>
+        </div>
+        <div class="facts">
+          <strong>Case facts</strong>
+          <ul>
+            <li>Cedar Valley Foods Ltd. makes frozen prepared meals in Mississauga.</li>
+            <li>Shareholders: Priya Sharma 70%, Arjun Sharma 30%.</li>
+            <li>Request: $1.2M term loan (packaging line) and an operating line increased to $1.1M.</li>
+            <li>The owners have lent the company $150k (shareholder loans) and have not agreed to postpone repayment.</li>
+            <li>Joint and several personal guarantees limited to $300k.</li>
+          </ul>
+        </div>
+        <div class="chart-frame"><div data-chart="ex1"></div></div>
+        <p class="chart-hint">Click or tab to any box for the credit view.</p>
+        <div class="node-note" data-note="ex1"><span class="who">Tip:</span> select a box in the chart.</div>
+        <div class="reading">
+          <div class="card">
+            <h4>How a credit analyst reads it</h4>
+            <ul>
+              <li>The simplest shape: the borrower is the only company, so repayment depends entirely on Cedar Valley's own cash flow.</li>
+              <li>Priya controls the company (70%). Her experience and credit history carry most of the <em>Character</em> assessment.</li>
+              <li>The guarantees are capped at $300k against $2.3M of requested facilities, and the owners' net worth is mostly home equity and company shares. That is limited outside support.</li>
+              <li>The $150k shareholder loans can be repaid to the owners at any time. Ask for a <strong>postponement of claim</strong> so they rank behind the bank.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Connected exposure</h4>
+            <div data-exposure="ex1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- Example 2 ---------- -->
+      <div class="example-panel" role="tabpanel" id="ex2" aria-labelledby="tab-ex2" hidden>
+        <div class="example-head">
+          <h3 style="margin-top:0">Example 2 · Owners hold the plant in a sister company</h3>
+          <span class="level">Intermediate</span>
+        </div>
+        <div class="facts">
+          <strong>Case facts</strong>
+          <ul>
+            <li>Maple Ridge Manufacturing Ltd. is owned by Daniel Okafor 60% (age 66) and Elena Petrova 40% (CEO).</li>
+            <li>The same two people own MRM Properties Inc. 60/40. It owns the plant (value ≈ $2.6M) with a $1.1M first mortgage at another lender.</li>
+            <li>Maple Ridge pays MRM $252k a year in rent, month to month, with no written lease. MRM also owes Maple Ridge $60k, outstanding over 90 days.</li>
+            <li>Request: operating line $1.4M, refinance term loan $1.24M, equipment loan $1.5M.</li>
+            <li>Personal guarantees: joint and several, limited to $750k in total. MRM offers no guarantee.</li>
+          </ul>
+        </div>
+        <div class="chart-frame"><div data-chart="ex2"></div></div>
+        <p class="chart-hint">Notice the two companies are <em>siblings</em>: no company owns the other. They are linked only through common owners.</p>
+        <div class="node-note" data-note="ex2"><span class="who">Tip:</span> select a box in the chart.</div>
+        <div class="reading">
+          <div class="card">
+            <h4>How a credit analyst reads it</h4>
+            <ul>
+              <li>The borrower does not own its plant. Its most important asset is in a related company the bank has no claim on.</li>
+              <li>Cash leaves the borrower to MRM through the rent and the $60k advance. Both are related-party flows to test.</li>
+              <li>A month-to-month arrangement with no lease means the borrower could lose its premises. Ask for a written lease.</li>
+              <li>The plant has about $1.5M of equity above the mortgage. A guarantee from MRM, possibly secured, would bring it into the bank's support.</li>
+              <li>The majority owner is 66: look at succession plans and key-person risk.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Connected exposure</h4>
+            <div data-exposure="ex2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- Example 3 ---------- -->
+      <div class="example-panel" role="tabpanel" id="ex3" aria-labelledby="tab-ex3" hidden>
+        <div class="example-head">
+          <h3 style="margin-top:0">Example 3 · The classic HoldCo / OpCo / PropCo</h3>
+          <span class="level">Intermediate</span>
+        </div>
+        <div class="facts">
+          <strong>Case facts</strong>
+          <ul>
+            <li>Mark Chen (60%) and Sofia Rossi (40%) own Harbourview Holdings Inc. (HoldCo).</li>
+            <li>HoldCo owns 100% of Harbourview Marine Supply Ltd. (OpCo, the borrower) and 100% of Harbourview Realty Inc. (PropCo).</li>
+            <li>PropCo owns the warehouse and leases it to OpCo for $360k a year on a 10-year lease.</li>
+            <li>OpCo pays HoldCo management fees and dividends.</li>
+            <li>Bank facilities: OpCo operating line $1.5M and term loan $2.0M; PropCo commercial mortgage $3.2M.</li>
+            <li>Support: HoldCo and PropCo give unlimited corporate guarantees; Mark and Sofia give personal guarantees.</li>
+          </ul>
+        </div>
+        <div class="chart-frame"><div data-chart="ex3"></div></div>
+        <p class="chart-hint">This is the structure built step by step in section 3.</p>
+        <div class="node-note" data-note="ex3"><span class="who">Tip:</span> select a box in the chart.</div>
+        <div class="reading">
+          <div class="card">
+            <h4>How a credit analyst reads it</h4>
+            <ul>
+              <li>The owners split the business for tax and liability reasons: operations in OpCo, real estate in PropCo, shares in HoldCo.</li>
+              <li>PropCo's only tenant is OpCo, so PropCo's mortgage depends on OpCo's rent. In practice it is <strong>one credit risk</strong>.</li>
+              <li>The bank assesses <strong>combined (global) cash flow</strong>, takes <strong>cross-guarantees</strong> across the group, and postpones intercompany debts.</li>
+              <li>Watch management fees and dividends to HoldCo: covenants usually restrict them, for example "no distributions if DSCR &lt; 1.25×".</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Connected exposure</h4>
+            <div data-exposure="ex3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- Example 4 ---------- -->
+      <div class="example-panel" role="tabpanel" id="ex4" aria-labelledby="tab-ex4" hidden>
+        <div class="example-head">
+          <h3 style="margin-top:0">Example 4 · Borrower with subsidiaries, a U.S. arm and a joint venture</h3>
+          <span class="level">Advanced</span>
+        </div>
+        <div class="facts">
+          <strong>Case facts</strong>
+          <ul>
+            <li>Grace Hartley owns 100% of Northern Steel Holdings Inc., which owns 100% of Northern Steel Fabricators Ltd. (the borrower).</li>
+            <li>The borrower owns: Northern Coatings Inc. (100%, Ontario), Northern Steel USA Inc. (100%, Delaware) and 50% of Bay Erectors Ltd. The other 50% belongs to Atlas Cranes Ltd., an unrelated company.</li>
+            <li>The borrower has lent Northern Steel USA $1.2M on an intercompany basis.</li>
+            <li>Bank facilities to the borrower: operating line $4.0M, equipment loans $2.5M.</li>
+            <li>Guarantors: Holdings and Northern Coatings. The U.S. company and the joint venture give no guarantee.</li>
+          </ul>
+        </div>
+        <div class="chart-frame"><div data-chart="ex4"></div></div>
+        <p class="chart-hint">Here the borrower is in the <em>middle</em> of the chart, with owners above and its own subsidiaries below.</p>
+        <div class="node-note" data-note="ex4"><span class="who">Tip:</span> select a box in the chart.</div>
+        <div class="reading">
+          <div class="card">
+            <h4>How a credit analyst reads it</h4>
+            <ul>
+              <li><strong>Consolidated vs. borrower-only:</strong> the group's audited statements include the U.S. company. Find out how much of the EBITDA comes from companies that guarantee the loan.</li>
+              <li>The $1.2M lent to the U.S. company is an asset of the borrower, but it sits outside Canadian security. It is usually excluded from the borrowing base and capped by a covenant.</li>
+              <li>The joint venture is only 50% owned: the borrower cannot force it to pay dividends, and Atlas Cranes shares control.</li>
+              <li>Northern Coatings is in the security net: its guarantee and a GSA give the bank access to its assets.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Connected exposure</h4>
+            <div data-exposure="ex4"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- Example 5 ---------- -->
+      <div class="example-panel" role="tabpanel" id="ex5" aria-labelledby="tab-ex5" hidden>
+        <div class="example-head">
+          <h3 style="margin-top:0">Example 5 · Indirect owners and a connected borrower</h3>
+          <span class="level">Advanced</span>
+        </div>
+        <div class="facts">
+          <strong>Case facts</strong>
+          <ul>
+            <li>Prairie Fresh Grocers Ltd. (the borrower) is owned 60% by RK Holdings Inc. and 40% by LO Ventures Inc.</li>
+            <li>Ravi Kumar owns 100% of RK Holdings. Lina Ortiz and Omar Haddad each own 50% of LO Ventures.</li>
+            <li>Ravi also owns 100% of Kumar Logistics Inc., which has its own $0.8M term loan with the bank.</li>
+            <li>Prairie Fresh requests an operating line of $0.9M and a term loan of $1.6M.</li>
+            <li>Support: RK Holdings gives a corporate guarantee, and Ravi gives a personal guarantee limited to $500k.</li>
+          </ul>
+        </div>
+        <div class="chart-frame"><div data-chart="ex5"></div></div>
+        <p class="chart-hint">Kumar Logistics doesn't own or guarantee Prairie Fresh, but the same person controls both.</p>
+        <div class="node-note" data-note="ex5"><span class="who">Tip:</span> select a box in the chart.</div>
+
+        <h3>Tracing the beneficial owners (multiply down the chain)</h3>
+        <table class="plain">
+          <thead><tr><th>Individual</th><th>Path to the borrower</th><th>Effective ownership</th><th>Beneficial owner (≥ 25%)?</th></tr></thead>
+          <tbody>
+            <tr><td>Ravi Kumar</td><td>100% of RK Holdings × 60%</td><td><strong>60%</strong></td><td class="flag-yes">Yes: identify and verify</td></tr>
+            <tr><td>Lina Ortiz</td><td>50% of LO Ventures × 40%</td><td><strong>20%</strong></td><td class="flag-no">No (still identify if a director or signing officer)</td></tr>
+            <tr><td>Omar Haddad</td><td>50% of LO Ventures × 40%</td><td><strong>20%</strong></td><td class="flag-no">No (still identify if a director or signing officer)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="reading">
+          <div class="card">
+            <h4>How a credit analyst reads it</h4>
+            <ul>
+              <li>No individual owns the borrower directly. You must multiply percentages down each chain to find who controls it.</li>
+              <li>Ravi controls both Prairie Fresh and Kumar Logistics, so the bank treats them as one <strong>connected group</strong>. Their loans are added together against the bank's limits for that group, even though neither guarantees the other.</li>
+              <li>If Kumar Logistics struggles, Ravi's time, money and personal guarantee may be pulled there. Check that company's performance too.</li>
+              <li>The minority owners (LO Ventures) give no support. Ask whether there is a shareholders' agreement and what it says about dividends and exits.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Connected exposure (Ravi Kumar group)</h4>
+            <div data-exposure="ex5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. PRACTICE ================= -->
+    <section class="block" id="practice">
+      <h2><span class="num">5</span>Your turn: practice case</h2>
+      <p class="lede">
+        Read the case and draw the chart on paper (or in PowerPoint, Visio or draw.io) before you reveal the model answer.
+      </p>
+      <div class="facts">
+        <strong>Summit Auto Sales Ltd.</strong>
+        <ul>
+          <li>Brothers Alex Novak and Ben Novak each own 50% of Novak Holdings Inc.</li>
+          <li>Novak Holdings owns 100% of Summit Auto Sales Ltd., a car dealership and the applicant. It requests an operating line of $2.0M and a term loan of $1.0M.</li>
+          <li>Novak Holdings also owns 100% of Summit Auto Realty Inc., which owns the dealership property. The property has a $2.5M mortgage at another bank and is leased to Summit Auto Sales for $300k a year.</li>
+          <li>Summit Auto Realty offers a guarantee limited to $1.0M. Alex and Ben offer joint and several personal guarantees limited to $1.0M.</li>
+          <li>Separately, Alex personally owns 30% of Lakeside Car Wash Inc. The other 70% belongs to an unrelated investor.</li>
+        </ul>
+      </div>
+      <p><strong>Tasks:</strong> (1) Draw the chart. (2) Mark the borrower and guarantors. (3) Work out the bank's connected exposure. (4) List three questions you would ask the relationship manager.</p>
+
+      <div class="reveal-row">
+        <button class="btn" type="button" id="reveal-btn" aria-expanded="false" aria-controls="solution">Show model answer</button>
+      </div>
+
+      <div class="solution" id="solution" hidden>
+        <div class="chart-frame"><div data-chart="practice"></div></div>
+        <div class="node-note" data-note="practice"><span class="who">Tip:</span> select a box in the chart.</div>
+        <div class="reading">
+          <div class="card">
+            <h4>Model reading</h4>
+            <ul>
+              <li><strong>Borrower:</strong> Summit Auto Sales Ltd. <strong>Guarantors:</strong> Summit Auto Realty (limited to $1.0M), Alex and Ben (joint and several, limited to $1.0M).</li>
+              <li><strong>Missing support:</strong> Novak Holdings owns both companies but has offered no guarantee. Ask for one.</li>
+              <li><strong>Realty's guarantee</strong> ranks behind its $2.5M mortgage at the other bank. Its value depends on the equity left in the property.</li>
+              <li><strong>Lakeside Car Wash</strong> is outside the group: a 30% stake gives Alex no control. Note it as an outside interest and a possible use of his personal cash, not as connected exposure.</li>
+              <li><strong>Questions to ask:</strong> What is the property's appraised value? Will Novak Holdings guarantee? Is the lease written, and at market rent? Are there floor-plan lenders with priority over the vehicle inventory?</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Connected exposure</h4>
+            <div data-exposure="practice"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. INTERVIEW ================= -->
+    <section class="block" id="interview">
+      <h2><span class="num">6</span>In the interview</h2>
+      <p class="lede">
+        Drawing the boxes is the easy part. The interviewer wants to hear you <strong>turn the picture into
+        credit risks and conditions</strong>.
+      </p>
+
+      <div class="two-col">
+        <div class="card">
+          <h4>Before you draw: ask or confirm</h4>
+          <ul class="tidy">
+            <li>Which company is applying for the loan?</li>
+            <li>Who owns each company, and in what %?</li>
+            <li>Are there other companies under the same owners?</li>
+            <li>Who owns the real estate and key equipment?</li>
+            <li>Who will guarantee, and up to what amount?</li>
+            <li>Does anyone in the group borrow elsewhere?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Common mistakes</h4>
+          <ul class="tidy">
+            <li>Not making it obvious which box is the borrower.</li>
+            <li>Leaving out ownership percentages, or percentages that don't add up to 100%.</li>
+            <li>Drawing a sister company as a subsidiary, or the other way round.</li>
+            <li>Leaving out the property company and the rent it receives.</li>
+            <li>Counting another lender's mortgage as the bank's exposure.</li>
+            <li>Drawing the chart and stopping, without the "so what" for credit.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>A 60-second talk-through (Harbourview example)</h3>
+      <div class="script">
+        <span class="lbl">Say it like this</span>
+        "The borrower is <b>Harbourview Marine Supply Ltd.</b>, the operating company. It is 100% owned by
+        <b>Harbourview Holdings</b>, which in turn is owned 60/40 by Mark Chen and Sofia Rossi, so Mark is the
+        controlling shareholder and both are beneficial owners. HoldCo also owns <b>Harbourview Realty</b>,
+        which owns the warehouse and leases it to OpCo for $360k a year. Because PropCo's only income is OpCo's
+        rent, I'd treat them as <b>one credit risk</b>: assess combined cash flow, take <b>cross-guarantees</b>
+        from HoldCo and PropCo, plus personal guarantees, and <b>postpone</b> any intercompany and shareholder
+        loans. Total connected exposure is <b>$6.7M</b>. I'd add a covenant restricting management fees and
+        dividends to HoldCo if debt service coverage falls below the minimum."
+      </div>
+
+      <h3>Where the information comes from</h3>
+      <table class="plain">
+        <thead><tr><th>Source</th><th>What it confirms</th></tr></thead>
+        <tbody>
+          <tr><td>Corporate profile report / corporate registry search</td><td>Legal name, registered office, directors and officers, status</td></tr>
+          <tr><td>Articles, share register and minute book</td><td>Share classes, who holds them and the ownership %</td></tr>
+          <tr><td>Financial statements (notes on related parties)</td><td>Related-party balances, rent, management fees, guarantees</td></tr>
+          <tr><td>Leases and intercompany agreements</td><td>Terms of rent and loans between group companies</td></tr>
+          <tr><td>Credit bureau, PPSA and title searches</td><td>Other lenders and their security on group assets</td></tr>
+          <tr><td>Shareholders' agreement / trust deed</td><td>Control rights, exit rules and beneficiaries of trusts</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================= 7. GLOSSARY ================= -->
+    <section class="block" id="glossary">
+      <h2><span class="num">7</span>Key terms</h2>
+      <dl class="gloss">
+        <dt>OpCo / HoldCo / PropCo</dt><dd>Operating company (runs the business), holding company (owns shares), property company (owns real estate).</dd>
+        <dt>Connected / related group</dt><dd>Entities under common ownership or control. The bank adds up their loans as one exposure.</dd>
+        <dt>Corporate guarantee</dt><dd>A company's promise to repay the borrower's debt if the borrower cannot.</dd>
+        <dt>Cross-guarantee</dt><dd>Group companies guarantee one another's debts, so the bank can draw on the whole group.</dd>
+        <dt>Personal guarantee (PG)</dt><dd>An owner guarantees the debt personally. It may be limited to a set amount; "joint and several" means each guarantor is liable for the full amount.</dd>
+        <dt>Postponement of claim</dt><dd>An agreement that shareholder or intercompany loans won't be repaid before the bank.</dd>
+        <dt>Beneficial owner</dt><dd>An individual who owns or controls, directly or indirectly, 25% or more of an entity.</dd>
+        <dt>Global (combined) cash flow</dt><dd>Debt-service analysis that combines the cash flows of interdependent entities, such as OpCo plus PropCo.</dd>
+        <dt>GSA</dt><dd>General Security Agreement: a charge over all of a company's present and future personal property.</dd>
+        <dt>Leakage</dt><dd>Cash moving out of the borrower to related parties (rent, fees, dividends, loans) and away from the bank's reach.</dd>
+      </dl>
+    </section>
+
+    <footer class="end">
+      <a href="cra_index.html#assessment-step-1">← Back to Step 1 · Understand the Borrower, Business and Management</a>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+    const NS = 'http://www.w3.org/2000/svg';
+    const C = {
+      navy: '#151a3d', ink: '#232845', muted: '#63698b', blue: '#095489', blueMid: '#2a74ab',
+      bluePale: '#f1f7fb', blueSoft: '#dfedf7', line: '#91bede', green: '#047857', greenSoft: '#d1fae5',
+      amber: '#b45309', amberSoft: '#fef3c7', grey: '#9c9c9c', greySoft: '#e8e7e7', person: '#f4f4f4'
+    };
+
+    /* Role styles: border, dash, fill, badge colours, badge text */
+    const ROLE = {
+      borrower:  { stroke: C.blue, sw: 3, dash: '', fill: C.bluePale, bf: C.blue, bt: '#fff', label: 'BORROWER' },
+      guarantor: { stroke: C.green, sw: 2.2, dash: '', fill: '#fff', bf: C.greenSoft, bt: C.green, label: 'GUARANTOR' },
+      pg:        { stroke: C.green, sw: 2.2, dash: '', fill: C.person, bf: C.greenSoft, bt: C.green, label: 'PERSONAL GUARANTOR' },
+      related:   { stroke: C.amber, sw: 2, dash: '7 5', fill: '#fff', bf: C.amberSoft, bt: C.amber, label: 'RELATED · NO GUARANTEE' },
+      connected: { stroke: C.blueMid, sw: 2, dash: '7 5', fill: '#fff', bf: C.blueSoft, bt: C.blueMid, label: 'CONNECTED BORROWER' },
+      third:     { stroke: C.grey, sw: 1.6, dash: '5 4', fill: '#fafafa', bf: C.greySoft, bt: C.muted, label: 'THIRD PARTY' },
+      none:      { stroke: C.line, sw: 1.6, dash: '', fill: '#fff' },
+      person:    { stroke: C.muted, sw: 1.6, dash: '', fill: C.person }
+    };
+
+    /* Amounts are in $000s */
+    const fmt = v => '$' + (v >= 1000 ? (v / 1000).toFixed(v % 100 === 0 ? 1 : 2) + 'M' : v + 'k');
+
+    /* ---------------- chart definitions ---------------- */
+    const CHARTS = {
+      hero: {
+        w: 520, h: 300, compact: true,
+        nodes: [
+          { id: 'a', kind: 'person', x: 40, y: 10, w: 190, name: 'Owner A', sub: ['60%'] },
+          { id: 'b', kind: 'person', x: 290, y: 10, w: 190, name: 'Owner B', sub: ['40%'] },
+          { id: 'h', x: 160, y: 110, w: 200, role: 'guarantor', name: 'HoldCo Inc.' },
+          { id: 'o', x: 10, y: 215, w: 220, role: 'borrower', name: 'OpCo Ltd.' },
+          { id: 'p', x: 290, y: 215, w: 220, role: 'guarantor', name: 'PropCo Inc.' }
+        ],
+        edges: [
+          { k: 'own', f: 'a', t: 'h', sx: 0, tx: -35, pct: '60%' },
+          { k: 'own', f: 'b', t: 'h', sx: 0, tx: 35, pct: '40%' },
+          { k: 'own', f: 'h', t: 'o', sx: -40, pct: '100%' },
+          { k: 'own', f: 'h', t: 'p', sx: 40, pct: '100%' },
+          { k: 'guar', f: 'p', t: 'o', fs: 'l', ts: 'r', fo: .55, to: .55, label: 'guarantee', k2: 20 }
+        ]
+      },
+
+      ex1: {
+        w: 900, h: 360,
+        nodes: [
+          { id: 'ps', kind: 'person', x: 150, y: 20, w: 240, role: 'pg', name: 'Priya Sharma', sub: ['Shareholder · 70%'],
+            note: 'Controlling shareholder. Her track record, credit bureau and personal net worth drive the Character assessment. As a personal guarantor she shares the $300k joint and several guarantee.' },
+          { id: 'as', kind: 'person', x: 510, y: 20, w: 240, role: 'pg', name: 'Arjun Sharma', sub: ['Shareholder · 30%'],
+            note: 'Minority shareholder and co-guarantor. "Joint and several" means the bank can claim the full $300k from either owner.' },
+          { id: 'cv', x: 300, y: 200, w: 300, role: 'borrower', name: 'Cedar Valley Foods Ltd.', sub: ['Frozen-meal manufacturer · Mississauga'],
+            fac: [['Operating line (requested)', 1100], ['Term loan (requested)', 1200]],
+            note: 'The borrower and the only source of repayment. It holds the assets the bank takes security on: receivables, inventory and the new packaging line, under a GSA.' }
+        ],
+        edges: [
+          { k: 'own', f: 'ps', t: 'cv', tx: -50, pct: '70%' },
+          { k: 'own', f: 'as', t: 'cv', tx: 50, pct: '30%' },
+          { k: 'flow', f: 'ps', t: 'cv', fs: 'l', ts: 'l', fo: .5, to: .35, k2: 70, label: 'Shareholder loans $150k (not postponed)', lx: 55, ly: 8 }
+        ]
+      },
+
+      ex2: {
+        w: 900, h: 400,
+        nodes: [
+          { id: 'do', kind: 'person', x: 130, y: 20, w: 240, role: 'pg', name: 'Daniel Okafor', sub: ['60% of both companies · age 66'],
+            note: 'Majority owner of both companies and approaching retirement, so succession and key-person risk matter. Most of his ≈ $1.9M net worth is his home and his MRM shares.' },
+          { id: 'ep', kind: 'person', x: 540, y: 20, w: 240, role: 'pg', name: 'Elena Petrova', sub: ['40% of both companies · CEO'],
+            note: 'Runs the business day to day. Her net worth is smaller (≈ $0.6M, mostly home equity). She is a co-guarantor under the $750k limit.' },
+          { id: 'mr', x: 30, y: 235, w: 300, role: 'borrower', name: 'Maple Ridge Manufacturing Ltd.', sub: ['Packaging printer · the applicant'],
+            fac: [['Operating line', 1400], ['Refinance term loan', 1240], ['Equipment term loan', 1500]],
+            note: 'The borrower. It rents its plant and has no claim on the building. Its $60k receivable from MRM is over 90 days old, so exclude it from the borrowing base.' },
+          { id: 'mrm', x: 590, y: 235, w: 280, role: 'related', name: 'MRM Properties Inc.', sub: ['Owns the plant · value ≈ $2.6M'],
+            fac: [['1st mortgage (other lender)', 1100, 'ext']],
+            note: 'A sister company: related through the same owners, but not owned by the borrower. It holds about $1.5M of equity in the plant and offers no guarantee. A guarantee from MRM, with a charge behind the first mortgage, would strengthen the request.' }
+        ],
+        edges: [
+          { k: 'own', f: 'do', t: 'mr', sx: -30, tx: -45, my: 140, pct: '60%' },
+          { k: 'own', f: 'do', t: 'mrm', sx: 30, tx: -45, my: 140, pct: '60%' },
+          { k: 'own', f: 'ep', t: 'mr', sx: -30, tx: 45, my: 168, pct: '40%', col: '#2a74ab' },
+          { k: 'own', f: 'ep', t: 'mrm', sx: 30, tx: 45, my: 168, pct: '40%', col: '#2a74ab' },
+          { k: 'flow', f: 'mr', t: 'mrm', fs: 'r', ts: 'l', fo: .38, to: .38, k2: 40, label: 'Rent $252k/yr · no written lease' },
+          { k: 'flow', f: 'mr', t: 'mrm', fs: 'r', ts: 'l', fo: .72, to: .72, k2: 40, label: 'Advance · MRM owes $60k (90+ days)' }
+        ]
+      },
+
+      ex3: null, /* filled from builder definition below */
+
+      ex4: {
+        w: 920, h: 590,
+        nodes: [
+          { id: 'gh', kind: 'person', x: 340, y: 20, w: 240, name: 'Grace Hartley', sub: ['Sole shareholder'],
+            note: 'The ultimate owner and sole beneficial owner (100% indirectly). Consider whether a personal guarantee should also be requested.' },
+          { id: 'nh', x: 320, y: 140, w: 280, role: 'guarantor', name: 'Northern Steel Holdings Inc.', sub: ['Holding company'],
+            note: 'HoldCo guarantees the borrower. Check what it owns besides the borrower\'s shares: a guarantee from a company with no other assets adds little.' },
+          { id: 'nf', x: 300, y: 275, w: 320, role: 'borrower', name: 'Northern Steel Fabricators Ltd.', sub: ['Structural steel fabricator'],
+            fac: [['Operating line', 4000], ['Equipment loans', 2500]],
+            note: 'The borrower, positioned in the middle of the group. Analyze its unconsolidated (borrower-only) statements alongside the consolidated group.' },
+          { id: 'at', x: 690, y: 300, w: 210, role: 'third', name: 'Atlas Cranes Ltd.', sub: ['Unrelated JV partner'],
+            note: 'An unrelated company that shares control of Bay Erectors 50/50. It is outside the group and its consent matters for JV decisions.' },
+          { id: 'nc', x: 20, y: 480, w: 260, role: 'guarantor', name: 'Northern Coatings Inc.', sub: ['Ontario subsidiary'],
+            note: 'A wholly owned guarantor. Its guarantee and GSA put its receivables and equipment inside the bank\'s security net.' },
+          { id: 'us', x: 330, y: 480, w: 260, role: 'related', name: 'Northern Steel USA Inc.', sub: ['Delaware · no guarantee'],
+            note: 'Owned by the borrower but outside the security net and in another country. The $1.2M intercompany loan to it is cash that has left the borrower. Exclude it from the borrowing base and cap further advances.' },
+          { id: 'jv', x: 640, y: 480, w: 260, role: 'related', name: 'Bay Erectors Ltd.', sub: ['50/50 joint venture'],
+            note: 'Only 50% owned, so the borrower cannot control it or force dividends. Any cash it sends up is a bonus, not a source of repayment to count on.' }
+        ],
+        edges: [
+          { k: 'own', f: 'gh', t: 'nh', pct: '100%' },
+          { k: 'own', f: 'nh', t: 'nf', pct: '100%' },
+          { k: 'own', f: 'nf', t: 'nc', sx: -80, my: 440, pct: '100%' },
+          { k: 'own', f: 'nf', t: 'us', sx: -10, tx: -10, my: 440, pct: '100%' },
+          { k: 'own', f: 'nf', t: 'jv', sx: 80, tx: -45, my: 440, pct: '50%' },
+          { k: 'own', f: 'at', t: 'jv', tx: 45, my: 440, pct: '50%' },
+          { k: 'guar', f: 'nc', t: 'nf', fs: 't', ts: 'l', fo: .3, to: .5, k2: 60, label: 'Guarantee + GSA' },
+          { k: 'flow', f: 'nf', t: 'us', fs: 'b', ts: 't', fo: .62, to: .75, k2: 25, label: 'Intercompany loan $1.2M', lx: 70, ly: -10 }
+        ]
+      },
+
+      ex5: {
+        w: 940, h: 470,
+        nodes: [
+          { id: 'rk', kind: 'person', x: 130, y: 20, w: 220, role: 'pg', name: 'Ravi Kumar', sub: ['PG limited to $500k'],
+            note: 'Controls two companies that borrow from the bank, so he is the "anchor" of the connected group. He is the only beneficial owner of the borrower at or above 25% (60% effective).' },
+          { id: 'lo', kind: 'person', x: 490, y: 20, w: 200, name: 'Lina Ortiz', sub: ['Investor'],
+            note: '20% effective ownership (50% × 40%): below the 25% beneficial-ownership threshold, and she gives no guarantee.' },
+          { id: 'oh', kind: 'person', x: 720, y: 20, w: 200, name: 'Omar Haddad', sub: ['Investor'],
+            note: '20% effective ownership (50% × 40%): below the threshold, and he gives no guarantee.' },
+          { id: 'rkh', x: 170, y: 160, w: 240, role: 'guarantor', name: 'RK Holdings Inc.', sub: ['Ravi\'s holding company'],
+            note: 'Majority shareholder of the borrower and a corporate guarantor.' },
+          { id: 'lov', x: 570, y: 160, w: 240, name: 'LO Ventures Inc.', sub: ['Minority shareholder'],
+            note: 'A passive minority shareholder that offers no support. Review the shareholders\' agreement for exit rights that could force a payout.' },
+          { id: 'kl', x: 10, y: 330, w: 250, role: 'connected', name: 'Kumar Logistics Inc.', sub: ['Separate borrower'],
+            fac: [['Term loan (existing)', 800]],
+            note: 'Not part of the Prairie Fresh ownership chain, but under the same control (Ravi, 100%). The bank adds its $0.8M loan to the group exposure.' },
+          { id: 'pf', x: 380, y: 330, w: 320, role: 'borrower', name: 'Prairie Fresh Grocers Ltd.', sub: ['Independent grocery chain'],
+            fac: [['Operating line (requested)', 900], ['Term loan (requested)', 1600]],
+            note: 'The borrower. No individual owns it directly: control runs through two holding companies.' }
+        ],
+        edges: [
+          { k: 'own', f: 'rk', t: 'rkh', sx: 30, tx: -20, pct: '100%' },
+          { k: 'own', f: 'rk', t: 'kl', sx: -30, my: 125, pct: '100%' },
+          { k: 'own', f: 'lo', t: 'lov', tx: -40, pct: '50%' },
+          { k: 'own', f: 'oh', t: 'lov', tx: 40, pct: '50%' },
+          { k: 'own', f: 'rkh', t: 'pf', tx: -50, my: 290, pct: '60%' },
+          { k: 'own', f: 'lov', t: 'pf', tx: 50, my: 290, pct: '40%' }
+        ]
+      },
+
+      practice: {
+        w: 900, h: 470,
+        nodes: [
+          { id: 'an', kind: 'person', x: 160, y: 20, w: 220, role: 'pg', name: 'Alex Novak', sub: ['PG · J&S, limited $1.0M'],
+            note: 'Owns 50% of Novak Holdings and 30% of Lakeside Car Wash. He guarantees jointly and severally with Ben.' },
+          { id: 'bn', kind: 'person', x: 500, y: 20, w: 220, role: 'pg', name: 'Ben Novak', sub: ['PG · J&S, limited $1.0M'],
+            note: 'Owns 50% of Novak Holdings. With a 50/50 split, neither brother controls alone, so ask whether there is a shareholders\' agreement for deadlocks.' },
+          { id: 'cw', x: 10, y: 165, w: 230, role: 'third', badge: 'OUTSIDE GROUP', name: 'Lakeside Car Wash Inc.', sub: ['Alex 30% · investor 70%'],
+            note: 'Outside the group: a minority, non-controlling interest. It is not connected exposure, but it is a possible use of Alex\'s personal cash and time.' },
+          { id: 'nh', x: 300, y: 165, w: 260, role: 'related', name: 'Novak Holdings Inc.', sub: ['Holding company'],
+            note: 'Owns both the borrower and the property company, but gives no guarantee. That is a gap in the support package: request a guarantee.' },
+          { id: 'sa', x: 90, y: 330, w: 300, role: 'borrower', name: 'Summit Auto Sales Ltd.', sub: ['Car dealership · the applicant'],
+            fac: [['Operating line (requested)', 2000], ['Term loan (requested)', 1000]],
+            note: 'The borrower. Vehicle inventory may already be pledged to a floor-plan lender, so check PPSA registrations.' },
+          { id: 'sr', x: 520, y: 330, w: 300, role: 'guarantor', name: 'Summit Auto Realty Inc.', sub: ['Owns dealership property'],
+            fac: [['Mortgage (other bank)', 2500, 'ext']],
+            note: 'A guarantor limited to $1.0M, but its property is mortgaged to another bank for $2.5M. The guarantee is only as good as the equity left above that mortgage.' }
+        ],
+        edges: [
+          { k: 'own', f: 'an', t: 'nh', sx: 30, tx: -40, my: 130, pct: '50%' },
+          { k: 'own', f: 'bn', t: 'nh', tx: 40, my: 130, pct: '50%' },
+          { k: 'own', f: 'an', t: 'cw', sx: -30, my: 130, pct: '30%' },
+          { k: 'own', f: 'nh', t: 'sa', sx: -40, my: 290, pct: '100%' },
+          { k: 'own', f: 'nh', t: 'sr', sx: 40, my: 290, pct: '100%' },
+          { k: 'flow', f: 'sa', t: 'sr', fs: 'r', ts: 'l', fo: .35, to: .35, k2: 40, label: 'Rent $300k/yr' },
+          { k: 'guar', f: 'sr', t: 'sa', fs: 'l', ts: 'r', fo: .72, to: .72, k2: 40, label: 'Guarantee ≤ $1.0M' }
+        ]
+      }
+    };
+
+    /* Harbourview: used by the step builder and Example 3 */
+    const HARBOUR = {
+      w: 900, h: 480,
+      nodes: [
+        { id: 'mc', step: 1, kind: 'person', x: 190, y: 20, w: 220, role: 'pg', name: 'Mark Chen', sub: ['Controlling shareholder'],
+          note: 'Owns 60% of HoldCo, so 60% of OpCo and PropCo indirectly. He is the controlling mind and a beneficial owner, and gives a personal guarantee.' },
+        { id: 'sr', step: 1, kind: 'person', x: 490, y: 20, w: 220, role: 'pg', name: 'Sofia Rossi', sub: ['Minority shareholder'],
+          note: '40% indirect owner: above the 25% threshold, so she is also a beneficial owner. She gives a personal guarantee.' },
+        { id: 'hh', step: 2, x: 320, y: 160, w: 260, role: 'guarantor', name: 'Harbourview Holdings Inc.', sub: ['HoldCo · owns shares only'],
+          note: 'Holds the shares of OpCo and PropCo and receives management fees and dividends. Its unlimited guarantee lets the bank reach any cash moved up from OpCo.' },
+        { id: 'op', step: 3, x: 30, y: 320, w: 300, role: 'borrower', name: 'Harbourview Marine Supply Ltd.', sub: ['OpCo · marine parts distributor'],
+          fac: [['Operating line', 1500], ['Term loan', 2000]],
+          note: 'The borrower: it generates the operating cash flow that repays everything, including, indirectly, PropCo\'s mortgage through the rent.' },
+        { id: 'pc', step: 4, x: 570, y: 320, w: 300, role: 'guarantor', name: 'Harbourview Realty Inc.', sub: ['PropCo · owns the warehouse'],
+          fac: [['Commercial mortgage', 3200]],
+          note: 'Owns the real estate and earns rent only from OpCo. The two companies stand or fall together, so assess them on a combined basis and take cross-guarantees.' }
+      ],
+      edges: [
+        { step: 2, k: 'own', f: 'mc', t: 'hh', tx: -40, pct: '60%' },
+        { step: 2, k: 'own', f: 'sr', t: 'hh', tx: 40, pct: '40%' },
+        { step: 3, k: 'own', f: 'hh', t: 'op', sx: -50, pct: '100%' },
+        { step: 4, k: 'own', f: 'hh', t: 'pc', sx: 50, pct: '100%' },
+        { step: 5, k: 'flow', f: 'op', t: 'pc', fs: 'r', ts: 'l', fo: .35, to: .35, k2: 40, label: 'Rent $360k/yr · 10-yr lease' },
+        { step: 5, k: 'guar', f: 'pc', t: 'op', fs: 'l', ts: 'r', fo: .72, to: .72, k2: 40, label: 'Cross-guarantee' },
+        { step: 5, k: 'flow', f: 'op', t: 'hh', fs: 't', ts: 'l', fo: .2, to: .6, k2: 70, label: 'Mgmt fees · dividends', lx: -40, ly: -6 }
+      ],
+      roleStep: 5, facStep: 6
+    };
+    CHARTS.ex3 = HARBOUR;
+
+    const BUILD_STEPS = [
+      { t: 'List the people', d: 'Start with the individuals at the top.',
+        c: '<strong>Step 1: the people.</strong> Put the ultimate owners at the top, as individuals. Two shareholders: Mark Chen and Sofia Rossi.' },
+      { t: 'Add holding companies', d: 'Draw what the people own directly, with %.',
+        c: '<strong>Step 2: holding company.</strong> They own Harbourview Holdings Inc. 60/40. Label every line with its %, and check that the lines into each box add up to 100%.' },
+      { t: 'Place the borrower', d: 'Find the applicant and make it stand out.',
+        c: '<strong>Step 3: the borrower.</strong> HoldCo owns 100% of Harbourview Marine Supply Ltd., the company asking for the loan. Make it obvious; in the next steps it gets the thick blue border.' },
+      { t: 'Add sister & sub companies', d: 'Property companies, subsidiaries, affiliates.',
+        c: '<strong>Step 4: the rest of the group.</strong> HoldCo also owns Harbourview Realty Inc., which owns the warehouse. Always ask who owns the real estate and the key equipment.' },
+      { t: 'Mark roles, guarantees & flows', d: 'Who supports the loan? Where does cash go?',
+        c: '<strong>Step 5: roles and links.</strong> Colour the borrower and guarantors, draw guarantees (dashed green) and money flows (dotted): rent to PropCo, fees and dividends to HoldCo.' },
+      { t: 'Add facilities & total', d: 'Show each loan in the entity that owes it.',
+        c: '<strong>Step 6: facilities.</strong> Write the bank\'s loans inside each borrowing entity and add them up: $1.5M + $2.0M + $3.2M = <strong>$6.7M connected exposure</strong>. The chart is now ready for the credit memo.' }
+    ];
+
+    /* ---------------- renderer ---------------- */
+    function el(tag, attrs, parent, text) {
+      const e = document.createElementNS(NS, tag);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      if (text !== undefined) e.textContent = text;
+      if (parent) parent.appendChild(e);
+      return e;
+    }
+
+    function nodeHeight(n, showRole, showFac) {
+      const subs = (n.sub || []).length;
+      const facs = showFac && n.fac ? n.fac.length : 0;
+      return 14 + (showRole && n.role ? 20 : 0) + 18 + subs * 17 + (facs ? 10 + facs * 17 : 0) + 10;
+    }
+
+    function anchor(n, side, o) {
+      o = o === undefined ? .5 : o;
+      switch (side) {
+        case 't': return [n.x + n.w * o, n.y];
+        case 'b': return [n.x + n.w * o, n.y + n.h];
+        case 'l': return [n.x, n.y + n.h * o];
+        default:  return [n.x + n.w, n.y + n.h * o];
+      }
+    }
+    const NORM = { t: [0, -1], b: [0, 1], l: [-1, 0], r: [1, 0] };
+
+    function pill(g, x, y, text, color, opts) {
+      opts = opts || {};
+      const fs = opts.fs || 11.5;
+      const w = text.length * fs * .56 + 14, h = fs + 9;
+      el('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: h / 2, fill: opts.fill || '#fff', stroke: color, 'stroke-width': 1.2 }, g);
+      el('text', { x: x, y: y + fs * .36, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 700, fill: color, 'font-family': 'DM Sans, sans-serif' }, g, text);
+    }
+
+    function render(key, def, host, opts) {
+      opts = opts || {};
+      const step = opts.step === undefined ? 99 : opts.step;
+      const showRole = step >= (def.roleStep || 0);
+      const showFac = step >= (def.facStep || 0);
+      const prevStep = opts.prevStep === undefined ? -1 : opts.prevStep;
+      host.innerHTML = '';
+
+      const svg = el('svg', { viewBox: `0 0 ${def.w} ${def.h}`, role: 'img', 'aria-label': opts.label || 'Corporate structure chart', 'font-family': 'DM Sans, sans-serif' }, host);
+      if (def.compact) svg.style.minWidth = '0';
+      const defs = el('defs', {}, svg);
+      [['g', C.green], ['f', C.amber]].forEach(([id, col]) => {
+        const m = el('marker', { id: `${key}-m${id}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+        el('path', { d: 'M0 0L10 5L0 10z', fill: col }, m);
+      });
+
+      const vis = x => (x.step || 0) <= step;
+      const isNew = x => (x.step || 0) > prevStep && prevStep >= 0;
+      const nodes = {};
+      def.nodes.filter(vis).forEach(n => { nodes[n.id] = Object.assign({}, n, { h: nodeHeight(n, showRole, showFac) }); });
+
+      const gLines = el('g', {}, svg), gNodes = el('g', {}, svg), gLabels = el('g', {}, svg);
+
+      def.edges.filter(vis).forEach(e => {
+        const a = nodes[e.f], b = nodes[e.t];
+        if (!a || !b) return;
+        const cls = isNew(e) ? 'fade-in' : '';
+        if (e.k === 'own') {
+          const s = [a.x + a.w / 2 + (e.sx || 0), a.y + a.h];
+          const t = [b.x + b.w / 2 + (e.tx || 0), b.y];
+          const my = e.my !== undefined ? e.my : (s[1] + t[1]) / 2;
+          el('path', { d: `M${s[0]} ${s[1]} V${my} H${t[0]} V${t[1]}`, fill: 'none', stroke: e.col || '#4a5072', 'stroke-width': 2, class: cls }, gLines);
+          if (e.pct) {
+            const lg = el('g', { class: cls }, gLabels);
+            pill(lg, t[0], t[1] - 14, e.pct, e.col || C.blue);
+          }
+        } else {
+          const p0 = anchor(a, e.fs, e.fo), p3 = anchor(b, e.ts, e.to);
+          const k = e.k2 || 50, n0 = NORM[e.fs], n3 = NORM[e.ts];
+          const p1 = [p0[0] + n0[0] * k, p0[1] + n0[1] * k], p2 = [p3[0] + n3[0] * k, p3[1] + n3[1] * k];
+          const col = e.k === 'guar' ? C.green : C.amber;
+          el('path', {
+            d: `M${p0[0]} ${p0[1]} C${p1[0]} ${p1[1]} ${p2[0]} ${p2[1]} ${p3[0]} ${p3[1]}`, fill: 'none', stroke: col,
+            'stroke-width': e.k === 'guar' ? 2.4 : 2.2, 'stroke-dasharray': e.k === 'guar' ? '8 5' : '2 5',
+            'stroke-linecap': 'round', 'marker-end': `url(#${key}-m${e.k === 'guar' ? 'g' : 'f'})`, class: cls
+          }, gLines);
+          if (e.label) {
+            const mx = (p0[0] + 3 * p1[0] + 3 * p2[0] + p3[0]) / 8 + (e.lx || 0);
+            const my2 = (p0[1] + 3 * p1[1] + 3 * p2[1] + p3[1]) / 8 + (e.ly || 0);
+            const lg = el('g', { class: cls }, gLabels);
+            pill(lg, mx, my2, e.label, col, { fs: def.compact ? 12 : 11, fill: e.k === 'guar' ? '#f3fdf8' : '#fffaf0' });
+          }
+        }
+      });
+
+      Object.values(nodes).forEach(n => {
+        const person = n.kind === 'person';
+        const st = (showRole && n.role) ? ROLE[n.role] : (person ? ROLE.person : ROLE.none);
+        const fill = person ? C.person : st.fill;
+        const g = el('g', { class: 'node' + (isNew(n) ? ' fade-in' : ''), tabindex: n.note ? 0 : -1, role: n.note ? 'button' : 'presentation',
+          'aria-label': n.name + (n.note ? ': show credit note' : '') }, gNodes);
+        const rx = person ? Math.min(28, n.h / 2) : 10;
+        el('rect', { class: 'halo', x: n.x - 5, y: n.y - 5, width: n.w + 10, height: n.h + 10, rx: rx + 5, fill: 'none', stroke: C.blueMid, 'stroke-width': 2, 'stroke-dasharray': '3 3' }, g);
+        el('rect', { x: n.x + 2, y: n.y + 4, width: n.w, height: n.h, rx: rx, fill: 'rgba(21,26,61,.06)' }, g);
+        el('rect', { class: 'shape', x: n.x, y: n.y, width: n.w, height: n.h, rx: rx, fill: fill, stroke: st.stroke, 'stroke-width': st.sw, 'stroke-dasharray': st.dash || '' }, g);
+        const cx = n.x + n.w / 2;
+        let y = n.y + 14;
+        if (showRole && n.role) {
+          const label = n.badge || st.label;
+          const bw = label.length * 6.1 + 16;
+          el('rect', { x: cx - bw / 2, y: y - 2, width: bw, height: 17, rx: 8.5, fill: st.bf }, g);
+          el('text', { x: cx, y: y + 10, 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 800, 'letter-spacing': '.06em', fill: st.bt }, g, label);
+          y += 20;
+        }
+        el('text', { x: cx, y: y + 13, 'text-anchor': 'middle', 'font-size': def.compact ? 16 : 14.5, 'font-weight': 700, fill: C.navy }, g, n.name);
+        y += 18;
+        (n.sub || []).forEach(s => { el('text', { x: cx, y: y + 12, 'text-anchor': 'middle', 'font-size': 12, fill: C.muted }, g, s); y += 17; });
+        if (showFac && n.fac) {
+          y += 4;
+          el('line', { x1: n.x + 12, x2: n.x + n.w - 12, y1: y, y2: y, stroke: C.line, 'stroke-width': 1 }, g);
+          y += 6;
+          n.fac.forEach(f => {
+            const ext = f[2] === 'ext';
+            el('text', { x: n.x + 14, y: y + 12, 'font-size': 12, fill: ext ? C.muted : C.ink, 'font-style': ext ? 'italic' : 'normal' }, g, f[0]);
+            el('text', { x: n.x + n.w - 14, y: y + 12, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 700, fill: ext ? C.muted : C.blue, 'font-style': ext ? 'italic' : 'normal' }, g, fmt(f[1]));
+            y += 17;
+          });
+        }
+        if (n.note && opts.noteKey) {
+          const show = () => {
+            svg.querySelectorAll('.node.active').forEach(x => x.classList.remove('active'));
+            g.classList.add('active');
+            const box = document.querySelector(`[data-note="${opts.noteKey}"]`);
+            if (box) box.innerHTML = `<span class="who">${n.name}:</span> ${n.note}`;
+          };
+          g.addEventListener('click', show);
+          g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); show(); } });
+        }
+      });
+      return svg;
+    }
+
+    function exposureTable(def, host) {
+      let rows = '', total = 0;
+      def.nodes.forEach(n => (n.fac || []).forEach(f => {
+        const ext = f[2] === 'ext';
+        if (!ext) total += f[1];
+        rows += `<tr class="${ext ? 'ext' : ''}"><td>${n.name}</td><td>${f[0]}${ext ? ' (not counted)' : ''}</td><td class="amt">${fmt(f[1])}</td></tr>`;
+      }));
+      host.innerHTML = `<table class="exposure"><thead><tr><th>Entity</th><th>Facility</th><th class="amt">Amount</th></tr></thead>
+        <tbody>${rows}<tr class="total"><td colspan="2">Total exposure to the bank</td><td class="amt">${fmt(total)}</td></tr></tbody></table>`;
+    }
+
+    /* ---------------- static charts ---------------- */
+    render('hero', CHARTS.hero, document.querySelector('[data-chart="hero"]'), { label: 'Simple HoldCo, OpCo and PropCo structure' });
+    ['ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'practice'].forEach(k => {
+      render(k, CHARTS[k], document.querySelector(`[data-chart="${k}"]`), { noteKey: k });
+      const ex = document.querySelector(`[data-exposure="${k}"]`);
+      if (ex) exposureTable(CHARTS[k], ex);
+    });
+
+    /* ---------------- step builder ---------------- */
+    const stepsHost = document.getElementById('builder-steps');
+    const cap = document.getElementById('builder-caption');
+    const prev = document.getElementById('b-prev'), next = document.getElementById('b-next');
+    const bHost = document.querySelector('[data-chart="builder"]');
+    let cur = 1, last = 0;
+
+    BUILD_STEPS.forEach((s, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'bstep';
+      btn.innerHTML = `<span class="n">${i + 1}</span><span><b>${s.t}</b><small>${s.d}</small></span>`;
+      btn.addEventListener('click', () => go(i + 1));
+      stepsHost.appendChild(btn);
+    });
+
+    function go(n) {
+      last = cur; cur = Math.max(1, Math.min(BUILD_STEPS.length, n));
+      render('builder', HARBOUR, bHost, { step: cur, prevStep: cur > last ? last : -1, noteKey: null, label: 'Harbourview structure, step ' + cur });
+      cap.innerHTML = BUILD_STEPS[cur - 1].c;
+      [...stepsHost.children].forEach((b, i) => {
+        b.setAttribute('aria-pressed', String(i + 1 === cur));
+        b.classList.toggle('done', i + 1 < cur);
+      });
+      prev.disabled = cur === 1;
+      next.disabled = cur === BUILD_STEPS.length;
+      next.textContent = cur === BUILD_STEPS.length ? 'Done ✓' : 'Next step →';
+    }
+    prev.addEventListener('click', () => go(cur - 1));
+    next.addEventListener('click', () => go(cur + 1));
+    go(1);
+
+    /* ---------------- tabs ---------------- */
+    const tabs = [...document.querySelectorAll('.tab')];
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', ev => {
+        if (ev.key === 'ArrowRight') { ev.preventDefault(); select((i + 1) % tabs.length, true); }
+        if (ev.key === 'ArrowLeft') { ev.preventDefault(); select((i - 1 + tabs.length) % tabs.length, true); }
+      });
+    });
+    function select(i, focus) {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    }
+    select(0);
+
+    /* ---------------- practice reveal ---------------- */
+    const rb = document.getElementById('reveal-btn'), sol = document.getElementById('solution');
+    rb.addEventListener('click', () => {
+      const open = sol.hidden;
+      sol.hidden = !open;
+      rb.setAttribute('aria-expanded', String(open));
+      rb.textContent = open ? 'Hide model answer' : 'Show model answer';
+    });
+  })();
+  </script>
+</body>
+</html>
