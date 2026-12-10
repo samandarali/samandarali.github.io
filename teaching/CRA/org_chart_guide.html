@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="How a commercial credit analyst draws and reads a borrower's organizational (corporate structure) chart, with worked examples.">
-  <title>Drawing the Borrower's Organizational Chart | Commercial Credit Risk Analysis</title>
+  <title>How to Draw and Use an Organizational Chart | Commercial Credit Risk Analysis</title>
   <link rel="stylesheet" href="../../styles/palette.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
   <style>
@@ -79,6 +79,8 @@
       line-height: 1.15; margin: 0 0 14px;
     }
     .hero p { margin: 0 0 12px; color: #e6f0f8; }
+    .hero-goals { margin: 0 0 12px; padding-left: 20px; color: #e6f0f8; }
+    .hero-goals li { margin: 3px 0; }
     .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .hero-pills span {
       font-size: .8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px;
@@ -261,7 +263,7 @@
     .reveal-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
     .solution[hidden] { display: none; }
 
-    /* ---------- interview ---------- */
+    /* ---------- knowledge sharing ---------- */
     .script {
       background: var(--navy); color: #e6edf5; border-radius: 14px; padding: 18px 22px;
       font-size: .98rem; line-height: 1.7;
@@ -301,28 +303,30 @@
       <a class="back" href="cra_index.html#assessment-step-1">← Credit course</a>
       <span class="crumb">Step 1 · Understand the Borrower › Organizational chart</span>
       <nav aria-label="On this page">
-        <a href="#what">What</a>
+        <a href="#what">What it is</a>
         <a href="#symbols">Symbols</a>
-        <a href="#build">Build it</a>
+        <a href="#build">Draw it</a>
         <a href="#examples">Examples</a>
-        <a href="#practice">Practice</a>
-        <a href="#interview">Interview</a>
+        <a href="#practice">Practise</a>
+        <a href="#sharing">Use it</a>
       </nav>
     </div>
 
     <header class="hero">
       <div>
-        <p class="eyebrow">Commercial Credit · Borrower Analysis</p>
-        <h1>Drawing the Borrower's Organizational Chart</h1>
+        <p class="eyebrow">Knowledge Sharing · Commercial Credit</p>
+        <h1>How to Draw and Use an Organizational Chart</h1>
         <p>
           In commercial lending, the "organizational chart" is the borrower's <strong>corporate structure
           chart</strong>. It shows who owns the borrower, which related companies sit around it, and how
           money, guarantees and security connect them.
         </p>
-        <p>
-          The credit memo includes one, and interviewers often ask candidates to sketch one from a short
-          description. This page shows how to draw it and, more importantly, how to read it like a credit analyst.
-        </p>
+        <p>In this guide you will learn to:</p>
+        <ul class="hero-goals">
+          <li>recognize the parts of a structure chart and the symbols used for them;</li>
+          <li>draw a chart step by step from a short description of a business;</li>
+          <li>use the finished chart to find the guarantors, the total exposure and the credit risks.</li>
+        </ul>
         <div class="hero-pills">
           <span>Borrower vs. related parties</span><span>Ownership %</span><span>Guarantees</span>
           <span>Connected exposure</span><span>Beneficial ownership</span>
@@ -335,15 +339,16 @@
 
     <!-- ================= 1. WHAT ================= -->
     <section class="block" id="what">
-      <h2><span class="num">1</span>What the chart is, and why credit cares</h2>
+      <h2><span class="num">1</span>What an organizational chart is, and why lenders use it</h2>
       <p class="lede">
-        A credit adjudicator who has never met the client should understand the whole group in about ten
-        seconds by looking at the chart: who borrows, who owns it, and who supports the loan.
+        A good chart lets someone who has never met the client understand the whole group in about ten
+        seconds: who borrows, who owns it, and who supports the loan. Start by learning what the chart
+        shows and what each part tells the lender.
       </p>
 
       <div class="two-col">
         <div class="card meaning-yes">
-          <span class="tag">What they usually mean</span>
+          <span class="tag">In commercial credit</span>
           <h4>The borrower's corporate / ownership structure</h4>
           <p>
             Boxes for the individuals, holding companies, operating companies and property companies; lines
@@ -352,12 +357,12 @@
           </p>
         </div>
         <div class="card">
-          <span class="tag">Less common meaning</span>
-          <h4>The bank's internal reporting structure</h4>
+          <span class="tag">Not to be confused with</span>
+          <h4>An internal reporting structure</h4>
           <p>
-            Sometimes an interviewer means the bank's own structure, for example Relationship Manager ↔
-            Credit Analyst / Associate → Credit Adjudication (Risk Management), with Account Managers on
-            servicing. If you're unsure, ask: <em>"Do you mean the client's corporate structure?"</em>
+            "Organizational chart" can also mean who reports to whom inside an organization, for example a
+            bank's Relationship Managers, Credit Analysts and Credit Adjudication team. That chart is about
+            staff, not ownership, and it is not the one that goes into a credit application.
           </p>
         </div>
       </div>
@@ -374,10 +379,10 @@
 
     <!-- ================= 2. SYMBOLS ================= -->
     <section class="block" id="symbols">
-      <h2><span class="num">2</span>The visual language</h2>
+      <h2><span class="num">2</span>Learn the symbols</h2>
       <p class="lede">
-        No single standard exists, but bank charts use the same simple conventions. Keep the meaning of
-        each shape and line consistent, and add a legend.
+        There is no single official standard, but most lenders use the same simple conventions. Learn the
+        shapes and lines below, use each one consistently, and always add a legend to your chart.
       </p>
 
       <div class="legend-grid">
@@ -405,12 +410,40 @@
 
     <!-- ================= 3. BUILD ================= -->
     <section class="block" id="build">
-      <h2><span class="num">3</span>How to draw it, step by step</h2>
+      <h2><span class="num">3</span>Draw it step by step</h2>
       <p class="lede">
-        Always work <strong>top-down</strong>: people at the top, then holding companies, then the operating
-        and property companies. Click through the six steps to watch the chart for
-        <em>Harbourview Marine Supply Ltd.</em> come together.
+        First gather the facts, then draw <strong>top-down</strong>: people at the top, then holding
+        companies, then the operating and property companies.
       </p>
+
+      <h3>Before you start: gather the facts</h3>
+      <div class="two-col">
+        <div class="card">
+          <h4>Questions to answer first</h4>
+          <ul class="tidy">
+            <li>Which company is applying for the loan?</li>
+            <li>Who owns each company, and in what %?</li>
+            <li>Are there other companies under the same owners?</li>
+            <li>Who owns the real estate and key equipment?</li>
+            <li>Who will guarantee, and up to what amount?</li>
+            <li>Does anyone in the group borrow elsewhere?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Where to find the answers</h4>
+          <ul class="tidy">
+            <li><strong>Corporate profile report / registry search:</strong> legal name, directors, status.</li>
+            <li><strong>Articles, share register, minute book:</strong> share classes and ownership %.</li>
+            <li><strong>Financial statement notes:</strong> related-party balances, rent, fees, guarantees.</li>
+            <li><strong>Leases and intercompany agreements:</strong> terms of rent and loans in the group.</li>
+            <li><strong>Credit bureau, PPSA and title searches:</strong> other lenders and their security.</li>
+            <li><strong>Shareholders' agreement / trust deed:</strong> control rights and beneficiaries.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Then draw: follow the six steps</h3>
+      <p>Click through the steps to watch the chart for <em>Harbourview Marine Supply Ltd.</em> come together.</p>
 
       <div class="builder">
         <div class="builder-top">
@@ -435,13 +468,23 @@
         <li><strong>Intercompany flows</strong> are shown: rent, management fees, shareholder loans, amounts due to or from related companies.</li>
         <li>The chart is <strong>dated</strong> and the source is noted (corporate profile report, share register, client).</li>
       </ul>
+
+      <h3>Common mistakes to avoid</h3>
+      <ul class="tidy">
+        <li>Not making it obvious which box is the borrower.</li>
+        <li>Leaving out ownership percentages, or percentages that don't add up to 100%.</li>
+        <li>Drawing a sister company as a subsidiary, or the other way round.</li>
+        <li>Leaving out the property company and the rent it receives.</li>
+        <li>Counting another lender's mortgage as the bank's exposure.</li>
+        <li>Drawing the chart and stopping, without the "so what" for credit (see section 6).</li>
+      </ul>
     </section>
 
     <!-- ================= 4. EXAMPLES ================= -->
     <section class="block" id="examples">
-      <h2><span class="num">4</span>Worked examples</h2>
+      <h2><span class="num">4</span>Learn from worked examples</h2>
       <p class="lede">
-        Five structures, from the simplest to ones that are trickier for credit. Click any box in a chart to see why it matters.
+        Study five structures, from the simplest to ones that are trickier for credit. For each one, read the facts, look at how they become a chart, then click any box to learn why it matters.
         Examples 1 and 2 use the borrowers from the course's practice exercises.
       </p>
 
@@ -474,7 +517,7 @@
         <div class="node-note" data-note="ex1"><span class="who">Tip:</span> select a box in the chart.</div>
         <div class="reading">
           <div class="card">
-            <h4>How a credit analyst reads it</h4>
+            <h4>How to read this chart</h4>
             <ul>
               <li>The simplest shape: the borrower is the only company, so repayment depends entirely on Cedar Valley's own cash flow.</li>
               <li>Priya controls the company (70%). Her experience and credit history carry most of the <em>Character</em> assessment.</li>
@@ -510,7 +553,7 @@
         <div class="node-note" data-note="ex2"><span class="who">Tip:</span> select a box in the chart.</div>
         <div class="reading">
           <div class="card">
-            <h4>How a credit analyst reads it</h4>
+            <h4>How to read this chart</h4>
             <ul>
               <li>The borrower does not own its plant. Its most important asset is in a related company the bank has no claim on.</li>
               <li>Cash leaves the borrower to MRM through the rent and the $60k advance. Both are related-party flows to test.</li>
@@ -548,7 +591,7 @@
         <div class="node-note" data-note="ex3"><span class="who">Tip:</span> select a box in the chart.</div>
         <div class="reading">
           <div class="card">
-            <h4>How a credit analyst reads it</h4>
+            <h4>How to read this chart</h4>
             <ul>
               <li>The owners split the business for tax and liability reasons: operations in OpCo, real estate in PropCo, shares in HoldCo.</li>
               <li>PropCo's only tenant is OpCo, so PropCo's mortgage depends on OpCo's rent. In practice it is <strong>one credit risk</strong>.</li>
@@ -584,7 +627,7 @@
         <div class="node-note" data-note="ex4"><span class="who">Tip:</span> select a box in the chart.</div>
         <div class="reading">
           <div class="card">
-            <h4>How a credit analyst reads it</h4>
+            <h4>How to read this chart</h4>
             <ul>
               <li><strong>Consolidated vs. borrower-only:</strong> the group's audited statements include the U.S. company. Find out how much of the EBITDA comes from companies that guarantee the loan.</li>
               <li>The $1.2M lent to the U.S. company is an asset of the borrower, but it sits outside Canadian security. It is usually excluded from the borrowing base and capped by a covenant.</li>
@@ -631,7 +674,7 @@
 
         <div class="reading">
           <div class="card">
-            <h4>How a credit analyst reads it</h4>
+            <h4>How to read this chart</h4>
             <ul>
               <li>No individual owns the borrower directly. You must multiply percentages down each chain to find who controls it.</li>
               <li>Ravi controls both Prairie Fresh and Kumar Logistics, so the bank treats them as one <strong>connected group</strong>. Their loans are added together against the bank's limits for that group, even though neither guarantees the other.</li>
@@ -649,7 +692,7 @@
 
     <!-- ================= 5. PRACTICE ================= -->
     <section class="block" id="practice">
-      <h2><span class="num">5</span>Your turn: practice case</h2>
+      <h2><span class="num">5</span>Practise: draw your own chart</h2>
       <p class="lede">
         Read the case and draw the chart on paper (or in PowerPoint, Visio or draw.io) before you reveal the model answer.
       </p>
@@ -674,7 +717,7 @@
         <div class="node-note" data-note="practice"><span class="who">Tip:</span> select a box in the chart.</div>
         <div class="reading">
           <div class="card">
-            <h4>Model reading</h4>
+            <h4>How to read the model chart</h4>
             <ul>
               <li><strong>Borrower:</strong> Summit Auto Sales Ltd. <strong>Guarantors:</strong> Summit Auto Realty (limited to $1.0M), Alex and Ben (joint and several, limited to $1.0M).</li>
               <li><strong>Missing support:</strong> Novak Holdings owns both companies but has offered no guarantee. Ask for one.</li>
@@ -691,64 +734,50 @@
       </div>
     </section>
 
-    <!-- ================= 6. INTERVIEW ================= -->
-    <section class="block" id="interview">
-      <h2><span class="num">6</span>In the interview</h2>
+    <!-- ================= 6. USE THE CHART ================= -->
+    <section class="block" id="sharing">
+      <h2><span class="num">6</span>Use the chart in your credit analysis</h2>
       <p class="lede">
-        Drawing the boxes is the easy part. The interviewer wants to hear you <strong>turn the picture into
-        credit risks and conditions</strong>.
+        Drawing the boxes is only the first half. The chart becomes useful when you
+        <strong>turn the picture into credit risks and conditions</strong>. Work through these questions
+        with the finished chart in front of you.
       </p>
 
-      <div class="two-col">
-        <div class="card">
-          <h4>Before you draw: ask or confirm</h4>
-          <ul class="tidy">
-            <li>Which company is applying for the loan?</li>
-            <li>Who owns each company, and in what %?</li>
-            <li>Are there other companies under the same owners?</li>
-            <li>Who owns the real estate and key equipment?</li>
-            <li>Who will guarantee, and up to what amount?</li>
-            <li>Does anyone in the group borrow elsewhere?</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h4>Common mistakes</h4>
-          <ul class="tidy">
-            <li>Not making it obvious which box is the borrower.</li>
-            <li>Leaving out ownership percentages, or percentages that don't add up to 100%.</li>
-            <li>Drawing a sister company as a subsidiary, or the other way round.</li>
-            <li>Leaving out the property company and the rent it receives.</li>
-            <li>Counting another lender's mortgage as the bank's exposure.</li>
-            <li>Drawing the chart and stopping, without the "so what" for credit.</li>
-          </ul>
-        </div>
-      </div>
+      <table class="plain">
+        <thead><tr><th>Question to answer</th><th>Where to look on the chart</th><th>What you do with the answer</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Who repays the loan?</strong></td><td>The box marked Borrower and the cash flow it earns</td><td>Analyze that entity's financial statements and debt-service capacity first.</td></tr>
+          <tr><td><strong>Who stands behind it?</strong></td><td>Green guarantor boxes and guarantee arrows</td><td>Check each guarantor's net worth and assets, and note any limit on its guarantee.</td></tr>
+          <tr><td><strong>Who is missing from the support?</strong></td><td>Amber related companies that hold assets but give no guarantee</td><td>Ask for a guarantee or security from them, or explain why it is not needed.</td></tr>
+          <tr><td><strong>Where can cash leave?</strong></td><td>Dotted arrows: rent, fees, dividends, intercompany loans</td><td>Test that rents and fees are at market rates; use postponements and distribution covenants.</td></tr>
+          <tr><td><strong>How big is the total exposure?</strong></td><td>Facilities inside every box under common control</td><td>Add them up as one connected group and compare with the bank's limits.</td></tr>
+          <tr><td><strong>Who must be identified?</strong></td><td>People at the top; multiply % down each chain</td><td>Identify and verify every beneficial owner with 25% or more.</td></tr>
+        </tbody>
+      </table>
 
-      <h3>A 60-second talk-through (Harbourview example)</h3>
+      <h3>Explain the chart to others</h3>
+      <p>
+        When you share the chart with a relationship manager, an adjudicator or your team, walk through it
+        in the same order every time: borrower, owners, related companies, money flows, support, total
+        exposure, and what you recommend. Here is a one-minute example for Harbourview.
+      </p>
       <div class="script">
-        <span class="lbl">Say it like this</span>
+        <span class="lbl">Example walk-through</span>
         "The borrower is <b>Harbourview Marine Supply Ltd.</b>, the operating company. It is 100% owned by
         <b>Harbourview Holdings</b>, which in turn is owned 60/40 by Mark Chen and Sofia Rossi, so Mark is the
         controlling shareholder and both are beneficial owners. HoldCo also owns <b>Harbourview Realty</b>,
         which owns the warehouse and leases it to OpCo for $360k a year. Because PropCo's only income is OpCo's
-        rent, I'd treat them as <b>one credit risk</b>: assess combined cash flow, take <b>cross-guarantees</b>
+        rent, we treat them as <b>one credit risk</b>: assess combined cash flow, take <b>cross-guarantees</b>
         from HoldCo and PropCo, plus personal guarantees, and <b>postpone</b> any intercompany and shareholder
-        loans. Total connected exposure is <b>$6.7M</b>. I'd add a covenant restricting management fees and
+        loans. Total connected exposure is <b>$6.7M</b>. A covenant should restrict management fees and
         dividends to HoldCo if debt service coverage falls below the minimum."
       </div>
 
-      <h3>Where the information comes from</h3>
-      <table class="plain">
-        <thead><tr><th>Source</th><th>What it confirms</th></tr></thead>
-        <tbody>
-          <tr><td>Corporate profile report / corporate registry search</td><td>Legal name, registered office, directors and officers, status</td></tr>
-          <tr><td>Articles, share register and minute book</td><td>Share classes, who holds them and the ownership %</td></tr>
-          <tr><td>Financial statements (notes on related parties)</td><td>Related-party balances, rent, management fees, guarantees</td></tr>
-          <tr><td>Leases and intercompany agreements</td><td>Terms of rent and loans between group companies</td></tr>
-          <tr><td>Credit bureau, PPSA and title searches</td><td>Other lenders and their security on group assets</td></tr>
-          <tr><td>Shareholders' agreement / trust deed</td><td>Control rights, exit rules and beneficiaries of trusts</td></tr>
-        </tbody>
-      </table>
+      <h3>Keep the chart up to date</h3>
+      <p>
+        Ownership changes over time. Date every chart, note its source, and redraw it at each annual review
+        or whenever shares are sold, a company is added, or a guarantee changes.
+      </p>
     </section>
 
     <!-- ================= 7. GLOSSARY ================= -->
