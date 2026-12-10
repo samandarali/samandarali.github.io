@@ -440,7 +440,7 @@
     font-weight: 700
   }
 
-  /* group heading rows inside a table (e.g. Table 2.1: identity / attribute / membership) */
+  /* group heading rows inside a table (e.g. Table 2.2: identity / attribute / membership) */
   .tbl tr.grp td {
     background: var(--teal-soft);
     color: var(--ink2);
@@ -779,6 +779,12 @@
     font-size: 14px
   }
 
+  footer .copyright {
+    margin: 12px 0 0;
+    font-weight: 600;
+    color: var(--ink2)
+  }
+
   footer {
     border-top: 1px solid var(--line);
     padding: 20px 24px;
@@ -1113,6 +1119,16 @@
     margin: 10px 0 4px
   }
 
+  #kDialog .k-video,
+  #lDialog .k-video,
+  #tDialog .k-video {
+    margin: 12px 0 4px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-left: 4px solid #dc2626;
+    border-radius: 10px
+  }
+
   #kDialog .k-muted {
     color: #64748b;
     font-size: 14px
@@ -1303,6 +1319,26 @@
   }
 
   /* --- l-diversity pop-up (copies of the k-anonymity pop-up rules) --- */
+  .xterm {
+    color: var(--teal);
+    border-bottom: 1.5px dotted var(--teal);
+    cursor: pointer
+  }
+
+  .xterm:hover,
+  .xterm:focus {
+    background: var(--teal-soft);
+    outline: none;
+    border-radius: 3px
+  }
+
+  .xterm::after {
+    content: "ⓘ";
+    font-size: .7em;
+    vertical-align: super;
+    margin-left: 1px
+  }
+
   .lterm {
     color: var(--teal);
     border-bottom: 1.5px dotted var(--teal);
@@ -1919,6 +1955,56 @@
     color: var(--teal)
   }
 
+  /* back to the Knowledge Sharing tab of the website */
+  .hdr-back {
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 12px 7px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--hdr-line);
+    background: var(--card);
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0
+  }
+
+  .hdr-back svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round
+  }
+
+  .hdr-back .hb-s {
+    display: none
+  }
+
+  .hdr-back:hover {
+    border-color: var(--teal);
+    color: var(--teal)
+  }
+
+  html[data-theme="dark"] .hdr-back {
+    background: #121c30
+  }
+
+  @media (max-width:640px) {
+    .hdr-back .hb-l {
+      display: none
+    }
+
+    .hdr-back .hb-s {
+      display: inline
+    }
+  }
+
   html[data-theme="dark"] #themeToggle {
     background: #121c30
   }
@@ -2294,6 +2380,8 @@ g.reassess-open:hover text,g.reassess-open:focus text{fill:#115e59}
 g.reassess-open:focus{outline:none}
 .rs-btn{font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;margin-top:6px;display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid var(--teal);background:transparent;color:var(--teal)}
 .rs-btn:hover{background:var(--teal);color:#fff}
+.paths{margin:0 0 18px}.paths .card p{margin:8px 0 0;font-size:14.5px}
+.gloss-btn{font:inherit;color:var(--teal);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.gloss-btn:hover,.gloss-btn:focus-visible{text-decoration-style:solid}
 dialog.rs-dialog{width:min(680px,94vw);max-height:88vh;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(15,23,42,.45)}
 dialog.rs-dialog::backdrop{background:rgba(15,23,42,.55)}
 .rs-dialog .rs-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line);border-top:5px solid var(--teal)}
@@ -2344,6 +2432,8 @@ dialog.rs-dialog::backdrop{background:rgba(15,23,42,.55)}
 .disc-art{position:relative;border-radius:14px;background:linear-gradient(135deg,#eef6f6,#eaf0f6);padding:46px 10px 6px;margin-bottom:18px}
 .disc-art svg{display:block;width:100%;height:auto}
 .disc-art.has-img{padding:0;overflow:hidden;background:#efece6}.disc-art.has-img img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}.disc-art.has-img .disc-pill{background:rgba(214,239,234,.92);box-shadow:0 1px 4px rgba(15,23,42,.08)}
+.rk-table td{font-weight:400;vertical-align:top}.rk-table td.rk-type{font-weight:600}.rk-type .rk-pic{display:block;width:110px;margin-bottom:6px;border-radius:8px;overflow:hidden;background:#f4f2ee;border:1px solid var(--line)}.rk-type .rk-pic img{display:block;width:110px;height:64px;object-fit:contain;transition:transform .15s}.rk-type .rk-pic:hover img{transform:scale(1.05)}.rk-type .rk-name{display:block;color:var(--ink);text-decoration:none;font-size:15px}.rk-type .rk-name:hover{color:var(--teal);text-decoration:underline}.rk-type em{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}.rk-models .rk-tags{margin:0 0 8px}.rk-models p{margin:0}
+.rk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:16px 0 20px}.rk-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}@supports (grid-template-rows:subgrid){.rk-card{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}}.rk-head{display:flex;align-items:center;gap:12px;padding:12px;background:var(--teal-soft);border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.rk-head img{flex:0 0 auto;width:144px;height:80px;object-fit:contain;border-radius:8px;background:#f4f2ee;transition:transform .15s}.rk-head:hover img,.rk-head:focus-visible img{transform:scale(1.04)}.rk-ht{display:flex;flex-direction:column;gap:4px;min-width:0}.rk-ht b{font-size:16.5px;line-height:1.25;color:var(--ink,inherit)}.rk-ht em{font-size:14px;color:var(--muted)}.rk-head:hover .rk-ht b{color:var(--teal);text-decoration:underline;text-underline-offset:3px}.rk-body{padding:12px 16px 16px}.rk-body p{margin:0}.rk-k{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.rk-att{margin:4px 0 12px!important;font-size:14.5px}.rk-tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.rk-tag{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid var(--teal);color:var(--teal);font-size:13px;font-weight:600;background:var(--card)}a.rk-tag{text-decoration:none}a.rk-vid:hover,a.rk-vid:focus-visible{background:var(--teal);color:#fff}.vid-link{font-size:13px;font-weight:600;white-space:nowrap}
 .disc-pill{position:absolute;top:14px;left:14px;padding:4px 12px;border-radius:999px;background:#d6efea;color:#0f6f63;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .disc-card h3{margin:0 0 12px;font-size:20px}
 .disc-card .disc-lead{font-weight:700;color:var(--ink);margin:0 0 14px}
@@ -2454,6 +2544,7 @@ details.acq-cat > summary{list-style:none;display:flex;align-items:center;gap:12
 details.acq-cat > summary::-webkit-details-marker,details.acq-card > summary::-webkit-details-marker{display:none}
 details.acq-cat > summary::before{content:"\25B8";color:#9aa3b8;transition:transform .2s}
 details.acq-cat[open] > summary::before{transform:rotate(90deg)}
+.acq-part{margin:26px 0 12px;padding:14px 18px;border-radius:12px;background:var(--teal-soft);border-left:5px solid var(--teal)}.acq-part:first-of-type{margin-top:16px}.acq-part-k{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--teal);border-radius:6px;padding:3px 9px}.acq-part h4{margin:8px 0 4px;font-size:19px;color:var(--ink);text-transform:none;letter-spacing:0}.acq-part p{margin:0;color:var(--ink2)}
 .acq-num{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;font-weight:700;color:#fff;background:#b45309;border-radius:6px;padding:4px 8px}
 .acq-name{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:700;flex:1}
 .acq-count{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;color:#8ab4d8}
@@ -2491,7 +2582,7 @@ details.rm-result > summary .note{font-weight:400;color:var(--muted)}
 details.rm-result pre.out{margin-top:8px}
 .rm-num{position:absolute;top:-2px;width:24px;height:24px;border-radius:50%;background:var(--card);border:1px solid rgba(180,83,9,.45);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink);z-index:3;transition:.25s}
 .rm-circle{position:relative;z-index:1;margin-top:12px;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(180,83,9,.12),var(--card) 70%);border:2px solid rgba(180,83,9,.35);display:grid;place-items:center;color:var(--teal);transition:transform .25s,box-shadow .25s,border-color .25s}
-.rm-circle .rm-img{width:40px;height:40px;object-fit:contain;filter:url(#rmTealDuo)}   /* recoloured in the page teal (#0d9488) by the SVG filter next to the roadmap */
+.rm-circle .rm-img{width:40px;height:40px;object-fit:contain}
 .rm-circle svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .rm-label{margin-top:10px;font-weight:600;font-size:12.5px;text-align:center;color:var(--ink);line-height:1.25}
 .rm-node:hover .rm-circle,.rm-node:focus-visible .rm-circle{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 6px 20px rgba(13,148,136,.25)}
@@ -2514,7 +2605,7 @@ html[data-theme="dark"] .rm-head h3{color:#fff}
 .rm-side .k{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;letter-spacing:.06em;color:#e0915a;text-transform:uppercase}
 .rm-side .t{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:700;color:#fff;margin-left:4px}
 .rm-side .meta{font-family:"JetBrains Mono",Consolas,monospace;font-size:11.5px;color:#9aa3b8;margin:6px 0 16px}
-.rm-side ol{list-style:none;margin:0;padding:0}
+.rm-side ol{list-style:none;margin:0;padding:0}.rm-side li.side-part a{margin-top:10px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px}.rm-side li.side-part:first-child a{margin-top:0}
 .rm-side a{display:flex;gap:8px;align-items:baseline;padding:8px 10px;margin:2px 0;border-radius:8px;border-left:3px solid transparent;color:#dfedf7;text-decoration:none;font-size:14px}
 .rm-side a span{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;color:#e0915a}
 .rm-side a:hover,.rm-side a.on{background:rgba(255,255,255,.07);border-left-color:#e0915a;color:#fff}
@@ -2528,6 +2619,7 @@ html:not([data-theme="dark"]) .rm-side a{color:var(--ink2)}
 html:not([data-theme="dark"]) .rm-side a:hover,html:not([data-theme="dark"]) .rm-side a.on{background:rgba(13,148,136,.08);border-left-color:#b45309;color:var(--ink)}
 @media(max-width:820px){html:not([data-theme="dark"]) .rm-side{border-bottom-color:var(--line)}}
 .rm-content{background:var(--card);padding:20px 22px;min-width:0;border-radius:0 12px 12px 0}
+.gv-top{display:flex;align-items:center;gap:12px;margin:0 0 10px}.gv-steps{display:grid;gap:18px;margin:22px 0 28px}.gv-steps .rm-step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;scroll-margin-top:16px}.rm-step > h2.gv-h{margin:2px 0 10px;padding:0;border:0;font-size:21px}
 .rm-content [id^="hs-s"]{scroll-margin-top:18px}
 @media(max-width:820px){.rm-body{grid-template-columns:1fr}.rm-side{border-right:0;border-bottom:1px solid rgba(94,157,202,.14);border-radius:12px 12px 0 0}.rm-content{border-radius:0 0 12px 12px}.rm-side-in{position:static;max-height:none}}
 /* SQL mode: steps that are decisions (no query) look lighter on the roadmap */
@@ -2622,8 +2714,10 @@ html[data-theme="dark"] .to-top{color:#0b1220}
 @media print{.to-top{display:none}}
   </style>
   <script>
-    /* A hands-on practice opened in its own window (?view=handson or ?view=governance): hide the guide's tab bar */
-    if (/[?&]view=(handson|governance)\b/.test(location.search)) document.documentElement.classList.add('focus-view');
+    /* Old governance links (?view=governance) now open the Governance tab of the guide, at the step if one is given */
+    if (/[?&]view=governance\b/.test(location.search)) { var gvStep = (location.search.match(/[?&]step=(\d+)/) || [])[1]; location.replace(location.pathname + '#' + (gvStep ? 'gv-step-' + gvStep : 'governance')); }
+    /* The Python & SQL practice opened in its own window (?view=handson): hide the guide's tab bar */
+    if (/[?&]view=handson\b/.test(location.search)) document.documentElement.classList.add('focus-view');
   </script>
 </head>
 
@@ -2641,6 +2735,9 @@ html[data-theme="dark"] .to-top{color:#0b1220}
           </div>
         </div>
         <div class="hdr-tools">
+          <a class="hdr-back" href="../../index.html#teaching" aria-label="Back to Knowledge Sharing on the home page"><svg
+              viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="hb-l">Knowledge
+              Sharing</span><span class="hb-s">Back</span></a>
           <div class="site-search" role="search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
             <input type="search" id="siteSearch" placeholder="Search the guide  ( / )" autocomplete="off"
@@ -2658,8 +2755,9 @@ html[data-theme="dark"] .to-top{color:#0b1220}
         <button role="tab" data-tab="methods" aria-selected="false"><span class="num">3</span>De-identification Methods</button>
         <button role="tab" data-tab="risk" aria-selected="false"><span class="num">4</span>Risk Assessment</button>
         <button role="tab" data-tab="utility" aria-selected="false"><span class="num">5</span>Data Utility Assessment</button>
-        <button role="tab" data-tab="practice" aria-selected="false"><span class="num">6</span>Hands-on</button>
-        <button role="tab" data-tab="references" aria-selected="false"><span class="num">7</span>References</button>
+        <button role="tab" data-tab="governance" aria-selected="false"><span class="num">6</span>Governance</button>
+        <button role="tab" data-tab="practice" aria-selected="false"><span class="num">7</span>Hands-on: Python &amp; SQL</button>
+        <button role="tab" data-tab="references" aria-selected="false"><span class="num">8</span>References</button>
       </nav>
     </div>
   </header>
@@ -2714,10 +2812,11 @@ html[data-theme="dark"] .to-top{color:#0b1220}
           <li><b>De-identification Methods</b><span>Learn what you can change in the data to meet those rules.</span></li>
           <li><b>Risk Assessment</b><span>Learn how to check privacy risk and the release context.</span></li>
           <li><b>Data Utility Assessment</b><span>Learn how to check the de-identified data is still useful.</span></li>
-          <li><b>Hands-on</b><span>Practise both halves of the job: Python/SQL code and governance.</span></li>
+          <li><b>Governance</b><span>Practise the governance work: purpose, impact assessment, agreements, sign-off and records.</span></li>
+          <li><b>Hands-on: Python &amp; SQL</b><span>Practise the technical work in Python or SQL, in its own window.</span></li>
           <li class="ref"><b>References</b><span>Look up standards, tools, papers and sources when you need them. No need to read in order.</span></li>
         </ol>
-        <p class="small-note">If you are new to the topic, read Start Here first, then tabs 2 to 5 in order, then practise in the Hands-on tab. Keep the References tab for later.</p>
+        <p class="small-note">If you are new to the topic, read Start Here first, then tabs 2 to 5 in order, then practise in the Governance and Hands-on tabs. Keep the References tab for later.</p>
       </section>
 
       <h2 id="h-process">The de-identification process</h2>
@@ -3408,8 +3507,22 @@ html[data-theme="dark"] .to-top{color:#0b1220}
 
       <h2 id="h-next">Where to go next</h2>
       <p class="sub">This tab gave you the big picture. The next four tabs review the building blocks in depth, in the
-        same order you use them on a real project. The Hands-on tab then lets you practise the work, and the last tab
+        same order you use them on a real project. The Governance and Hands-on tabs then let you practise the work, and the last tab
         collects the main references.</p>
+      <div class="grid g2 paths">
+        <div class="card tight"><span class="tag">Quick overview · about 20 minutes</span>
+          <p><a href="#h-start">Start Here</a> sections 1 to 3, then
+            <a href="#m-models">Tab 2, section 2</a> (Tables 2.1 and 2.2), then
+            <a href="#r-g-concepts">Tab 4, section 1</a>.</p></div>
+        <div class="card tight"><span class="tag amber">Analyst or data scientist</span>
+          <p>Tabs 2 to 5 in order, then <a href="#part-practice">Tab 7, Hands-on: Python &amp; SQL</a>.</p></div>
+        <div class="card tight"><span class="tag slate">Privacy or governance lead</span>
+          <p><a href="#m-models">Tab 2, section 2</a>, <a href="#r-g-concepts">Tab 4, sections 1 and 3</a>, then
+            <a href="#part-governance">Tab 6, Governance</a>.</p></div>
+        <div class="card tight"><span class="tag red">Already know the basics</span>
+          <p>Go straight to the <a href="#r-worked">worked example in Tab 4</a>, the
+            <a href="#m-inspector">model inspector</a> and <a href="#part-practice">Tab 7</a>.</p></div>
+      </div>
       <ol class="next-route">
         <li><a href="#part-models"><b>Tab 2 · Formal Privacy Models</b></a><span>The rule: k-anonymity, l-diversity,
             t-closeness, δ-presence and differential privacy, what each one guarantees, and where each falls
@@ -3421,10 +3534,12 @@ html[data-theme="dark"] .to-top{color:#0b1220}
         <li><a href="#part-utility"><b>Tab 5 · Data Utility Assessment</b></a><span>The usefulness check: how to
             measure what the transformations cost, and confirm the data still answers the questions it was shared
             for.</span></li>
-        <li><a href="#part-practice"><b>Tab 6 · Hands-on</b></a><span>Practise both halves of the job, each in its own
-            window: the technical work in Python or SQL (de-identify a 300-patient file in 11 steps) and the governance
-            work (purpose, impact assessment, recipient controls, agreements, sign-off and records).</span></li>
-        <li><a href="#references"><b>Tab 7 · References</b></a><span>The main references: official standards and
+        <li><a href="#part-governance"><b>Tab 6 · Governance</b></a><span>Practise the governance work in 10 steps:
+            purpose, impact assessment, recipient controls, agreements, sign-off and records, with checklists and a
+            completed example.</span></li>
+        <li><a href="#part-practice"><b>Tab 7 · Hands-on: Python &amp; SQL</b></a><span>Practise the technical work in
+            its own window: de-identify a 300-patient file in 11 steps, in Python or SQL.</span></li>
+        <li><a href="#references"><b>Tab 8 · References</b></a><span>The main references: official standards and
             guidance, software tools, a reading list in learning order, and the sources behind this guide. Use it
             when you need it; it doesn't have to be read in order.</span></li>
       </ol>
@@ -3456,10 +3571,19 @@ html[data-theme="dark"] .to-top{color:#0b1220}
         a record using details such as age, postal area and admission date. Or, after finding a matching record, they
         might learn its diagnosis. A privacy model makes one of these risks more precise by setting a rule that can be
         assessed.</p>
-      <p>Models differ in where the guarantee applies and which risk it addresses. These are two separate ways to
-        organize them.</p>
+      <p>The major privacy models are k-anonymity, k<sup>m</sup>-anonymity, l-diversity, t-closeness, β-likeness,
+        δ-presence and differential privacy. To compare privacy models, it helps to ask two questions. First, what is the model’s guarantee defined over: the released table, or the
+        method that produces the release? Second, which disclosure risk does the guarantee address? Sections 2.1 and 2.2
+        answer these questions in turn. Section 2.3 brings them together in Table 2.2, which compares seven major
+        models, their guarantees, the risks they address, and their limitations. These models offer different kinds of
+        protection; they are not steps in a single progression.</p>
 
-      <h3>Where does the guarantee apply?</h3>
+      <h3 class="subsec" id="m-where">Where does the guarantee apply?</h3>
+      <p>Privacy models differ in what must satisfy their formal guarantee. For table-based models, the condition is
+        assessed on the transformed table—for example, by checking the groups of records that share quasi-identifier
+        values. Differential privacy defines its guarantee over a randomized release method: it limits how much the
+        output can change when one person’s data is added or removed. This distinction matters because it determines
+        what you examine to assess the guarantee: the released table or the method and its parameters.</p>
       <div class="grid g2">
         <div class="card">
           <h4>1. On the released table</h4>
@@ -3478,41 +3602,189 @@ html[data-theme="dark"] .to-top{color:#0b1220}
             Differential privacy constrains how much a person's data can affect the output of a randomized mechanism.
             Its guarantee is assessed from the mechanism and its parameters, not by counting equivalence classes in the
             released table. Adding calibrated noise is a common way to implement a differentially private release (<a href="https://proceedings.neurips.cc/paper_files/paper/2021/file/37ecd27608480aa3569a511a638ca74f-Paper.pdf#page=3" target="_blank" rel="noopener">NeurIPS proceedings</a>).</p>
+          <button type="button" class="rs-btn" data-open-dialog="dpDialog" aria-haspopup="dialog">Differential privacy in plain words</button>
         </div>
       </div>
 
-      <h3 style="margin-top:32px">Which risk does the model address?</h3>
-      <p>Each model targets one or more of the three types of disclosure defined in Start Here (<a
-          href="#h-disclosure">Types of disclosure</a>).</p>
-      <div class="grid g3">
-        <div class="card">
-          <h4><a class="xref" href="#disc-identity" data-tip="Defined in Start Here, section 3.4 Types of disclosure. Click to go to it.">Identity disclosure</a></h4>
-          <p style="margin-bottom:0">To address the risk that a person is matched to their record, k-anonymity aims to make each record
-            share its quasi-identifier pattern with at least k records. k<sup>m</sup>-anonymity is designed for
-            set-valued data, such as records containing several diagnosis codes, where an attacker might know some of
-            the items.</p>
+      <dialog id="tDialog" class="rs-dialog" aria-labelledby="tTitle">
+        <div class="rs-head">
+          <div>
+            <h3 id="tTitle">t-closeness in plain words</h3>
+            <p>Each group must look like the whole table for the sensitive attribute</p>
+          </div>
+          <button type="button" class="rs-close" aria-label="Close">&times;</button>
         </div>
-        <div class="card">
-          <h4><a class="xref" href="#disc-attribute" data-tip="Defined in Start Here, section 3.4 Types of disclosure. Click to go to it.">Attribute disclosure</a></h4>
-          <p style="margin-bottom:0">To address the risk that something sensitive, such as a diagnosis, is learned about a person after
-              finding a matching group, several table-based models were developed. l-diversity requires
-            variety in the sensitive values within each group. t-closeness compares each group's sensitive-value
-            distribution with the distribution in the full table. β-likeness limits the relative increase in confidence
-            about individual sensitive values. These models address different weaknesses, but they are not a universal
-            sequence in which each new model is always better than the previous one (source: cs.rochester.edu).</p>
+        <div class="rs-body">
+          <p><b>The idea:</b> k-anonymity hides a person in a group of look-alikes (an equivalence class).
+            l-diversity makes sure the group has several different sensitive values. t-closeness goes one step further:
+            in every group, the <b>mix</b> of sensitive values must be close to the mix in the whole table. The
+            distance between the two may be at most <b>t</b>. Then learning which group someone is in tells an attacker
+            little more than they already knew from the table as a whole.</p>
+          <p class="k-video">&#9654; <b>Prefer a video?</b> <a href="https://www.youtube.com/watch?v=Upb8jqlsbFM"
+              target="_blank" rel="noopener">Watch: t-closeness explained (YouTube)</a></p>
+          <p><b>Why l-diversity is not always enough:</b></p>
+          <div class="rs-list">
+            <div><b>Skewness attack</b>In the whole table, 10% of patients have cancer. One group has two diagnoses,
+              so it is 2-diverse, but 50% of its patients have cancer. Anyone known to be in that group now looks five
+              times more likely to have cancer.</div>
+            <div><b>Similarity attack</b>A group has three different diagnoses, so it is 3-diverse: gastritis, stomach
+              ulcer and stomach cancer. The values differ, but the attacker still learns that the person has a stomach
+              condition.</div>
+          </div>
+          <p><b>Example:</b> the whole table is 40% diabetes, 30% heart disease and 30% cancer. For diagnoses that are
+            all equally different, the distance is half the sum of the differences in the shares.</p>
+          <div class="tbl rs-table">
+            <table>
+              <thead><tr><th>Group</th><th>Diabetes / heart / cancer</th><th>Distance from the whole table</th><th>With t = 0.2</th></tr></thead>
+              <tbody>
+                <tr><td>A</td><td>40% / 30% / 30%</td><td>&frac12; (0 + 0 + 0) = 0</td><td>Passes</td></tr>
+                <tr><td>B</td><td>50% / 30% / 20%</td><td>&frac12; (0.1 + 0 + 0.1) = 0.1</td><td>Passes</td></tr>
+                <tr><td>C</td><td>80% / 10% / 10%</td><td>&frac12; (0.4 + 0.2 + 0.2) = 0.4</td><td>Fails: generalize or suppress more</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The distance used in the original paper is the <b>Earth Mover's Distance</b>: how much of the
+            distribution has to be moved, and how far, to turn one mix into the other. For ordered values such as
+            salary or length of stay, moving 10% of records to a nearby value costs less than moving them to a distant
+            one, which is how it handles the similarity attack.</p>
+          <div class="rs-list">
+            <div><b>Choosing t</b>There is no standard value. A smaller t gives more protection but needs larger,
+              broader groups, so more detail is lost.</div>
+            <div><b>How it is reached</b>By generalizing or suppressing the quasi-identifiers until every group passes.
+              Tools such as ARX can check and enforce it. It is usually combined with k-anonymity, because t-closeness
+              alone does not stop a person being singled out.</div>
+            <div><b>Its limits</b>It deliberately hides how the sensitive value differs between groups, which is
+              often exactly what researchers want to study (for example, whether one area has more cancer). It is hard
+              to meet with several sensitive attributes, and it does not protect against membership disclosure.</div>
+          </div>
+          <p class="rs-src">Source: Li, Li and Venkatasubramanian, "t-Closeness: Privacy Beyond k-Anonymity and
+            l-Diversity", IEEE ICDE (2007).</p>
         </div>
-        <div class="card">
-          <h4><a class="xref" href="#disc-membership" data-tip="Defined in Start Here, section 3.4 Types of disclosure. Click to go to it.">Membership disclosure</a></h4>
-          <p style="margin-bottom:0">To address the risk that someone learns a person is in the dataset at all, δ-presence evaluates the person's likelihood of being included, using a reference population.
-            Differential privacy also limits how much an individual's inclusion can affect the output, but it does not
-            rule out every inference that can be made from population-level patterns.</p>
-        </div>
-      </div>
+      </dialog>
 
+      <dialog id="synDialog" class="rs-dialog" aria-labelledby="synTitle">
+        <div class="rs-head">
+          <div>
+            <h3 id="synTitle">Synthetic data in plain words</h3>
+            <p>Artificial records that keep the patterns of the real data</p>
+          </div>
+          <button type="button" class="rs-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="rs-body">
+          <p><b>Synthetic data</b> is artificial data made by a model that has learned from the real data. It has the
+            same columns, and similar distributions and relationships, so analyses on it give similar answers. But its
+            rows are generated, not copied: no row is meant to be a real person.</p>
+          <p><b>Example:</b> a generator learns from patients.csv how age band, sex, area, diagnosis and length of
+            stay go together, then produces 300 new patients. Average length of stay by diagnosis comes out close to
+            the real figures, although none of the 300 is a real patient.</p>
+          <div class="rs-list">
+            <div><b>Fully synthetic</b>Every record and every value is generated.</div>
+            <div><b>Partially synthetic</b>Only some values are replaced, usually the identifying or sensitive ones;
+              the rest are real.</div>
+            <div><b>Differentially private synthetic data</b>The generator is trained with differential privacy, so the
+              release has a formal guarantee (for example PrivBayes, MST and AIM).</div>
+          </div>
+          <p><b>How it is made:</b> statistical models such as decision trees (CART, used by synthpop) and Bayesian
+            networks, or deep-learning models such as GANs (for example CTGAN) and variational autoencoders. SDV
+            (Python) and synthpop (R) are common tools.</p>
+          <div class="rs-list">
+            <div><b>It is not automatically de-identified</b>A generator can memorize and reproduce real records,
+              especially rare ones. In the hands-on practice, a very simple generator produced 29 exact copies of real
+              records out of 298. Synthetic data still needs a privacy assessment: copies of real records
+              (distance to the closest record), membership inference, singling out and inference attacks
+              (Risk Assessment, 2.3, item 7).</div>
+            <div><b>It still needs a utility check</b>Does it match the real data overall (fidelity), and does the
+              recipient's analysis give the same answers (Data Utility Assessment, section 5)?</div>
+            <div><b>Its limits</b>Rare groups and outliers are reproduced poorly, and any relationship the generator
+              did not learn is lost. Important findings should be confirmed on the real data.</div>
+          </div>
+          <p class="rs-src">Sources: IPC Ontario, <em>De-identification Guidelines for Structured Data</em> (2025);
+            Jordon et al., <em>Synthetic Data: what, why and how?</em> (Royal Society and Alan Turing Institute,
+            2022).</p>
+        </div>
+      </dialog>
+
+      <dialog id="dpDialog" class="rs-dialog" aria-labelledby="dpTitle">
+        <div class="rs-head">
+          <div>
+            <h3 id="dpTitle">Differential privacy in plain words</h3>
+            <p>What the guarantee means, what ε measures, and where it is used</p>
+          </div>
+          <button type="button" class="rs-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="rs-body">
+          <p><b>The idea:</b> imagine running the same analysis twice, once with your record in the data and once
+            without it. If the two outputs are almost impossible to tell apart, the output cannot reveal much about you,
+            not even whether you were in the data. Differential privacy turns this into a promise by adding random
+            noise, sized to how much one person could change the result.</p>
+          <p><b>Example:</b> a clinic wants to publish how many of its patients have diabetes. The true count is 132.
+            With ε = 1, the released count gets random noise that is usually within about 3 of the true value, so the
+            clinic publishes, say, 130 or 134. An attacker who knows everyone else's status still can't tell from the
+            published number whether one more patient has diabetes.</p>
+          <p><b>What ε means:</b> ε is the privacy-loss parameter. e<sup>ε</sup> is the most that including one
+            person can change the chance of any output. Smaller ε means more noise and stronger privacy.</p>
+          <div class="tbl rs-table">
+            <table>
+              <thead><tr><th>ε</th><th>Most an output's chance can change (e<sup>ε</sup>)</th><th>Usually described as</th></tr></thead>
+              <tbody>
+                <tr><td>0.1</td><td>× 1.11</td><td>Very strong privacy, a lot of noise</td></tr>
+                <tr><td>1</td><td>× 2.72</td><td>Strong privacy</td></tr>
+                <tr><td>5</td><td>× 148</td><td>Weaker formal guarantee, less noise</td></tr>
+                <tr><td>10</td><td>× about 22,000</td><td>Weak formal guarantee; still limits some attacks</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rs-list">
+            <div><b>The privacy budget</b>Every release spends part of ε, and the amounts add up across releases of
+              the same data. The total has to be tracked and capped (see differential privacy accounting in Tab 4).</div>
+            <div><b>What δ adds</b>(ε, δ)-differential privacy allows a very small probability δ that the ε promise
+              does not hold. δ should be much smaller than one divided by the number of people in the data.</div>
+            <div><b>Where it is used</b>The US Census Bureau's 2020 Census data products, device statistics collected
+              by Apple and Google, and open-source libraries such as OpenDP.</div>
+            <div><b>Its limits</b>Small groups and rare values become very noisy. Choosing ε is a policy decision, not
+              only a technical one. It protects what the output reveals about any one person; it does not stop the
+              output revealing facts about a whole group.</div>
+          </div>
+          <p class="rs-src">Sources: Dwork and Roth, <em>The Algorithmic Foundations of Differential Privacy</em>
+            (2014); Wood et al., "Differential Privacy: A Primer for a Non-Technical Audience" (2018).</p>
+        </div>
+      </dialog>
+
+      <h3 class="subsec" id="m-risks">Which risk does each model address?</h3>
+      <p>The three types of disclosure in <a href="#h-disclosure">Start Here</a> are what goes wrong. The attacks are
+        how an attacker gets there, using the names from the EU's WP29 Opinion 05/2014 on anonymisation; identity
+        disclosure can be reached in two ways, so it has two attacks. The last column shows which models defend against
+        each one; they are compared in 2.3 and explored one by one in the model inspector (section 5).</p>
+      <p class="tbl-cap">Table 2.1: Which risk each model addresses</p>
+      <div class="tbl rk-table">
+        <table>
+          <thead><tr><th style="width:17%">Type of disclosure</th><th style="width:24%">Attack: what the attacker does</th><th style="width:21%">Example</th><th>Models that address it</th></tr></thead>
+          <tbody>
+            <tr><td class="rk-type" rowspan="2"><a class="rk-pic" href="#disc-identity" title="Defined in Start Here, section 3.4 Types of disclosure. Click to go to it."><img src="images/Identity%20disclosure.webp" loading="lazy" alt=""></a><a class="rk-name" href="#disc-identity" title="Defined in Start Here, section 3.4 Types of disclosure. Click to go to it.">Identity</a><em>“Which row is hers?”</em></td>
+              <td><b>Singling out:</b> isolates one person's record in the data</td>
+              <td>The only record of a 97-year-old in postal area L4B</td>
+              <td class="rk-models" rowspan="2"><div class="rk-tags"><span class="rk-tag">k-anonymity</span><span class="rk-tag">k<sup>m</sup>-anonymity</span></div><p>Make every record look like at least k others, so nobody can be matched to one row. k<sup>m</sup>-anonymity does the same for set-valued data, such as lists of diagnosis codes.</p></td></tr>
+            <tr><td><b>Linkability:</b> joins records about the same person across datasets</td>
+              <td>Date of birth, sex and postal code matched to a voter roll</td></tr>
+            <tr><td class="rk-type"><a class="rk-pic" href="#disc-attribute" title="Defined in Start Here, section 3.4 Types of disclosure. Click to go to it."><img src="images/Attribute%20disclosure.webp" loading="lazy" alt=""></a><a class="rk-name" href="#disc-attribute" title="Defined in Start Here, section 3.4 Types of disclosure. Click to go to it.">Attribute</a><em>“What is true about her?”</em></td>
+              <td><b>Inference:</b> deduces a sensitive value about a person</td>
+              <td>Everyone in the look-alike group has the same diagnosis</td>
+              <td class="rk-models"><div class="rk-tags"><span class="rk-tag">l-diversity</span><a class="rk-tag rk-vid" href="https://www.youtube.com/watch?v=Upb8jqlsbFM" target="_blank" rel="noopener" title="Watch a video on t-closeness (YouTube)">t-closeness ▶</a><span class="rk-tag">β-likeness</span></div><p>Even inside a look-alike group, a sensitive value such as a diagnosis can leak. These models limit what can be learned from the group's sensitive values. Each fixes a different weakness; none is always best.</p></td></tr>
+            <tr><td class="rk-type"><a class="rk-pic" href="#disc-membership" title="Defined in Start Here, section 3.4 Types of disclosure. Click to go to it."><img src="images/Membership%20disclosure.webp" loading="lazy" alt=""></a><a class="rk-name" href="#disc-membership" title="Defined in Start Here, section 3.4 Types of disclosure. Click to go to it.">Membership</a><em>“Is she in the data at all?”</em></td>
+              <td><b>Membership inference:</b> learns that a person is in the dataset at all</td>
+              <td>Finding out someone is in an HIV clinic's data</td>
+              <td class="rk-models"><div class="rk-tags"><span class="rk-tag">δ-presence</span><span class="rk-tag">Differential privacy</span></div><p>Keep it uncertain whether a person is in the dataset. δ-presence measures this against a reference population; differential privacy limits how much any one person's inclusion changes the output.</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-note">Outside data that attackers can link to keeps growing over time, so no model is a permanent
+        fix. Combine the models with context controls such as agreements and access limits (Tab 4).</p>
+
+      <h3 class="subsec" id="m-major">The major privacy models</h3>
       <p>These models are not interchangeable. Each provides a different guarantee under particular assumptions, so a
         model suited to one disclosure risk may not address another. The right choice depends on the data, how it will
         be released, what an attacker might know, and what information needs to remain useful.</p>
-      <p><b>Table 2.1</b> compares the major models, grouped by the disclosure risks they address. For each model, it
+      <p><b>Table 2.2</b> compares the major models, grouped by the disclosure risks they address. For each model, it
         describes the guarantee, the limitation it was designed to address, an example, and a limitation that remains.
         Among the table-based models for attribute disclosure, there is a progression in the problems they address:
         l-diversity requires variety in sensitive values within each equivalence class, addressing the homogeneity
@@ -3520,7 +3792,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
         addressing some limitations of l-diversity; and β-likeness limits the relative increase in confidence for each
         sensitive value. This progression is useful for understanding their development, but it does not make one
         model the right choice for every situation.</p>
-      <p class="tbl-cap">Table 2.1: The major privacy models compared</p>
+      <p class="tbl-cap">Table 2.2: The major privacy models compared</p>
       <div class="tbl">
         <table>
           <thead>
@@ -3560,7 +3832,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
               <td>Skewness and semantic-similarity attacks.</td>
             </tr>
             <tr>
-              <td>t-closeness <span style="font-weight:400;color:var(--muted)">(Li et al. 2007)</span></td>
+              <td>t-closeness <span style="font-weight:400;color:var(--muted)">(Li et al. 2007)</span><br><a class="vid-link" href="https://www.youtube.com/watch?v=Upb8jqlsbFM" target="_blank" rel="noopener">▶ Video (YouTube)</a></td>
               <td>The sensitive-value distribution in each class is within distance t (Earth Mover's Distance) of the
                 overall distribution.</td>
               <td>Skewness and similarity attacks</td>
@@ -3598,9 +3870,10 @@ html[data-theme="dark"] .to-top{color:#0b1220}
       </div>
 
       <h2 id="m-map">Which methods reach which bar</h2>
-      <p>Table 2.2 connects each privacy model to the methods in Tab 3 that are usually used to meet it, and to how you
-        check in Tab 4 that it has been met.</p>
-      <p class="tbl-cap">Table 2.2: Methods and checks for each privacy model</p>
+      <p>Table 2.3 connects each privacy model to the methods in Tab 3 that are usually used to meet it, and to how you
+        check in Tab 4 that it has been met. It is a bridge between the tabs: the methods are explained in Tab 3 and
+        the checks in Tab 4, so here you only see which goes with which.</p>
+      <p class="tbl-cap">Table 2.3: Methods and checks for each privacy model</p>
       <div class="tbl">
         <table>
           <thead>
@@ -3668,15 +3941,17 @@ html[data-theme="dark"] .to-top{color:#0b1220}
         k = 3, 0.2 to k = 5, and about 0.09 to k = 11. Tab 4 explains how these thresholds are chosen; this is how
         the privacy model and the risk assessment use the same numbers.</p>
 
-      <h2 id="m-inspector">Model inspector: how equivalence classes protect (and fail)</h2>
-      <p class="sub">Pick a model to see what it fixes, where it still fails, and what to use instead.</p>
+      <h2 id="m-inspector">Model inspector: what each model fixes, and where it fails</h2>
+      <p class="sub">The six models of Table 2.3. Pick one to see what it fixes, where it still fails, and what to use
+        instead.</p>
       <div class="card">
         <div class="seg" id="modelSeg">
-          <button class="on" data-m="all">Overview</button>
-          <button data-m="k">k-anonymity</button>
+          <button class="on" data-m="k">k-anonymity</button>
           <button data-m="l">l-diversity</button>
           <button data-m="t">t-closeness</button>
-          <button data-m="threats">Attack threats</button>
+          <button data-m="delta">δ-presence</button>
+          <button data-m="km">k<sup>m</sup>-anonymity</button>
+          <button data-m="dp">Differential privacy</button>
         </div>
         <div class="grid g2" style="align-items:start">
           <div>
@@ -3963,7 +4238,10 @@ html[data-theme="dark"] .to-top{color:#0b1220}
           side: is the data still useful?</p>
       </div>
 
-      <h2 id="r-spectrum">The identifiability spectrum</h2>
+      <h2 id="r-g-concepts">What re-identification risk means</h2>
+      <p class="sub">The ideas the rest of this tab builds on: where a dataset sits on the identifiability spectrum, the threshold it must clear, the forms the risk takes, and how the release context changes the threshold.</p>
+
+      <h3 class="subsec" id="r-spectrum">The identifiability spectrum</h3>
       <p class="sub">Privacy law treats personal information as yes or no: data either identifies people or it doesn't.
         In reality, identifiability is a <b>sliding scale</b>. Every dataset sits somewhere between "anyone can tell who
         this is" and "no one could ever tell".</p>
@@ -4070,7 +4348,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
           shared with a known recipient.</p>
       </div>
 
-      <h2 id="r-id-threshold">The identifiability threshold</h2>
+      <h3 class="subsec" id="r-id-threshold">The identifiability threshold</h3>
       <p class="sub">Somewhere on the spectrum is a line called the <b>identifiability threshold</b>. It is the value
         that splits the spectrum into personal and non-personal information, and it is the "bar" that risk
         measurement checks against.</p>
@@ -4085,13 +4363,15 @@ html[data-theme="dark"] .to-top{color:#0b1220}
           <h3>Where the threshold comes from</h3>
           <p>It is a small number <b>above zero</b> that current practice and precedent treat as very low risk.
             Precedents include the <b>ISO/IEC 27559</b> standard for de-identified data and <b>Health Canada's</b>
-            guidance for publishing clinical trial information. The exact value depends on the release context. See the
-            <a href="#r-thresholds">example thresholds</a> below, such as 0.09 for clinical reports.</p>
+            guidance for publishing clinical trial information. The exact value depends on the release context. The
+            IPC Ontario values (0.09, 0.075 and 0.05) are summarized in
+            <a href="#h-risk">Start Here, Re-identification risk and thresholds</a>; the
+            <a href="#r-thresholds">example thresholds</a> below show more release contexts.</p>
         </div>
         <div class="card">
           <h3>How it's used in the loop</h3>
           <ol style="margin:0">
-            <li><b>Set</b> the threshold from the release context (step 3 of the core loop).</li>
+            <li><b>Set</b> the threshold from the release context (step 3 of the <a href="#r-loop">core loop</a>).</li>
             <li><b>Measure</b> where the data sits on the spectrum.</li>
             <li><b>Compare.</b> If the data is above the threshold, transform and measure again.</li>
             <li><b>Check utility.</b> If getting below the threshold leaves the data too weak to use, consider other
@@ -4102,45 +4382,31 @@ html[data-theme="dark"] .to-top{color:#0b1220}
       <p class="small-note">Source: IPC Ontario, <em>De-identification Guidelines for Structured Data</em> (October
         2025), sections 5.1 to 5.3.</p>
 
-      <h2 id="r-types">Types of re-identification risk</h2>
+      <h3 class="subsec" id="r-types">Types of re-identification risk</h3>
       <p class="sub">Risk assessment asks <b>who</b> could re-identify, <b>how likely</b> that is, and <b>how
           easily</b>. It weighs attacker capability (auxiliary data, background knowledge, compute) against how exposed
         the data is (uniqueness, linkability, inference).</p>
-      <div class="grid g4">
-        <div class="card tight"><span class="tag red">Singling out</span>
-          <p><b>Individualization.</b> Can an attacker isolate one record or person, even without learning the name?</p>
-        </div>
-        <div class="card tight"><span class="tag amber">Linkage</span>
-          <p><b>Correlation.</b> Can records in separate datasets be connected as belonging to the same person?</p>
-        </div>
-        <div class="card tight"><span class="tag">Inference</span>
-          <p>Can an attacker deduce a sensitive fact about an identified or singled-out person with high probability?
-          </p>
-        </div>
-        <div class="card tight"><span class="tag slate">Membership</span>
-          <p>Can an attacker tell whether a person's record was in a dataset, or used to train a model?</p>
-        </div>
-      </div>
+      <p>On the data side, the risk takes four forms: <b>singling out</b>, <b>linkage</b>, <b>inference</b> and
+        <b>membership</b>. They are defined, with pictures and examples, in
+        <a href="#h-disclosure">Start Here, Types of disclosure</a>, and matched to the attacks and to the privacy
+        models that address them in <a href="#m-risks">Table 2.1</a>. A risk assessment checks every form that applies
+        to the release, not only whether a name can be attached to a record.</p>
       <div class="callout note">
         <p>Canada's OPC and the EU's WP29/EDPB both treat singling out (individualization), linkability (correlation)
-          and inference as separate risks. That is why removing names alone is not a complete assessment. The three types
-          of disclosure (identity, attribute and membership) are defined in
-          <a href="#h-disclosure">Start Here, Types of disclosure</a>.</p>
+          and inference as separate risks. That is why removing names alone is not a complete assessment.</p>
+      </div>
+      <div class="callout">
+        <p><b>What about free text and other unstructured data?</b> The measures in this tab count look-alike records
+          in a structured table. Notes, documents, images and audio can't be checked that way. For them, the
+          assessment usually combines three checks: (1) how well the identifiers were found and removed, for example
+          the share of identifiers the redaction tool caught on a hand-labelled sample; (2) a human review of a random
+          sample for anything missed, including indirect clues such as a rare condition, a job title or a news event;
+          and (3) treating any fields extracted from the text (dates, places, diagnoses) as quasi-identifiers in the
+          normal structured assessment. The methods are in <a href="#m-families">Tab 3</a> and practised in the
+          Hands-on: Python &amp; SQL tab.</p>
       </div>
 
-      <h2 id="r-loop">The core loop</h2>
-      <p class="sub">The ten methodologies below are all used inside this loop. It is the same cycle as the flowchart on
-        the Home tab.</p>
-      <div class="loop">
-        <div><b>1 · Classify</b>Direct, quasi, sensitive, non-identifying</div>
-        <div><b>2 · Model the threat</b>Prosecutor, journalist or marketer</div>
-        <div><b>3 · Set a threshold</b>From the release context</div>
-        <div><b>4 · Measure</b>Class sizes, uniqueness, attacks</div>
-        <div><b>5 · Transform</b>Generalize, suppress, perturb</div>
-        <div><b>6 · Re-measure</b>Risk and utility, repeat</div>
-      </div>
-
-      <h2 id="r-context">Context-based risk</h2>
+      <h3 class="subsec" id="r-context">Context-based risk</h3>
       <p class="sub">The approach used by El Emam, IPC Ontario and Health Canada: risk depends on the data <em>and</em>
         on the setting it is released into.</p>
       <div class="formula">Pr(re-id) = Pr(re-id | attempt) × Pr(attempt)</div>
@@ -4249,11 +4515,69 @@ html[data-theme="dark"] .to-top{color:#0b1220}
         </div>
       </div>
 
-      <h2 id="r-thresholds">Example thresholds: understand the context</h2>
+      <h3 class="subsec" id="r-thresholds">Example thresholds: understand the context</h3>
       <p class="sub">These are example values from particular release contexts, not universal cutoffs. The k values are teaching approximations using the simple assumption that everyone in a look-alike group is equally likely to be the target. The teal dot is one record; the grey dots show the other records in its group.</p>
       <div class="ladder" id="ladder"></div>
 
-      <h2 id="r-worked">Worked example: measuring risk on a small table</h2>
+      <h3 class="subsec" id="r-tiers">Release tier explorer</h3>
+      <p class="sub">Choose a release context to see the suggested threshold, how much transformation is needed, the
+        testing involved, and which of the Five Safes carry the load. The more controlled the setting, the more detail
+        you can keep.</p>
+      <div class="card" style="background:var(--navy);color:#e2e8f0;border-color:var(--navy)">
+        <div class="seg" id="tierSeg">
+          <button class="on" data-t="public">1. Public open data</button>
+          <button data-t="partner">2. Safeguarded partner release</button>
+          <button data-t="tre">3. Trusted research environment</button>
+        </div>
+        <div class="grid g2" style="align-items:start">
+          <div>
+            <span class="k" id="tBadge"></span> <span class="mono" id="tThresh"
+              style="color:#5eead4;margin-left:6px"></span>
+            <h3 id="tHead" style="color:#fff;margin-top:10px"></h3>
+            <p id="tSum" style="color:#cbd5e1"></p>
+            <h4 style="color:#fff">Required transformations</h4>
+            <p id="tTrans" style="color:#cbd5e1"></p>
+            <h4 style="color:#fff">Validation &amp; testing</h4>
+            <p id="tVal" style="color:#cbd5e1;margin:0"></p>
+          </div>
+          <div style="background:#0f172a;border-radius:12px;padding:16px">
+            <div class="meter">
+              <div class="lbl" style="color:#cbd5e1"><span>Data transformation intensity</span><span id="mt1"></span>
+              </div>
+              <div class="bar amber"><span id="mb1"></span></div>
+            </div>
+            <div class="meter">
+              <div class="lbl" style="color:#cbd5e1"><span>Analytical granularity / utility</span><span id="mt2"></span>
+              </div>
+              <div class="bar"><span id="mb2"></span></div>
+            </div>
+            <div class="meter">
+              <div class="lbl" style="color:#cbd5e1"><span>Governance &amp; enclave controls</span><span
+                  id="mt3"></span></div>
+              <div class="bar slate" style="background:#334155"><span id="mb3" style="background:#94a3b8"></span></div>
+            </div>
+            <p style="margin:12px 0 0;font-size:14px"><b style="color:#fff">Five Safes balance:</b> <span
+                id="tSafes"></span></p>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="r-g-measure">How to measure risk</h2>
+      <p class="sub">The core loop, a worked example on a small table, and the methodologies used to measure risk inside the loop.</p>
+
+      <h3 class="subsec" id="r-loop">The core loop</h3>
+      <p class="sub">The ten methodologies below are all used inside this loop. It is the same cycle as the flowchart in
+        <a href="#h-process">Start Here, The de-identification process</a>.</p>
+      <div class="loop">
+        <div><b>1 · Classify</b>Direct, quasi, sensitive, non-identifying</div>
+        <div><b>2 · Model the threat</b>Prosecutor, journalist or marketer</div>
+        <div><b>3 · Set a threshold</b>From the release context</div>
+        <div><b>4 · Measure</b>Class sizes, uniqueness, attacks</div>
+        <div><b>5 · Transform</b>Generalize, suppress, perturb</div>
+        <div><b>6 · Re-measure</b>Risk and utility, repeat</div>
+      </div>
+
+      <h3 class="subsec" id="r-worked">Worked example: measuring risk on a small table</h3>
       <p class="sub">Eight records, quasi-identifiers = age band, sex, FSA. Records with the same QI values form an
         <b>equivalence class</b>.</p>
       <div class="grid g2" style="align-items:start">
@@ -4354,50 +4678,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
         </div>
       </div>
 
-      <h2 id="r-tiers">Release tier explorer</h2>
-      <p class="sub">Choose a release context to see the suggested threshold, how much transformation is needed, the
-        testing involved, and which of the Five Safes carry the load. The more controlled the setting, the more detail
-        you can keep.</p>
-      <div class="card" style="background:var(--navy);color:#e2e8f0;border-color:var(--navy)">
-        <div class="seg" id="tierSeg">
-          <button class="on" data-t="public">1. Public open data</button>
-          <button data-t="partner">2. Safeguarded partner release</button>
-          <button data-t="tre">3. Trusted research environment</button>
-        </div>
-        <div class="grid g2" style="align-items:start">
-          <div>
-            <span class="k" id="tBadge"></span> <span class="mono" id="tThresh"
-              style="color:#5eead4;margin-left:6px"></span>
-            <h3 id="tHead" style="color:#fff;margin-top:10px"></h3>
-            <p id="tSum" style="color:#cbd5e1"></p>
-            <h4 style="color:#fff">Required transformations</h4>
-            <p id="tTrans" style="color:#cbd5e1"></p>
-            <h4 style="color:#fff">Validation &amp; testing</h4>
-            <p id="tVal" style="color:#cbd5e1;margin:0"></p>
-          </div>
-          <div style="background:#0f172a;border-radius:12px;padding:16px">
-            <div class="meter">
-              <div class="lbl" style="color:#cbd5e1"><span>Data transformation intensity</span><span id="mt1"></span>
-              </div>
-              <div class="bar amber"><span id="mb1"></span></div>
-            </div>
-            <div class="meter">
-              <div class="lbl" style="color:#cbd5e1"><span>Analytical granularity / utility</span><span id="mt2"></span>
-              </div>
-              <div class="bar"><span id="mb2"></span></div>
-            </div>
-            <div class="meter">
-              <div class="lbl" style="color:#cbd5e1"><span>Governance &amp; enclave controls</span><span
-                  id="mt3"></span></div>
-              <div class="bar slate" style="background:#334155"><span id="mb3" style="background:#94a3b8"></span></div>
-            </div>
-            <p style="margin:12px 0 0;font-size:14px"><b style="color:#fff">Five Safes balance:</b> <span
-                id="tSafes"></span></p>
-          </div>
-        </div>
-      </div>
-
-      <h2 id="r-ten">Ten methodologies used inside the loop</h2>
+      <h3 class="subsec" id="r-ten">Ten methodologies used inside the loop</h3>
       <div class="grid g3">
         <div class="card">
           <h3>1. Variable classification</h3>
@@ -4490,7 +4771,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
         </div>
       </div>
 
-      <h2 id="r-methods">Assessment methods in depth</h2>
+      <h3 class="subsec" id="r-methods">Assessment methods in depth</h3>
       <p class="sub">IPC Ontario (2025 guidelines, section 2.9, "Modeling data vulnerability versus empirical
         assessment") describes two general ways to assess how vulnerable data is: <b>modeling</b>, which can be
         qualitative or quantitative, and <b>empirical</b> testing.</p>
@@ -4617,7 +4898,10 @@ html[data-theme="dark"] .to-top{color:#0b1220}
         </div>
       </div>
 
-      <h2 id="r-workflow">Practical 8-step assessment workflow</h2>
+      <h2 id="r-g-apply">Putting it into practice</h2>
+      <p class="sub">A step-by-step assessment workflow, then the same workflow applied to a real-world example.</p>
+
+      <h3 class="subsec" id="r-workflow">Practical 8-step assessment workflow</h3>
       <ol class="steps">
         <li><b>Define purpose and release setting</b>Analysis goal, recipients, access model, retention period; public,
           restricted or secure environment.</li>
@@ -4641,7 +4925,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
             could access</b>, <b>what risks remain</b>, and <b>why the release conditions are appropriate</b>.</p>
       </div>
 
-      <h2 id="r-example">Applying this: a Toronto business-licence app</h2>
+      <h3 class="subsec" id="r-example">Applying this: a Toronto business-licence app</h3>
       <div class="card">
         <p>Removing phone numbers and street addresses was a useful first step against direct identifiers. A fuller
           assessment would ask whether the remaining fields could identify a sole proprietor or another individual when
@@ -4832,37 +5116,37 @@ html[data-theme="dark"] .to-top{color:#0b1220}
           </thead>
           <tbody>
             <tr>
-              <td><b>1. Information loss</b><br><a href="#u-metrics">details &darr;</a></td>
+              <td><b>4.1 Information loss</b><br><a href="#u-metrics">details &darr;</a></td>
               <td>How much detail was removed?</td>
               <td>Records retained, added missingness, distinct values, class size, discernibility</td>
               <td>The data only</td>
             </tr>
             <tr>
-              <td><b>2. Distribution comparison</b><br><a href="#u-dist">details &darr;</a></td>
+              <td><b>4.2 Distribution comparison</b><br><a href="#u-dist">details &darr;</a></td>
               <td>Does each variable, on its own, look the same?</td>
               <td>Total variation distance, Kolmogorov-Smirnov test, histograms, summary statistics</td>
               <td>The data only</td>
             </tr>
             <tr>
-              <td><b>3. Relationship preservation</b><br><a href="#u-rel">details &darr;</a></td>
+              <td><b>4.3 Relationship preservation</b><br><a href="#u-rel">details &darr;</a></td>
               <td>Do variables still relate to each other the same way?</td>
               <td>Cross-tabs, Cramér's V, correlation differences</td>
               <td>The data only</td>
             </tr>
             <tr>
-              <td><b>4. Analysis replication</b><br><a href="#u-workload">details &darr;</a></td>
+              <td><b>4.4 Analysis replication</b><br><a href="#u-workload">details &darr;</a></td>
               <td>Does the planned analysis give the same answer?</td>
               <td>Estimate differences, confidence-interval overlap, regression coefficients</td>
               <td>The recipient's analysis plan</td>
             </tr>
             <tr>
-              <td><b>5. Predictive utility</b><br><a href="#u-pred">details &darr;</a></td>
+              <td><b>4.5 Predictive utility</b><br><a href="#u-pred">details &darr;</a></td>
               <td>Does a model trained on it still perform?</td>
               <td>Accuracy, AUC or error of a model trained on de-identified data and tested on real data</td>
               <td>A modelling goal and a holdout set</td>
             </tr>
             <tr>
-              <td><b>6. Fit-for-purpose review</b><br><a href="#u-review">details &darr;</a></td>
+              <td><b>4.6 Fit-for-purpose review</b><br><a href="#u-review">details &darr;</a></td>
               <td>Can the recipient actually use it?</td>
               <td>Sign-off against the agreed utility criteria, a pilot analysis</td>
               <td>The recipient</td>
@@ -4871,7 +5155,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
         </table>
       </div>
 
-      <h2 id="u-metrics">Method 1 · Information-loss metrics</h2>
+      <h3 class="subsec" id="u-metrics">Information-loss metrics</h3>
       <p class="sub">These measure how much detail was lost, whatever the analysis. Values are from the hands-on
         patients.csv example (300 records).</p>
       <div class="tbl">
@@ -4924,7 +5208,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
           methods below.</p>
       </div>
 
-      <h2 id="u-dist">Method 2 · Distribution comparison</h2>
+      <h3 class="subsec" id="u-dist">Distribution comparison</h3>
       <p class="sub">Compare each variable on its own, before and after. This catches shifts in the mix of categories
         or in the shape of a numeric variable.</p>
       <div class="grid g2">
@@ -4947,7 +5231,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
         </div>
       </div>
 
-      <h2 id="u-rel">Method 3 · Relationship preservation</h2>
+      <h3 class="subsec" id="u-rel">Relationship preservation</h3>
       <p class="sub">Two variables can each look fine on their own while the link between them breaks. Most analyses
         are about links, so check them directly.</p>
       <div class="grid g2">
@@ -4980,7 +5264,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
         </div>
       </div>
 
-      <h2 id="u-workload">Method 4 · Analysis replication: re-run the analysis</h2>
+      <h3 class="subsec" id="u-workload">Analysis replication: re-run the analysis</h3>
       <p class="sub">The strongest utility test is to run the recipient's planned analysis on the original and the
         de-identified data, and compare the answers.</p>
       <div class="grid g2">
@@ -5065,7 +5349,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
         </div>
       </div>
 
-      <h2 id="u-pred">Method 5 · Predictive utility</h2>
+      <h3 class="subsec" id="u-pred">Predictive utility</h3>
       <div class="card">
         <p>When the data will be used to build a model, test the model rather than the data. The usual design is
           <b>"train on de-identified, test on real"</b>:</p>
@@ -5081,7 +5365,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
           while leaning on different variables, which matters if the model will be explained or audited.</p>
       </div>
 
-      <h2 id="u-review">Method 6 · Fit-for-purpose review</h2>
+      <h3 class="subsec" id="u-review">Fit-for-purpose review</h3>
       <div class="card">
         <p>Numbers can't say whether the data is usable in practice. Close the assessment with the recipient:</p>
         <ul>
@@ -5143,61 +5427,40 @@ html[data-theme="dark"] .to-top{color:#0b1220}
       </ul></div>
     </section>
 
-    <!-- ============================ TAB 6: HANDS-ON: PYTHON/SQL (patients.csv) ============================ -->
-    <!-- ============================ TAB 6: HANDS-ON (overview; each practice opens in its own window) ============================ -->
+    <!-- ============================ TAB 7: HANDS-ON: PYTHON/SQL (patients.csv) ============================ -->
+    <!-- ============================ TAB 7: HANDS-ON (overview; the practice opens in its own window) ============================ -->
     <section class="panel" id="practice" role="tabpanel">
 
       <div class="part" id="part-practice">
         <div class="pn">Practise the work</div>
-        <h2>Hands-on: de-identify a real-looking dataset</h2>
-        <p>De-identification has two halves: the <b>technical work</b> on the data, and the <b>governance work</b>
-          around it (the assessments, agreements and records that make a release defensible). This tab explains what
-          each practice covers and what you need. Each one opens in its own window, so you can keep the guide open
-          beside it.</p>
+        <h2>Hands-on: de-identify a real-looking dataset with Python &amp; SQL</h2>
+        <p>Put tabs 1 to 5 into practice. You de-identify <b>patients.csv</b>, a file of 300 fake patients, in 11
+          coding steps that follow IPC Ontario's guidelines. The practice opens in its own window, so you can keep the
+          guide open beside it.</p>
+        <p><a class="btn-open" href="?view=handson#handson" target="deid-handson">Open the Python &amp; SQL practice
+            <span aria-hidden="true">&#8599;</span></a></p>
       </div>
 
-      <h2 id="p-choose">The two practices</h2>
-      <div class="grid g2">
-        <div class="card practice-card">
-          <h3>Technical practice: Python &amp; SQL</h3>
-          <p>De-identify <b>patients.csv</b>, a file of 300 fake patients, in 11 steps that follow IPC Ontario's
-            guidelines: load and validate the data, set the parameters, pseudonymize, measure the risk, generalize,
-            suppress, re-measure, check that the data is still useful, release it and plan the re-assessment.</p>
-          <p class="practice-need"><b>What you use</b></p>
-          <ul>
-            <li><b>Python</b> with pandas (in Jupyter or any editor), <b>or</b> <b>Microsoft SQL Server</b> with SSMS
-              or Azure Data Studio. Every step has code in both, and you can switch at any time.</li>
-            <li><b>patients.csv</b>, downloaded from the practice page.</li>
-            <li>An <b>expected result</b> for every step, so you can check your answer.</li>
-          </ul>
-          <a class="btn-open" href="?view=handson#handson" target="deid-handson">Open the Python &amp; SQL practice
-            <span aria-hidden="true">&#8599;</span></a>
-        </div>
-        <div class="card practice-card">
-          <h3>Governance practice</h3>
-          <p>Work through the 10 decisions and documents around the same release: purpose and legal authority, the
-            privacy impact assessment, the invasion-of-privacy rating, recipient controls, motives and capacity, the
-            data sharing agreement, notice to individuals, expert review and sign-off, the documentation package, and
-            retention, breach response and re-assessment.</p>
-          <p class="practice-need"><b>What you use</b></p>
-          <ul>
-            <li>Only your <b>browser</b>: no software to install.</li>
-            <li><b>Checklists</b> for every step. Your ticks are saved in this browser.</li>
-            <li>A <b>completed example</b> for the patients.csv case, to compare with your own answers.</li>
-          </ul>
-          <a class="btn-open" href="?view=governance#governance" target="deid-governance">Open the governance practice
-            <span aria-hidden="true">&#8599;</span></a>
-        </div>
-      </div>
+      <h2 id="p-do">What you will do</h2>
+      <p>Load and validate the data, set the parameters, pseudonymize, measure the risk, generalize, suppress,
+        re-measure, check that the data is still useful, release it and plan the re-assessment.</p>
 
-      <h2 id="p-together">How the two practices fit together</h2>
-      <p>The governance steps decide the numbers the technical steps use, and later check and record the result.
-        Governance steps 1 to 6 (purpose, impact assessment, privacy rating, recipient controls, motives and the
-        agreement) set the parameters in technical step 3. Governance step 8 (expert review) checks the result of
-        technical step 8, step 9 (documentation) is built from technical step 10, and step 10 sets the schedule for
-        technical step 11. Links in each practice take you to the matching step in the other.</p>
-      <p class="small-note">Suggested order: read tabs 1 to 5 first, then start with governance steps 1 to 6, do the
-        technical steps, and finish with governance steps 7 to 10.</p>
+      <h2 id="p-use">What you use</h2>
+      <ul>
+        <li><b>Python</b> with pandas (in Jupyter or any editor), <b>or</b> <b>Microsoft SQL Server</b> with SSMS
+          or Azure Data Studio. Every step has code in both, and you can switch at any time.</li>
+        <li><b>patients.csv</b>, downloaded from the practice page.</li>
+        <li>An <b>expected result</b> for every step, so you can check your answer.</li>
+      </ul>
+
+      <h2 id="p-together">How it connects to governance</h2>
+      <p>The <a href="#governance">Governance</a> steps (tab 6) decide the numbers the technical steps use, and later
+        check and record the result. Governance steps 1 to 6 set the parameters in technical step 3. Governance step 8
+        (expert review) checks the result of technical step 8, step 9 (documentation) is built from technical step 10,
+        and step 10 sets the schedule for technical step 11. Links in the practice take you to the matching
+        governance step.</p>
+      <p class="small-note">Suggested order: read tabs 1 to 5 first, then work through governance steps 1 to 6, do
+        the technical steps, and finish with governance steps 7 to 10.</p>
     </section>
 
     <section class="panel" id="handson" role="tabpanel">
@@ -5226,50 +5489,9 @@ html[data-theme="dark"] .to-top{color:#0b1220}
             (October 2025), Chapter 6 and Appendices E, F, G and J. The ratings in steps 5 and 7 are judgements made
             for this teaching example, not values prescribed for real brain tumour data.</p>
         </details>
-        <details class="hs-how">
-          <summary>Every analysis in this tab, and where to find it</summary>
-          <p class="small-note">These are the analyses a data privacy analyst runs on a client data set, in the order
-            they usually happen. Click a step to open it.</p>
-          <div class="tbl">
-            <table>
-              <thead><tr><th style="width:30%">Analysis</th><th>What it answers</th><th style="width:12%">Step</th></tr></thead>
-              <tbody>
-                <tr><td>Profile the columns</td><td>What type is each column, what's missing, and which columns are nearly unique?</td><td><a href="#" data-hs-step="2">Step 2</a></td></tr>
-                <tr><td>Validate the values</td><td>Do codes, formats, dates and ranges make sense?</td><td><a href="#" data-hs-step="2">Step 2</a></td></tr>
-                <tr><td>Rare values and outliers</td><td>Which values point to a few people (very old ages, rare areas)?</td><td><a href="#" data-hs-step="2">Step 2</a></td></tr>
-                <tr><td>Duplicates and orphan records</td><td>Are rows repeated, and do linked tables match (<code>LEFT JOIN</code>)?</td><td><a href="#" data-hs-step="2">Step 2</a></td></tr>
-                <tr><td>Classify the columns and set the parameters</td><td>Which columns are direct, quasi or sensitive? What threshold and probability of attack fit the release and the recipient?</td><td><a href="#" data-hs-step="3">Step 3</a></td></tr>
-                <tr><td>Pseudonymize, mask, tokenize, encrypt, fake names</td><td>Which way of hiding the direct identifiers fits: drop, keyed hash, mask, token vault, encryption or surrogates?</td><td><a href="#" data-hs-step="4">Step 4</a></td></tr>
-                <tr><td>Scrub free text; other data types</td><td>Are identifiers hidden in notes? How are images, audio, location and genomes handled?</td><td><a href="#" data-hs-step="4">Step 4</a></td></tr>
-                <tr><td>Equivalence classes and risk</td><td>How unique are people? What are the maximum and average vulnerability and the risk?</td><td><a href="#" data-hs-step="5">Step 5</a></td></tr>
-                <tr><td>Which quasi-identifier drives the risk</td><td>Which fields need generalizing first?</td><td><a href="#" data-hs-step="5">Step 5</a></td></tr>
-                <tr><td>Population risk and special uniques</td><td>How risky is a record in the whole population, and how few fields single it out?</td><td><a href="#" data-hs-step="5">Step 5</a></td></tr>
-                <tr><td>Generalize and compare options</td><td>Which level of detail passes while keeping the data useful?</td><td><a href="#" data-hs-step="6">Step 6</a></td></tr>
-                <tr><td>Local recoding, top-coding, coarsening, date shifting</td><td>Can I widen only risky values, cap tails, merge rare categories or hide real dates?</td><td><a href="#" data-hs-step="6">Step 6</a></td></tr>
-                <tr><td>Microaggregation and sampling</td><td>Can values be averaged in small groups, or only part of the data released?</td><td><a href="#" data-hs-step="6">Step 6</a></td></tr>
-                <tr><td>Perturbation: noise, swapping, shuffling, PRAM</td><td>Can values be changed slightly instead of made broader?</td><td><a href="#" data-hs-step="6">Step 6</a></td></tr>
-                <tr><td>Suppress, list small classes, cell and column suppression</td><td>Which records are still unique, which classes are below k, and can I blank cells or drop a column instead?</td><td><a href="#" data-hs-step="7">Step 7</a></td></tr>
-                <tr><td>Re-measure, records above the threshold, l-diversity</td><td>Does it pass now? How many records are still risky on their own? Could a diagnosis be learned?</td><td><a href="#" data-hs-step="8">Step 8</a></td></tr>
-                <tr><td>Linkage attack and attribute inference</td><td>What happens when someone actually tries to re-identify people or guess a diagnosis?</td><td><a href="#" data-hs-step="8">Step 8</a></td></tr>
-                <tr><td>Rule-based check (HIPAA Safe Harbor)</td><td>Does the release meet a fixed list of rules?</td><td><a href="#" data-hs-step="8">Step 8</a></td></tr>
-                <tr><td>Data utility, information loss, correlations</td><td>Does the data still answer the client's questions, and how much detail was lost?</td><td><a href="#" data-hs-step="9">Step 9</a></td></tr>
-                <tr><td>Release, report and small cells</td><td>What goes out, how is it documented, and are small counts hidden in summary tables?</td><td><a href="#" data-hs-step="10">Step 10</a></td></tr>
-                <tr><td>Complementary suppression, random rounding, differencing</td><td>Can hidden cells be worked out, and can two tables be combined to reveal a group?</td><td><a href="#" data-hs-step="10">Step 10</a></td></tr>
-                <tr><td>Differential privacy, synthetic data, audit logging</td><td>How do noisy counts, a privacy budget, synthetic records and access logs protect a release?</td><td><a href="#" data-hs-step="10">Step 10</a></td></tr>
-                <tr><td>Re-assess</td><td>Is the assessment still valid after time or changes?</td><td><a href="#" data-hs-step="11">Step 11</a></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="small-note"><b>Not in this data set, but common in client work:</b> <b>longitudinal data</b>
-            (several visits per patient: measure risk per patient, not per row, and decide how many visits an attacker
-            could know); <b>free text</b> such as clinical notes (search for names, numbers and dates before release);
-            and <b>date shifting</b> (move each patient's dates by the same random number of days, so intervals stay
-            correct).</p>
-        </details>
       </div>
 
       <div class="hs-title"><div class="eb">Your hands-on journey in</div><h2>De-identification with Python &amp; SQL</h2></div>
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rmTealDuo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0  .3 .59 .11 0 0  .3 .59 .11 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.043 0.051 0.90"/><feFuncG type="table" tableValues="0.373 0.58 0.965"/><feFuncB type="table" tableValues="0.345 0.533 0.953"/></feComponentTransfer></filter></svg>
       <div class="hs-roadmap" id="hsRoadmap" role="tablist" aria-label="De-identification steps">
         <button type="button" class="rm-node active" data-step="1" role="tab" aria-selected="true"><span class="rm-num">1</span><span class="rm-circle"><img class="rm-img" src="images/icons/database.webp" alt=""></span><span class="rm-label">Data<br>acquisition</span></button>
         <button type="button" class="rm-node" data-step="2" role="tab" aria-selected="false"><span class="rm-num">2</span><span class="rm-circle"><img class="rm-img" src="images/icons/exploration.webp" alt=""></span><span class="rm-label">Profile<br>the data</span></button>
@@ -5297,18 +5519,27 @@ html[data-theme="dark"] .to-top{color:#0b1220}
           <h3>Data acquisition roadmap</h3>
           <p class="acq-intro"><b>Data acquisition</b> is collecting data from files, databases, APIs, cloud storage and
             streams so it can be de-identified and analysed. The goal is not only to load the data, but to load it
-            correctly, reproducibly, and <b>without spreading identifiable copies</b>. This guide uses
-            <b>patients.csv</b> (marked <span class="acq-used">Used in this guide</span>); the other cards show how
-            the same patient table would arrive in other formats.</p>
+            correctly, reproducibly, and <b>without spreading identifiable copies</b>. It has two parts: <b>A. import
+            the data</b> from the format it arrives in, then <b>B. check its quality</b> before anything else. This
+            guide uses <b>patients.csv</b> (marked <span class="acq-used">Used in this guide</span>); the other cards
+            show how the same patient table would arrive in other formats.</p>
           <div class="acq-search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
             <input type="search" id="acqSearch" placeholder="Search by source, library or topic: CSV, SQL, FHIR, Excel, Spark…" autocomplete="off" aria-label="Search data acquisition topics">
           </div>
           <p class="acq-meta" id="acqMeta"></p>
 
-          <!-- 01 File-based data -->
-          <details class="acq-cat" id="acq-files" open>
-            <summary><span class="acq-num">01</span><span class="acq-name">File-based data</span><span class="acq-count">5 topics</span></summary>
+          <!-- PART A: import the data -->
+          <div class="acq-part" id="acq-part-import" data-part="A">
+            <span class="acq-part-k">Part A</span>
+            <h4>Import the data</h4>
+            <p>Load the patient table from the format it arrives in. Each source type below is a subset: open the card
+              for your source. In this guide, open <b>CSV files</b>.</p>
+          </div>
+
+          <!-- A1 File-based data -->
+          <details class="acq-cat" id="acq-files" data-part="A" open>
+            <summary><span class="acq-num">A1</span><span class="acq-name">File-based data</span><span class="acq-count">5 topics</span></summary>
             <div class="acq-sub">Tabular files</div>
             <details class="acq-card" open>
               <summary><div><div class="acq-title">CSV files <span class="acq-used">Used in this guide</span></div><div class="acq-tags"><span class="badge path">File-based data · Tabular files</span><span class="badge level">Beginner</span></div></div></summary>
@@ -5337,7 +5568,8 @@ html[data-theme="dark"] .to-top{color:#0b1220}
 
 BULK INSERT dbo.patients
 FROM 'C:\data\patients.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001');
+WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001',
+      ROWTERMINATOR = '0x0a');   -- the downloaded file ends lines with LF
 
 SELECT COUNT(*)                   AS n_rows,
        COUNT(DISTINCT patient_id) AS n_patients,
@@ -5554,9 +5786,9 @@ df_sav = pd.read_spss("patients.sav")   # needs pyreadstat</code></pre></div>
             </details>
           </details>
 
-          <!-- 02 Databases -->
-          <details class="acq-cat" id="acq-db" open>
-            <summary><span class="acq-num">02</span><span class="acq-name">Databases</span><span class="acq-count">3 topics</span></summary>
+          <!-- A2 Databases -->
+          <details class="acq-cat" id="acq-db" data-part="A" open>
+            <summary><span class="acq-num">A2</span><span class="acq-name">Databases</span><span class="acq-count">3 topics</span></summary>
             <div class="acq-sub">SQL databases</div>
             <details class="acq-card" open>
               <summary><div><div class="acq-title"><span data-pane="py">SQLite database</span><span data-pane="sql" hidden>SQL Server database</span> <span class="acq-used">Used in this guide</span></div><div class="acq-tags"><span class="badge path">Databases · SQL</span><span class="badge level">Beginner</span></div></div></summary>
@@ -5720,9 +5952,9 @@ df = pd.json_normalize(list(docs))</code></pre></div>
             </details>
           </details>
 
-          <!-- 03 Health data APIs -->
-          <details class="acq-cat" id="acq-api" open>
-            <summary><span class="acq-num">03</span><span class="acq-name">Health data APIs</span><span class="acq-count">2 topics</span></summary>
+          <!-- A3 Health data APIs -->
+          <details class="acq-cat" id="acq-api" data-part="A" open>
+            <summary><span class="acq-num">A3</span><span class="acq-name">Health data APIs</span><span class="acq-count">2 topics</span></summary>
             <div class="acq-sub">Web APIs</div>
             <details class="acq-card">
               <summary><div><div class="acq-title">FHIR Patient API</div><div class="acq-tags"><span class="badge path">APIs · Health standards</span><span class="badge level">Intermediate</span></div></div></summary>
@@ -5828,9 +6060,9 @@ df = pd.DataFrame(r.json()["results"])</code></pre></div>
             </details>
           </details>
 
-          <!-- 04 Cloud storage -->
-          <details class="acq-cat" id="acq-cloud" open>
-            <summary><span class="acq-num">04</span><span class="acq-name">Cloud storage</span><span class="acq-count">1 topic</span></summary>
+          <!-- A4 Cloud storage -->
+          <details class="acq-cat" id="acq-cloud" data-part="A" open>
+            <summary><span class="acq-num">A4</span><span class="acq-name">Cloud storage</span><span class="acq-count">1 topic</span></summary>
             <div class="acq-sub">Object storage</div>
             <details class="acq-card">
               <summary><div><div class="acq-title">AWS S3, Azure Blob, Google Cloud Storage</div><div class="acq-tags"><span class="badge path">Cloud storage · Object storage</span><span class="badge level">Intermediate</span></div></div></summary>
@@ -5854,7 +6086,8 @@ WITH (TYPE = BLOB_STORAGE,
 
 BULK INSERT dbo.patients
 FROM 'patients.csv'
-WITH (DATA_SOURCE = 'clinic_blob', FORMAT = 'CSV', FIRSTROW = 2);</code></pre></div>
+WITH (DATA_SOURCE = 'clinic_blob', FORMAT = 'CSV', FIRSTROW = 2,
+      ROWTERMINATOR = '0x0a');</code></pre></div>
               </div>
               <div class="acq-cols" data-pane="py">
                 <div class="acq-concept"><h5>Explanation</h5><p>Data teams often keep extracts in cloud "buckets".
@@ -5877,9 +6110,9 @@ df = pd.read_csv("gs://clinic-raw/patients.csv")                              # 
             </details>
           </details>
 
-          <!-- 05 Big data and streaming -->
-          <details class="acq-cat" id="acq-big" open>
-            <summary><span class="acq-num">05</span><span class="acq-name">Big data and streaming</span><span class="acq-count">2 topics</span></summary>
+          <!-- A5 Big data and streaming -->
+          <details class="acq-cat" id="acq-big" data-part="A" open>
+            <summary><span class="acq-num">A5</span><span class="acq-name">Big data and streaming</span><span class="acq-count">2 topics</span></summary>
             <div class="acq-sub">Distributed data</div>
             <details class="acq-card">
               <summary><div><div class="acq-title">Spark DataFrames</div><div class="acq-tags"><span class="badge path">Big data · Distributed</span><span class="badge level">Advanced</span></div></div></summary>
@@ -5963,9 +6196,17 @@ events = (spark.readStream.format("kafka")
             </details>
           </details>
 
-          <!-- 06 Data quality checks -->
-          <details class="acq-cat" id="acq-quality" open>
-            <summary><span class="acq-num">06</span><span class="acq-name">Data quality checks</span><span class="acq-count">2 topics</span></summary>
+          <!-- PART B: check the data quality -->
+          <div class="acq-part" id="acq-part-quality" data-part="B">
+            <span class="acq-part-k">Part B</span>
+            <h4>Check the data quality</h4>
+            <p>Whatever the source, run these checks right after loading and before any de-identification: are the
+              column types right, is anything missing or duplicated, and is the raw file kept safe?</p>
+          </div>
+
+          <!-- B1 Data quality checks -->
+          <details class="acq-cat" id="acq-quality" data-part="B" open>
+            <summary><span class="acq-num">B1</span><span class="acq-name">Data quality checks</span><span class="acq-count">2 topics</span></summary>
             <div class="acq-sub">After loading</div>
             <details class="acq-card">
               <summary><div><div class="acq-title">Initial quality checks <span class="acq-used">Used in this guide</span></div><div class="acq-tags"><span class="badge path">Quality · After loading</span><span class="badge level">Beginner</span></div></div></summary>
@@ -6830,16 +7071,16 @@ Headaches since March 2024; no family history.</pre>
     k = data.groupby(qi)[qi[0]].transform("size")  # group size for every record
     return {
         "records": len(data),
-        "uniqueness": round((k == 1).mean(), 3),            # share of one-of-a-kind records
-        "average_vulnerability": round((1 / k).mean(), 3),  # mean of 1/k (sample-based, conservative)
-        "max_vulnerability": round((1 / k).max(), 3),
+        "uniqueness": round(float((k == 1).mean()), 3),     # share of one-of-a-kind records
+        "average_vulnerability": round(float((1 / k).mean()), 3),  # mean of 1/k (sample-based, conservative)
+        "max_vulnerability": round(float((1 / k).max()), 3),
         "smallest_group": int(k.min()),
     }
 
 def strict_average(scores):
     """IPC strict average: uniqueness must be very low AND average risk below the threshold."""
     average_risk = round(scores["average_vulnerability"] * P_ATTACK, 3)
-    passed = scores["uniqueness"] &lt;= UNIQUENESS_THRESHOLD and average_risk &lt;= THRESHOLD
+    passed = bool(scores["uniqueness"] &lt;= UNIQUENESS_THRESHOLD and average_risk &lt;= THRESHOLD)
     return average_risk, passed
 
 baseline = measure(pseudo, QUASI)
@@ -8813,7 +9054,7 @@ def reassess(data, p_attack):
     """Re-run whenever the recipient, their controls or outside data change."""
     scores = measure(data, NEW_QI)
     risk = round(scores["average_vulnerability"] * p_attack, 3)
-    return scores["uniqueness"] &lt;= UNIQUENESS_THRESHOLD and risk &lt;= THRESHOLD, risk
+    return bool(scores["uniqueness"] &lt;= UNIQUENESS_THRESHOLD and risk &lt;= THRESHOLD), risk
 
 print("next review due:", next_review)
 print(reassess(deid, P_ATTACK))   # today
@@ -9182,18 +9423,21 @@ P0300,Ava Nguyen,9458495147-SH,416-555-3260,ava.nguyen300@example.com,1962-04-06
 </script>
     </section>
 
-    <!-- ============================ TAB 7: HANDS-ON: GOVERNANCE ============================ -->
+    <!-- ============================ TAB 6: GOVERNANCE ============================ -->
     <section class="panel" id="governance" role="tabpanel">
 
-      <div class="hs-top">
-        <p class="hs-intro">The other half of the job: the assessments, agreements and records around the technical work,
-          following IPC Chapter 6 and Appendices A, C, E and J. Tick items as you complete them (saved in this
-          browser), then click <b>Show completed example</b> to see the step filled in for the patients.csv case.</p>
+      <div class="part" id="part-governance">
+        <div class="pn">Practise the work</div>
+        <h2>De-identification Governance</h2>
+        <p>The other half of the job: the assessments, agreements and records around the technical work, following
+          IPC Chapter 6 and Appendices A, C, E and J. Work through the 10 steps below. Tick items as you complete them
+          (saved in this browser), then click <b>Show completed example</b> to see the step filled in for the
+          patients.csv case. You only need your browser.</p>
+      </div>
+      <div class="gv-top">
         <span class="gv-progress" id="gvProgress"></span>
         <button type="button" class="gv-reset" id="gvReset">Reset ticks</button>
       </div>
-
-      <div class="hs-title"><div class="eb">Your hands-on journey in</div><h2>De-identification Governance</h2></div>
       <div class="hs-roadmap" id="gvRoadmap" role="tablist" aria-label="Governance steps">
         <button type="button" class="rm-node active" data-step="1" role="tab" aria-selected="true"><span class="rm-num">1</span><span class="rm-circle"><img class="rm-img" src="images/icons/gv-purpose.webp" alt=""></span><span class="rm-label">Purpose &amp;<br>authority</span></button>
         <button type="button" class="rm-node" data-step="2" role="tab" aria-selected="false"><span class="rm-num">2</span><span class="rm-circle"><img class="rm-img" src="images/icons/gv-pia.webp" alt=""></span><span class="rm-label">Privacy impact<br>assessment</span></button>
@@ -9208,16 +9452,12 @@ P0300,Ava Nguyen,9458495147-SH,416-555-3260,ava.nguyen300@example.com,1962-04-06
       </div>
       <div class="rm-phases"><span><b>1–3</b> purpose, PIA and the risk threshold</span><span><b>4–6</b> the recipient: controls, motives and the agreement</span><span><b>7–10</b> notice, sign-off, records and keeping it valid</span></div>
 
-      <div class="rm-panel" id="gvPanel" aria-live="polite">
-        <div class="rm-head"><h3 id="gvTitle">Purpose &amp; legal authority</h3></div>
-        <div class="rm-body">
-        <nav class="rm-side" id="gvSide" aria-label="Sections of this step"></nav>
-        <div class="rm-content">
+      <div class="gv-steps">
 
         <!-- GOV STEP 1 -->
         <article class="rm-step" data-step="1">
           <div class="rm-kicker">Step 1 of 10 · IPC 6.1.2</div>
-          <h3>Define the purpose and the legal authority</h3>
+          <h2 class="gv-h" id="gv-step-1">Define the purpose and the legal authority</h2>
           <div class="rm-two">
             <div><h4>What this step involves</h4><p>Write down why the data is needed, who will receive it, what
                 decisions it will support and the <b>minimum data</b> required. Record why the data must be de-identified,
@@ -9252,9 +9492,9 @@ P0300,Ava Nguyen,9458495147-SH,416-555-3260,ava.nguyen300@example.com,1962-04-06
         </article>
 
         <!-- GOV STEP 2 -->
-        <article class="rm-step" data-step="2" hidden>
+        <article class="rm-step" data-step="2">
           <div class="rm-kicker">Step 2 of 10 · IPC 6.1.2</div>
-          <h3>Carry out a privacy impact assessment (PIA)</h3>
+          <h2 class="gv-h" id="gv-step-2">Carry out a privacy impact assessment (PIA)</h2>
           <div class="rm-two">
             <div><h4>What this step involves</h4><p>A PIA maps where the data comes from, where it goes and who touches
                 it at each point. It identifies the privacy risks along the way and records how each one is reduced.
@@ -9267,7 +9507,7 @@ P0300,Ava Nguyen,9458495147-SH,416-555-3260,ava.nguyen300@example.com,1962-04-06
             <h5>Checklist</h5>
             <label><input type="checkbox" data-key="g2-1"> Data flows are mapped from source to recipient and back</label>
             <label><input type="checkbox" data-key="g2-2"> Collection, use and disclosure are each described with their authority</label>
-            <label><input type="checkbox" data-key="g2-3"> Privacy risks are listed (re-identification, linking, breach, misuse, function creep)</label>
+            <label><input type="checkbox" data-key="g2-3"> Privacy risks are listed (re-identification, linking, breach, misuse, <button type="button" class="gloss-btn" data-open-dialog="fcDialog" aria-haspopup="dialog" title="What is function creep? (click)">function creep</button>)</label>
             <label><input type="checkbox" data-key="g2-4"> Each risk has a mitigation and an owner</label>
             <label><input type="checkbox" data-key="g2-5"> Security has done a threat and risk assessment (TRA) where needed</label>
             <label><input type="checkbox" data-key="g2-6"> The PIA is reviewed and approved, and its recommendations are tracked</label>
@@ -9295,9 +9535,9 @@ P0300,Ava Nguyen,9458495147-SH,416-555-3260,ava.nguyen300@example.com,1962-04-06
         </article>
 
         <!-- GOV STEP 3 -->
-        <article class="rm-step" data-step="3" hidden>
+        <article class="rm-step" data-step="3">
           <div class="rm-kicker">Step 3 of 10 · IPC 6.5, Figure 11</div>
-          <h3>Rate the invasion of privacy</h3>
+          <h2 class="gv-h" id="gv-step-3">Rate the invasion of privacy</h2>
           <div class="rm-two">
             <div><h4>What this step involves</h4><p>Judge how much harm a re-identification would cause, as low,
                 medium or high. The IPC lists four factors: how <b>sensitive</b> the information is, how
@@ -9331,9 +9571,9 @@ P0300,Ava Nguyen,9458495147-SH,416-555-3260,ava.nguyen300@example.com,1962-04-06
         </article>
 
         <!-- GOV STEP 4 -->
-        <article class="rm-step" data-step="4" hidden>
+        <article class="rm-step" data-step="4">
           <div class="rm-kicker">Step 4 of 10 · IPC 5.5 and Appendix A</div>
-          <h3>Assess the recipient's controls</h3>
+          <h2 class="gv-h" id="gv-step-4">Assess the recipient's controls</h2>
           <div class="rm-two">
             <div><h4>What this step involves</h4><p>Check the security, privacy and contractual controls the recipient
                 has in place, using the IPC Appendix A checklist. The IPC says that meeting all of its items counts
@@ -9380,9 +9620,9 @@ P0300,Ava Nguyen,9458495147-SH,416-555-3260,ava.nguyen300@example.com,1962-04-06
         </article>
 
         <!-- GOV STEP 5 -->
-        <article class="rm-step" data-step="5" hidden>
+        <article class="rm-step" data-step="5">
           <div class="rm-kicker">Step 5 of 10 · IPC 6.7 and Appendix E, Figure 26</div>
-          <h3>Assess motives and capacity</h3>
+          <h2 class="gv-h" id="gv-step-5">Assess motives and capacity</h2>
           <div class="rm-two">
             <div><h4>What this step involves</h4><p>Judge how likely the recipient is to <b>want</b> to re-identify
                 people, and whether they <b>could</b>. Together with the controls rating from step 4, this gives the
@@ -9420,9 +9660,9 @@ P0300,Ava Nguyen,9458495147-SH,416-555-3260,ava.nguyen300@example.com,1962-04-06
         </article>
 
         <!-- GOV STEP 6 -->
-        <article class="rm-step" data-step="6" hidden>
+        <article class="rm-step" data-step="6">
           <div class="rm-kicker">Step 6 of 10 · IPC Appendix C</div>
-          <h3>Put a data sharing agreement in place</h3>
+          <h2 class="gv-h" id="gv-step-6">Put a data sharing agreement in place</h2>
           <div class="rm-two">
             <div><h4>What this step involves</h4><p>For a non-public release, the agreement is what makes the
                 recipient's controls binding. IPC Appendix C lists the clauses it should contain. Permitted and
@@ -9460,9 +9700,9 @@ P0300,Ava Nguyen,9458495147-SH,416-555-3260,ava.nguyen300@example.com,1962-04-06
         </article>
 
         <!-- GOV STEP 7 -->
-        <article class="rm-step" data-step="7" hidden>
+        <article class="rm-step" data-step="7">
           <div class="rm-kicker">Step 7 of 10 · IPC 6.1.3</div>
-          <h3>Give notice to individuals</h3>
+          <h2 class="gv-h" id="gv-step-7">Give notice to individuals</h2>
           <div class="rm-two">
             <div><h4>What this step involves</h4><p>Tell the people in the data that their information may be
                 de-identified and used, and for what general purposes. The aim is <b>transparency</b>, so nobody is
@@ -9495,9 +9735,9 @@ P0300,Ava Nguyen,9458495147-SH,416-555-3260,ava.nguyen300@example.com,1962-04-06
         </article>
 
         <!-- GOV STEP 8 -->
-        <article class="rm-step" data-step="8" hidden>
+        <article class="rm-step" data-step="8">
           <div class="rm-kicker">Step 8 of 10 · IPC 6.1.1</div>
-          <h3>Expert review and sign-off</h3>
+          <h2 class="gv-h" id="gv-step-8">Expert review and sign-off</h2>
           <div class="rm-two">
             <div><h4>What this step involves</h4><p>De-identification needs both technical skills (statistics,
                 disclosure control, data science) and non-technical ones (privacy law, knowledge of the data). For
@@ -9534,9 +9774,9 @@ P0300,Ava Nguyen,9458495147-SH,416-555-3260,ava.nguyen300@example.com,1962-04-06
         </article>
 
         <!-- GOV STEP 9 -->
-        <article class="rm-step" data-step="9" hidden>
+        <article class="rm-step" data-step="9">
           <div class="rm-kicker">Step 9 of 10 · IPC 6.11 and Appendix J</div>
-          <h3>Assemble the documentation package</h3>
+          <h2 class="gv-h" id="gv-step-9">Assemble the documentation package</h2>
           <div class="rm-two">
             <div><h4>What this step involves</h4><p>Record everything needed to understand and <b>reproduce</b> the
                 assessment later, for audits, complaints or investigations. IPC Appendix J lists the minimum
@@ -9578,9 +9818,9 @@ P0300,Ava Nguyen,9458495147-SH,416-555-3260,ava.nguyen300@example.com,1962-04-06
         </article>
 
         <!-- GOV STEP 10 -->
-        <article class="rm-step" data-step="10" hidden>
+        <article class="rm-step" data-step="10">
           <div class="rm-kicker">Step 10 of 10 · IPC 6.12, Appendices A and C</div>
-          <h3>Plan retention, breach response and re-assessment</h3>
+          <h2 class="gv-h" id="gv-step-10">Plan retention, breach response and re-assessment</h2>
           <div class="rm-two">
             <div><h4>What this step involves</h4><p>Obligations continue after the release. Decide how long the data
                 is kept and how it is destroyed, what happens after a breach, and when the assessment is repeated:
@@ -9614,10 +9854,40 @@ P0300,Ava Nguyen,9458495147-SH,416-555-3260,ava.nguyen300@example.com,1962-04-06
           </template>
         </article>
 
-        <div class="rm-nav"><button type="button" id="gvPrev">← Previous step</button><button type="button" id="gvNext">Next step →</button></div>
-        </div><!-- /.rm-content -->
-        </div><!-- /.rm-body -->
-      </div>
+      </div><!-- /.gv-steps -->
+
+      <h2 id="gv-together">How it connects to the Python &amp; SQL practice</h2>
+      <p>Governance steps 1 to 6 set the parameters in technical step 3. Step 8 (expert review) checks the result of
+        technical step 8, step 9 (documentation) is built from technical step 10, and step 10 sets the schedule for
+        technical step 11. The <b>Feeds</b> link at the end of each step opens the matching technical step in the
+        <a href="#practice">Python &amp; SQL practice</a>.</p>
+      <p class="small-note">Suggested order: read tabs 1 to 5 first, then work through governance steps 1 to 6, do
+        the technical steps, and finish with governance steps 7 to 10.</p>
+      <!-- Pop-up: function creep (opened from Governance step 2) -->
+      <dialog id="fcDialog" class="rs-dialog" aria-labelledby="fcTitle">
+        <div class="rs-head">
+          <div>
+            <h3 id="fcTitle">Function creep</h3>
+            <p>When data starts being used for purposes nobody agreed to</p>
+          </div>
+          <button type="button" class="rs-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="rs-body">
+          <p><b>Function creep</b> is when data collected or shared for one purpose gradually ends up being used for
+            other purposes that were never agreed at the start.</p>
+          <p><b>Example:</b> a hospital shares de-identified patient data with a research partner to study length of
+            stay. A year later the partner also uses it to help an insurer set premiums. Nobody hacked anything and
+            nobody was re-identified, but the data is now doing something the patients, the hospital and the privacy
+            impact assessment never considered.</p>
+          <div class="rs-list">
+            <div><b>Why it is a privacy risk</b>The new use may have no legal basis, the original risk assessment no
+              longer fits (new people, new outside data, new motives), and people's trust is broken.</div>
+            <div><b>How it is controlled</b>Mostly through governance: a written purpose with permitted and prohibited
+              uses (step 1), a use-limitation clause in the data sharing agreement (step 6), and a re-assessment
+              whenever the use or the recipient changes (step 10).</div>
+          </div>
+        </div>
+      </dialog>
     </section>
 
     <!-- ============================ TAB 8: REFERENCES ============================ -->
@@ -9834,6 +10104,8 @@ P0300,Ava Nguyen,9458495147-SH,416-555-3260,ava.nguyen300@example.com,1962-04-06
 
       <div class="k-oneline"><b>In one sentence:</b> k-anonymity means every person in a dataset looks exactly like at
         least <b>k−1 other people</b>, so nobody can be picked out of the crowd.</div>
+      <p class="k-video">▶ <b>Prefer a video?</b> <a href="https://www.youtube.com/watch?v=Q0DNOIGUzMc" target="_blank"
+          rel="noopener">Watch: What is k-anonymity? (YouTube)</a></p>
 
       <h3>1. The problem it solves</h3>
       <p>Say a hospital removes names from a patient list and publishes it. That sounds safe, but look at this row:</p>
@@ -10126,7 +10398,7 @@ After suppression k: 2
           Mondrian algorithm. <em>It changes your data.</em></div>
       </div>
       <p class="k-muted">The usual workflow is: <b>check</b> with pyCANON → <b>fix</b> with AnonyPy → <b>check again</b>
-        with pyCANON. It's the same loop as the flowchart on the Home tab.</p>
+        with pyCANON. It's the same loop as the flowchart in Start Here.</p>
 
       <p><b>Install</b> (in a terminal):</p>
       <pre
@@ -10265,7 +10537,7 @@ print(pd.DataFrame(rows))</code></pre>
           again. <em>Fix: <b>differential privacy</b>, the stronger modern standard for statistics and machine
             learning.</em></div>
       </div>
-      <p class="k-muted">See the <a href="#m-models">privacy models table</a> on the Formal Privacy Models tab for how these models
+      <p class="k-muted">See the <a href="#m-major">privacy models table (Table 2.2)</a> on the Formal Privacy Models tab for how these models
         compare.</p>
 
       <h3>Quick recap</h3>
@@ -10302,6 +10574,8 @@ print(pd.DataFrame(rows))</code></pre>
 
       <div class="k-oneline"><b>In one sentence:</b> every look-alike group must contain at least <b>l different
           secrets</b>, so being in a group doesn't give away your secret.</div>
+      <p class="k-video">▶ <b>Prefer a video?</b> <a href="https://www.youtube.com/watch?v=GNhb3PcmjmA" target="_blank"
+          rel="noopener">Watch: What is l-diversity? (YouTube)</a></p>
 
       <h3>1. The problem it solves</h3>
       <p><a href="#" class="to-k">k-anonymity</a> hides <b>which row is yours</b>. But look at this 2-anonymous table,
@@ -10497,7 +10771,7 @@ Entropy l = 1.75</pre>
         <div><b>📉 Hard to reach</b>Rare secrets make it hard to give every group l different values, so lots of
           blurring or deleting may be needed. That costs data usefulness.</div>
       </div>
-      <p class="k-muted">See the <a href="#m-models">privacy models table</a> on the Formal Privacy Models tab for how these models
+      <p class="k-muted">See the <a href="#m-major">privacy models table (Table 2.2)</a> on the Formal Privacy Models tab for how these models
         compare.</p>
 
       <h3>Quick recap</h3>
@@ -10510,7 +10784,8 @@ Entropy l = 1.75</pre>
 
   <footer>De-identification is a contextual risk-reduction process. Document the assumptions, tests and remaining
     risks.<br>Synthesized from NIST, EDPB/WP29, HHS HIPAA, IPC Ontario/OPC, Health Canada, EMA, ISO/IEC 20889 and the
-    statistical disclosure literature.</footer>
+    statistical disclosure literature.
+    <p class="copyright">&copy; 2026 Mojgan Samandar. All rights reserved.</p></footer>
 
   <button type="button" class="to-top" id="toTop" aria-label="Back to the top of the page" title="Back to top">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
@@ -10558,16 +10833,22 @@ document.addEventListener('DOMContentLoaded', function () {
       if (scroll !== false) window.scrollTo({ top: 0 });
     }
     /* The two hands-on practices open in their own window (?view=...). Inside that window they switch in place. */
-    const PRACTICE = ['handson', 'governance'];
+    const PRACTICE = ['handson'];
     const VIEW = new URLSearchParams(location.search).get('view');
     const FOCUS = PRACTICE.includes(VIEW);
     window.showPanel = show;
     window.openPractice = function (id, step) {
+      if (id === 'governance') {   /* governance is a tab of the guide: show it at that step */
+        const target = step ? 'gv-step-' + step : 'governance';
+        if (FOCUS) { const g = window.open(location.pathname + '#' + target, 'deid-guide'); if (g) g.focus(); return; }
+        show('governance', !step); history.replaceState(null, '', '#' + target);
+        if (step) { const el = document.getElementById(target); if (el) el.closest('.rm-step').scrollIntoView({ behavior: 'smooth' }); }
+        return;
+      }
       if (FOCUS) {
         show(id, false);
         history.replaceState(null, '', '?view=' + id + (step ? '&step=' + step : '') + '#' + id);
         if (step && id === 'handson' && window.hsGo) window.hsGo(step);
-        if (step && id === 'governance' && window.gvGo) window.gvGo(step);
         if (window.updateFocusBar) window.updateFocusBar();
         return;
       }
@@ -10586,7 +10867,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     const h = location.hash.slice(1);
     if (FOCUS) show(VIEW, false);
-    else if (PRACTICE.includes(h) || (h && document.getElementById(h) && document.getElementById(h).closest('#handson,#governance'))) show('practice', false);
+    else if (PRACTICE.includes(h) || (h && document.getElementById(h) && document.getElementById(h).closest('#handson'))) show('practice', false);
     else if (h) { const el = document.getElementById(h); const p = el && (el.classList.contains('panel') ? el : el.closest('section.panel')); if (p) { show(p.id, false); if (el !== p) setTimeout(() => el.scrollIntoView(), 0); } }
 
     /* ---------- Threshold ladder ---------- */
@@ -10605,12 +10886,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const cell = (txt, bg, fg) => `<span style="display:inline-block;padding:3px 8px;margin:2px;border-radius:6px;font-size:12.5px;background:${bg};color:${fg || '#0f172a'}">${txt}<\/span>`;
     const grp = (label, items, border) => `<div style="border:2px solid ${border};border-radius:12px;padding:8px 10px;margin-bottom:8px"><div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px">${label}<\/div>${items}<\/div>`;
     const MODELS = {
-      all: {
-        title: 'Progressive privacy hardening',
-        desc: 'These models address different risks. k-anonymity makes each quasi-identifier pattern shared by at least k records. l-diversity requires variety in sensitive values within each group. t-closeness compares a group\'s sensitive-value distribution with the overall distribution. None alone covers every real-world threat.',
-        limit: 'Curse of dimensionality: with many QIs, nearly every record becomes unique.', alt: 'Differential privacy (ε-DP)',
-        vis: () => grp('k-anonymity → class of ≥ k look-alikes', cell('30–39·F·M5V', '#ccfbf1').repeat(3), '#0d9488') + grp('+ l-diversity → varied sensitive values', cell('Asthma', '#e0e7ff') + cell('Diabetes', '#fce7f3') + cell('Migraine', '#fef3c7'), '#6366f1') + grp('+ t-closeness → class distribution ≈ overall distribution', cell('class: 33% rare', '#fef3c7') + ' ≈ ' + cell('overall: 30% rare', '#fef3c7'), '#d97706')
-      },
       k: {
         title: 'k-anonymity (Sweeney, 2002)',
         desc: 'Generalizes and suppresses quasi-identifiers so every equivalence class has at least k records. Even if an attacker matches the QIs to an outside registry, at least k candidates remain indistinguishable.',
@@ -10632,11 +10907,23 @@ document.addEventListener('DOMContentLoaded', function () {
           return grp('Overall rare-disease rate: 2%', bar(2, '#0d9488'), '#94a3b8') + grp('Group A: 90% → too far from 2% (fails)', bar(90, '#ef4444'), '#ef4444') + grp('Group B: 4% → within t (passes)', bar(4, '#0d9488'), '#0d9488');
         }
       },
-      threats: {
-        title: 'Re-identification threat vectors',
-        desc: 'WP29/EDPB Opinion 05/2014 evaluates anonymization against three core threats: singling out (isolating a record), linkability (joining records across datasets) and inference (deducing sensitive values). Homogeneity and background-knowledge attacks are also considered.',
-        limit: 'Outside (auxiliary) data keeps growing over time.', alt: 'Layered defence plus Five Safes governance',
-        vis: () => grp('Singling out', cell('only record aged 97 in L4B', '#fee2e2', '#b91c1c'), '#ef4444') + grp('Linkability', cell('DOB + sex + postal', '#fef3c7') + ' ⇄ ' + cell('voter roll', '#fef3c7'), '#d97706') + grp('Inference', cell('everyone in class has HIV', '#e0e7ff'), '#6366f1') + grp('Membership', cell('was this person in the training set?', '#f1f5f9'), '#64748b')
+      delta: {
+        title: 'δ-presence (Nergiz et al., 2007)',
+        desc: 'Protects against membership disclosure. Using a population table (for example everyone living in the region), it requires that for every person in the population, the chance they are in the released data stays between δmin and δmax. Knowing someone\'s age, sex and area then does not tell you whether they are in the data.',
+        limit: 'Needs a realistic population table, and it does not protect sensitive values once membership is known.', alt: 'Add l-diversity or t-closeness, or use differential privacy',
+        vis: () => grp('Passes: 10 people in the population match, 3 are in the data (30%, within δmin = 10% and δmax = 50%)', cell('in data', '#ccfbf1').repeat(3) + cell('not in data', '#f1f5f9').repeat(7), '#0d9488') + grp('Fails: 1 person in the population matches, and she is in the data (100%)', cell('in data', '#fee2e2', '#b91c1c'), '#ef4444')
+      },
+      km: {
+        title: 'kᵐ-anonymity (Terrovitis et al., 2008)',
+        desc: 'For set-valued data, such as a list of diagnosis codes or purchased items per person. An attacker who knows up to m of a person\'s items must still find at least k records that contain them all.',
+        limit: 'Protects only against attackers who know at most m items, and it does not hide the other items in the matching records.', alt: 'Generalize the item codes further, or use differential privacy',
+        vis: () => grp('Fails: the attacker knows 2 codes and finds 1 record', cell('E11 diabetes', '#fee2e2', '#b91c1c') + cell('J45 asthma', '#fee2e2', '#b91c1c') + ' → 1 record', '#ef4444') + grp('Passes (k = 3, m = 2): the codes are generalized to groups', cell('E10–E14', '#ccfbf1') + cell('J40–J47', '#ccfbf1') + ' → 4 records', '#0d9488')
+      },
+      dp: {
+        title: 'Differential privacy (Dwork et al., 2006)',
+        desc: 'A guarantee on the release process, not on groups of records. Calibrated random noise is added to each output, so the result is almost the same whether or not any one person\'s data is included. The privacy budget ε sets how much the output may change: smaller ε means more privacy and more noise.',
+        limit: 'Noise lowers accuracy, especially for small groups; every query uses up the budget, and choosing ε is a policy decision.', alt: 'For record-level releases: differentially private synthetic data',
+        vis: () => grp('With Ana in the data: true count 42', cell('released: 43.2', '#ccfbf1'), '#0d9488') + grp('Without Ana: true count 41', cell('released: 42.7', '#ccfbf1'), '#0d9488') + grp('The noise hides the difference, so nobody can tell whether Ana is in the data', cell('ε = 1', '#f1f5f9'), '#64748b')
       }
     };
     function setModel(m) {
@@ -10646,7 +10933,7 @@ document.addEventListener('DOMContentLoaded', function () {
       mVisual.innerHTML = d.vis();
     }
     document.querySelectorAll('#modelSeg button').forEach(b => b.addEventListener('click', () => setModel(b.dataset.m)));
-    setModel('all');
+    setModel('k');
 
     /* ---------- Release tier explorer ---------- */
     const TIERS = {
@@ -10733,6 +11020,60 @@ document.addEventListener('DOMContentLoaded', function () {
       if (sp) sp.onclick = () => { const u = new w.SpeechSynthesisUtterance('k-anonymity. Kay, an-uh-nim-ih-tee. k-anonymity.'); u.rate = 0.85; w.speechSynthesis.speak(u); };
       w.document.querySelectorAll('.copy').forEach(b => b.onclick = () => w.navigator.clipboard.writeText(b.parentElement.querySelector('code').textContent));
     });
+  })();
+
+  /* ---------- t-closeness, differential privacy and synthetic data: clickable terms that open their pop-ups ---------- */
+  (function () {
+    const TERMS = [
+      { rx: /(\bt-closeness)/i, exact: /^t-closeness$/i, dlg: 'tDialog', title: 'What is t-closeness? (click)' },
+      { rx: /(\bdifferential privacy)/i, exact: /^differential privacy$/i, dlg: 'dpDialog', title: 'What is differential privacy? (click)' },
+      { rx: /(\bsynthetic data)/i, exact: /^synthetic data$/i, dlg: 'synDialog', title: 'What is synthetic data? (click)' }
+    ];
+    const SKIP = 'a,button,script,style,code,pre,textarea,input,summary,dialog,svg,.term,.lterm,.xterm,.rs-btn';
+    const main = document.querySelector('main');
+    function wrap(root) {
+      if (!root || (root.nodeType !== 1 && root.nodeType !== 3)) return;
+      const nodes = [];
+      if (root.nodeType === 3) nodes.push(root);
+      else { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); while (w.nextNode()) nodes.push(w.currentNode); }
+      nodes.forEach(n => {
+        const p = n.parentElement;
+        if (!p || p.closest(SKIP)) return;
+        const t = TERMS.find(x => x.rx.test(n.nodeValue));
+        if (!t) return;
+        const frag = document.createDocumentFragment();
+        n.nodeValue.split(t.rx).forEach(part => {
+          if (t.exact.test(part)) {
+            const s = document.createElement('span'); s.className = 'xterm'; s.textContent = part;
+            s.dataset.dlg = t.dlg; s.tabIndex = 0; s.setAttribute('role', 'button'); s.title = t.title;
+            frag.appendChild(s);
+          } else if (part) frag.appendChild(document.createTextNode(part));
+        });
+        n.parentNode.replaceChild(frag, n);
+      });
+    }
+    // run three times so a text node holding several different terms gets all of them wrapped
+    wrap(main); wrap(main); wrap(main);
+    new MutationObserver(muts => muts.forEach(m => {
+      if (m.type === 'characterData') wrap(m.target);
+      m.addedNodes && m.addedNodes.forEach(n => { wrap(n); });
+    })).observe(main, { childList: true, subtree: true, characterData: true });
+    ['tDialog', 'dpDialog', 'synDialog'].forEach(id => {
+      const d = document.getElementById(id); if (!d) return;
+      if (!d.dataset.wired) {
+        d.dataset.wired = '1';
+        const c = d.querySelector('.rs-close'); if (c) c.addEventListener('click', () => d.close());
+        d.addEventListener('click', e => { if (e.target === d) d.close(); });
+      }
+      d.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) d.close(); });
+    });
+    const open = el => {
+      const d = document.getElementById(el.dataset.dlg); if (!d) return;
+      document.querySelectorAll('dialog[open]').forEach(x => x.close());
+      d.showModal(); const b = d.querySelector('.rs-body'); if (b) b.scrollTop = 0;
+    };
+    document.addEventListener('click', e => { const el = e.target.closest('.xterm'); if (el) { e.preventDefault(); e.stopPropagation(); open(el); } }, true);
+    document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('xterm')) { e.preventDefault(); open(e.target); } });
   })();
 
   /* ---------- l-diversity pop-up ---------- */
@@ -10840,7 +11181,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     function build(){
       var p=document.querySelector('section.panel.active'); if(!p) return;
-      document.querySelector('.layout').classList.toggle('hs-wide', p.id==='handson' || p.id==='governance');  /* no side menu on the hands-on tabs */
+      document.querySelector('.layout').classList.toggle('hs-wide', p.id==='handson');  /* no side menu on the hands-on tabs */
       /* every tab is listed; only the active tab is expanded to show its sections */
       var head='<h2>Guide contents<\/h2><ul class="toc-tabs">';
       [].slice.call(document.querySelectorAll('nav.tabs button[data-tab]')).forEach(function(b){
@@ -10930,6 +11271,7 @@ document.addEventListener('DOMContentLoaded', function () {
         s.hidden=!any;
       });
       root.querySelectorAll('.acq-cat').forEach(function(cat){ var any=!!cat.querySelector('.acq-card:not([hidden])'); cat.hidden=!any; if(q && any) cat.open=true; });
+      root.querySelectorAll('.acq-part').forEach(function(pt){ pt.hidden=!root.querySelector('.acq-cat[data-part="'+pt.dataset.part+'"]:not([hidden])'); });
       document.getElementById('acqMeta').textContent = q ? shown+' of '+cards.length+' topics match "'+acqInput.value.trim()+'"' : '';
       document.getElementById('acqEmpty').hidden = !(q && shown===0);
     });
@@ -10943,12 +11285,17 @@ document.addEventListener('DOMContentLoaded', function () {
       title.textContent='Step '+current+' · '+art.querySelector('h3').textContent;
       if(art.classList.contains('acq')){   /* step 0: menu lists the acquisition categories */
         var cats=[].slice.call(art.querySelectorAll('.acq-cat')), total=art.querySelectorAll('.acq-card').length, h='';
-        cats.forEach(function(c, i){
-          h+='<li><a href="#'+c.id+'"><span>'+(i<9?'0':'')+(i+1)+'</span>'+esc(c.querySelector('.acq-name').textContent)+
+        var part='';
+        cats.forEach(function(c){
+          if(c.dataset.part!==part){
+            part=c.dataset.part; var ph=art.querySelector('.acq-part[data-part="'+part+'"]');
+            h+='<li class="side-part"><a href="#'+ph.id+'">'+esc(ph.querySelector('.acq-part-k').textContent+' · '+ph.querySelector('h4').textContent)+'</a></li>';
+          }
+          h+='<li><a href="#'+c.id+'"><span>'+esc(c.querySelector('.acq-num').textContent)+'</span>'+esc(c.querySelector('.acq-name').textContent)+
              '<em class="cnt">'+c.querySelectorAll('.acq-card').length+'</em></a></li>';
         });
         side.innerHTML='<div class="rm-side-in"><div><span class="k">Data /</span><span class="t">Acquisition</span></div>'+
-          '<div class="meta">'+cats.length+' categories · click to jump</div><div class="meta">'+total+' acquisition topics</div><ol>'+h+'</ol></div>';
+          '<div class="meta">2 parts · '+total+' topics · click to jump</div><ol>'+h+'</ol></div>';
         return;
       }
       var items=[];
@@ -11012,14 +11359,11 @@ document.addEventListener('DOMContentLoaded', function () {
     var root=document.getElementById('governance'); if(!root) return;
     var nodes=[].slice.call(root.querySelectorAll('.rm-node'));
     var steps=[].slice.call(root.querySelectorAll('.rm-step'));
-    var side=document.getElementById('gvSide'), title=document.getElementById('gvTitle');
-    var prev=document.getElementById('gvPrev'), next=document.getElementById('gvNext');
-    var FIRST=+steps[0].dataset.step, LAST=+steps[steps.length-1].dataset.step, current=FIRST;
+    var FIRST=+steps[0].dataset.step, LAST=+steps[steps.length-1].dataset.step;
     var KEY='deid-gov-checks', saved={};
     try { saved=JSON.parse(localStorage.getItem(KEY))||{}; } catch(e){ saved={}; }
     var boxes=[].slice.call(root.querySelectorAll('.gv-check input[type="checkbox"]'));
     boxes.forEach(function(b){ b.checked=!!saved[b.dataset.key]; });
-    function esc(t){ return t.replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
     function stepOf(n){ return steps.filter(function(s){ return +s.dataset.step===n; })[0]; }
 
     /* A "Show completed example" button for every step that has one */
@@ -11038,60 +11382,40 @@ document.addEventListener('DOMContentLoaded', function () {
         n.classList.toggle('done', bs.length>0 && bs.every(function(b){ return b.checked; }));
       });
     }
-    function buildSide(){
-      var art=stepOf(current), node=nodes.filter(function(b){ return +b.dataset.step===current; })[0];
-      var short=node.querySelector('.rm-label').innerHTML.replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim();
-      title.textContent='Step '+current+' · '+art.querySelector('h3').textContent;
-      var items=[];
-      art.querySelectorAll('.rm-two > div').forEach(function(d){ var h=d.querySelector('h4'); if(h) items.push([d, h.textContent]); });
-      var chk=art.querySelector('.gv-check');
-      if(chk){ var bs=[].slice.call(chk.querySelectorAll('input')); items.push([chk, 'Checklist ('+bs.filter(function(b){ return b.checked; }).length+'/'+bs.length+')']); }
-      var fd=art.querySelector('.gv-feeds'); if(fd) items.push([fd, 'Link to the technical track']);
-      var ex=art.querySelector('.gv-result'); if(ex) items.push([ex, 'Completed example']);
-      var html='<div class="rm-side-in"><div><span class="k">Step '+current+' /</span><span class="t">'+esc(short)+'</span></div>'+
-               '<div class="meta">'+items.length+' sections · click to jump</div><ol>';
-      items.forEach(function(it, i){
-        var id='gv-s'+current+'-'+(i+1); it[0].id=id;
-        html+='<li><a href="#'+id+'"><span>'+(i<9?'0':'')+(i+1)+'</span>'+esc(it[1])+'</a></li>';
-      });
-      side.innerHTML=html+'</ol></div>';
-    }
     function openExample(art){
       var dlg=document.getElementById('hsResultDlg'), tpl=art.querySelector('template.gv-example');
       dlg.querySelector('.hrd-k').textContent='Completed example';
-      document.getElementById('hsResultTitle').textContent='Governance step '+art.dataset.step+' · '+art.querySelector('h3').textContent;
+      document.getElementById('hsResultTitle').textContent='Governance step '+art.dataset.step+' · '+art.querySelector('.gv-h').textContent;
       document.getElementById('hsResultNote').hidden=true;
       document.getElementById('hsResultBody').hidden=true;
       var x=document.getElementById('hsResultExtra'); x.innerHTML=tpl.innerHTML; x.hidden=false;
       dlg.querySelector('.hrd-scroll').scrollTop=0;
       if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
     }
-    function go(n, focusPanel){
-      current=Math.max(FIRST, Math.min(LAST, n));
-      nodes.forEach(function(b){ var on=+b.dataset.step===current; b.classList.toggle('active', on); b.setAttribute('aria-selected', on?'true':'false'); });
-      steps.forEach(function(s){ s.hidden = +s.dataset.step!==current; });
-      prev.disabled = current===FIRST; next.disabled = current===LAST;
-      buildSide();
-      if(focusPanel) document.getElementById('gvPanel').scrollIntoView({behavior:'smooth', block:'start'});
+    /* The roadmap marks the step being read; a click scrolls to that step */
+    function mark(n){ nodes.forEach(function(b){ var on=+b.dataset.step===n; b.classList.toggle('active', on); b.setAttribute('aria-selected', on?'true':'false'); }); }
+    function go(n){
+      n=Math.max(FIRST, Math.min(LAST, n)); mark(n);
+      var art=stepOf(n); if(art) art.scrollIntoView({behavior:'smooth', block:'start'});
     }
+    window.addEventListener('scroll', function(){
+      if(!root.classList.contains('active')) return;
+      var cur=FIRST;
+      steps.forEach(function(s){ if(s.getBoundingClientRect().top<160) cur=+s.dataset.step; });
+      mark(cur);
+    }, {passive:true});
 
-    nodes.forEach(function(b){ b.addEventListener('click', function(){ go(+b.dataset.step, false); }); });
-    prev.addEventListener('click', function(){ go(current-1, true); });
-    next.addEventListener('click', function(){ go(current+1, true); });
+    nodes.forEach(function(b){ b.addEventListener('click', function(){ go(+b.dataset.step); }); });
     root.addEventListener('change', function(e){
       var b=e.target; if(!b.matches('.gv-check input')) return;
       if(b.checked) saved[b.dataset.key]=true; else delete saved[b.dataset.key];
       try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(err){}
-      progress(); buildSide();
+      progress();
     });
     root.addEventListener('click', function(e){
       var rb=e.target.closest('.gv-result .rm-result-btn'); if(rb){ openExample(rb.closest('.rm-step')); return; }
       var link=e.target.closest('a[data-hs-step]');
-      if(link){   /* jump to the technical step this governance step feeds */
-        e.preventDefault();
-        window.openPractice('handson', +link.dataset.hsStep);
-        setTimeout(function(){ document.getElementById('hsPanel').scrollIntoView({behavior:'smooth', block:'start'}); }, 50);
-      }
+      if(link){ e.preventDefault(); window.openPractice('handson', +link.dataset.hsStep); }   /* opens the Python & SQL practice at the technical step this step feeds */
     });
     var utilTab=document.getElementById('utility');
     if(utilTab) utilTab.addEventListener('click', function(e){   /* utility tab -> hands-on step */
@@ -11099,20 +11423,14 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault();
       window.openPractice('handson', +link.dataset.hsStep);   /* opens the Python & SQL practice window at that step */
     });
-    side.addEventListener('click', function(e){
-      var a=e.target.closest('a'); if(!a) return;
-      side.querySelectorAll('a').forEach(function(x){ x.classList.toggle('on', x===a); });
-      var t=document.getElementById(a.getAttribute('href').slice(1));
-      if(t && t.classList.contains('gv-result')){ e.preventDefault(); e.stopPropagation(); openExample(t.closest('.rm-step')); }
-    });
     document.getElementById('gvReset').addEventListener('click', function(){
       if(!window.confirm('Clear all ticks in the Governance checklists?')) return;
       saved={}; boxes.forEach(function(b){ b.checked=false; });
       try { localStorage.removeItem(KEY); } catch(err){}
-      progress(); buildSide();
+      progress();
     });
-    go(FIRST, false); progress();
-    window.gvGo = function(n){ go(n, false); };   /* lets the page search open a Governance step */
+    mark(FIRST); progress();
+    window.gvGo = function(n){ go(n); };   /* lets the page search jump to a Governance step */
   })();
 
   /* ---------- Search the whole guide: every tab, step and collapsed section ---------- */
@@ -11128,7 +11446,7 @@ document.addEventListener('DOMContentLoaded', function () {
       index=[];
       var focus=document.documentElement.classList.contains('focus-view');
       document.querySelectorAll('section.panel').forEach(function(panel){
-        if(focus && panel.id!=='handson' && panel.id!=='governance') return;   /* a practice window searches the practices only */
+        if(focus && panel.id!=='handson') return;   /* the practice window searches the practice only */
         panel.querySelectorAll(BLOCKS).forEach(function(el){
           if(el.closest('dialog,template,pre,nav,.rm-side,.ss-results')) return;
           if(el.querySelector('p,li,td,h2,h3,h4,h5,summary')) return;
@@ -11166,7 +11484,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function reveal(el){   /* open the tab, step, language pane and collapsed sections that hold the match */
       var panel=el.closest('section.panel');
       var art=el.closest('.rm-step');
-      if(panel.id==='handson' || panel.id==='governance'){
+      if(panel.id==='handson'){
         if(!document.documentElement.classList.contains('focus-view')){ window.openPractice(panel.id, art ? +art.dataset.step : 0); return; }
         if(!panel.classList.contains('active')) window.openPractice(panel.id);
       } else {
@@ -11175,7 +11493,6 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       if(art && art.hidden){
         if(panel.id==='handson' && window.hsGo) window.hsGo(+art.dataset.step);
-        if(panel.id==='governance' && window.gvGo) window.gvGo(+art.dataset.step);
       }
       var pane=el.closest('[data-pane]');
       if(pane && pane.hidden){ var lb=panel.querySelector('.hs-lang button[data-lang="'+pane.dataset.pane+'"]'); if(lb) lb.click(); }
@@ -11216,17 +11533,13 @@ document.addEventListener('DOMContentLoaded', function () {
   (function(){
     if(!document.documentElement.classList.contains('focus-view')) return;
     var q=new URLSearchParams(location.search), step=+q.get('step'), bar=document.getElementById('focusBar');
-    var NAMES={handson:'Python & SQL practice', governance:'Governance practice'};
-    if(step && q.get('view')==='handson' && window.hsGo) window.hsGo(step);
-    if(step && q.get('view')==='governance' && window.gvGo) window.gvGo(step);
+    if(step && window.hsGo) window.hsGo(step);
     window.updateFocusBar=function(){
-      var cur=document.querySelector('#handson.active') ? 'handson' : 'governance', other=cur==='handson' ? 'governance' : 'handson';
-      document.title=NAMES[cur]+' · De-identification guide';
-      bar.innerHTML='<span class="fb-k">Hands-on</span><b>'+NAMES[cur]+'</b>'+
-        '<button type="button" class="fb-btn" data-to="'+other+'">Switch to the '+NAMES[other]+'</button>'+
-        '<a class="fb-link" href="'+location.pathname+'#practice">Open the full guide</a>';
+      document.title='Python & SQL practice · De-identification guide';
+      bar.innerHTML='<span class="fb-k">Hands-on</span><b>Python &amp; SQL practice</b>'+
+        '<a class="fb-btn" href="'+location.pathname+'#governance" target="deid-guide">Governance steps</a>'+
+        '<a class="fb-link" href="'+location.pathname+'#practice" target="deid-guide">Open the full guide</a>';
     };
-    bar.addEventListener('click', function(e){ var b=e.target.closest('[data-to]'); if(b) window.openPractice(b.dataset.to); });
     window.updateFocusBar();
   })();
 
