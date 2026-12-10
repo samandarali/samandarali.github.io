@@ -2712,12 +2712,23 @@ html[data-theme="dark"] .layout > main .hs-title h2{background:linear-gradient(9
 .to-top svg{width:22px;height:22px}
 html[data-theme="dark"] .to-top{color:#0b1220}
 @media print{.to-top{display:none}}
+/* Hidden Python & SQL practice: .hs-ref is hidden, .hs-alt is the wording shown instead */
+.hs-alt{display:none}
+html.no-handson .hs-ref{display:none!important}
+html.no-handson .hs-alt{display:inline}
+html.no-handson .gv-feeds{display:none}
   </style>
   <script>
     /* Old governance links (?view=governance) now open the Governance tab of the guide, at the step if one is given */
     if (/[?&]view=governance\b/.test(location.search)) { var gvStep = (location.search.match(/[?&]step=(\d+)/) || [])[1]; location.replace(location.pathname + '#' + (gvStep ? 'gv-step-' + gvStep : 'governance')); }
+    /* SWITCH: the Python & SQL practice is hidden for now (nothing is deleted).
+       Delete the next line to show the Hands-on: Python & SQL tab and every link to it again. */
+    document.documentElement.classList.add('no-handson');
     /* The Python & SQL practice opened in its own window (?view=handson): hide the guide's tab bar */
-    if (/[?&]view=handson\b/.test(location.search)) document.documentElement.classList.add('focus-view');
+    if (/[?&]view=handson\b/.test(location.search)) {
+      if (document.documentElement.classList.contains('no-handson')) location.replace(location.pathname);
+      else document.documentElement.classList.add('focus-view');
+    }
   </script>
 </head>
 
@@ -2756,7 +2767,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
         <button role="tab" data-tab="risk" aria-selected="false"><span class="num">4</span>Risk Assessment</button>
         <button role="tab" data-tab="utility" aria-selected="false"><span class="num">5</span>Data Utility Assessment</button>
         <button role="tab" data-tab="governance" aria-selected="false"><span class="num">6</span>Governance</button>
-        <button role="tab" data-tab="practice" aria-selected="false"><span class="num">7</span>Hands-on: Python &amp; SQL</button>
+        <button role="tab" class="hs-ref" data-tab="practice" aria-selected="false"><span class="num">7</span>Hands-on: Python &amp; SQL</button>
         <button role="tab" data-tab="references" aria-selected="false"><span class="num">8</span>References</button>
       </nav>
     </div>
@@ -2813,10 +2824,10 @@ html[data-theme="dark"] .to-top{color:#0b1220}
           <li><b>Risk Assessment</b><span>Learn how to check privacy risk and the release context.</span></li>
           <li><b>Data Utility Assessment</b><span>Learn how to check the de-identified data is still useful.</span></li>
           <li><b>Governance</b><span>Practise the governance work: purpose, impact assessment, agreements, sign-off and records.</span></li>
-          <li><b>Hands-on: Python &amp; SQL</b><span>Practise the technical work in Python or SQL, in its own window.</span></li>
+          <li class="hs-ref"><b>Hands-on: Python &amp; SQL</b><span>Practise the technical work in Python or SQL, in its own window.</span></li>
           <li class="ref"><b>References</b><span>Look up standards, tools, papers and sources when you need them. No need to read in order.</span></li>
         </ol>
-        <p class="small-note">If you are new to the topic, read Start Here first, then tabs 2 to 5 in order, then practise in the Governance and Hands-on tabs. Keep the References tab for later.</p>
+        <p class="small-note">If you are new to the topic, read Start Here first, then tabs 2 to 5 in order, then practise in the Governance<span class="hs-ref"> and Hands-on</span> tab<span class="hs-ref">s</span>. Keep the References tab for later.</p>
       </section>
 
       <h2 id="h-process">The de-identification process</h2>
@@ -3507,7 +3518,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
 
       <h2 id="h-next">Where to go next</h2>
       <p class="sub">This tab gave you the big picture. The next four tabs review the building blocks in depth, in the
-        same order you use them on a real project. The Governance and Hands-on tabs then let you practise the work, and the last tab
+        same order you use them on a real project. The Governance<span class="hs-ref"> and Hands-on</span> tab<span class="hs-ref">s</span> then let<span class="hs-alt">s</span> you practise the work, and the last tab
         collects the main references.</p>
       <div class="grid g2 paths">
         <div class="card tight"><span class="tag">Quick overview · about 20 minutes</span>
@@ -3515,13 +3526,13 @@ html[data-theme="dark"] .to-top{color:#0b1220}
             <a href="#m-models">Tab 2, section 2</a> (Tables 2.1 and 2.2), then
             <a href="#r-g-concepts">Tab 4, section 1</a>.</p></div>
         <div class="card tight"><span class="tag amber">Analyst or data scientist</span>
-          <p>Tabs 2 to 5 in order, then <a href="#part-practice">Tab 7, Hands-on: Python &amp; SQL</a>.</p></div>
+          <p>Tabs 2 to 5 in order<span class="hs-ref">, then <a href="#part-practice">Tab 7, Hands-on: Python &amp; SQL</a></span><span class="hs-alt">, then <a href="#part-governance">Tab 6, Governance</a></span>.</p></div>
         <div class="card tight"><span class="tag slate">Privacy or governance lead</span>
           <p><a href="#m-models">Tab 2, section 2</a>, <a href="#r-g-concepts">Tab 4, sections 1 and 3</a>, then
             <a href="#part-governance">Tab 6, Governance</a>.</p></div>
         <div class="card tight"><span class="tag red">Already know the basics</span>
-          <p>Go straight to the <a href="#r-worked">worked example in Tab 4</a>, the
-            <a href="#m-inspector">model inspector</a> and <a href="#part-practice">Tab 7</a>.</p></div>
+          <p>Go straight to the <a href="#r-worked">worked example in Tab 4</a><span class="hs-ref">, the</span><span class="hs-alt"> and the</span>
+            <a href="#m-inspector">model inspector</a><span class="hs-ref"> and <a href="#part-practice">Tab 7</a></span>.</p></div>
       </div>
       <ol class="next-route">
         <li><a href="#part-models"><b>Tab 2 · Formal Privacy Models</b></a><span>The rule: k-anonymity, l-diversity,
@@ -3537,9 +3548,9 @@ html[data-theme="dark"] .to-top{color:#0b1220}
         <li><a href="#part-governance"><b>Tab 6 · Governance</b></a><span>Practise the governance work in 10 steps:
             purpose, impact assessment, recipient controls, agreements, sign-off and records, with checklists and a
             completed example.</span></li>
-        <li><a href="#part-practice"><b>Tab 7 · Hands-on: Python &amp; SQL</b></a><span>Practise the technical work in
+        <li class="hs-ref"><a href="#part-practice"><b>Tab 7 · Hands-on: Python &amp; SQL</b></a><span>Practise the technical work in
             its own window: de-identify a 300-patient file in 11 steps, in Python or SQL.</span></li>
-        <li><a href="#references"><b>Tab 8 · References</b></a><span>The main references: official standards and
+        <li><a href="#references"><b>Tab <span class="hs-ref">8</span><span class="hs-alt">7</span> · References</b></a><span>The main references: official standards and
             guidance, software tools, a reading list in learning order, and the sources behind this guide. Use it
             when you need it; it doesn't have to be read in order.</span></li>
       </ol>
@@ -3689,7 +3700,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
             (Python) and synthpop (R) are common tools.</p>
           <div class="rs-list">
             <div><b>It is not automatically de-identified</b>A generator can memorize and reproduce real records,
-              especially rare ones. In the hands-on practice, a very simple generator produced 29 exact copies of real
+              especially rare ones. In <span class="hs-ref">the hands-on practice</span><span class="hs-alt">a test on this guide's sample data</span>, a very simple generator produced 29 exact copies of real
               records out of 298. Synthetic data still needs a privacy assessment: copies of real records
               (distance to the closest record), membership inference, singling out and inference attacks
               (Risk Assessment, 2.3, item 7).</div>
@@ -3934,7 +3945,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
           as diagnosis codes suit k<sup>m</sup>-anonymity; answers to queries and published statistics suit
           differential privacy.</li>
         <li><b>Can models be combined?</b> Usually, yes. A common pairing is k-anonymity for identity plus an
-          l-diversity check for attribute disclosure, as in <a href="#handson" data-hs-step="8">Hands-on step 8</a>.</li>
+          l-diversity check for attribute disclosure<span class="hs-ref">, as in <a href="#handson" data-hs-step="8">Hands-on step 8</a></span>.</li>
       </ul>
       <p><b>How k relates to risk thresholds.</b> In a class of k records, each record's re-identification
         probability is 1/k, so the maximum risk of a k-anonymous table is 1/k. A threshold of 0.33 corresponds to
@@ -4094,8 +4105,8 @@ html[data-theme="dark"] .to-top{color:#0b1220}
             generalization</b>: suppression removes information from only the few risky rows, while generalization
           lowers the precision of every row. The exception: if more than 5% of rows already have missing values,
           start with generalization. 3. <b>Generalize</b> when suppression alone would remove too much, for example
-          when most records are unique. 4. <b>Re-measure</b> the risk after each change. The hands-on tab shows this
-          order on real data.</p>
+          when most records are unique. 4. <b>Re-measure</b> the risk after each change.<span class="hs-ref"> The hands-on tab shows this
+          order on real data.</span></p>
       </div>
       <div class="tbl">
         <table>
@@ -4402,8 +4413,8 @@ html[data-theme="dark"] .to-top{color:#0b1220}
           the share of identifiers the redaction tool caught on a hand-labelled sample; (2) a human review of a random
           sample for anything missed, including indirect clues such as a rare condition, a job title or a news event;
           and (3) treating any fields extracted from the text (dates, places, diagnoses) as quasi-identifiers in the
-          normal structured assessment. The methods are in <a href="#m-families">Tab 3</a> and practised in the
-          Hands-on: Python &amp; SQL tab.</p>
+          normal structured assessment. The methods are in <a href="#m-families">Tab 3</a><span class="hs-ref"> and practised in the
+          Hands-on: Python &amp; SQL tab</span>.</p>
       </div>
 
       <h3 class="subsec" id="r-context">Context-based risk</h3>
@@ -5077,7 +5088,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
           <p>The IPC suggests <b>considering suppression before generalization</b>. Suppression touches only the few
             risky records, while generalization blurs a variable for everyone.</p>
           <p style="margin:0">Generalize first when suppression would remove too much: when many records are unique, or
-            when more than about 5% of rows already have missing values. In the hands-on dataset every record is unique,
+            when more than about 5% of rows already have missing values. In the <span class="hs-ref">hands-on</span><span class="hs-alt">patients.csv</span> dataset every record is unique,
             so it generalizes first and then suppresses the 2 records still at risk.</p>
         </div>
         <div class="card">
@@ -5156,7 +5167,7 @@ html[data-theme="dark"] .to-top{color:#0b1220}
       </div>
 
       <h3 class="subsec" id="u-metrics">Information-loss metrics</h3>
-      <p class="sub">These measure how much detail was lost, whatever the analysis. Values are from the hands-on
+      <p class="sub">These measure how much detail was lost, whatever the analysis. Values are from the <span class="hs-ref">hands-on</span>
         patients.csv example (300 records).</p>
       <div class="tbl">
         <table>
@@ -5407,8 +5418,8 @@ html[data-theme="dark"] .to-top{color:#0b1220}
           <li>the 80+ age band moves from 12.50 to 12.82 days, which is noted as a limitation.</li>
         </ul>
         <p style="margin:0">Verdict: <b>fit for purpose</b> for analysing length of stay by diagnosis. Results for the
-          80+ group should be read with care. Try the code in
-          <a href="#" data-hs-step="9">Hands-on: Python/SQL, step 9 · Check utility</a>.</p>
+          80+ group should be read with care.<span class="hs-ref"> Try the code in
+          <a href="#" data-hs-step="9">Hands-on: Python/SQL, step 9 · Check utility</a>.</span></p>
       </div>
 
       <h2 id="u-checklist">Utility assessment checklist</h2>
@@ -9856,6 +9867,7 @@ P0300,Ava Nguyen,9458495147-SH,416-555-3260,ava.nguyen300@example.com,1962-04-06
 
       </div><!-- /.gv-steps -->
 
+      <div class="hs-ref">
       <h2 id="gv-together">How it connects to the Python &amp; SQL practice</h2>
       <p>Governance steps 1 to 6 set the parameters in technical step 3. Step 8 (expert review) checks the result of
         technical step 8, step 9 (documentation) is built from technical step 10, and step 10 sets the schedule for
@@ -9863,6 +9875,7 @@ P0300,Ava Nguyen,9458495147-SH,416-555-3260,ava.nguyen300@example.com,1962-04-06
         <a href="#practice">Python &amp; SQL practice</a>.</p>
       <p class="small-note">Suggested order: read tabs 1 to 5 first, then work through governance steps 1 to 6, do
         the technical steps, and finish with governance steps 7 to 10.</p>
+      </div>
       <!-- Pop-up: function creep (opened from Governance step 2) -->
       <dialog id="fcDialog" class="rs-dialog" aria-labelledby="fcTitle">
         <div class="rs-head">
@@ -10826,6 +10839,8 @@ document.addEventListener('DOMContentLoaded', function () {
   (function () {
     /* ---------- Tabs ---------- */
     const tabs = [...document.querySelectorAll('nav.tabs button')];
+    const NOHS = document.documentElement.classList.contains('no-handson');
+    if (NOHS) { let i = 0; tabs.forEach(t => { const n = t.querySelector('.num'); if (n && !t.classList.contains('hs-ref')) n.textContent = ++i; }); }   /* renumber the visible tabs */
     const panels = [...document.querySelectorAll('section.panel')];
     function show(id, scroll) {
       tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.tab === id));
@@ -10867,6 +10882,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     const h = location.hash.slice(1);
     if (FOCUS) show(VIEW, false);
+    else if (NOHS && h && document.getElementById(h) && document.getElementById(h).closest('#practice,#handson')) show('home', false);   /* hidden practice: open Start Here */
     else if (PRACTICE.includes(h) || (h && document.getElementById(h) && document.getElementById(h).closest('#handson'))) show('practice', false);
     else if (h) { const el = document.getElementById(h); const p = el && (el.classList.contains('panel') ? el : el.closest('section.panel')); if (p) { show(p.id, false); if (el !== p) setTimeout(() => el.scrollIntoView(), 0); } }
 
@@ -11185,6 +11201,7 @@ document.addEventListener('DOMContentLoaded', function () {
       /* every tab is listed; only the active tab is expanded to show its sections */
       var head='<h2>Guide contents<\/h2><ul class="toc-tabs">';
       [].slice.call(document.querySelectorAll('nav.tabs button[data-tab]')).forEach(function(b){
+        if(b.classList.contains('hs-ref') && document.documentElement.classList.contains('no-handson')) return;   /* hidden tab */
         var cur=b.dataset.tab===p.id, num=b.querySelector('.num');
         head+='<li class="toc-tabitem'+(cur?' cur':'')+'"><a class="toc-tablink" href="#'+b.dataset.tab+'"'+(cur?' aria-current="true"':'')+'>'+
               '<span class="n">'+(num?num.textContent:'')+'<\/span><span class="tn">'+b.textContent.replace(/^\s*\d+/,'').trim()+'<\/span><\/a>'+
@@ -11194,7 +11211,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var html='', open=false;
       var subOpen=false;
       [].slice.call(p.querySelectorAll('.part, h2, h3.subsec')).forEach(function(el){
-        if(el.closest('dialog,.deid-hero')) return;
+        if(el.closest('dialog,.deid-hero') || (el.closest('.hs-ref') && document.documentElement.classList.contains('no-handson'))) return;
         if(el.tagName==='H3'){
           if(!subOpen){ html=html.replace(/<\/li>$/,''); html+='<ol>'; subOpen=true; }
           html+='<li><a href="#'+idFor(el)+'">'+el.getAttribute('data-num')+' '+el.getAttribute('data-title')+'<\/a><\/li>';
@@ -11447,8 +11464,10 @@ document.addEventListener('DOMContentLoaded', function () {
       var focus=document.documentElement.classList.contains('focus-view');
       document.querySelectorAll('section.panel').forEach(function(panel){
         if(focus && panel.id!=='handson') return;   /* the practice window searches the practice only */
+        var nohs=document.documentElement.classList.contains('no-handson');
+        if(nohs && (panel.id==='handson' || panel.id==='practice')) return;   /* hidden practice is not searched */
         panel.querySelectorAll(BLOCKS).forEach(function(el){
-          if(el.closest('dialog,template,pre,nav,.rm-side,.ss-results')) return;
+          if(el.closest('dialog,template,pre,nav,.rm-side,.ss-results') || (nohs && el.closest('.hs-ref,.gv-feeds'))) return;
           if(el.querySelector('p,li,td,h2,h3,h4,h5,summary')) return;
           var text=clean(el.textContent); if(text.length<3) return;
           index.push({el:el, text:text, low:text.toLowerCase(), panel:panel.id});
