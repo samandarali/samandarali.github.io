@@ -444,6 +444,15 @@
 .exnav a.step.on .n{background:#047857;color:#fff}
 @media print{.exnav{display:none}}
 @media (max-width:600px){.exnav .extitle{width:100%}}
+
+.orgchart{margin:16px 0 6px;padding:14px;border:1px solid #bfdaed;border-radius:14px;background:#fff;overflow-x:auto}
+.orgchart-svg{display:block;width:100%;min-width:640px;height:auto}
+.org-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 0;font-size:.78rem;color:#63698b}
+.org-legend span{display:inline-flex;align-items:center;gap:6px}
+.org-legend i{display:inline-block;width:18px;height:12px;border-radius:3px;background:#fff}
+.exposure-table td:last-child,.exposure-table th:last-child{text-align:right}
+.exposure-table tr.ext td{color:#63698b;font-style:italic}
+.exnav{position:static}
 </style>
 </head>
 <body>
@@ -532,7 +541,25 @@ move as "seeking a more supportive bank and better pricing".</p></div></section>
 company dividends or a share redemption.</li>
 <li>The financial statements are compiled (Notice to Reader), not reviewed or audited.</li></ul></section>
 
-<section class="card" id="operations"><h2><span class="section-number">10</span>Management, Operations and Market</h2>
+<!--orgchart:case--><section class="card" id="orgchart">
+          <h2><span class="section-number">O</span>Ownership Structure – Draw the Organizational Chart</h2>
+          <p>Before you analyse the numbers, draw the borrower's <strong>organizational (corporate structure) chart</strong>. It shows who owns the
+          borrower, which related companies sit around it, how money moves between them, who guarantees the loans and how much the bank is owed in total.
+          If you need a refresher, see the <a href="../org_chart_guide.html">organizational chart guide</a>.</p>
+          <h3>Facts to put on the chart</h3>
+          <ul><li>Daniel Okafor owns 60% and Elena Petrova 40% of Maple Ridge Manufacturing Ltd. (the applicant).</li><li>The same two owners hold MRM Properties Inc. in the same 60/40 split. MRM owns the plant (value about $2.6M) with a $1.1M first mortgage at another lender.</li><li>Maple Ridge rents the plant from MRM for $252,000 a year, month to month, with no written lease.</li><li>MRM Properties owes Maple Ridge $60,000; the balance is more than 90 days old.</li><li>Daniel and Elena offer joint and several personal guarantees limited to $750,000. MRM Properties offers no guarantee.</li><li>Requested facilities: operating line $1,400,000, refinance term loan $1,240,000 and equipment term loan $1,500,000.</li></ul>
+          <h3>How to draw it</h3>
+          <ol>
+            <li>Put the individual owners at the top and the borrower below them; draw ownership lines labelled with each percentage.</li>
+            <li>Add every related company (holding, property, sister or subsidiary) and how it is owned.</li>
+            <li>Mark the <strong>borrower</strong> and each <strong>guarantor</strong> (with any limit on the guarantee); mark related companies that give no guarantee.</li>
+            <li>Draw the money flows that matter to a lender: rent, shareholder loans, advances, fees, dividends.</li>
+            <li>List each facility inside the box of the entity that owes it, and add up the <strong>connected exposure</strong>.</li>
+          </ol>
+          <div class="writing-area"><strong>Your chart:</strong> draw it on paper or in PowerPoint, Visio or draw.io. Then write two or three sentences on what it tells the lender.</div>
+        </section>
+
+        <!--/orgchart:case--><section class="card" id="operations"><h2><span class="section-number">10</span>Management, Operations and Market</h2>
 <div class="two-col">
 <div class="note-box"><h3>Positive information</h3><ul>
 <li>12-year history; experienced CEO with a sales background.</li>
@@ -557,6 +584,7 @@ projection, and only 50% of savings are achieved. Under these assumptions, 2027 
 <section class="card assignment" id="assignment"><h2>Your Credit-Report Assignment</h2>
 <p>Prepare a formal credit report and decide on <strong>each facility separately</strong>. In particular:</p>
 <ol>
+            <li>Organizational chart (ownership, guarantors, money flows and connected exposure)</li>
 <li>Calculate EBITDA, normalized for non-recurring items, and EBITDAR.</li>
 <li>Calculate liquidity, efficiency, leverage, coverage and profitability ratios.</li>
 <li>Calculate adjusted tangible net worth (deduct goodwill and amounts due from shareholders).</li>
@@ -573,7 +601,7 @@ projection, and only 50% of savings are achieved. Under these assumptions, 2027 
 <nav aria-label="Case contents"><h2>Case contents</h2><div>
 <a href="#borrower">1. Borrower</a><a href="#request">2. Request</a><a href="#income">3. Income statement</a><a href="#balance">4. Balance sheet</a>
 <a href="#cashflow">5. Cash flow</a><a href="#debt">6. Existing debt</a><a href="#workingcapital">7. Working capital</a><a href="#collateral">8. Collateral</a>
-<a href="#related">9. Related parties</a><a href="#operations">10. Operations</a><a href="#projections">11. Projections</a><a href="#assignment">Assignment</a></div></nav>
+<a href="#related">9. Related parties</a><a href="#orgchart">Org chart</a><a href="#operations">10. Operations</a><a href="#projections">11. Projections</a><a href="#assignment">Assignment</a></div></nav>
 </div>
 <footer>Fictional case created for educational commercial credit-analysis practice.  <p class="site-footnote" style="margin:8px 0 0;font-size:13px;opacity:.85;">&copy; 2026 Mojgan Samandar. All rights reserved.</p>
 </footer>

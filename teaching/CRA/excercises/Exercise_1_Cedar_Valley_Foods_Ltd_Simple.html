@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simple commercial credit exercise: one equipment term loan for Cedar Valley Foods Ltd.">
+  <title>Exercise 1 | Cedar Valley Foods Ltd.</title>
+    <link rel="stylesheet" href="../../../styles/palette.css" />
+  <style>
+    :root {
+      --navy: #232845;
+      --blue: #2a74ab;
+      --blue-soft: #dfedf7;
+      --green: #047857;
+      --green-soft: #d1fae5;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #9f1239;
+      --red-soft: #fff1f2;
+      --ink: #232845;
+      --muted: #63698b;
+      --line: #bfdaed;
+      --page: #f4f4f4;
+      --white: #fff;
+      --shadow: 0 12px 30px rgba(35, 40, 69, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .page-shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 32px auto 64px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 48px;
+      color: var(--white);
+      border-radius: 22px;
+      background: linear-gradient(135deg, #232845 0%, #4a5072 65%, #047857 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      bottom: -130px;
+      width: 330px;
+      height: 330px;
+      border: 55px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: #a7f3d0;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 20px 0 0;
+      color: #dfedf7;
+      font-size: 1.08rem;
+    }
+
+    .decision-pills {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .decision-pills span {
+      padding: 7px 13px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .instruction {
+      margin: 24px 0;
+      padding: 19px 22px;
+      border-left: 5px solid var(--amber);
+      border-radius: 12px;
+      background: var(--amber-soft);
+      box-shadow: var(--shadow);
+    }
+
+    .instruction strong { color: #92400e; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    main { min-width: 0; }
+
+    nav {
+      position: sticky;
+      top: 20px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    nav h2 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: .82rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      display: block;
+      padding: 6px 0;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .9rem;
+      line-height: 1.35;
+    }
+
+    nav a:hover { color: var(--blue); }
+
+    .card {
+      margin-bottom: 22px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .section-number {
+      display: inline-grid;
+      width: 32px;
+      height: 32px;
+      margin-right: 9px;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--white);
+      background: var(--blue);
+      font-size: .88rem;
+      vertical-align: 3px;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      color: var(--navy);
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 24px 0 8px;
+      color: var(--green);
+      font-size: 1.06rem;
+    }
+
+    p { margin: 10px 0; }
+    ul, ol { margin: 10px 0; padding-left: 24px; }
+    li + li { margin-top: 5px; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+    }
+
+    .fact {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+    }
+
+    .fact dt {
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .fact dd {
+      margin: 2px 0 0;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 4px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    caption {
+      padding: 12px 15px;
+      color: var(--muted);
+      background: #f4f4f4;
+      text-align: left;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child { text-align: left; }
+    thead th { color: var(--white); background: var(--navy); }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) { background: #f4f4f4; }
+    .total td { color: var(--navy); background: var(--blue-soft); font-weight: 800; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .note-box {
+      padding: 17px 18px;
+      border-radius: 12px;
+      background: var(--green-soft);
+    }
+
+    .note-box.warning { background: var(--red-soft); }
+    .note-box h3 { margin-top: 0; }
+    .note-box.warning h3 { color: var(--red); }
+
+    .formula {
+      margin: 18px 0;
+      padding: 18px;
+      border: 1px dashed var(--blue);
+      border-radius: 12px;
+      color: var(--navy);
+      background: var(--blue-soft);
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .assignment {
+      border-top: 6px solid var(--green);
+    }
+
+    .assignment ol {
+      columns: 2;
+      column-gap: 40px;
+    }
+
+    .assignment li { break-inside: avoid; }
+
+    .writing-area {
+      min-height: 170px;
+      margin-top: 20px;
+      padding: 20px;
+      border: 2px dashed #91bede;
+      border-radius: 12px;
+      color: var(--muted);
+      background: #f4f4f4;
+    }
+
+    footer {
+      margin-top: 26px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .84rem;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: static; order: -1; }
+      nav div { columns: 2; }
+      .hero { padding: 34px 28px; }
+    }
+
+    @media (max-width: 600px) {
+      .page-shell { width: min(100% - 20px, 1120px); margin-top: 10px; }
+      .hero, .card { border-radius: 13px; }
+      .card { padding: 22px 17px; }
+      .facts, .two-col { grid-template-columns: 1fr; }
+      .assignment ol { columns: 1; }
+      nav div { columns: 1; }
+      th, td { padding: 10px 11px; font-size: .88rem; }
+    }
+
+    @media print {
+      @page { size: letter; margin: .55in; }
+      body { background: white; font-size: 10.5pt; }
+      .page-shell { width: 100%; margin: 0; }
+      .hero { padding: 28px; border-radius: 0; box-shadow: none; }
+      .hero h1 { font-size: 26pt; }
+      .layout { display: block; }
+      nav { display: none; }
+      .card, .instruction { break-inside: avoid; box-shadow: none; }
+      .table-wrap { overflow: visible; }
+      .writing-area { min-height: 130px; }
+      footer { display: none; }
+    }
+    /* Exercise step navigation */
+.exnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:8px 10px;border:1px solid #bfdaed;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(35, 40, 69, .06);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.exnav .exhome{color:#63698b;text-decoration:none;font-size:.8rem;font-weight:700;padding:4px 8px}
+.exnav .exhome:hover{color:#2a74ab}
+.exnav .extitle{color:#232845;font-weight:800;font-size:.86rem;margin-right:auto}
+.exnav ol{display:flex;gap:4px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.exnav li{margin:0}
+.exnav a.step{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;color:#353a5a;text-decoration:none;font-size:.8rem;font-weight:700;border:1px solid #bfdaed;background:#f4f4f4}
+.exnav a.step:hover{border-color:#2a74ab;color:#2a74ab}
+.exnav a.step .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#bfdaed;color:#232845;font-size:.7rem}
+.exnav a.step.on{background:#232845;border-color:#232845;color:#fff}
+.exnav a.step.on .n{background:#047857;color:#fff}
+@media print{.exnav{display:none}}
+@media (max-width:600px){.exnav .extitle{width:100%}}
+  
+.orgchart{margin:16px 0 6px;padding:14px;border:1px solid #bfdaed;border-radius:14px;background:#fff;overflow-x:auto}
+.orgchart-svg{display:block;width:100%;min-width:640px;height:auto}
+.org-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 0;font-size:.78rem;color:#63698b}
+.org-legend span{display:inline-flex;align-items:center;gap:6px}
+.org-legend i{display:inline-block;width:18px;height:12px;border-radius:3px;background:#fff}
+.exposure-table td:last-child,.exposure-table th:last-child{text-align:right}
+.exposure-table tr.ext td{color:#63698b;font-style:italic}
+.exnav{position:static}
+</style>
+</head>
+<body>
+  <div class="page-shell">
+    <nav class="exnav" aria-label="Exercise 1 pages"><a class="exhome" href="../cra_index.html#practice-section">← Exercises</a><span class="extitle">Exercise 1 · Cedar Valley Foods Ltd.</span><ol><li><a class="step on" href="Exercise_1_Cedar_Valley_Foods_Ltd_Simple.html" aria-current="page"><span class="n">1</span>Case</a></li><li><a class="step" href="Exercise_1_Cedar_Valley_Foods_Ltd_Simple_Solution.html"><span class="n">2</span>Model solution</a></li></ol></nav>
+    <header class="hero">
+      <p class="eyebrow">Daily Commercial Credit Practice · Exercise 1</p>
+      <h1>Cedar Valley Foods Ltd.</h1>
+      <p>One request: a term loan to buy new equipment. Read the short case, answer the questions, and decide whether the Bank should lend.</p>
+      <div class="decision-pills" aria-label="Available recommendations">
+        <span>Approve</span><span>Approve with Conditions</span><span>Decline</span>
+      </div>
+    </header>
+
+    <aside class="instruction">
+      <strong>Your role:</strong> You are the commercial credit analyst. Work through the questions in section 6 on your own first, then compare your answers with the <a href="Exercise_1_Cedar_Valley_Foods_Ltd_Simple_Solution.html">model solution</a>.
+    </aside>
+
+    <div class="layout">
+      <main>
+        <section class="card" id="borrower">
+          <h2><span class="section-number">1</span>Borrower Profile</h2>
+          <dl class="facts">
+            <div class="fact"><dt>Borrower</dt><dd>Cedar Valley Foods Ltd.</dd></div>
+            <div class="fact"><dt>Industry</dt><dd>Frozen prepared-food manufacturing</dd></div>
+            <div class="fact"><dt>Location</dt><dd>Mississauga, Ontario</dd></div>
+            <div class="fact"><dt>Operating history</dt><dd>14 years · 58 employees</dd></div>
+            <div class="fact"><dt>Ownership</dt><dd>Priya Sharma 70%; Arjun Sharma 30%</dd></div>
+            <div class="fact"><dt>Banking</dt><dd>Existing customer of the Bank</dd></div>
+          </dl>
+          <p>The company makes frozen meals for grocery chains and supermarkets. Both owners work in the business.</p>
+        </section>
+
+        <section class="card" id="request">
+          <h2><span class="section-number">2</span>The Request</h2>
+          <p>Cedar Valley asks for a <strong>$1,200,000 term loan</strong> to buy an automated packaging line that costs <strong>$1,500,000</strong>. The company will pay the other <strong>$300,000</strong> from its own cash.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Proposed term loan</caption>
+              <thead><tr><th>Term</th><th>Detail</th></tr></thead>
+              <tbody>
+                <tr><td>Amount</td><td>$1,200,000</td></tr>
+                <tr><td>Amortization</td><td>6 years</td></tr>
+                <tr><td>Interest rate</td><td>7.0%</td></tr>
+                <tr><td>Annual payments (principal + interest)</td><td>$251,700</td></tr>
+                <tr><td>Security</td><td>First charge on the new equipment</td></tr>
+                <tr><td>Guarantees</td><td>Both owners, jointly and severally, limited to $300,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Why they want it:</strong> management says the new line will cut packaging labour costs by about <strong>$240,000 a year</strong>. This saving has not happened yet.</p>
+        </section>
+
+        <section class="card" id="income">
+          <h2><span class="section-number">3</span>Income Statement</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>Amounts in $000s</caption>
+              <thead><tr><th>Item</th><th>2025</th><th>2026</th></tr></thead>
+              <tbody>
+                <tr><td>Revenue</td><td>9,100</td><td>9,750</td></tr>
+                <tr><td>Cost of goods sold</td><td>6,620</td><td>7,210</td></tr>
+                <tr class="total"><td>Gross profit</td><td>2,480</td><td>2,540</td></tr>
+                <tr><td>Operating expenses (excluding depreciation)</td><td>1,670</td><td>1,820</td></tr>
+                <tr><td>Depreciation</td><td>205</td><td>220</td></tr>
+                <tr><td>Interest expense</td><td>127</td><td>158</td></tr>
+                <tr class="total"><td>Income before tax</td><td>478</td><td>342</td></tr>
+                <tr><td>Income tax</td><td>126</td><td>90</td></tr>
+                <tr class="total"><td>Net income</td><td>352</td><td>252</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" id="debt">
+          <h2><span class="section-number">4</span>Existing Debt</h2>
+          <p>Both existing loans are with the Bank.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>At 31 December 2026</caption>
+              <thead><tr><th>Loan</th><th>Balance</th><th>Annual payments</th></tr></thead>
+              <tbody>
+                <tr><td>Equipment loans</td><td>$910,000</td><td>$225,000</td></tr>
+                <tr><td>Commercial mortgage</td><td>$720,000</td><td>$118,000</td></tr>
+                <tr class="total"><td>Total existing term debt</td><td>$1,630,000</td><td>$343,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" id="collateral">
+          <h2><span class="section-number">5</span>Collateral and Bank Guidelines</h2>
+          <p>An appraiser values the new packaging line at <strong>$900,000</strong> if it had to be sold in an orderly way (orderly liquidation value).</p>
+          <div class="table-wrap">
+            <table>
+              <caption>The Bank's guidelines for this type of loan</caption>
+              <thead><tr><th>Measure</th><th>Guideline</th></tr></thead>
+              <tbody>
+                <tr><td>Debt service coverage (DSCR)</td><td>at least 1.25x</td></tr>
+                <tr><td>Total term debt ÷ EBITDA</td><td>no more than 4.0x</td></tr>
+                <tr><td>Owner's contribution to the purchase</td><td>at least 20% of cost</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="formula">In this exercise: DSCR = EBITDA ÷ annual debt payments (principal + interest)</div>
+        </section>
+
+        <section class="card assignment" id="questions">
+          <h2><span class="section-number">6</span>Your Questions</h2>
+          <ol>
+            <li>Draw the <strong>organizational chart</strong>: owners, the borrower, guarantees, and the Bank's total exposure. (See the <a href="../org_chart_guide.html">organizational chart guide</a>.)</li>
+            <li>Calculate <strong>EBITDA</strong> and the <strong>EBITDA margin</strong> for 2025 and 2026. What is the trend?</li>
+            <li>Calculate the <strong>DSCR</strong> for 2026 before the new loan and after it.</li>
+            <li>Recalculate the DSCR after the loan, counting only <strong>half</strong> of the promised $240,000 labour saving. Why only half?</li>
+            <li>Calculate <strong>total term debt ÷ EBITDA</strong> after the new loan.</li>
+            <li>Check the <strong>owner's contribution</strong> and the <strong>collateral</strong>: what share of the cost do the owners pay, and how much of the loan does the equipment cover?</li>
+            <li>Make your <strong>decision</strong> (approve, approve with conditions, or decline) and list up to three conditions.</li>
+          </ol>
+          <div class="writing-area">Your answers…</div>
+        </section>
+      </main>
+
+      <nav aria-label="Case contents">
+        <h2>Case contents</h2>
+        <div>
+          <a href="#borrower">1. Borrower profile</a>
+          <a href="#request">2. The request</a>
+          <a href="#income">3. Income statement</a>
+          <a href="#debt">4. Existing debt</a>
+          <a href="#collateral">5. Collateral and guidelines</a>
+          <a href="#questions">6. Your questions</a>
+        </div>
+      </nav>
+    </div>
+
+    <footer>Fictional case created for educational commercial credit-analysis practice.  <p class="site-footnote" style="margin:8px 0 0;font-size:13px;opacity:.85;">&copy; 2026 Mojgan Samandar. All rights reserved.</p>
+</footer>
+  </div>
+</body>
+</html>

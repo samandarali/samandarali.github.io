@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Model credit analysis for Exercise 11 – Nordlys Equipment Canada Ltd..">
+  <title>Credit Analysis | Nordlys Equipment Canada Ltd.</title>
+    <link rel="stylesheet" href="../../../styles/palette.css" />
+  <style>
+    :root {
+      --navy: #232845;
+      --blue: #2a74ab;
+      --blue-soft: #dfedf7;
+      --green: #047857;
+      --green-soft: #d1fae5;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #9f1239;
+      --red-soft: #fff1f2;
+      --ink: #232845;
+      --muted: #63698b;
+      --line: #bfdaed;
+      --page: #f4f4f4;
+      --white: #fff;
+      --shadow: 0 12px 30px rgba(35, 40, 69, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .page-shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 32px auto 64px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 48px;
+      color: var(--white);
+      border-radius: 22px;
+      background: linear-gradient(135deg, #232845 0%, #4a5072 65%, #047857 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      bottom: -130px;
+      width: 330px;
+      height: 330px;
+      border: 55px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: #a7f3d0;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 20px 0 0;
+      color: #dfedf7;
+      font-size: 1.08rem;
+    }
+
+    .decision-pills {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .decision-pills span {
+      padding: 7px 13px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .instruction {
+      margin: 24px 0;
+      padding: 19px 22px;
+      border-left: 5px solid var(--amber);
+      border-radius: 12px;
+      background: var(--amber-soft);
+      box-shadow: var(--shadow);
+    }
+
+    .instruction strong { color: #92400e; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    main { min-width: 0; }
+
+    nav {
+      position: sticky;
+      top: 20px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    nav h2 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: .82rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      display: block;
+      padding: 6px 0;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .9rem;
+      line-height: 1.35;
+    }
+
+    nav a:hover { color: var(--blue); }
+
+    .card {
+      margin-bottom: 22px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .section-number {
+      display: inline-grid;
+      width: 32px;
+      height: 32px;
+      margin-right: 9px;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--white);
+      background: var(--blue);
+      font-size: .88rem;
+      vertical-align: 3px;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      color: var(--navy);
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 24px 0 8px;
+      color: var(--green);
+      font-size: 1.06rem;
+    }
+
+    p { margin: 10px 0; }
+    ul, ol { margin: 10px 0; padding-left: 24px; }
+    li + li { margin-top: 5px; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+    }
+
+    .fact {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+    }
+
+    .fact dt {
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .fact dd {
+      margin: 2px 0 0;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 4px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    caption {
+      padding: 12px 15px;
+      color: var(--muted);
+      background: #f4f4f4;
+      text-align: left;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child { text-align: left; }
+    thead th { color: var(--white); background: var(--navy); }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) { background: #f4f4f4; }
+    .total td { color: var(--navy); background: var(--blue-soft); font-weight: 800; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .note-box {
+      padding: 17px 18px;
+      border-radius: 12px;
+      background: var(--green-soft);
+    }
+
+    .note-box.warning { background: var(--red-soft); }
+    .note-box h3 { margin-top: 0; }
+    .note-box.warning h3 { color: var(--red); }
+
+    .formula {
+      margin: 18px 0;
+      padding: 18px;
+      border: 1px dashed var(--blue);
+      border-radius: 12px;
+      color: var(--navy);
+      background: var(--blue-soft);
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .assignment {
+      border-top: 6px solid var(--green);
+    }
+
+    .assignment ol {
+      columns: 2;
+      column-gap: 40px;
+    }
+
+    .assignment li { break-inside: avoid; }
+
+    .writing-area {
+      min-height: 170px;
+      margin-top: 20px;
+      padding: 20px;
+      border: 2px dashed #91bede;
+      border-radius: 12px;
+      color: var(--muted);
+      background: #f4f4f4;
+    }
+
+    footer {
+      margin-top: 26px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .84rem;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: static; order: -1; }
+      nav div { columns: 2; }
+      .hero { padding: 34px 28px; }
+    }
+
+    @media (max-width: 600px) {
+      .page-shell { width: min(100% - 20px, 1120px); margin-top: 10px; }
+      .hero, .card { border-radius: 13px; }
+      .card { padding: 22px 17px; }
+      .facts, .two-col { grid-template-columns: 1fr; }
+      .assignment ol { columns: 1; }
+      nav div { columns: 1; }
+      th, td { padding: 10px 11px; font-size: .88rem; }
+    }
+
+    @media print {
+      @page { size: letter; margin: .55in; }
+      body { background: white; font-size: 10.5pt; }
+      .page-shell { width: 100%; margin: 0; }
+      .hero { padding: 28px; border-radius: 0; box-shadow: none; }
+      .hero h1 { font-size: 26pt; }
+      .layout { display: block; }
+      nav { display: none; }
+      .card, .instruction { break-inside: avoid; box-shadow: none; }
+      .table-wrap { overflow: visible; }
+      .writing-area { min-height: 130px; }
+      footer { display: none; }
+    }
+    /* Compact layout: keep the full case intact while showing more content at once. */
+    body { font-size: 14px; line-height: 1.48; }
+    .page-shell { width: min(1480px, calc(100% - 28px)); margin: 16px auto 28px; }
+    .hero { padding: 26px 30px; border-radius: 16px; }
+    .hero::after { right: -110px; bottom: -170px; width: 270px; height: 270px; border-width: 42px; }
+    .eyebrow { margin-bottom: 5px; font-size: .7rem; }
+    h1 { font-size: clamp(1.7rem, 3.6vw, 2.7rem); }
+    .hero p { margin-top: 10px; font-size: 1rem; }
+    .decision-pills { gap: 7px; margin-top: 14px; }
+    .decision-pills span { padding: 5px 10px; font-size: .8rem; }
+    .instruction { margin: 12px 0; padding: 11px 15px; border-radius: 9px; }
+    .layout { grid-template-columns: minmax(0, 1fr) 205px; gap: 14px; }
+    nav { top: 12px; padding: 14px; border-radius: 12px; }
+    nav h2 { margin-bottom: 6px; font-size: .75rem; }
+    nav a { padding: 4px 0; font-size: .82rem; }
+    .card { margin-bottom: 12px; padding: 18px; border-radius: 12px; }
+    .section-number { width: 26px; height: 26px; margin-right: 6px; border-radius: 7px; font-size: .78rem; }
+    h2 { margin-bottom: 10px; font-size: 1.2rem; }
+    h3 { margin: 14px 0 5px; font-size: .96rem; }
+    p { margin: 6px 0; }
+    ul, ol { margin: 6px 0; padding-left: 20px; }
+    li + li { margin-top: 2px; }
+    .facts { gap: 8px; }
+    .fact { padding: 8px 10px; border-radius: 8px; }
+    .fact dt { font-size: .68rem; }
+    .fact dd { margin-top: 1px; }
+    .table-wrap { margin: 9px 0 3px; border-radius: 8px; }
+    caption { padding: 7px 9px; font-size: .75rem; }
+    th, td { padding: 5px 8px; font-size: .82rem; }
+    th:first-child, td:first-child { white-space: normal; }
+    .two-col { gap: 10px; }
+    .note-box { padding: 10px 12px; border-radius: 9px; }
+    .formula { margin: 10px 0; padding: 10px; font-size: 1rem; }
+    .assignment { border-top-width: 4px; }
+    .assignment ol { column-gap: 24px; }
+    .writing-area { min-height: 105px; margin-top: 12px; padding: 12px; }
+    footer { margin-top: 14px; font-size: .76rem; }
+
+    @media (min-width: 1100px) {
+      .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: static; order: -1; }
+      nav div { columns: 3; }
+    }
+    @media (max-width: 600px) {
+      .page-shell { width: calc(100% - 16px); margin: 8px auto 18px; }
+      .hero { padding: 20px 18px; }
+      .card { padding: 14px 12px; }
+      .facts, .two-col { grid-template-columns: 1fr; }
+      .assignment ol { columns: 1; }
+      nav div { columns: 2; }
+      th, td { padding: 5px 6px; font-size: .76rem; }
+    }
+    @media print {
+      @page { size: letter; margin: .3in; }
+      body { font-size: 8.5pt; line-height: 1.28; }
+      .page-shell { width: 100%; margin: 0; }
+      .hero { padding: 14px 18px; border-radius: 0; box-shadow: none; }
+      .hero h1 { font-size: 19pt; }
+      .hero p { margin-top: 5px; font-size: 9pt; }
+      .decision-pills { margin-top: 7px; }
+      .instruction { margin: 7px 0; padding: 8px 10px; box-shadow: none; }
+      .layout { display: block; }
+      nav { display: none; }
+      .card { margin-bottom: 7px; padding: 10px; border-radius: 0; box-shadow: none; }
+      h2 { margin-bottom: 6px; font-size: 11pt; }
+      h3 { margin: 8px 0 3px; font-size: 9pt; }
+      p { margin: 4px 0; }
+      ul, ol { margin: 4px 0; }
+      li + li { margin-top: 1px; }
+      .fact, .note-box { padding: 6px 8px; }
+      .table-wrap { margin: 5px 0 2px; }
+      caption { padding: 4px 6px; }
+      th, td { padding: 3px 5px; font-size: 7.5pt; }
+      .writing-area { min-height: 70px; margin-top: 7px; padding: 8px; }
+      .card, .instruction { break-inside: avoid; }
+      footer { display: none; }
+    }
+  
+    .exec { border-top: 4px solid var(--green); }
+    .verdict { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin: 4px 0 10px; }
+    .verdict .badge { padding: 6px 14px; border-radius: 999px; background: var(--amber-soft); color: #92400e;
+      border: 1px solid #fbbf24; font-weight: 800; letter-spacing:.02em; }
+    .kpis { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin: 10px 0; }
+    .kpi { padding: 9px 11px; border-radius: 9px; background: var(--blue-soft); }
+    .kpi .k { color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .kpi .v { color: var(--navy); font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .kpi .s { color: var(--muted); font-size: .76rem; }
+    td.good { color: var(--green); background: var(--green-soft) !important; font-weight: 700; }
+    td.warn { color: var(--amber); background: var(--amber-soft) !important; font-weight: 700; }
+    td.bad  { color: var(--red); background: var(--red-soft) !important; font-weight: 700; }
+    td.muted { color: var(--muted); }
+    .grid td, .grid th { text-align: center; }
+    .grid td:first-child, .grid th:first-child { text-align: left; }
+    .legend { display:flex; flex-wrap:wrap; gap:12px; font-size:.78rem; color: var(--muted); margin: 4px 0 8px; }
+    .legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+    .legend .lg::before { background: var(--green-soft); border:1px solid var(--green); }
+    .legend .lw::before { background: var(--amber-soft); border:1px solid var(--amber); }
+    .legend .lb::before { background: var(--red-soft); border:1px solid var(--red); }
+    .small { font-size: .8rem; color: var(--muted); }
+    .assume li { font-size: .84rem; }
+    .risk-table td { white-space: normal; text-align: left; vertical-align: top; }
+    .risk-table td:nth-child(2) { white-space: nowrap; }
+    .cond-list li { margin-top: 4px; }
+    @media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media print { .kpis { grid-template-columns: repeat(4, 1fr); } }
+
+.exnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:8px 10px;border:1px solid #bfdaed;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(35, 40, 69, .06);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.exnav .exhome{color:#63698b;text-decoration:none;font-size:.8rem;font-weight:700;padding:4px 8px}
+.exnav .exhome:hover{color:#2a74ab}
+.exnav .extitle{color:#232845;font-weight:800;font-size:.86rem;margin-right:auto}
+.exnav ol{display:flex;gap:4px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.exnav li{margin:0}
+.exnav a.step{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;color:#353a5a;text-decoration:none;font-size:.8rem;font-weight:700;border:1px solid #bfdaed;background:#f4f4f4}
+.exnav a.step:hover{border-color:#2a74ab;color:#2a74ab}
+.exnav a.step .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#bfdaed;color:#232845;font-size:.7rem}
+.exnav a.step.on{background:#232845;border-color:#232845;color:#fff}
+.exnav a.step.on .n{background:#047857;color:#fff}
+.exnav{position:static}
+@media print{.exnav{display:none}}
+@media (max-width:600px){.exnav .extitle{width:100%}}
+
+.orgchart{margin:16px 0 6px;padding:14px;border:1px solid #bfdaed;border-radius:14px;background:#fff;overflow-x:auto}
+.orgchart-svg{display:block;width:100%;min-width:640px;height:auto}
+.org-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 0;font-size:.78rem;color:#63698b}
+.org-legend span{display:inline-flex;align-items:center;gap:6px}
+.org-legend i{display:inline-block;width:18px;height:12px;border-radius:3px;background:#fff}
+.exposure-table td:last-child,.exposure-table th:last-child{text-align:right}
+.exposure-table tr.ext td{color:#63698b;font-style:italic}
+</style>
+</head>
+<body>
+  <div class="page-shell">
+    <nav class="exnav" aria-label="Exercise 11 pages"><a class="exhome" href="../cra_index.html#practice-section">← Exercises</a><span class="extitle">Exercise 11 · Nordlys Equipment Canada Ltd.</span><ol><li><a class="step" href="Exercise_11_Nordlys_Equipment_Canada_Ltd.html"><span class="n">1</span>Case</a></li><li><a class="step on" href="Exercise_11_Nordlys_Equipment_Canada_Ltd_Analysis.html" aria-current="page"><span class="n">2</span>Credit analysis</a></li><li><a class="step" href="Exercise_11_Nordlys_Equipment_Canada_Ltd_Dashboard.html"><span class="n">3</span>Model dashboard</a></li><li><a class="step" href="Exercise_11_Nordlys_Equipment_Canada_Ltd_Credit_Memo.html"><span class="n">4</span>Credit memo</a></li></ol></nav>
+    <header class="hero">
+      <p class="eyebrow">Daily Commercial Credit Practice · Exercise 11 · Model Solution · Step 2 of 4</p>
+      <h1>Credit Analysis – Nordlys Equipment Canada Ltd.</h1>
+      <p>$5.0M operating line for the Canadian subsidiary of a Norwegian manufacturer. Organizational chart, parent support, retention of title, borrowing base and a recommendation.</p>
+      <div class="decision-pills" aria-label="Recommendation"><span>Recommendation: Approve With Conditions</span><span>Risk rating 5 – Satisfactory</span><span>Amounts in $000s</span></div>
+    </header>
+    <aside class="instruction"><strong>How to use this analysis:</strong> This is the worked analysis behind the <a href="Exercise_11_Nordlys_Equipment_Canada_Ltd_Credit_Memo.html">credit memo</a> for <a href="Exercise_11_Nordlys_Equipment_Canada_Ltd.html">Exercise 11</a>. The live calculations are in the <a href="Exercise_11_Nordlys_Equipment_Canada_Ltd_Dashboard.html">model dashboard</a>. Colour coding marks coverage that meets policy (green), is thin (amber) or falls short (red).</aside>
+    <div class="layout">
+      <main>
+<section class="card exec" id="summary"><h2><span class="section-number">★</span>Executive Summary</h2>
+<div class="verdict"><span class="badge">Recommendation: APPROVE WITH CONDITIONS</span>
+<span class="small">Operating line approved up to the borrowing base (about $3.4M), or $5.0M only with a parent guarantee · subordination of the parent payable · risk rating 5 – Satisfactory</span></div>
+<div class="kpis"><div class="kpi"><div class="k">2026 EBITDA margin</div><div class="v">7.6%</div><div class="s">6.9% in 2024</div></div><div class="kpi"><div class="k">Pro forma debt / EBITDA</div><div class="v">1.76x</div><div class="s">funded debt at close ÷ 2026 EBITDA</div></div><div class="kpi"><div class="k">DSCR – mgmt / downside</div><div class="v">4.43x / 3.29x</div><div class="s">EBITDA ÷ line interest $350.0k</div></div><div class="kpi"><div class="k">Lender DSCR – downside</div><div class="v">1.66x</div><div class="s">after tax, maint. CapEx, line interest</div></div><div class="kpi"><div class="k">Free cash flow 2026</div><div class="v">$(63)k</div><div class="s">CFO − unfinanced CapEx − distributions</div></div><div class="kpi"><div class="k">Borrowing base</div><div class="v">$3,430k</div><div class="s">0.69x of the line limit</div></div><div class="kpi"><div class="k">Hard collateral ÷ term loans</div><div class="v">n/a</div><div class="s">no new term loan</div></div><div class="kpi"><div class="k">Connected exposure</div><div class="v">$5,000k</div><div class="s">all entities under common control</div></div></div>
+<p>Nordlys Canada is profitable and growing: EBITDA rose to $1,400k, and EBITDA covers interest on a fully drawn $5.0M line 4.00x. Cash flow can carry the line.</p><p>The organizational chart shows that <strong>the parent is owner, only supplier and largest creditor</strong> at once. It sets the transfer prices that decide margins, it is owed $2.0M, and its terms of sale keep title to $2.0M of unpaid machines. Its only support is a comfort letter, which is a statement of policy, not a promise to pay.</p><p>So the line can only be as big as the security the bank actually controls: the borrowing base is about <strong>$3,430k</strong>, 0.69x of the $5.0M request. We recommend a line at the borrowing base on the borrower's own strength, or the full $5.0M only with a parent guarantee, and in either case a subordination of the parent payable and a waiver of retention of title.</p>
+</section><section class="card" id="scorecard"><h2><span class="section-number">R</span>Financial Ratio Scorecard</h2>
+<p>All core ratio groups for 2024–2026 and pro forma after the transaction.</p><div class="table-wrap"><table class=""><caption>Scorecard summary</caption><thead><tr><th>Category</th><th>Rating</th><th>Direction</th><th>Key ratio</th></tr></thead><tbody><tr><td>Liquidity</td><td class="warn">Acceptable</td><td class="good">Stable</td><td>Current ratio 1.47x PF</td></tr><tr><td>Efficiency</td><td class="warn">Acceptable</td><td class="good">Stable</td><td>CCC 94 → 96 days</td></tr><tr><td>Leverage</td><td class="good">Strong</td><td class="good">Stable</td><td>FD/EBITDA 1.76x PF</td></tr><tr><td>Coverage</td><td class="good">Strong</td><td class="good">Improving</td><td>Lender DSCR downside 1.66x</td></tr><tr><td>Profitability</td><td class="warn">Acceptable</td><td class="good">Improving</td><td>EBITDA margin 7.6%</td></tr></tbody></table></div><h3>1. Liquidity</h3><div class="table-wrap"><table class=""><caption>1. Liquidity ratios</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th><th>Typical lender guideline</th><th>Assessment*</th></tr></thead><tbody><tr><td>Current ratio</td><td>1.45x</td><td>1.47x</td><td>1.47x</td><td>1.47x</td><td class="muted">≥ 1.20x</td><td class="warn">Acceptable</td></tr><tr><td>Quick ratio</td><td>0.73x</td><td>0.72x</td><td>0.71x</td><td>0.71x</td><td class="muted">≥ 1.00x</td><td class="warn">Acceptable</td></tr><tr><td>Working capital ($000s)</td><td>2,050</td><td>2,303</td><td>2,540</td><td>2,540</td><td class="muted">Positive</td><td class="good">Strong</td></tr></tbody></table></div><p class="small"><strong>Reading:</strong> The current ratio was 1.47x at the end of 2026 and is 1.47x after closing.</p><h3>2. Efficiency (activity)</h3><div class="table-wrap"><table class=""><caption>2. Efficiency (activity) ratios</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th><th>Typical lender guideline</th><th>Assessment*</th></tr></thead><tbody><tr><td>Days sales outstanding</td><td>68.4</td><td>68.8</td><td>71.0</td><td>—</td><td class="muted">≤ 45 days</td><td class="bad">Weak</td></tr><tr><td>Days inventory outstanding</td><td>91.2</td><td>93.9</td><td>98.6</td><td>—</td><td class="muted">Industry norm</td><td class=""></td></tr><tr><td>Days payables outstanding</td><td>65.6</td><td>67.8</td><td>74.0</td><td>—</td><td class="muted">Close to terms</td><td class=""></td></tr><tr><td>Cash conversion cycle (days)</td><td>94.1</td><td>94.9</td><td>95.7</td><td>—</td><td class="muted">Stable or shortening</td><td class=""></td></tr><tr><td>Total asset turnover</td><td>2.27x</td><td>2.27x</td><td>2.18x</td><td>2.18x</td><td class="muted">Stable or rising</td><td class=""></td></tr></tbody></table></div><p class="small"><strong>Reading:</strong> Collection period 71 days, inventory 99 days; cash conversion cycle 94 → 96 days.</p><h3>3. Leverage</h3><div class="table-wrap"><table class=""><caption>3. Leverage ratios</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th><th>Typical lender guideline</th><th>Assessment*</th></tr></thead><tbody><tr><td>Funded debt ($000s)</td><td>2,250</td><td>2,347</td><td>2,460</td><td>2,460</td><td class="muted"></td><td class=""></td></tr><tr><td>Funded debt / EBITDA</td><td>2.05x</td><td>1.88x</td><td>1.76x</td><td>1.76x</td><td class="muted">≤ 3.00–3.50x</td><td class="good">Strong</td></tr><tr><td>Total liabilities / equity</td><td>1.82x</td><td>1.78x</td><td>1.80x</td><td>1.80x</td><td class="muted">≤ 2.00x</td><td class="warn">Acceptable</td></tr><tr><td>Total liabilities / tangible net worth</td><td>1.86x</td><td>1.82x</td><td>1.83x</td><td>1.83x</td><td class="muted">≤ 2.50x</td><td class="warn">Acceptable</td></tr><tr><td>Equity / total assets</td><td>35.5%</td><td>35.9%</td><td>35.7%</td><td>35.7%</td><td class="muted">≥ 30%</td><td class="good">Strong</td></tr></tbody></table></div><p class="small"><strong>Reading:</strong> Funded debt / EBITDA 1.76x → 1.76x after closing; total liabilities / equity 1.80x pro forma.</p><h3>4. Coverage</h3><div class="table-wrap"><table class=""><caption>4. Coverage ratios</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th><th>Typical lender guideline</th><th>Assessment*</th></tr></thead><tbody><tr><td>EBITDA interest coverage</td><td>5.00x</td><td>5.00x</td><td>5.00x</td><td>4.00x</td><td class="muted">≥ 3.00x</td><td class="good">Strong</td></tr><tr><td>Debt service ($000s)</td><td>—</td><td>250</td><td>280</td><td>350</td><td class="muted">PF: term DS + line interest</td><td class=""></td></tr><tr><td>DSCR – EBITDA ÷ debt service</td><td>—</td><td>5.00x</td><td>5.00x</td><td>4.00x</td><td class="muted">≥ 1.25x</td><td class="good">Strong</td></tr><tr><td>DSCR – lender basis</td><td>—</td><td>2.01x</td><td>1.85x</td><td>2.13x</td><td class="muted">≥ 1.20–1.25x</td><td class="good">Strong</td></tr><tr><td>Free cash flow after distributions ($000s)</td><td>108</td><td>(147)</td><td>(63)</td><td>—</td><td class="muted">Positive</td><td class="bad">Weak</td></tr></tbody></table></div><p class="small"><strong>Reading:</strong> EBITDA ÷ total debt service 4.00x on 2026 results; lender DSCR 2.19x (run-rate), 2.50x (plan), 1.66x (downside).</p><h3>5. Profitability</h3><div class="table-wrap"><table class=""><caption>5. Profitability ratios</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th><th>Typical lender guideline</th><th>Assessment*</th></tr></thead><tbody><tr><td>Revenue growth</td><td>—</td><td>9.4%</td><td>5.7%</td><td>—</td><td class="muted">Positive</td><td class="good">Strong</td></tr><tr><td>Gross margin</td><td>20.0%</td><td>20.0%</td><td>20.0%</td><td>—</td><td class="muted">Stable or rising</td><td class=""></td></tr><tr><td>EBITDA margin</td><td>6.9%</td><td>7.1%</td><td>7.6%</td><td>—</td><td class="muted">Industry norm</td><td class=""></td></tr><tr><td>Net profit margin</td><td>3.7%</td><td>3.8%</td><td>4.1%</td><td>—</td><td class="muted">≥ 3%</td><td class="warn">Acceptable</td></tr><tr><td>Return on equity</td><td>23.5%</td><td>24.3%</td><td>25.0%</td><td>—</td><td class="muted">≥ 12%</td><td class="good">Strong</td></tr><tr><td>Distribution payout</td><td>68.0%</td><td>59.4%</td><td>66.1%</td><td>—</td><td class="muted">≤ 50% of NI</td><td class=""></td></tr></tbody></table></div><p class="small"><strong>Reading:</strong> EBITDA margin 6.9% → 7.6%; distributions 66% of 2026 net income.</p><p class="small">*Assessment applies to the pro forma figure where shown, otherwise to 2026. Guidelines are typical teaching reference points, not a specific bank's policy.</p>
+</section><section class="card" id="overview"><h2><span class="section-number">1</span>Borrower and Business Overview</h2>
+<dl class="facts"><div class="fact"><dt>Borrower</dt><dd>Nordlys Equipment Canada Ltd.</dd></div><div class="fact"><dt>Industry</dt><dd>Forestry-equipment distribution</dd></div><div class="fact"><dt>Location</dt><dd>Prince George, British Columbia</dd></div><div class="fact"><dt>Operating history</dt><dd>12 years</dd></div><div class="fact"><dt>Employees</dt><dd>46</dd></div><div class="fact"><dt>Ownership</dt><dd>100% Nordlys AS, Norway</dd></div></dl><p>Nordlys Canada sells and services its parent's forestry machines across Canada. Revenue grew 15.6% to $18,500k; EBITDA margin is 7.6%.</p><p><strong>Business risk assessment:</strong> forestry equipment demand follows lumber prices and is cyclical. Margins depend on the parent's transfer prices and the euro.</p>
+</section><section class="card" id="orgchart"><h2><span class="section-number">2</span>Organizational Chart and Connected Exposure</h2>
+<p>The model organizational chart. Boxes show who owns what; badges show each entity's role in the credit; dotted arrows show the money flows a lender must watch.</p><figure class="orgchart"><svg class="orgchart-svg" viewBox="0 0 940 470" role="img" aria-label="Organizational chart – Nordlys Equipment Canada Ltd." font-family="Inter, DM Sans, sans-serif"><defs><marker id="p9-mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#047857"/></marker><marker id="p9-mf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker></defs><g><path d="M240 79 V124.5 H430 V170" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M710 99 V134.5 H510 V170" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M470 249 V294.5 H470 V340" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M300 382.4 C220 382.4 240 209.5 320 209.5" fill="none" stroke="#b45309" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#p9-mf)"/></g><g><rect x="122" y="24" width="240" height="59" rx="28" fill="rgba(21,26,61,.06)"/><rect x="120" y="20" width="240" height="59" rx="28" fill="#f4f4f4" stroke="#63698b" stroke-width="1.6"/><text x="240" y="47" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Erik Lund</text><text x="240" y="64" text-anchor="middle" font-size="12" fill="#63698b">Founder · 70%</text><rect x="562" y="24" width="300" height="79" rx="10" fill="rgba(21,26,61,.06)"/><rect x="560" y="20" width="300" height="79" rx="10" fill="#fafafa" stroke="#9c9c9c" stroke-width="1.6" stroke-dasharray="5 4"/><rect x="650.1" y="32" width="119.7" height="17" rx="8.5" fill="#e8e7e7"/><text x="710" y="44" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#63698b">MINORITY INVESTOR</text><text x="710" y="67" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Fjord Capital Partners Fund II</text><text x="710" y="84" text-anchor="middle" font-size="12" fill="#63698b">Private equity fund · 30%</text><rect x="322" y="174" width="300" height="79" rx="10" fill="rgba(21,26,61,.06)"/><rect x="320" y="170" width="300" height="79" rx="10" fill="#fff" stroke="#b45309" stroke-width="2" stroke-dasharray="7 5"/><rect x="376.6" y="182" width="186.8" height="17" rx="8.5" fill="#fef3c7"/><text x="470" y="194" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#b45309">PARENT · COMFORT LETTER ONLY</text><text x="470" y="217" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Nordlys AS</text><text x="470" y="234" text-anchor="middle" font-size="12" fill="#63698b">Manufacturer · Norway</text><rect x="302" y="344" width="340" height="106" rx="10" fill="rgba(21,26,61,.06)"/><rect x="300" y="340" width="340" height="106" rx="10" fill="#f1f7fb" stroke="#095489" stroke-width="3"/><rect x="437.6" y="352" width="64.8" height="17" rx="8.5" fill="#095489"/><text x="470" y="364" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#fff">BORROWER</text><text x="470" y="387" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Nordlys Equipment Canada Ltd.</text><text x="470" y="404" text-anchor="middle" font-size="12" fill="#63698b">Distributes forestry equipment</text><line x1="312" x2="628" y1="413" y2="413" stroke="#91bede" stroke-width="1"/><text x="314" y="431" font-size="12" fill="#232845">Operating line (requested)</text><text x="626" y="431" text-anchor="end" font-size="12" font-weight="700" fill="#095489">$5.0M</text></g><g><rect x="413.3" y="145.8" width="33.3" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="430" y="160.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">70%</text><rect x="493.3" y="145.8" width="33.3" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="510" y="160.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">30%</text><rect x="450.1" y="315.8" width="39.8" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="470" y="330.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">100%</text><rect x="190.6" y="285.9" width="118.7" height="20" rx="10" fill="#fffaf0" stroke="#b45309" stroke-width="1.2"/><text x="250" y="299.9" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Owes parent $2.0M</text></g></svg><div class="org-legend"><span><i style="border:3px solid #095489;background:#f1f7fb"></i>Borrower</span><span><i style="border:2px solid #047857"></i>Guarantor</span><span><i style="border:2px dashed #b45309"></i>Related · no guarantee</span><span><i style="border:2px dashed #2a74ab"></i>Connected borrower</span><span><i style="border:2px dashed #9c9c9c;background:#fafafa"></i>Third party</span><span><b style="color:#4a5072">━</b> Ownership %</span><span><b style="color:#047857">╍▶</b> Guarantee</span><span><b style="color:#b45309">┈▶</b> Money flow (rent, loans, fees)</span></div></figure><div class="two-col"><div class="note-box"><h3>How to read the chart</h3><ul class=""><li><strong>Borrower:</strong> Nordlys Equipment Canada. <strong>Guarantors:</strong> none.</li><li><strong>A comfort letter is not a guarantee.</strong> It states the parent's intention to support, but is usually not legally binding.</li><li><strong>The $2.0M owed to the parent</strong> should be postponed or subordinated, so the parent cannot be repaid ahead of the bank.</li><li><strong>Supplier dependence:</strong> the parent is the only supplier and sets the transfer prices that decide the borrower's margins.</li><li><strong>Beneficial owners:</strong> Erik Lund (70% indirect). For the fund, look through to its general partner and any individual with 25% or more.</li></ul></div><div><div class="table-wrap"><table class="exposure-table"><caption>Connected exposure to the bank</caption><thead><tr><th>Entity</th><th>Facility</th><th>Amount</th></tr></thead><tbody><tr class=""><td>Nordlys Equipment Canada Ltd.</td><td>Operating line (requested)</td><td>$5.0M</td></tr><tr class="total"><td colspan="2">Total connected exposure</td><td>$5.0M</td></tr></tbody></table></div><div class="table-wrap"><table class=""><caption>Effective ownership of the borrower</caption><thead><tr><th>Individual</th><th>Effective ownership</th><th>Beneficial owner (≥ 25%)?</th><th>How calculated</th></tr></thead><tbody><tr><td>Erik Lund</td><td>70%</td><td class="good">Yes</td><td>70% of Nordlys AS × 100%</td></tr><tr><td>Fjord Capital Partners Fund II</td><td>30%</td><td class="good">Yes</td><td>30% of Nordlys AS × 100%; look through to its general partner and any 25% investor</td></tr></tbody></table></div></div></div><p><strong>Change of ownership:</strong> the fund must sell by 2028. A sale could bring a new owner to the top of the chart, so the bank needs a change-of-control clause.</p>
+</section><section class="card" id="request"><h2><span class="section-number">3</span>Financing Request and Purpose</h2>
+<div class="two-col"><div class="note-box"><h3>Facility – Operating line</h3><ul class=""><li>$5,000,000 requested, prime + 2.55% (7.00%)</li><li>Interest if fully drawn: <strong>$350.0k</strong> a year</li><li>Margined 75% A/R under 90 days, 50% eligible inventory</li><li>GSA</li></ul></div></div><div class="table-wrap"><table class=""><caption>Sources and uses of funds ($000s)</caption><thead><tr><th>Uses</th><th>Amount</th><th>Sources</th><th>Amount</th></tr></thead><tbody><tr><td>Repay line at other bank</td><td>2,460</td><td>New operating line (initial draw)</td><td>2,460</td></tr><tr class="total"><td>Total uses</td><td>2,460</td><td>Total sources</td><td>2,460</td></tr></tbody></table></div><p><strong>Purpose assessment:</strong> a larger line to carry more stock is reasonable for a growing distributor, but only as far as the stock and receivables are the bank's security.</p>
+</section><section class="card" id="performance"><h2><span class="section-number">4</span>Historical Financial Performance</h2>
+<div class="table-wrap"><table class=""><caption>Profitability and growth</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Formula</th></tr></thead><tbody><tr><td>Revenue growth</td><td>—</td><td>9.4%</td><td>5.7%</td><td>Revₜ ÷ Revₜ₋₁ − 1</td></tr><tr><td>Gross margin</td><td>20.0%</td><td>20.0%</td><td>20.0%</td><td>Gross profit ÷ Revenue</td></tr><tr><td>EBITDA margin</td><td>6.9%</td><td>7.1%</td><td>7.6%</td><td>EBITDA ÷ Revenue</td></tr><tr><td>Net profit margin</td><td>3.7%</td><td>3.8%</td><td>4.1%</td><td>Net income ÷ Revenue</td></tr><tr><td>Return on equity</td><td>23.5%</td><td>24.3%</td><td>25.0%</td><td>Net income ÷ Equity</td></tr></tbody></table></div><p>Revenue grew 15.6% from 2024 to 2026, reaching $18,500k. Gross margin moved from 20.0% to 20.0% and EBITDA from $1,100k to $1,400k, so the EBITDA margin is improving (6.9% → 7.6%). Net income was $757k in 2026 and return on equity 25.0%.</p>
+</section><section class="card" id="liquidity"><h2><span class="section-number">5</span>Liquidity and Working Capital</h2>
+<div class="table-wrap"><table class=""><caption>Liquidity and working capital</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th></tr></thead><tbody><tr><td>Current ratio</td><td>1.45x</td><td>1.47x</td><td>1.47x</td><td>1.47x</td></tr><tr><td>Quick ratio</td><td>0.73x</td><td>0.72x</td><td>0.71x</td><td>0.71x</td></tr><tr><td>Working capital ($000s)</td><td>2,050</td><td>2,303</td><td>2,540</td><td>2,540</td></tr><tr><td>DSO (days)</td><td>68.4</td><td>68.8</td><td>71.0</td><td>—</td></tr><tr><td>DIO (days)</td><td>91.2</td><td>93.9</td><td>98.6</td><td>—</td></tr><tr><td>DPO (days)</td><td>65.6</td><td>67.8</td><td>74.0</td><td>—</td></tr><tr><td>Cash conversion cycle (days)</td><td>94.1</td><td>94.9</td><td>95.7</td><td>—</td></tr></tbody></table></div><p>The current ratio was 1.47x at the end of 2026 and is 1.47x after closing; the quick ratio after closing is 0.71x, with cash of about $300k. Receivables are collected in about 71 days (2024: 68) and inventory is held for about 99 days (2024: 91); the cash conversion cycle moved from 94 to 96 days.</p>
+</section><section class="card" id="leverage"><h2><span class="section-number">6</span>Leverage and Capitalization</h2>
+<div class="table-wrap"><table class=""><caption>Leverage and capitalization</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th></tr></thead><tbody><tr><td>Funded debt ($000s)</td><td>2,250</td><td>2,347</td><td>2,460</td><td>2,460</td></tr><tr><td>Funded debt / EBITDA</td><td>2.05x</td><td>1.88x</td><td>1.76x</td><td>1.76x</td></tr><tr><td>Total liabilities / equity</td><td>1.82x</td><td>1.78x</td><td>1.80x</td><td>1.80x</td></tr><tr><td>Total liabilities / TNW</td><td>1.86x</td><td>1.82x</td><td>1.83x</td><td>1.83x</td></tr><tr><td>Equity / total assets</td><td>35.5%</td><td>35.9%</td><td>35.7%</td><td>35.7%</td></tr><tr><td>EBITDA interest coverage</td><td>5.00x</td><td>5.00x</td><td>5.00x</td><td>4.00x</td></tr></tbody></table></div><p>Funded debt was 1.76x of EBITDA in 2026 and becomes 1.76x after closing, within the 3.0–3.5x range typical for a mid-market borrower. Total liabilities to equity moves from 1.80x to 1.80x, and equity is 35.7% of total assets. EBITDA covers 2027 pro forma interest 4.00x.</p>
+</section><section class="card" id="cashflow"><h2><span class="section-number">7</span>Cash Flow and Debt-Service Capacity</h2>
+<div class="table-wrap"><table class=""><caption>Historical cash flow and coverage ($000s)</caption><thead><tr><th>Item</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody><tr><td>EBITDA</td><td>1,100</td><td>1,250</td><td>1,400</td></tr><tr><td>Cash flow from operations</td><td>628</td><td>358</td><td>547</td></tr><tr><td>− Unfinanced CapEx</td><td>(120)</td><td>(105)</td><td>(110)</td></tr><tr><td>− Distributions</td><td>(400)</td><td>(400)</td><td>(500)</td></tr><tr class="total"><td>= Free cash flow after distributions</td><td class="good">108</td><td class="bad">(147)</td><td class="bad">(63)</td></tr><tr><td>Debt service (interest + prior-year CPLTD)</td><td>—</td><td>250</td><td>280</td></tr><tr><td>DSCR – EBITDA basis</td><td>—</td><td class="good">5.00x</td><td class="good">5.00x</td></tr><tr><td>DSCR – lender basis</td><td>—</td><td class="good">2.01x</td><td class="good">1.85x</td></tr></tbody></table></div><div class="table-wrap"><table class=""><caption>Pro forma annual debt service ($000s)</caption><thead><tr><th>Obligation</th><th>Balance</th><th>Annual service</th></tr></thead><tbody><tr><td>Operating line interest (full $5.0M at 7.00%)</td><td>5,000</td><td>$350.0k</td></tr><tr class="total"><td>Total debt service</td><td>5,000</td><td>$350.0k</td></tr></tbody></table></div><p>Cash flow from operations was $547k in 2026. After $110k of unfinanced CapEx and $500k of distributions (66% of net income), free cash flow was $(63)k. The lender-basis DSCR on existing debt was 1.85x.</p><p>On the new structure, term-debt service is $0.0k and total debt service including line interest is $350.0k. On 2026 earnings EBITDA covers total debt service 4.00x, and the lender DSCR (after cash taxes, maintenance CapEx and distributions) meets policy at 2.19x.</p>
+</section><section class="card" id="proforma"><h2><span class="section-number">8</span>Pro Forma Analysis</h2>
+<div class="table-wrap"><table class=""><caption>Pro forma coverage on the new structure (distributions $300k)</caption><thead><tr><th>($000s)</th><th>2026 run-rate</th><th>Mgmt 2027</th><th>Downside 2027</th><th>Mgmt 2028</th></tr></thead><tbody><tr><td>Revenue</td><td>18,500</td><td>20,000</td><td>18,000</td><td>21,500</td></tr><tr><td>EBITDA</td><td>1,400</td><td>1,550</td><td>1,150</td><td>1,700</td></tr><tr><td>Depreciation</td><td>90</td><td>90</td><td>90</td><td>90</td></tr><tr><td>Interest</td><td>350</td><td>350</td><td>350</td><td>350</td></tr><tr><td>Cash taxes</td><td>254</td><td>294</td><td>188</td><td>334</td></tr><tr class="total"><td>Cash available for debt service</td><td>766</td><td>876</td><td>582</td><td>986</td></tr><tr><td>Term-debt service</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>Line interest</td><td>350.0</td><td>350.0</td><td>350.0</td><td>350.0</td></tr><tr class="total"><td>Surplus / (deficit)</td><td>416</td><td>526</td><td>232</td><td>636</td></tr><tr><td>DSCR – EBITDA ÷ term DS</td><td class="bad">0.00x</td><td class="bad">0.00x</td><td class="bad">0.00x</td><td class="bad">0.00x</td></tr><tr><td>DSCR – EBITDA ÷ total DS</td><td class="good">4.00x</td><td class="good">4.43x</td><td class="good">3.29x</td><td class="good">4.86x</td></tr><tr><td>Lender DSCR</td><td class="good">2.19x</td><td class="good">2.50x</td><td class="good">1.66x</td><td class="good">2.82x</td></tr></tbody></table></div><p>On the new structure the lender DSCR is 2.50x on management's 2027 plan (meets policy) and 2.82x in 2028. In the lender downside it is <strong>1.66x</strong>, which meets policy; the surplus after debt service is $232k.</p>
+</section><section class="card" id="sensitivity"><h2><span class="section-number">9</span>Projections, Downside and Sensitivity</h2>
+<div class="legend"><span class="lg">≥ policy</span><span class="lw">1.00x – policy (thin)</span><span class="lb">&lt; 1.00x (shortfall)</span></div><div class="table-wrap"><table class="grid"><caption>EBITDA below management 2027 ($000s)</caption><thead><tr><th>Shortfall</th><th>EBITDA</th><th>EBITDA ÷ term DS</th><th>Lender DSCR</th><th>Surplus / (deficit)</th></tr></thead><tbody><tr><td>−0%</td><td>1,550</td><td class="bad">0.00x</td><td class="good">2.50x</td><td class="good">526</td></tr><tr><td>−5%</td><td>1,472</td><td class="bad">0.00x</td><td class="good">2.34x</td><td class="good">469</td></tr><tr><td>−10%</td><td>1,395</td><td class="bad">0.00x</td><td class="good">2.18x</td><td class="good">412</td></tr><tr><td>−15%</td><td>1,318</td><td class="bad">0.00x</td><td class="good">2.01x</td><td class="good">355</td></tr><tr><td>−20%</td><td>1,240</td><td class="bad">0.00x</td><td class="good">1.85x</td><td class="good">298</td></tr><tr><td>−30%</td><td>1,085</td><td class="bad">0.00x</td><td class="good">1.53x</td><td class="good">184</td></tr></tbody></table></div><div class="table-wrap"><table class=""><caption>Break-even EBITDA ($000s)</caption><thead><tr><th>Threshold</th><th>EBITDA required</th><th>vs 2026 actual</th><th>vs mgmt 2027</th><th>vs downside 2027</th></tr></thead><tbody><tr><td>EBITDA ÷ total DS = 1.00x</td><td>350</td><td>(1,050)</td><td>(1,200)</td><td>(800)</td></tr><tr><td>EBITDA ÷ total DS = 1.25x</td><td>437</td><td>(962)</td><td>(1,112)</td><td>(712)</td></tr><tr><td>Lender DSCR = 1.00x</td><td>835</td><td>(565)</td><td>(715)</td><td>(315)</td></tr><tr><td>Lender DSCR = 1.25x</td><td>954</td><td>(446)</td><td>(596)</td><td>(196)</td></tr></tbody></table></div><p>Management projects EBITDA of $1,550k in 2027 and $1,700k in 2028, against $1,400k in 2026. The lender downside gives $1,150k. To reach a 1.00x lender DSCR the business needs about $835k of EBITDA, and $954k for 1.25x.</p><h3>What the sensitivities tell us</h3><ul class=""><li><strong>Break-even:</strong> EBITDA ÷ total debt service stays at or above 1.25x down to about $437k of EBITDA.</li><li><strong>Lender basis:</strong> after taxes, maintenance CapEx and distributions, 1.25x needs about $954k of EBITDA (downside: $1,150k).</li><li><strong>Interest rates:</strong> the term debt is fixed; the shock table on the dashboard shows the cost of +100 to +300 bp on a fully drawn line.</li></ul>
+</section><section class="card" id="repayment"><h2><span class="section-number">10</span>Primary and Secondary Repayment Sources</h2>
+<div class="two-col"><div class="note-box"><h3>Primary – operating cash flow</h3><p>Conversion of receivables and inventory to cash, plus operating cash flow. EBITDA covers interest on the full line 4.00x. <strong>Assessment: adequate.</strong></p></div><div class="note-box warning"><h3>Secondary – collateral and guarantees</h3><ul class=""><li>Borrowing base about $3,430k: receivables under 90 days plus paid-for inventory only.</li><li>No guarantees; the comfort letter is not enforceable.</li><li>Unpaid machines ($2.0M) belong to the parent until paid.</li></ul></div></div>
+</section><section class="card" id="collateral"><h2><span class="section-number">11</span>Collateral and Line Availability</h2>
+<div class="table-wrap"><table class=""><caption>Borrowing base and collateral ($000s)</caption><thead><tr><th>Item</th><th>Value</th><th>Coverage / comment</th></tr></thead><tbody><tr><td>Receivables</td><td>3,600</td><td>less ineligible 360 × 75%</td></tr><tr><td>Inventory</td><td>4,000</td><td>less ineligible 2,000 × 50%</td></tr><tr><td>Borrowing base</td><td>3,430</td><td class="bad">0.69x of the $5,000k limit</td></tr><tr><td>Total connected exposure</td><td>5,000</td><td>see organizational chart</td></tr></tbody></table></div><p><strong>Is the $5.0M line supported?</strong> No. Receivables under 90 days ($3,240k × 75% = $2,430k) plus paid-for inventory ($2,000k × 50% = $1,000k) give about <strong>$3,430k</strong>. The $2.0M of machines the parent still owns cannot be counted unless the parent waives its retention of title.</p>
+</section><section class="card" id="risks"><h2><span class="section-number">12</span>Key Risks</h2>
+<div class="table-wrap"><table class="risk-table"><caption>Key risk register</caption><thead><tr><th>Risk</th><th>Severity</th><th>Evidence</th></tr></thead><tbody><tr><td>Parent support not binding</td><td class="bad">High</td><td>Comfort letter only; parent abroad</td></tr><tr><td>Retention of title</td><td class="bad">High</td><td>$2.0M of inventory owned by the parent until paid</td></tr><tr><td>Parent ranks first in practice</td><td class="warn">Medium</td><td>$2.0M payable; parent controls supply</td></tr><tr><td>Currency</td><td class="warn">Medium</td><td>Euro purchases, CAD sales, unhedged</td></tr><tr><td>Ownership change</td><td class="warn">Medium</td><td>Fund exit by 2028</td></tr></tbody></table></div>
+</section><section class="card" id="mitigants"><h2><span class="section-number">13</span>Risk Mitigants</h2>
+<ul class=""><li><strong>Profitable, growing distributor</strong> with no term debt.</li><li><strong>Diversified customers</strong> (about 120 contractors and dealers).</li><li><strong>Sizeable parent</strong> with an interest in keeping its Canadian market.</li></ul>
+</section><section class="card" id="structure"><h2><span class="section-number">14</span>Recommended Structure and Conditions</h2>
+<div class="two-col"><div class="note-box"><h3>Operating line</h3><ul class=""><li>Approved up to the borrowing base (about $3.4M today)</li><li>Up to $5.0M only with an unconditional parent guarantee</li><li>Monthly borrowing base; parent-titled stock excluded</li></ul></div><div class="note-box"><h3>Parent arrangements</h3><ul class=""><li>Postponement and subordination of the parent payable</li><li>Waiver of retention of title on stock the bank finances</li><li>Supply agreement reviewed</li></ul></div></div><h3>Conditions precedent</h3><ol class="cond-list"><li>Postponement and subordination agreement from Nordlys AS for all amounts owed to it.</li><li>Waiver of retention of title (or exclusion of parent-titled stock from the base).</li><li>Parent guarantee if the line is to exceed the borrowing base.</li><li>KYC: Erik Lund; Fjord Capital's general partner and any 25% investor; Nordlys AS directors (documents from Norway).</li><li>FX hedging policy approved by the board.</li></ol><h3>Financial covenants</h3><ul class=""><li><strong>Borrowing base</strong> reported monthly; line never above the base.</li><li><strong>Tangible net worth ≥ $2.5M.</strong></li><li><strong>Dividends to the parent</strong> only if the line has at least $500k of unused availability.</li><li><strong>Change of control</strong> of Nordlys AS needs the bank's consent.</li></ul><h3>Monitoring</h3><ul class=""><li>Annual financial statements of Nordlys AS.</li><li>Quarterly field exam of inventory in the first year.</li><li>Annual review of the full connected group, with the organizational chart redrawn and dated.</li><li>Watch-list trigger if any covenant is breached or quarterly results fall below the lender downside case.</li></ul>
+</section><section class="card" id="recommendation"><h2><span class="section-number">15</span>Final Recommendation</h2>
+<p>We recommend <strong>approval with conditions</strong> of an operating line equal to the borrowing base (about $3,430k), increasing toward $5.0M only with an unconditional guarantee from Nordlys AS. The parent payable must be subordinated in either case.</p>
+</section><section class="card" id="appendix"><h2><span class="section-number">A</span>Appendix – Definitions and Key Assumptions</h2>
+<ul class="assume"><li>Funded debt = operating line + current portion of LTD + long-term debt (shareholder loans shown separately).</li><li>DSCR – EBITDA basis = EBITDA ÷ debt service. Lender DSCR = (EBITDA − cash taxes − maintenance CapEx − distributions) ÷ (term-debt service + line interest).</li><li>Prime rate assumed 4.45%; tax rate 26.5%; line interest calculated on the full limit (conservative).</li><li>Pro forma distributions: $300k a year (recommended level).</li><li>Connected exposure adds every facility owed to the bank by entities under common control (see the organizational chart).</li></ul>
+</section>
+      </main>
+      <nav aria-label="Report sections"><h2>Report contents</h2><div><a href="#summary">Executive summary</a><a href="#scorecard">Financial Ratio Scorecard</a><a href="#overview">1. Borrower</a><a href="#orgchart">2. Organizational Chart</a><a href="#request">3. Financing Request</a><a href="#performance">4. Historical Financial Performance</a><a href="#liquidity">5. Liquidity</a><a href="#leverage">6. Leverage</a><a href="#cashflow">7. Cash Flow</a><a href="#proforma">8. Pro Forma Analysis</a><a href="#sensitivity">9. Projections, Downside</a><a href="#repayment">10. Primary</a><a href="#collateral">11. Collateral</a><a href="#risks">12. Key Risks</a><a href="#mitigants">13. Risk Mitigants</a><a href="#structure">14. Recommended Structure</a><a href="#recommendation">15. Final Recommendation</a><a href="#appendix">Appendix – Definitions and Key Assumptions</a></div></nav>
+    </div>
+    <footer>Fictional case prepared for commercial credit-analysis teaching. Amounts in $000s unless stated. <p class="site-footnote" style="margin:8px 0 0;font-size:13px;opacity:.85;">&copy; 2026 Mojgan Samandar. All rights reserved.</p></footer>
+  </div>
+</body>
+</html>

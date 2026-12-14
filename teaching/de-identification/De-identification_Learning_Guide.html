@@ -4184,16 +4184,19 @@ html.no-handson .gv-feeds{display:none}
             </tr>
             <tr>
               <td>Microaggregation</td>
-              <td>Clusters at least k similar records and replaces each value with the cluster mean or centroid.</td>
-              <td class="ex">Cluster records into groups of k = 5 by age and income and publish the cluster averages.
-              </td>
+              <td>Groups at least k similar records, then replaces each record's value with a group summary, often the
+                mean. <b>The rows stay</b> as separate records, but several rows now share the same or similar values,
+                so the data can still be analyzed row by row.</td>
+              <td class="ex">Three patients aged 41, 43 and 45 are each shown as age 43.</td>
               <td>Small or homogeneous groups can leave sensitive values exposed.</td>
             </tr>
             <tr>
               <td>Aggregation</td>
-              <td>Turns person-level microdata into counts, rates, averages or cross-tabs, with minimum cell sizes and
-                complementary suppression.</td>
-              <td class="ex">Regional incidence per 10,000 residents with cells &lt; 5 suppressed.</td>
+              <td>Combines many records into a summary, such as a count, rate or average. <b>The rows are
+                collapsed</b>, so individual records disappear from the released result. Small cells are suppressed
+                (minimum cell size).</td>
+              <td class="ex">"12 patients are in this age group"; regional incidence per 10,000 residents with cells
+                &lt; 5 suppressed.</td>
               <td>Small groups and repeated queries can still reveal individuals (differencing).</td>
             </tr>
             <tr>

@@ -362,7 +362,16 @@
 .exnav a.step.on .n{background:#047857;color:#fff}
 @media print{.exnav{display:none}}
 @media (max-width:600px){.exnav .extitle{width:100%}}
-  </style>
+  
+.orgchart{margin:16px 0 6px;padding:14px;border:1px solid #bfdaed;border-radius:14px;background:#fff;overflow-x:auto}
+.orgchart-svg{display:block;width:100%;min-width:640px;height:auto}
+.org-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 0;font-size:.78rem;color:#63698b}
+.org-legend span{display:inline-flex;align-items:center;gap:6px}
+.org-legend i{display:inline-block;width:18px;height:12px;border-radius:3px;background:#fff}
+.exposure-table td:last-child,.exposure-table th:last-child{text-align:right}
+.exposure-table tr.ext td{color:#63698b;font-style:italic}
+.exnav{position:static}
+</style>
 </head>
 <body>
   <div class="page-shell">
@@ -647,10 +656,29 @@
           </aside>
         </section>
 
-        <section class="card assignment" id="assignment">
+        <!--orgchart:case--><section class="card" id="orgchart">
+          <h2><span class="section-number">O</span>Ownership Structure – Draw the Organizational Chart</h2>
+          <p>Before you analyse the numbers, draw the borrower's <strong>organizational (corporate structure) chart</strong>. It shows who owns the
+          borrower, which related companies sit around it, how money moves between them, who guarantees the loans and how much the bank is owed in total.
+          If you need a refresher, see the <a href="../org_chart_guide.html">organizational chart guide</a>.</p>
+          <h3>Facts to put on the chart</h3>
+          <ul><li>Priya Sharma owns 70% of Cedar Valley Foods Ltd.; Arjun Sharma owns 30%.</li><li>There is no holding company and no sister or subsidiary company: Cedar Valley is the only company in the group.</li><li>The owners have lent the company $150,000 (shareholders' loans): unsecured, interest-free, no repayment terms, not postponed.</li><li>Both owners offer joint and several personal guarantees limited to $300,000.</li><li>Requested facilities: $1,200,000 term loan and an operating line of $1,100,000. Existing equipment loans ($910,000) and the commercial mortgage ($720,000) are also owed by Cedar Valley.</li></ul>
+          <h3>How to draw it</h3>
+          <ol>
+            <li>Put the individual owners at the top and the borrower below them; draw ownership lines labelled with each percentage.</li>
+            <li>Add every related company (holding, property, sister or subsidiary) and how it is owned.</li>
+            <li>Mark the <strong>borrower</strong> and each <strong>guarantor</strong> (with any limit on the guarantee); mark related companies that give no guarantee.</li>
+            <li>Draw the money flows that matter to a lender: rent, shareholder loans, advances, fees, dividends.</li>
+            <li>List each facility inside the box of the entity that owes it, and add up the <strong>connected exposure</strong>.</li>
+          </ol>
+          <div class="writing-area"><strong>Your chart:</strong> draw it on paper or in PowerPoint, Visio or draw.io. Then write two or three sentences on what it tells the lender.</div>
+        </section>
+
+        <!--/orgchart:case--><section class="card assignment" id="assignment">
           <h2>Your Credit-Report Assignment</h2>
           <p>Prepare a formal report covering:</p>
           <ol>
+            <li>Organizational chart (ownership, guarantors, money flows and connected exposure)</li>
             <li>Borrower and business overview</li>
             <li>Financing request and purpose</li>
             <li>Historical financial performance</li>
@@ -685,6 +713,7 @@
           <a href="#collateral">9. Collateral</a>
           <a href="#management">10. Management</a>
           <a href="#projections">11. Projections</a>
+          <a href="#orgchart">Org chart</a>
           <a href="#assignment">Write your report</a>
         </div>
       </nav>
