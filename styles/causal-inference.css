@@ -310,11 +310,6 @@ main {
       font-weight: 500;
     }
 
-    .node.method::after {
-      content: " ⓘ";
-      opacity: .6;
-      font-size: .8em;
-    }
 
     .node.active {
       outline: 3px solid var(--focus);
@@ -342,6 +337,116 @@ main {
 
     .no-children .toggle {
       visibility: hidden;
+    }
+
+    /* Wide screens: Known / No Known Treatment open their options to the right, not underneath */
+    @media (min-width: 900px) {
+      .tree li.opens-side {
+        display: flex;
+        align-items: flex-start;
+      }
+
+      .tree li.opens-side>.node-row {
+        flex: 0 0 auto;
+        position: relative;
+      }
+
+      /* long names such as "No Comparison / Control Units Available" wrap onto two lines,
+         so each sideways column stays narrow */
+      .tree li.opens-side:not(.stacked)>.node-row>.node {
+        max-width: 15rem;
+        line-height: 1.25;
+      }
+
+      .tree li.opens-side>.node-row::after {
+        content: "";
+        width: .9rem;
+        border-top: 2px solid var(--line);
+      }
+
+      /* let the tree grow wider than the page; main scrolls sideways instead of clipping */
+      .tree {
+        width: max-content;
+        min-width: 100%;
+      }
+
+      .tree li.opens-side>.children {
+        flex: 0 0 auto;
+        overflow: visible;
+      }
+
+      .tree li.opens-side>.children>.inner {
+        overflow: visible;
+      }
+
+      .tree li.opens-side>.children.collapsed {
+        display: none;
+      }
+
+      .tree li.opens-side>.children>.inner>ul {
+        margin-left: 0;
+        padding-left: 1.2rem;
+      }
+
+      .tree li.opens-side>.children>.inner>ul>li::before {
+        left: -1.2rem;
+      }
+
+      .tree li.opens-side>.children>.inner>ul>li:first-child {
+        margin-top: 0;
+      }
+
+      .tree li.opens-side>.children>.inner>ul>li:first-child::before {
+        top: .8rem;
+      }
+    }
+
+    /* Large screens: the tree keeps its left edge in line with the header but may spread
+       into the empty space on the right; it scrolls sideways only if it still doesn't fit */
+    @media (min-width: 1200px) {
+      main {
+        max-width: none;
+        padding-left: max(1.5rem, calc((100% - 1100px) / 2 + 1.5rem));
+        padding-right: 1.5rem;
+      }
+    }
+
+    /* Not enough room: the page script (fitTree) adds .stacked to the deepest sideways
+       levels so they open underneath again */
+    @media (min-width: 900px) {
+      .tree li.opens-side.stacked {
+        display: block;
+      }
+
+      .tree li.opens-side.stacked>.node-row::after {
+        display: none;
+      }
+
+      .tree li.opens-side.stacked>.children.collapsed {
+        display: grid;
+      }
+
+      .tree li.opens-side.stacked>.children,
+      .tree li.opens-side.stacked>.children>.inner {
+        overflow: hidden;
+      }
+
+      .tree li.opens-side.stacked>.children>.inner>ul {
+        margin-left: .7rem;
+        padding-left: 1.5rem;
+      }
+
+      .tree li.opens-side.stacked>.children>.inner>ul>li::before {
+        left: -1.5rem;
+      }
+
+      .tree li.opens-side.stacked>.children>.inner>ul>li:first-child {
+        margin-top: .35rem;
+      }
+
+      .tree li.opens-side.stacked>.children>.inner>ul>li:first-child::before {
+        top: 1.1rem;
+      }
     }
 
     /* modal */
@@ -385,6 +490,13 @@ main {
       font-family: "Source Serif 4", serif;
       margin: 0 0 .2rem;
       font-size: 1.4rem;
+    }
+
+    .modal .modal-fullname {
+      margin: 0 0 .6rem;
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--muted);
     }
 
     .modal .tag {
@@ -505,6 +617,21 @@ main {
       align-items: center;
       justify-content: center;
       margin-left: .15rem;
+    }
+
+    /* the i button sits inside its box, at the right edge: the box gets extra right
+       padding and the button is pulled back over it (gap .4rem + button 1.25rem + .4rem) */
+    .tree .node-row>.node {
+      padding-right: 2.1rem;
+    }
+
+    .tree .node-row>.info-btn {
+      width: 1.25rem;
+      height: 1.25rem;
+      font-size: .7rem;
+      margin-left: -2.05rem;
+      position: relative;
+      z-index: 1;
     }
 
     .info-btn:hover {
