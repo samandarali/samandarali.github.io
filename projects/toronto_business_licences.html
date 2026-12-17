@@ -2,101 +2,21 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>From Growth to Plateau: Toronto's Business Licences, 1946–2025</title>
-  <meta name="description"
-    content="Data briefing on trends, structural breaks and shocks in Toronto business licence issuance, 1946–2025, using City of Toronto Open Data." />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>/* site palette (see styles/palette.css): brand = #095489 family, ink = neutral greys */ tailwind.config = { theme: { extend: { colors: { brand: { 50: '#f1f7fb', 100: '#dfedf7', 200: '#bfdaed', 300: '#91bede', 400: '#5e9dca', 500: '#2a74ab', 600: '#095489', 700: '#074169', 800: '#063556', 900: '#052b45', 950: '#031c2d' }, ink: { 50: '#f4f4f4', 100: '#e8e7e7', 200: '#c8cbcb', 300: '#b3b6b9', 400: '#9c9c9c', 500: '#63698b', 600: '#4a5072', 700: '#353a5a', 800: '#232845', 900: '#151a3d', 950: '#0b1030' }, tor: { navy: '#012265', sky: '#3695f5', orange: '#d3810d', teal: '#0095a8', panel: '#eef4fb' } } } } };</script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-
+  <meta name="description" content="Data briefing on trends, structural breaks and shocks in Toronto business licence issuance, 1946–2025, using City of Toronto Open Data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/report.css">
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-    }
-
-    .section-fade {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-    }
-
-    .section-fade.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .stat-card {
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .stat-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
-    }
-
-    .tab-button {
-      transition: all 0.25s ease;
-      color: #353a5a;
-    }
-
-    .tab-button:hover {
-      background-color: #eef4fb;
-    }
-
-    .tab-button.active {
-      background-color: #012265;
-      color: white;
-    }
-
-    .tab-content {
-      display: none;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    .key-finding {
-      transition: all 0.25s ease;
-      border-left: 4px solid transparent;
-    }
-
-    .key-finding:hover {
-      border-left-color: #d3810d;
-      background-color: #fdf6ec;
-    }
-
-    .pill {
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(8px);
-    }
-
-    figure.chart {
-      background: #fff;
-      border: 1px solid #e8e7e7;
-      border-radius: 14px;
-      padding: 20px;
-    }
-
-    figure.chart img {
-      width: 100%;
-      height: auto;
-      border-radius: 6px;
-    }
-
-    figure.chart figcaption {
-      font-size: 0.8rem;
-      color: #63698b;
-      margin-top: 10px;
-      line-height: 1.45;
-    }
-
-    /* interactive trend chart */
+    /* interactive trend chart (Chart 3) */
     .sw { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
-    .trend-chart { width: 100%; overflow-x: auto; }
+    .chart-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 14px; color: var(--ink-2); margin: 0 0 12px; }
+    .chart-controls span, .chart-controls label { display: inline-flex; align-items: center; gap: 8px; }
+    .chart-controls label { font-weight: 600; color: var(--ink); cursor: pointer; }
+    .chart-controls input { width: 16px; height: 16px; accent-color: #1c6aa6; }
+    .trend-chart { width: 100%; overflow-x: auto; border: 1px solid #e3e9ee; border-radius: 8px; background: #fff; }
     .trend-chart svg { width: 100%; min-width: 560px; height: auto; display: block; touch-action: pan-y; }
     .trend-chart .grid { stroke: #d9e0e4; stroke-width: 1; }
     .trend-chart .axis { stroke: #5a6872; stroke-width: 1; }
@@ -116,804 +36,699 @@
     .trend-chart .tiptext { fill: #17222b; font: 12px ui-monospace, Consolas, monospace; }
     .trend-chart .tiphead { font-weight: 600; }
 
-    .chart-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #d3810d;
+    /* page-specific pieces */
+    .phase-table td:first-child { color: var(--brand-dark); }
+    .phase-table tr.now td { background: var(--brand-tint); }
+    .phase-table tr.now td:first-child { color: var(--amber); }
+    .type-reg { color: #0f8a8a; font-weight: 600; }
+    .type-gov { color: var(--ink); font-weight: 600; }
+    .type-eco { color: #b5452a; font-weight: 600; }
+    details.events { border: 1px solid #dbe6ef; border-radius: 8px; padding: 14px 18px; margin: 8px 0 16px; }
+    details.events summary { cursor: pointer; font-weight: 600; color: var(--brand-dark); font-size: 16px; }
+    details.events table { font-size: 14px; margin-top: 12px; }
+    details.events td:first-child { white-space: nowrap; }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .audiences div.warn { border-top-color: var(--amber); }
+    .audiences div.ok { border-top-color: #2f855a; }
+    .audiences div.grey { border-top-color: var(--ink-3); }
+    .audiences div.sky { border-top-color: #3695f5; }
+    .step-no.wide { font-size: 22px; padding-top: 8px; }
+    .stat b.amber, .mini-stats b.amber { color: var(--amber); }
+    @media (max-width: 760px) {
+      .three { grid-template-columns: 1fr !important; }
+      .step-no.wide { font-size: 15px; padding-top: 4px; }
     }
   </style>
-  <link rel="stylesheet" href="../styles/project-fonts.css" />
 </head>
 
-<body class="bg-ink-50">
-  <!-- Navigation -->
-  <nav class="bg-white shadow-sm sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
-      <a href="../projects.html" class="text-brand-600 hover:text-brand-800 font-medium transition flex items-center">
-        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-        </svg>
-        Back<span class="hidden sm:inline">&nbsp;to Portfolio</span>
+<body>
+
+  <!-- Utility bar -->
+  <div class="utility" id="top">
+    <a href="../index.html">Home</a><span>|</span><a href="../projects.html">Projects</a><span>|</span><a href="../index.html#content-contact">Contact</a>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="wrap">
+      <a class="back" href="../projects.html" aria-label="Back to Portfolio">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+        Back to Portfolio
       </a>
-      <div class="flex items-center gap-2">
-        <a href="../files/Toronto_Business_Licences_Briefing_2026.html" target="_blank" rel="noopener"
-          class="inline-flex items-center whitespace-nowrap text-sm font-semibold text-tor-navy border border-tor-navy hover:bg-tor-panel px-4 py-2 rounded-lg transition">
-          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16v14H4zM4 9h16" />
-          </svg>
-          Read online
-        </a>
-        <a href="../files/Toronto_Business_Licences_Briefing_2026.pdf" download
-          class="inline-flex items-center whitespace-nowrap text-sm font-semibold text-white bg-tor-navy hover:bg-brand-800 px-4 py-2 rounded-lg transition">
-          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
-          </svg>
-          <span class="hidden sm:inline">Download&nbsp;</span>PDF
-        </a>
-      </div>
+      <a class="wordmark" href="../index.html"><b>Mojgan Samandar</b><small>Research</small></a>
+      <div class="right"><a href="../projects.html">All projects</a></div>
     </div>
-  </nav>
+  </header>
 
-  <!-- Hero -->
-  <section class="text-white py-16 md:py-20"
-    style="background: linear-gradient(120deg, #012265 0%, #063556 60%, #074169 100%);">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-      <div>
-        <div class="flex flex-wrap gap-3 mb-6">
-          <span class="inline-block pill px-4 py-2 rounded-full text-sm font-semibold">Policy Data Briefing</span>
-          <span class="inline-block pill px-4 py-2 rounded-full text-sm font-semibold">November 2026</span>
-        </div>
+  <main>
 
-        <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-          From Growth to Plateau:
-          <span class="text-sky-200">Toronto's Business Licences, 1946–2025</span>
-        </h1>
+    <!-- Title band: cover + headline + metadata -->
+    <section class="title-band">
+      <div class="wrap">
+        <img class="cover" src="../images/toronto-licences/trend-cover.webp"
+          alt="Licences issued per year 1946–2025 on a log scale with the five-segment joinpoint trend, break years and significant shocks">
+        <div>
+          <h1>From Growth to Plateau: Toronto's Business Licences, 1946–2025</h1>
 
-        <p class="text-xl text-blue-50 mb-8 leading-relaxed">
-          Trends, structural breaks and shocks in eight decades of licence issuance. An analysis of
-          <strong>160,248 licence records</strong> from the City of Toronto's Municipal Licensing &amp; Standards
-          division, testing whether growth was steady or moved in phases, which years were shocks, and how
-          <strong>seven sectors</strong> differ.
-        </p>
+          <p class="meta-row">
+            <a href="../projects.html">Urban Economics</a>
+            <span>November 2026</span>
+          </p>
+          <p class="meta-row" style="margin-bottom:8px">
+            <span>
+              <span class="chip">Policy Data Briefing</span><span class="chip">Toronto Open Data</span><span class="chip">Joinpoint Regression</span><span class="chip">Negative-Binomial Models</span>
+            </span>
+          </p>
+          <p class="meta-row">
+            <span><span class="meta-label">Data:</span> City of Toronto, Business Licences and Permits (Toronto Open Data), extract dated 2026-11-14. Author's analysis.</span>
+          </p>
+          <p class="meta-row">
+            <span><span class="meta-label">Pages:</span> 23</span>
+            <span><span class="meta-label">Author:</span> Mojgan Samandar</span>
+          </p>
 
-        <div class="flex flex-wrap gap-4">
-          <a href="../files/Toronto_Business_Licences_Briefing_2026.pdf" download
-            class="inline-flex items-center bg-tor-orange text-white font-semibold px-6 py-3 rounded-lg hover:brightness-110 transition shadow-lg">
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
-            </svg>
-            Download full briefing (PDF, 1 MB)
-          </a>
-          <a href="../files/Toronto_Business_Licences_Briefing_2026.html" target="_blank" rel="noopener"
-            class="inline-flex items-center bg-white text-tor-navy font-semibold px-6 py-3 rounded-lg hover:bg-blue-50 transition shadow-lg">
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M4 5h16v14H4zM4 9h16" />
-            </svg>
-            Read full report online
-          </a>
-          <a href="#tabs"
-            class="inline-flex items-center border border-white/60 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition">
-            Explore the Project
-            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </a>
-        </div>
+          <p class="lede">
+            Trends, structural breaks and shocks in eight decades of licence issuance. An analysis of
+            <strong>160,248 licence records</strong> from the City of Toronto's Municipal Licensing &amp; Standards
+            division, testing whether growth was steady or moved in phases, which years were shocks, and how
+            <strong>seven sectors</strong> differ.
+          </p>
 
-        <p class="mt-6 text-sm text-blue-100">
-          Data: City of Toronto, Business Licences and Permits (Toronto Open Data), extract dated 2026-11-14.
-          Author's analysis.
-        </p>
-      </div>
-      <figure class="bg-white rounded-2xl shadow-2xl p-3">
-        <img src="../images/toronto-licences/trend-cover.webp"
-          alt="Licences issued per year 1946–2025 on a log scale with the five-segment joinpoint trend, break years and significant shocks"
-          class="w-full h-auto rounded-xl">
-      </figure>
-    </div>
-  </section>
-
-  <!-- Quick stats -->
-  <section class="section-fade -mt-12 relative z-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-        <div class="stat-card bg-white rounded-xl shadow-lg p-6 text-center">
-          <div class="text-3xl md:text-4xl font-bold text-tor-navy mb-2">160,248</div>
-          <div class="text-ink-600 font-medium text-sm md:text-base">Licence records</div>
-        </div>
-        <div class="stat-card bg-white rounded-xl shadow-lg p-6 text-center">
-          <div class="text-3xl md:text-4xl font-bold text-tor-navy mb-2">5</div>
-          <div class="text-ink-600 font-medium text-sm md:text-base">Growth phases since 1946</div>
-        </div>
-        <div class="stat-card bg-white rounded-xl shadow-lg p-6 text-center">
-          <div class="text-3xl md:text-4xl font-bold text-tor-orange mb-2">−49%</div>
-          <div class="text-ink-600 font-medium text-sm md:text-base">COVID-19 drop vs. trend (2020)</div>
-        </div>
-        <div class="stat-card bg-white rounded-xl shadow-lg p-6 text-center">
-          <div class="text-3xl md:text-4xl font-bold text-tor-navy mb-2">~6,200</div>
-          <div class="text-ink-600 font-medium text-sm md:text-base">Licences a year since 2007</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tabs -->
-  <section id="tabs" class="section-fade py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-xl shadow-lg p-2 flex flex-wrap gap-2">
-        <button onclick="switchTab('overview')" class="tab-button active px-5 py-3 rounded-lg font-semibold">
-          Overview
-        </button>
-        <button onclick="switchTab('findings')" class="tab-button px-5 py-3 rounded-lg font-semibold">
-          Key Findings
-        </button>
-        <button onclick="switchTab('sectors')" class="tab-button px-5 py-3 rounded-lg font-semibold">
-          Sectors
-        </button>
-        <button onclick="switchTab('methodology')" class="tab-button px-5 py-3 rounded-lg font-semibold">
-          Methodology
-        </button>
-        <button onclick="switchTab('implications')" class="tab-button px-5 py-3 rounded-lg font-semibold">
-          Implications
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Overview -->
-  <section id="tab-overview" class="tab-content active section-fade py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-2xl shadow-xl p-6 md:p-12">
-        <h2 class="text-3xl font-bold text-ink-900 mb-6">Project Overview</h2>
-
-        <p class="text-lg text-ink-700 leading-relaxed mb-6">
-          Business licences are one of the few administrative records that track Toronto's commercial activity over
-          many decades. Every restaurant, taxi, renovator, personal-services setting and many other businesses need a
-          municipal licence, so the number issued each year offers a long view of how the City's regulated business
-          activity has evolved: through decades of growth, the <strong>1998 amalgamation</strong>, changes in
-          record-keeping, and the <strong>COVID-19 pandemic</strong>.
-        </p>
-
-        <p class="text-ink-700 leading-relaxed mb-6">
-          A chart of the raw counts suggests several growth phases and a sharp dip in 2020–21. But a bend in a line
-          can be random noise, and a dip can be part of a longer trend. This briefing tests these patterns formally.
-        </p>
-
-        <div class="bg-tor-panel border-l-4 border-tor-navy p-6 my-8 rounded-r-lg">
-          <h3 class="text-xl font-bold text-tor-navy mb-3">Research Questions</h3>
-          <ol class="list-decimal pl-5 text-ink-800 space-y-2">
-            <li>Did licence issuance grow at one steady pace, or move through <strong>distinct phases</strong>? If so,
-              when did the pace change?</li>
-            <li>Which years show <strong>temporary shocks</strong> that quickly faded?</li>
-            <li>Did any event cause a <strong>permanent shift</strong> in the level of issuance?</li>
-            <li>Do these patterns differ across <strong>seven groups</strong> of licence categories?</li>
-          </ol>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-          <div>
-            <h3 class="text-2xl font-bold text-ink-900 mb-4">Four patterns, in plain words</h3>
-            <ul class="space-y-4 text-ink-700">
-              <li><strong class="text-tor-navy">Structural break:</strong> the growth rate itself changes, for example
-                from fast growth to no growth.</li>
-              <li><strong class="text-tor-navy">Temporary shock:</strong> issuance departs from its usual path for a
-                year or two, then returns.</li>
-              <li><strong class="text-tor-navy">Permanent level shift:</strong> issuance jumps up or down and stays
-                there, while the growth rate continues as before.</li>
-            </ul>
+          <div class="actions">
+            <a class="btn" href="../files/Toronto_Business_Licences_Briefing_2026.pdf" download>Download full briefing (PDF, 1 MB)</a>
+            <a class="btn ghost" href="../files/Toronto_Business_Licences_Briefing_2026.html" target="_blank" rel="noopener">Read full report online</a>
+            <div class="share" aria-label="Share">
+              Share
+              <a data-share="linkedin" href="#" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg></a>
+              <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></a>
+              <a data-share="email" href="#" aria-label="Share by email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.85l-8 5-8-5V17h16z"/></svg></a>
+            </div>
           </div>
-          <figure class="chart">
-            <div class="chart-label mb-2">Chart 1</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- At a glance -->
+    <section class="stats" aria-label="At a glance">
+      <div class="wrap">
+        <div class="stat"><b>160,248</b><span>Licence records</span></div>
+        <div class="stat"><b>5</b><span>Growth phases since 1946</span></div>
+        <div class="stat"><b class="amber">−49%</b><span>COVID-19 drop vs. trend (2020)</span></div>
+        <div class="stat"><b>~6,200</b><span>Licences a year since 2007</span></div>
+      </div>
+    </section>
+
+    <div class="wrap report">
+
+      <!-- Contents rail -->
+      <nav class="toc" aria-label="In this project">
+        <h2><a href="#top" title="Back to the top of the page">In this project <span aria-hidden="true">&uarr;</span></a></h2>
+        <ol>
+          <li><a href="#overview">Project Overview</a></li>
+          <li><a href="#data">Data at a Glance</a></li>
+          <li><a href="#key-findings">Key Findings</a></li>
+          <li><a href="#phases">Five Growth Phases</a></li>
+          <li><a href="#trend">Interactive Trend</a></li>
+          <li><a href="#events">Phases &amp; Events</a></li>
+          <li><a href="#plateau">The 2007 Plateau</a></li>
+          <li><a href="#covid">COVID-19</a></li>
+          <li><a href="#shocks">Changes in Pace</a></li>
+          <li><a href="#sectors">Sectors</a></li>
+          <li><a href="#methodology">Methodology</a></li>
+          <li><a href="#implications">What the Findings Mean</a></li>
+        </ol>
+        <a class="pdf" href="../files/Toronto_Business_Licences_Briefing_2026.pdf" download>Download the briefing (PDF) &rarr;</a>
+      </nav>
+
+      <article>
+
+        <!-- Overview -->
+        <section id="overview">
+          <p class="kicker">Summary</p>
+          <h2>Project Overview</h2>
+          <p>
+            Business licences are one of the few administrative records that track Toronto's commercial activity over
+            many decades. Every restaurant, taxi, renovator, personal-services setting and many other businesses need a
+            municipal licence, so the number issued each year offers a long view of how the City's regulated business
+            activity has evolved: through decades of growth, the <strong>1998 amalgamation</strong>, changes in
+            record-keeping, and the <strong>COVID-19 pandemic</strong>.
+          </p>
+          <p>
+            A chart of the raw counts suggests several growth phases and a sharp dip in 2020–21. But a bend in a line
+            can be random noise, and a dip can be part of a longer trend. This briefing tests these patterns formally.
+          </p>
+
+          <div class="callout">
+            <h3 style="margin-top:0">Research Questions</h3>
+            <ol style="margin:0;padding-left:22px">
+              <li>Did licence issuance grow at one steady pace, or move through <strong>distinct phases</strong>? If so,
+                when did the pace change?</li>
+              <li>Which years show <strong>temporary shocks</strong> that quickly faded?</li>
+              <li>Did any event cause a <strong>permanent shift</strong> in the level of issuance?</li>
+              <li>Do these patterns differ across <strong>seven groups</strong> of licence categories?</li>
+            </ol>
+          </div>
+
+          <h3>Four patterns, in plain words</h3>
+          <ul class="findings">
+            <li><strong>Structural break:</strong> the growth rate itself changes, for example from fast growth to no
+              growth.</li>
+            <li><strong>Temporary shock:</strong> issuance departs from its usual path for a single year, then returns.</li>
+            <li><strong>Temporary dip lasting two years:</strong> issuance falls below its usual path for two years in a
+              row, then returns.</li>
+            <li><strong>Permanent level shift:</strong> issuance jumps up or down and stays there, while the growth rate
+              continues as before.</li>
+          </ul>
+          <figure class="narrow">
             <img src="../images/toronto-licences/chart1-patterns.png"
-              alt="Illustrative diagrams of a structural break, a temporary shock and a permanent level shift"
+              alt="Illustrative diagrams of a structural break, a one-year temporary shock, a two-year temporary dip and a permanent level shift"
               loading="lazy">
-            <figcaption>Illustrative patterns, not real data. Dashed line = the path without the event.</figcaption>
+            <figcaption><b>Chart 1.</b> Illustrative patterns, not real data. Dashed line = the path without the event.</figcaption>
           </figure>
-        </div>
+        </section>
 
-        <h3 class="text-2xl font-bold text-ink-900 mb-4 mt-10">Data at a glance</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="bg-ink-50 rounded-lg p-6">
-            <h4 class="font-bold text-lg text-ink-900 mb-2">Source</h4>
-            <p class="text-ink-700">Business Licences and Permits, Toronto Open Data (Municipal Licensing &amp;
-              Standards), extract dated 2026-11-14.</p>
+        <!-- Data -->
+        <section id="data">
+          <p class="kicker">The data</p>
+          <h2>Data at a Glance</h2>
+          <div class="audiences three">
+            <div>
+              <h3>Source</h3>
+              <p>Business Licences and Permits, Toronto Open Data (Municipal Licensing &amp; Standards), extract dated
+                2026-11-14.</p>
+            </div>
+            <div>
+              <h3>Analysis window</h3>
+              <p>80 complete years, 1946–2025 (154,715 licences), counted by issue date. Partial 2026 data used only to
+                check predictions.</p>
+            </div>
+            <div>
+              <h3>Categories</h3>
+              <p>91 licence categories grouped into seven sector groups, each analysed separately.</p>
+            </div>
           </div>
-          <div class="bg-ink-50 rounded-lg p-6">
-            <h4 class="font-bold text-lg text-ink-900 mb-2">Analysis window</h4>
-            <p class="text-ink-700">80 complete years, 1946–2025 (154,715 licences), counted by issue date. Partial
-              2026 data used only to check predictions.</p>
-          </div>
-          <div class="bg-ink-50 rounded-lg p-6">
-            <h4 class="font-bold text-lg text-ink-900 mb-2">Categories</h4>
-            <p class="text-ink-700">91 licence categories grouped into seven sector groups, each analysed
-              separately.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        </section>
 
-  <!-- Key Findings -->
-  <section id="tab-findings" class="tab-content section-fade py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-2xl shadow-xl p-6 md:p-12">
-        <h2 class="text-3xl font-bold text-ink-900 mb-6">Key Findings</h2>
-
-        <div class="space-y-3 mb-10">
-          <div class="key-finding p-4 rounded-r-lg">
-            <p class="text-ink-800"><strong>Five distinct growth phases since 1946.</strong> The changes in pace are
-              confirmed by every statistical test applied, not visual impressions.</p>
-          </div>
-          <div class="key-finding p-4 rounded-r-lg">
-            <p class="text-ink-800"><strong>Growth has stalled since about 2007.</strong> Excluding the pandemic,
-              the City has issued between 5,226 and 6,971 licences a year, with no significant trend.</p>
-          </div>
-          <div class="key-finding p-4 rounded-r-lg">
-            <p class="text-ink-800"><strong>COVID-19 was the largest modern shock, but temporary.</strong> Issuance
-              fell about 49% below the expected level in 2020 and 41% in 2021, then returned to the plateau in 2022.
-            </p>
-          </div>
-          <div class="key-finding p-4 rounded-r-lg">
-            <p class="text-ink-800"><strong>No permanent jump or drop in any year.</strong> The big changes are
-              changes in the <em>pace</em> of growth, not one-time shifts.</p>
-          </div>
-          <div class="key-finding p-4 rounded-r-lg">
-            <p class="text-ink-800"><strong>The 1957 spike is a data artefact:</strong> 103 of its 108 records carry
-              a placeholder date of January 1, 1957.</p>
-          </div>
-        </div>
+        <!-- Key findings -->
+        <section id="key-findings">
+          <p class="kicker">At a glance</p>
+          <h2>Key Findings</h2>
+          <ul class="findings">
+            <li><strong>Five distinct growth phases since 1946.</strong> The changes in pace are confirmed by every
+              statistical test applied, not visual impressions.</li>
+            <li><strong>Growth has stalled since about 2007.</strong> Excluding the pandemic, the City has issued between
+              5,226 and 6,971 licences a year, with no significant trend.</li>
+            <li><strong>COVID-19 was the largest modern shock, but temporary.</strong> Issuance fell about 49% below the
+              expected level in 2020 and 41% in 2021, then returned to the plateau in 2022.</li>
+            <li><strong>No permanent jump or drop in any year.</strong> The big changes are changes in the <em>pace</em>
+              of growth, not one-time shifts.</li>
+            <li><strong>The 1957 spike is a data artefact:</strong> 103 of its 108 records carry a placeholder date of
+              January 1, 1957.</li>
+          </ul>
+        </section>
 
         <!-- Five phases -->
-        <h3 class="text-2xl font-bold text-ink-900 mb-4">Eight decades, five growth phases</h3>
-        <p class="text-ink-700 leading-relaxed mb-6">
-          The model that best fits the data divides the period into five phases, separated by turning points around
-          <strong>1952, 1964, 1991 and 2007</strong>. The turning points were found by the data, not chosen by eye.
-        </p>
-
-        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start mb-10">
-          <figure class="chart lg:col-span-3">
-            <div class="chart-label mb-1">Chart 2</div>
-            <p class="font-semibold text-ink-900 mb-3">Licence issuance moved through five growth phases</p>
+        <section id="phases">
+          <p class="kicker">Findings</p>
+          <h2>Eight decades, five growth phases</h2>
+          <p>
+            The model that best fits the data divides the period into five phases, separated by turning points around
+            <strong>1952, 1964, 1991 and 2007</strong>. The turning points were found by the data, not chosen by eye.
+          </p>
+          <figure>
             <img src="../images/toronto-licences/chart2-phases.png"
               alt="Bar chart of licences issued per year in Toronto 1946–2025 with a fitted five-phase trend line"
               loading="lazy">
-            <figcaption>Licences issued per year, 1946–2025. Orange bars = 2020–21 (COVID-19). Orange line = fitted
-              joinpoint trend. Shaded bands = the five phases.</figcaption>
+            <figcaption><b>Chart 2. Licence issuance moved through five growth phases.</b> Licences issued per year,
+              1946–2025. Orange bars = 2020–21 (COVID-19). Orange line = fitted joinpoint trend. Shaded bands = the five
+              phases.</figcaption>
           </figure>
-          <div class="lg:col-span-2 space-y-3">
-            <div class="bg-ink-50 rounded-lg p-4"><span class="font-bold text-tor-navy">1946–1951</span>
-              <p class="text-ink-700 text-sm mt-1">A handful of licences a year (0 to 9), most likely old licences
-                still on file.</p>
-            </div>
-            <div class="bg-ink-50 rounded-lg p-4"><span class="font-bold text-tor-navy">1952–1963</span>
-              <p class="text-ink-700 text-sm mt-1">Very rapid growth (~37% a year) from a tiny base.</p>
-            </div>
-            <div class="bg-ink-50 rounded-lg p-4"><span class="font-bold text-tor-navy">1964–1991</span>
-              <p class="text-ink-700 text-sm mt-1">Long, steady growth of about 7.6% a year, the most stable phase.
-              </p>
-            </div>
-            <div class="bg-ink-50 rounded-lg p-4"><span class="font-bold text-tor-navy">1992–2006</span>
-              <p class="text-ink-700 text-sm mt-1">Growth more than doubled to ~17.3% a year, spanning the 1998
-                amalgamation.</p>
-            </div>
-            <div class="bg-tor-panel border border-blue-200 rounded-lg p-4"><span
-                class="font-bold text-tor-orange">2007–2025</span>
-              <p class="text-ink-700 text-sm mt-1">A plateau, with no significant growth.</p>
-            </div>
-          </div>
-        </div>
+          <table class="phase-table">
+            <thead><tr><th>Phase</th><th>What happened</th></tr></thead>
+            <tbody>
+              <tr><td>1946–1951</td><td>A handful of licences a year (0 to 9), most likely old licences still on file.</td></tr>
+              <tr><td>1952–1963</td><td>Very rapid growth (~37% a year) from a tiny base.</td></tr>
+              <tr><td>1964–1991</td><td>Long, steady growth of about 7.6% a year, the most stable phase.</td></tr>
+              <tr><td>1992–2006</td><td>Growth more than doubled to ~17.3% a year, spanning the 1998 amalgamation.</td></tr>
+              <tr class="now"><td>2007–2025</td><td>A plateau, with no significant growth.</td></tr>
+            </tbody>
+          </table>
+        </section>
 
-        <!-- Interactive: series and five-segment trend -->
-        <h3 class="text-2xl font-bold text-ink-900 mb-3">Each phase is a straight line on a log scale</h3>
-        <p class="text-ink-700 leading-relaxed mb-5">On a <strong>logarithmic scale</strong>, equal vertical distances
-          mean equal percentage changes, so steady growth shows as a straight line whatever the size of the count. The
-          five phases become five straight segments (their steepness is the annual growth rate), the bends are the four
-          structural breaks, and the one-off shocks stand out as points far from the line. Untick "log scale" to compare
-          with the raw counts.</p>
-        <figure class="chart mb-10" id="fig-trend">
-          <div class="chart-label mb-3">Chart 3 · interactive</div>
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-600 mb-3">
-            <label class="inline-flex items-center gap-2 cursor-pointer font-medium text-ink-800">
-              <input type="checkbox" id="f1-log" checked class="w-4 h-4 accent-[#1c6aa6]"> log scale
-            </label>
-            <span class="inline-flex items-center gap-2"><i class="sw" style="background:#17222b"></i>licences
-              issued</span>
-            <span class="inline-flex items-center gap-2"><i class="sw" style="background:#1c6aa6;height:4px"></i>5-slope
-              joinpoint trend</span>
-            <span class="inline-flex items-center gap-2"><i class="sw"
-                style="background:rgba(28,106,166,.14);height:12px"></i>95% CI of break year</span>
-            <span class="inline-flex items-center gap-2"><i class="sw"
-                style="background:rgba(196,70,26,.12);height:12px"></i>COVID 2020–21</span>
-            <span class="inline-flex items-center gap-2"><i class="sw"
-                style="border:2px solid #c4461a;height:12px;width:12px;border-radius:50%;background:none"></i>significant
-              shock</span>
-          </div>
-          <div id="fig1" class="trend-chart"></div>
-          <figcaption>Trend line = joinpoint model on log(1 + count), drawn without the pulse terms so you can see how
-            far each shock departs from the trend. Hover (or tap) for values. The “Jan-1 dated” count shows how many
-            records in that year are stamped 1 January, which marks a likely placeholder date.</figcaption>
-        </figure>
+        <!-- Interactive trend -->
+        <section id="trend">
+          <p class="kicker">Interactive</p>
+          <h2>Each phase is a straight line on a log scale</h2>
+          <p>On a <strong>logarithmic scale</strong>, equal vertical distances mean equal percentage changes, so steady
+            growth shows as a straight line whatever the size of the count. The five phases become five straight segments
+            (their steepness is the annual growth rate), the bends are the four structural breaks, and the one-off shocks
+            stand out as points far from the line. Untick "log scale" to compare with the raw counts.</p>
+          <figure id="fig-trend">
+            <div class="chart-controls">
+              <label><input type="checkbox" id="f1-log" checked> log scale</label>
+              <span><i class="sw" style="background:#17222b"></i>licences issued</span>
+              <span><i class="sw" style="background:#1c6aa6;height:4px"></i>5-slope joinpoint trend</span>
+              <span><i class="sw" style="background:rgba(28,106,166,.14);height:12px"></i>95% CI of break year</span>
+              <span><i class="sw" style="background:rgba(196,70,26,.12);height:12px"></i>COVID 2020–21</span>
+              <span><i class="sw" style="border:2px solid #c4461a;height:12px;width:12px;border-radius:50%;background:none"></i>significant shock</span>
+            </div>
+            <div id="fig1" class="trend-chart"></div>
+            <figcaption><b>Chart 3 · interactive.</b> Trend line = joinpoint model on log(1 + count), drawn without the
+              pulse terms so you can see how far each shock departs from the trend. Hover (or tap) for values. The
+              “Jan-1 dated” count shows how many records in that year are stamped 1 January, which marks a likely
+              placeholder date.</figcaption>
+          </figure>
+        </section>
 
-        <!-- Phases and historical events -->
-        <h3 class="text-2xl font-bold text-ink-900 mb-3">The five phases and what was happening at the time</h3>
-        <p class="text-ink-700 leading-relaxed mb-4">The chart below shows each year's count as a dot, coloured by
-          phase, with that phase's fitted trend line and growth rate. The numbered markers along the top are political,
-          regulatory and economic events around each turning point. They are <strong>historical context, not tested
-          causes</strong>: the model finds <em>when</em> the pace changed, not <em>why</em>.</p>
-        <figure class="chart mb-6">
-          <div class="chart-label mb-1">Chart 4</div>
-          <p class="font-semibold text-ink-900 mb-3">Five growth phases, with the events around them</p>
-          <img src="../images/toronto-licences/chart-phases-events.png"
-            alt="Licences issued per year 1946–2025 on a log scale, dots coloured by five growth phases with each phase's trend line, turning points at 1952, 1964, 1991 and 2007, and 23 numbered historical events"
-            loading="lazy">
-          <figcaption>Licences issued per year (log scale), coloured by growth phase. Numbered markers = events listed
-            below; marker colour: dark = government / administration, teal = regulation, red = economic. Pink band =
-            COVID-19, 2020–21.</figcaption>
-        </figure>
+        <!-- Phases and events -->
+        <section id="events">
+          <p class="kicker">Historical context</p>
+          <h2>The five phases and what was happening at the time</h2>
+          <p>The chart below shows each year's count as a dot, coloured by phase, with that phase's fitted trend line and
+            growth rate. The numbered markers along the top are political, regulatory and economic events around each
+            turning point. They are <strong>historical context, not tested causes</strong>: the model finds
+            <em>when</em> the pace changed, not <em>why</em>.</p>
+          <figure>
+            <img src="../images/toronto-licences/chart-phases-events.png"
+              alt="Licences issued per year 1946–2025 on a log scale, dots coloured by five growth phases with each phase's trend line, turning points at 1952, 1964, 1991 and 2007, and 23 numbered historical events"
+              loading="lazy">
+            <figcaption><b>Chart 4. Five growth phases, with the events around them.</b> Licences issued per year (log
+              scale), coloured by growth phase. Numbered markers = events listed below; marker colour: dark = government /
+              administration, teal = regulation, red = economic. Pink band = COVID-19, 2020–21.</figcaption>
+          </figure>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-          <div class="bg-ink-50 rounded-lg p-5">
-            <div class="font-bold text-tor-navy mb-1">Before 1952 <span class="text-ink-500 font-normal">· phase 1 → 2</span></div>
-            <p class="text-ink-700 text-sm leading-relaxed">The post-war boom, Ontario's 1946–47 liquor reform that
-              created licensed lounges, and the build-up to the Metro federation (1953–54). The likeliest
-              <em>data</em> reason is that this is where surviving records begin; the 1 January 1957 batch fits the
-              creation of a central Metro licensing body.</p>
+          <div class="insight-grid">
+            <div>
+              <h4>Before 1952 <span class="small">· phase 1 → 2</span></h4>
+              <p>The post-war boom, Ontario's 1946–47 liquor reform that created licensed lounges, and the build-up to
+                the Metro federation (1953–54). The likeliest <em>data</em> reason is that this is where surviving
+                records begin; the 1 January 1957 batch fits the creation of a central Metro licensing body.</p>
+            </div>
+            <div>
+              <h4>Before 1964 <span class="small">· phase 2 → 3</span></h4>
+              <p>Recovery from the 1960–61 recession and the 1962 immigration reform, which brought many future
+                small-business owners. The many 1 January dates in 1961–1972 point to a records conversion, which may
+                explain the change in pace as much as any real event.</p>
+            </div>
+            <div>
+              <h4>Before 1991–92 <span class="small">· phase 3 → 4</span></h4>
+              <p>The deep 1990–92 recession pushed laid-off workers into self-employment, the GST (1991) required formal
+                registration, and Sunday shopping was legalised (1992). The 1998 amalgamation then brought seven licensing
+                systems into one. More complete record-keeping from about 1990 also steepens the line.</p>
+            </div>
+            <div>
+              <h4>Before 2007 <span class="small">· phase 4 → 5</span></h4>
+              <p>The Municipal Act, 2001 (in force 2003) and the City of Toronto Act, 2006 (in force 1 January 2007, the
+                year of the break) changed Toronto's licensing powers; the 2008–09 financial crisis followed. Almost every
+                sector levelled off at the same time, which points to a city-wide cause.</p>
+            </div>
           </div>
-          <div class="bg-ink-50 rounded-lg p-5">
-            <div class="font-bold text-tor-navy mb-1">Before 1964 <span class="text-ink-500 font-normal">· phase 2 → 3</span></div>
-            <p class="text-ink-700 text-sm leading-relaxed">Recovery from the 1960–61 recession and the 1962
-              immigration reform, which brought many future small-business owners. The many 1 January dates in
-              1961–1972 point to a records conversion, which may explain the change in pace as much as any real
-              event.</p>
-          </div>
-          <div class="bg-ink-50 rounded-lg p-5">
-            <div class="font-bold text-tor-navy mb-1">Before 1991–92 <span class="text-ink-500 font-normal">· phase 3 → 4</span></div>
-            <p class="text-ink-700 text-sm leading-relaxed">The deep 1990–92 recession pushed laid-off workers into
-              self-employment, the GST (1991) required formal registration, and Sunday shopping was legalised (1992).
-              The 1998 amalgamation then brought seven licensing systems into one. More complete record-keeping from
-              about 1990 also steepens the line.</p>
-          </div>
-          <div class="bg-ink-50 rounded-lg p-5">
-            <div class="font-bold text-tor-navy mb-1">Before 2007 <span class="text-ink-500 font-normal">· phase 4 → 5</span></div>
-            <p class="text-ink-700 text-sm leading-relaxed">The Municipal Act, 2001 (in force 2003) and the City of
-              Toronto Act, 2006 (in force 1 January 2007, the year of the break) changed Toronto's licensing powers;
-              the 2008–09 financial crisis followed. Almost every sector levelled off at the same time, which points to
-              a city-wide cause.</p>
-          </div>
-        </div>
 
-        <details class="mb-4 rounded-lg border border-ink-100 p-4">
-          <summary class="cursor-pointer font-semibold text-tor-navy">Show the 23 events in Chart 4</summary>
-          <div class="overflow-x-auto mt-3">
-            <table class="w-full text-sm text-left text-ink-700">
-              <thead class="text-ink-900 border-b border-ink-100">
-                <tr><th class="py-2 pr-3">#</th><th class="py-2 pr-3">When</th><th class="py-2 pr-3">Event</th><th class="py-2 pr-3">Type</th><th class="py-2">Phase</th></tr>
-              </thead>
-              <tbody class="divide-y divide-ink-100">
-                <tr><td class="py-1.5 pr-3 font-bold">1</td><td class="pr-3">1946–47</td><td class="pr-3">Ontario Liquor Licence Act allows cocktail and dining lounges</td><td class="pr-3 font-semibold text-[#0f8a8a]">Regulation</td><td>1</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">2</td><td class="pr-3">1953–54</td><td class="pr-3">Metropolitan Toronto federation created (13 municipalities)</td><td class="pr-3 font-semibold text-ink-900">Government</td><td>2</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">3</td><td class="pr-3">1954</td><td class="pr-3">Yonge subway opens</td><td class="pr-3 font-semibold text-[#b5452a]">Economic</td><td>2</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">4</td><td class="pr-3">c. 1956–57</td><td class="pr-3">Metro takes over licensing of many trades (Metropolitan Licensing Commission)</td><td class="pr-3 font-semibold text-ink-900">Government</td><td>2</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">5</td><td class="pr-3">1962</td><td class="pr-3">Federal immigration rules drop national-origin preferences</td><td class="pr-3 font-semibold text-ink-900">Government</td><td>2</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">6</td><td class="pr-3">1966</td><td class="pr-3">Bloor–Danforth subway opens</td><td class="pr-3 font-semibold text-[#b5452a]">Economic</td><td>3</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">7</td><td class="pr-3">1967</td><td class="pr-3">Metro reorganised into 6 municipalities; immigration points system</td><td class="pr-3 font-semibold text-ink-900">Government</td><td>3</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">8</td><td class="pr-3">1975</td><td class="pr-3">Ontario Retail Business Holidays Act limits Sunday and holiday shopping</td><td class="pr-3 font-semibold text-[#0f8a8a]">Regulation</td><td>3</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">9</td><td class="pr-3">c. 1977–80</td><td class="pr-3">Yonge Street clean-up; Metro by-laws on body-rub and adult entertainment</td><td class="pr-3 font-semibold text-[#0f8a8a]">Regulation</td><td>3</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">10</td><td class="pr-3">1981–82</td><td class="pr-3">Recession (high interest rates)</td><td class="pr-3 font-semibold text-[#b5452a]">Economic</td><td>3</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">11</td><td class="pr-3">1989</td><td class="pr-3">Canada–US Free Trade Agreement</td><td class="pr-3 font-semibold text-[#b5452a]">Economic</td><td>3</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">12</td><td class="pr-3">1990–92</td><td class="pr-3">Early-1990s recession, Ontario's deepest since the 1930s</td><td class="pr-3 font-semibold text-[#b5452a]">Economic</td><td>3</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">13</td><td class="pr-3">1991</td><td class="pr-3">GST introduced (1 January)</td><td class="pr-3 font-semibold text-[#0f8a8a]">Regulation</td><td>3</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">14</td><td class="pr-3">1992</td><td class="pr-3">Sunday shopping legalised in Ontario</td><td class="pr-3 font-semibold text-[#0f8a8a]">Regulation</td><td>4</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">15</td><td class="pr-3">1994</td><td class="pr-3">NAFTA in force</td><td class="pr-3 font-semibold text-[#b5452a]">Economic</td><td>4</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">16</td><td class="pr-3">1995</td><td class="pr-3">Harris government; provincial deregulation and service download</td><td class="pr-3 font-semibold text-ink-900">Government</td><td>4</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">17</td><td class="pr-3">1998</td><td class="pr-3">Amalgamation: new City of Toronto, Municipal Licensing &amp; Standards</td><td class="pr-3 font-semibold text-ink-900">Government</td><td>4</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">18</td><td class="pr-3">c. 2001</td><td class="pr-3">DineSafe food-premises inspection and disclosure</td><td class="pr-3 font-semibold text-[#0f8a8a]">Regulation</td><td>4</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">19</td><td class="pr-3">2003</td><td class="pr-3">Municipal Act, 2001 in force (new licensing powers)</td><td class="pr-3 font-semibold text-[#0f8a8a]">Regulation</td><td>4</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">20</td><td class="pr-3">2007</td><td class="pr-3">City of Toronto Act, 2006 in force (broad licensing powers)</td><td class="pr-3 font-semibold text-ink-900">Government</td><td>5</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">21</td><td class="pr-3">2008–09</td><td class="pr-3">Global financial crisis</td><td class="pr-3 font-semibold text-[#b5452a]">Economic</td><td>5</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">22</td><td class="pr-3">2016</td><td class="pr-3">Vehicle-for-Hire by-law (ride-hailing; taxi licensing restructured)</td><td class="pr-3 font-semibold text-[#0f8a8a]">Regulation</td><td>5</td></tr>
-                <tr><td class="py-1.5 pr-3 font-bold">23</td><td class="pr-3">2020–21</td><td class="pr-3">COVID-19 pandemic and lockdowns</td><td class="pr-3 font-semibold text-[#b5452a]">Economic</td><td>5</td></tr>
+          <details class="events">
+            <summary>Show the 23 events in Chart 4</summary>
+            <table>
+              <thead><tr><th>#</th><th>When</th><th>Event</th><th>Type</th><th>Phase</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>1946–47</td><td>Ontario Liquor Licence Act allows cocktail and dining lounges</td><td class="type-reg">Regulation</td><td>1</td></tr>
+                <tr><td>2</td><td>1953–54</td><td>Metropolitan Toronto federation created (13 municipalities)</td><td class="type-gov">Government</td><td>2</td></tr>
+                <tr><td>3</td><td>1954</td><td>Yonge subway opens</td><td class="type-eco">Economic</td><td>2</td></tr>
+                <tr><td>4</td><td>c. 1956–57</td><td>Metro takes over licensing of many trades (Metropolitan Licensing Commission)</td><td class="type-gov">Government</td><td>2</td></tr>
+                <tr><td>5</td><td>1962</td><td>Federal immigration rules drop national-origin preferences</td><td class="type-gov">Government</td><td>2</td></tr>
+                <tr><td>6</td><td>1966</td><td>Bloor–Danforth subway opens</td><td class="type-eco">Economic</td><td>3</td></tr>
+                <tr><td>7</td><td>1967</td><td>Metro reorganised into 6 municipalities; immigration points system</td><td class="type-gov">Government</td><td>3</td></tr>
+                <tr><td>8</td><td>1975</td><td>Ontario Retail Business Holidays Act limits Sunday and holiday shopping</td><td class="type-reg">Regulation</td><td>3</td></tr>
+                <tr><td>9</td><td>c. 1977–80</td><td>Yonge Street clean-up; Metro by-laws on body-rub and adult entertainment</td><td class="type-reg">Regulation</td><td>3</td></tr>
+                <tr><td>10</td><td>1981–82</td><td>Recession (high interest rates)</td><td class="type-eco">Economic</td><td>3</td></tr>
+                <tr><td>11</td><td>1989</td><td>Canada–US Free Trade Agreement</td><td class="type-eco">Economic</td><td>3</td></tr>
+                <tr><td>12</td><td>1990–92</td><td>Early-1990s recession, Ontario's deepest since the 1930s</td><td class="type-eco">Economic</td><td>3</td></tr>
+                <tr><td>13</td><td>1991</td><td>GST introduced (1 January)</td><td class="type-reg">Regulation</td><td>3</td></tr>
+                <tr><td>14</td><td>1992</td><td>Sunday shopping legalised in Ontario</td><td class="type-reg">Regulation</td><td>4</td></tr>
+                <tr><td>15</td><td>1994</td><td>NAFTA in force</td><td class="type-eco">Economic</td><td>4</td></tr>
+                <tr><td>16</td><td>1995</td><td>Harris government; provincial deregulation and service download</td><td class="type-gov">Government</td><td>4</td></tr>
+                <tr><td>17</td><td>1998</td><td>Amalgamation: new City of Toronto, Municipal Licensing &amp; Standards</td><td class="type-gov">Government</td><td>4</td></tr>
+                <tr><td>18</td><td>c. 2001</td><td>DineSafe food-premises inspection and disclosure</td><td class="type-reg">Regulation</td><td>4</td></tr>
+                <tr><td>19</td><td>2003</td><td>Municipal Act, 2001 in force (new licensing powers)</td><td class="type-reg">Regulation</td><td>4</td></tr>
+                <tr><td>20</td><td>2007</td><td>City of Toronto Act, 2006 in force (broad licensing powers)</td><td class="type-gov">Government</td><td>5</td></tr>
+                <tr><td>21</td><td>2008–09</td><td>Global financial crisis</td><td class="type-eco">Economic</td><td>5</td></tr>
+                <tr><td>22</td><td>2016</td><td>Vehicle-for-Hire by-law (ride-hailing; taxi licensing restructured)</td><td class="type-reg">Regulation</td><td>5</td></tr>
+                <tr><td>23</td><td>2020–21</td><td>COVID-19 pandemic and lockdowns</td><td class="type-eco">Economic</td><td>5</td></tr>
               </tbody>
             </table>
-          </div>
-        </details>
-        <p class="text-ink-500 text-sm mb-10">Before about 1990 the data hold mainly licences still on file, so the 1952
-          and 1964 turning points likely reflect which records survived and when they were moved between systems, as
-          much as real events. Dates marked "c." are approximate.</p>
+          </details>
+          <p class="small">Before about 1990 the data hold mainly licences still on file, so the 1952 and 1964 turning
+            points likely reflect which records survived and when they were moved between systems, as much as real
+            events. Dates marked "c." are approximate.</p>
+        </section>
 
         <!-- Plateau -->
-        <h3 class="text-2xl font-bold text-ink-900 mb-4">Growth has stalled since 2007</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div class="rounded-lg border border-ink-100 p-5 text-center">
-            <div class="text-3xl font-bold text-tor-navy">+17.3%</div>
-            <div class="text-sm text-ink-600 mt-1">average growth per year, 1992–2006</div>
+        <section id="plateau">
+          <p class="kicker">Findings</p>
+          <h2>Growth has stalled since 2007</h2>
+          <div class="mini-stats">
+            <div><b>+17.3%</b><span>average growth per year, 1992–2006</span></div>
+            <div><b class="amber">+0.4%</b><span>per year since 2007 (not significantly different from zero)</span></div>
+            <div><b>6,198</b><span>licences in an average year since 2007, excl. 2020–21</span></div>
           </div>
-          <div class="rounded-lg border border-ink-100 p-5 text-center">
-            <div class="text-3xl font-bold text-tor-orange">+0.4%</div>
-            <div class="text-sm text-ink-600 mt-1">per year since 2007 (not significantly different from zero)</div>
-          </div>
-          <div class="rounded-lg border border-ink-100 p-5 text-center">
-            <div class="text-3xl font-bold text-tor-navy">6,198</div>
-            <div class="text-sm text-ink-600 mt-1">licences in an average year since 2007, excl. 2020–21</div>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start mb-10">
-          <div class="text-ink-700 leading-relaxed space-y-4">
-            <p>Around 2007 (95% confidence range: 2003.8 to 2009.6), the fast growth of the previous 15 years stopped.
-              This is the most precisely dated of the four turning points, and it is not driven by a single sector:
-              almost every group of licences levelled off at about the same time.</p>
-            <p>A plateau in licences issued does not necessarily mean Toronto's economy stopped growing. It means the
-              number of new and renewed licences <em>recorded in this dataset</em> stopped growing. Changes in which
-              businesses need licences, renewal practices and record-keeping can all influence the count.</p>
-          </div>
-          <figure class="chart">
-            <div class="chart-label mb-1">Chart 5</div>
-            <p class="font-semibold text-ink-900 mb-3">Growth was fastest in the 1950s and 1990s, and has stopped since
-              2007</p>
+          <p>Around 2007 (95% confidence range: 2003.8 to 2009.6), the fast growth of the previous 15 years stopped. This
+            is the most precisely dated of the four turning points, and it is not driven by a single sector: almost every
+            group of licences levelled off at about the same time.</p>
+          <p>A plateau in licences issued does not necessarily mean Toronto's economy stopped growing. It means the number
+            of new and renewed licences <em>recorded in this dataset</em> stopped growing. Changes in which businesses
+            need licences, renewal practices and record-keeping can all influence the count.</p>
+          <figure>
             <img src="../images/toronto-licences/chart3-growth-by-phase.png"
               alt="Average annual growth in licences issued by phase with 95% confidence ranges" loading="lazy">
-            <figcaption>Average annual growth by phase (% per year, with 95% confidence range). "Flat" = growth not
-              statistically different from zero.</figcaption>
+            <figcaption><b>Chart 5. Growth was fastest in the 1950s and 1990s, and has stopped since 2007.</b> Average
+              annual growth by phase (% per year, with 95% confidence range). "Flat" = growth not statistically different
+              from zero.</figcaption>
           </figure>
-        </div>
+        </section>
 
         <!-- COVID -->
-        <h3 class="text-2xl font-bold text-ink-900 mb-4">COVID-19: a deep but temporary drop</h3>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start mb-10">
-          <figure class="chart">
-            <div class="chart-label mb-1">Chart 6</div>
-            <p class="font-semibold text-ink-900 mb-3">Issuance fell by almost half in 2020, then returned to the
-              plateau</p>
+        <section id="covid">
+          <p class="kicker">Findings</p>
+          <h2>COVID-19: a deep but temporary drop</h2>
+          <p>In 2020 the City issued <strong>3,244</strong> licences, about 49% below the level expected from the
+            pre-pandemic plateau; in 2021, <strong>3,753</strong> (about 41% below). In 2022 issuance returned to 6,106,
+            and 2023–2025 sit on the pre-2020 plateau.</p>
+          <p>Of six candidate explanations, from "no effect" to "a permanent change in level and growth", the
+            best-supported by far is a <strong>temporary two-year dip</strong>. A permanent level shift from 2020 is not
+            supported (p = 0.101), and there is no evidence of lasting change after 2022 (p ≈ 1.00).</p>
+          <p>Partial 2026 data agree: 5,506 licences by mid-November, about 6,320 on a full-year basis, close to the
+            model's projection of about 6,521.</p>
+          <figure>
             <img src="../images/toronto-licences/chart4-covid.png"
               alt="Licences issued 2010–2025 compared with the expected trend level, showing the 2020–21 dip"
               loading="lazy">
-            <figcaption>Licences issued vs. expected level from the trend, 2010–2025. Percentages from a
-              negative-binomial count model.</figcaption>
+            <figcaption><b>Chart 6. Issuance fell by almost half in 2020, then returned to the plateau.</b> Licences
+              issued vs. expected level from the trend, 2010–2025. Percentages from a negative-binomial count
+              model.</figcaption>
           </figure>
-          <div class="text-ink-700 leading-relaxed space-y-4">
-            <p>In 2020 the City issued <strong>3,244</strong> licences, about 49% below the level expected from the
-              pre-pandemic plateau; in 2021, <strong>3,753</strong> (about 41% below). In 2022 issuance returned to
-              6,106, and 2023–2025 sit on the pre-2020 plateau.</p>
-            <p>Of six candidate explanations, from "no effect" to "a permanent change in level and growth", the
-              best-supported by far is a <strong>temporary two-year dip</strong>. A permanent level shift from 2020 is
-              not supported (p = 0.101), and there is no evidence of lasting change after 2022 (p ≈ 1.00).</p>
-            <p>Partial 2026 data agree: 5,506 licences by mid-November, about 6,320 on a full-year basis, close to the
-              model's projection of about 6,521.</p>
-          </div>
-        </div>
+        </section>
 
         <!-- Shock search -->
-        <h3 class="text-2xl font-bold text-ink-900 mb-4">Changes in pace, not one-time jumps</h3>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-          <div class="text-ink-700 leading-relaxed space-y-4">
-            <p>Every year from 1947 to 2025 was tested for a one-off shock and for a permanent level shift. Testing 80
-              years at once means a few will look unusual by chance, so the significance bar was set by simulating
-              <strong>299 artificial histories</strong> with no shocks. A real shock had to beat 95% of them.</p>
-            <p>Only a few years cleared the bar: <strong>COVID-19 (2020–21)</strong>, the 1957 artefact, and small
-              departures in 1948 and 1968–69 (years with very few records). <strong>No year showed a permanent shift in
-                level.</strong></p>
-          </div>
-          <figure class="chart">
-            <div class="chart-label mb-1">Chart 7</div>
-            <p class="font-semibold text-ink-900 mb-3">Only a handful of years stand out once chance is accounted for
-            </p>
+        <section id="shocks">
+          <p class="kicker">Findings</p>
+          <h2>Changes in pace, not one-time jumps</h2>
+          <p>Every year from 1947 to 2025 was tested for a one-off shock and for a permanent level shift. Testing 80 years
+            at once means a few will look unusual by chance, so the significance bar was set by simulating
+            <strong>299 artificial histories</strong> with no shocks. A real shock had to beat 95% of them.</p>
+          <p>Only a few years cleared the bar: <strong>COVID-19 (2020–21)</strong>, the 1957 artefact, and small
+            departures in 1948 and 1968–69 (years with very few records). <strong>No year showed a permanent shift in
+            level.</strong></p>
+          <figure>
             <img src="../images/toronto-licences/chart5-shock-search.png"
               alt="Likelihood-ratio statistics by year for one-year shocks and permanent level shifts, 1947–2025"
               loading="lazy">
-            <figcaption>Strength of evidence for a one-year shock and a permanent level shift, by year
-              (likelihood-ratio statistic).</figcaption>
+            <figcaption><b>Chart 7. Only a handful of years stand out once chance is accounted for.</b> Strength of
+              evidence for a one-year shock and a permanent level shift, by year (likelihood-ratio statistic).</figcaption>
           </figure>
-        </div>
-      </div>
-    </div>
-  </section>
+        </section>
 
-  <!-- Sectors -->
-  <section id="tab-sectors" class="tab-content section-fade py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-2xl shadow-xl p-6 md:p-12">
-        <h2 class="text-3xl font-bold text-ink-900 mb-3">Sectors Tell Different Stories</h2>
-        <p class="text-lg text-ink-600 mb-8">The overall plateau is shared across sectors, but the pandemic's legacy is
-          not.</p>
+        <!-- Sectors -->
+        <section id="sectors">
+          <p class="kicker">Sectors</p>
+          <h2>Sectors Tell Different Stories</h2>
+          <p class="lede" style="margin-top:0">The overall plateau is shared across sectors, but the pandemic's legacy is not.</p>
+          <figure>
+            <img src="../images/toronto-licences/chart6-categories.png"
+              alt="Small-multiple charts of licences issued per year for seven category groups with fitted trends, log scale"
+              loading="lazy">
+            <figcaption><b>Chart 8. Most groups grew fastest in the 1990s and 2000s and levelled off after 2006.</b>
+              Licences issued per year by category group, with fitted trend (log scale). Dotted lines = estimated turning
+              points. Orange band = 2020–21.</figcaption>
+          </figure>
 
-        <figure class="chart mb-10">
-          <div class="chart-label mb-1">Chart 8</div>
-          <p class="font-semibold text-ink-900 mb-3">Most groups grew fastest in the 1990s and 2000s and levelled off
-            after 2006</p>
-          <img src="../images/toronto-licences/chart6-categories.png"
-            alt="Small-multiple charts of licences issued per year for seven category groups with fitted trends, log scale"
-            loading="lazy">
-          <figcaption>Licences issued per year by category group, with fitted trend (log scale). Dotted lines =
-            estimated turning points. Orange band = 2020–21.</figcaption>
-        </figure>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-          <div class="bg-ink-50 rounded-lg p-6">
-            <h4 class="font-bold text-lg text-ink-900 mb-2">A shared plateau</h4>
-            <p class="text-ink-700 text-sm leading-relaxed">Food and drink, personal care, vehicles and transport,
-              entertainment, and shops and services all show a turning point between about 2004 and 2010. The plateau
-              is city-wide.</p>
+          <div class="audiences three">
+            <div>
+              <h3>A shared plateau</h3>
+              <p>Food and drink, personal care, vehicles and transport, entertainment, and shops and services all show a
+                turning point between about 2004 and 2010. The plateau is city-wide.</p>
+            </div>
+            <div>
+              <h3>Hidden level shifts</h3>
+              <p>Food and drink shifted up in 1976 and 2000; personal care up in 2014 (likely a licensing-scope change);
+                permits and signs down in 2017.</p>
+            </div>
+            <div class="warn">
+              <h3>One sector in decline</h3>
+              <p>Trades and contractors is the only group with a clear downward trend, falling about <strong>9% a year
+                since 2014</strong>.</p>
+            </div>
           </div>
-          <div class="bg-ink-50 rounded-lg p-6">
-            <h4 class="font-bold text-lg text-ink-900 mb-2">Hidden level shifts</h4>
-            <p class="text-ink-700 text-sm leading-relaxed">Food and drink shifted up in 1976 and 2000; personal care
-              up in 2014 (likely a licensing-scope change); permits and signs down in 2017.</p>
-          </div>
-          <div class="bg-orange-50 border border-orange-200 rounded-lg p-6">
-            <h4 class="font-bold text-lg text-ink-900 mb-2">One sector in decline</h4>
-            <p class="text-ink-700 text-sm leading-relaxed">Trades and contractors is the only group with a clear
-              downward trend, falling about <strong>9% a year since 2014</strong>.</p>
-          </div>
-        </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start mb-8">
-          <figure class="chart">
-            <div class="chart-label mb-1">Chart 9</div>
-            <p class="font-semibold text-ink-900 mb-3">Only trades and contractors is in clear decline</p>
+          <figure>
             <img src="../images/toronto-licences/chart7-sector-growth.png"
               alt="Average annual growth in the most recent phase by category group" loading="lazy">
-            <figcaption>Average annual growth in the most recent phase, by category group (% per year).</figcaption>
+            <figcaption><b>Chart 9. Only trades and contractors is in clear decline.</b> Average annual growth in the most
+              recent phase, by category group (% per year).</figcaption>
           </figure>
-          <figure class="chart">
-            <div class="chart-label mb-1">Chart 10</div>
-            <p class="font-semibold text-ink-900 mb-3">Some sectors recovered fully from COVID-19; others did not</p>
+          <figure>
             <img src="../images/toronto-licences/chart8-sector-recovery.png"
               alt="Effect in 2020 and lasting change from 2022 onward relative to each group's pre-pandemic trend"
               loading="lazy">
-            <figcaption>Effect in 2020, and lasting change from 2022 onward, relative to each group's pre-pandemic trend
-              (%). Pale bars = not statistically significant.</figcaption>
+            <figcaption><b>Chart 10. Some sectors recovered fully from COVID-19; others did not.</b> Effect in 2020, and
+              lasting change from 2022 onward, relative to each group's pre-pandemic trend (%). Pale bars = not
+              statistically significant.</figcaption>
           </figure>
-        </div>
 
-        <h3 class="text-2xl font-bold text-ink-900 mb-4">Recovery after COVID-19</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="rounded-lg border-t-4 border-emerald-500 bg-white shadow p-5">
-            <div class="font-bold text-ink-900 mb-1">Full recovery</div>
-            <p class="text-sm text-ink-700">Food and drink; shops and services.</p>
+          <h3>Recovery after COVID-19</h3>
+          <div class="audiences">
+            <div class="ok">
+              <h3>Full recovery</h3>
+              <p>Food and drink; shops and services.</p>
+            </div>
+            <div class="warn">
+              <h3>Incomplete</h3>
+              <p>Personal care (~24% below path); trades and contractors (~27% below, on a falling trend).</p>
+            </div>
+            <div class="grey">
+              <h3>Possible lasting effect</h3>
+              <p>Vehicles and transport, still below its 2016–19 level (p = 0.067).</p>
+            </div>
+            <div class="sky">
+              <h3>Above trend</h3>
+              <p>Entertainment, with a sharp rise in 2025 (small counts).</p>
+            </div>
           </div>
-          <div class="rounded-lg border-t-4 border-tor-orange bg-white shadow p-5">
-            <div class="font-bold text-ink-900 mb-1">Incomplete</div>
-            <p class="text-sm text-ink-700">Personal care (~24% below path); trades and contractors (~27% below, on a
-              falling trend).</p>
-          </div>
-          <div class="rounded-lg border-t-4 border-ink-400 bg-white shadow p-5">
-            <div class="font-bold text-ink-900 mb-1">Possible lasting effect</div>
-            <p class="text-sm text-ink-700">Vehicles and transport, still below its 2016–19 level (p = 0.067).</p>
-          </div>
-          <div class="rounded-lg border-t-4 border-tor-sky bg-white shadow p-5">
-            <div class="font-bold text-ink-900 mb-1">Above trend</div>
-            <p class="text-sm text-ink-700">Entertainment, with a sharp rise in 2025 (small counts).</p>
-          </div>
-        </div>
-        <p class="text-ink-600 mt-6">In the total, these movements largely cancel out, which is why the overall series
-          looks fully recovered.</p>
-      </div>
-    </div>
-  </section>
+          <p class="small" style="margin-top:18px">In the total, these movements largely cancel out, which is why the
+            overall series looks fully recovered.</p>
+        </section>
 
-  <!-- Methodology -->
-  <section id="tab-methodology" class="tab-content section-fade py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-2xl shadow-xl p-6 md:p-12">
-        <h2 class="text-3xl font-bold text-ink-900 mb-6">Methodology</h2>
+        <!-- Methodology -->
+        <section id="methodology">
+          <p class="kicker">How it was done</p>
+          <h2>Methodology</h2>
 
-        <div class="bg-tor-panel border-l-4 border-tor-navy p-6 mb-8 rounded-r-lg">
-          <h3 class="text-lg font-bold text-tor-navy mb-2">Why a log scale and a negative-binomial model?</h3>
-          <p class="text-ink-700 leading-relaxed">Counts range from zero to almost 7,000. On a log scale a constant
-            percentage growth rate is a straight line, so a "phase" is a straight stretch and a "structural break" is
-            where the line bends. Annual counts are also <strong>overdispersed</strong> (variance ~125× what a Poisson
-            model assumes), so a negative-binomial count model is used; without it, almost every year would wrongly
-            look like a shock.</p>
-        </div>
+          <div class="callout">
+            <h3 style="margin-top:0">Why a log scale and a negative-binomial model?</h3>
+            <p style="margin:0">Counts range from zero to almost 7,000. On a log scale a constant percentage growth rate is
+              a straight line, so a "phase" is a straight stretch and a "structural break" is where the line bends. Annual
+              counts are also <strong>overdispersed</strong> (variance ~125× what a Poisson model assumes), so a
+              negative-binomial count model is used; without it, almost every year would wrongly look like a shock.</p>
+          </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
-          <div class="border rounded-lg p-6 shadow-sm">
-            <div class="text-tor-orange font-bold text-sm mb-1">STEP 1</div>
-            <h4 class="font-bold text-lg text-ink-900 mb-2">Finding the growth phases</h4>
-            <p class="text-ink-700 text-sm leading-relaxed">Joinpoint (segmented) regression on the log of the count.
-              The computer tries every location for the joints; 1957, 2020 and 2021 get one-off adjustments so they
-              cannot bend the long-run line.</p>
+          <div class="step">
+            <div class="step-no">1</div>
+            <div>
+              <h3>Finding the growth phases</h3>
+              <p>Joinpoint (segmented) regression on the log of the count. The computer tries every location for the
+                joints; 1957, 2020 and 2021 get one-off adjustments so they cannot bend the long-run line.</p>
+            </div>
           </div>
-          <div class="border rounded-lg p-6 shadow-sm">
-            <div class="text-tor-orange font-bold text-sm mb-1">STEP 2</div>
-            <h4 class="font-bold text-lg text-ink-900 mb-2">Choosing the number of phases</h4>
-            <p class="text-ink-700 text-sm leading-relaxed">The Bayesian Information Criterion (BIC) rewards fit but
-              penalises extra joints. It was lowest with four turning points (five phases).</p>
+          <div class="step">
+            <div class="step-no">2</div>
+            <div>
+              <h3>Choosing the number of phases</h3>
+              <p>The Bayesian Information Criterion (BIC) rewards fit but penalises extra joints. It was lowest with four
+                turning points (five phases).</p>
+            </div>
           </div>
-          <div class="border rounded-lg p-6 shadow-sm">
-            <div class="text-tor-orange font-bold text-sm mb-1">STEP 3</div>
-            <h4 class="font-bold text-lg text-ink-900 mb-2">Testing each change in pace</h4>
-            <p class="text-ink-700 text-sm leading-relaxed">Four tests per break: a standard slope-change test,
-              Newey–West robust errors, a negative-binomial count test, and a remove-the-joint refit. All passed at the
-              0.1% level.</p>
+          <div class="step">
+            <div class="step-no">3</div>
+            <div>
+              <h3>Testing each change in pace</h3>
+              <p>Four tests per break: a standard slope-change test, Newey–West robust errors, a negative-binomial count
+                test, and a remove-the-joint refit. All passed at the 0.1% level.</p>
+            </div>
           </div>
-          <div class="border rounded-lg p-6 shadow-sm">
-            <div class="text-tor-orange font-bold text-sm mb-1">STEP 4</div>
-            <h4 class="font-bold text-lg text-ink-900 mb-2">Cross-checking the turning points</h4>
-            <p class="text-ink-700 text-sm leading-relaxed">Bai–Perron multiple-break regression; sup-F, ave-F and
-              exp-F tests; CUSUM and MOSUM; Chow tests. Every test rejected a single steady trend.</p>
+          <div class="step">
+            <div class="step-no">4</div>
+            <div>
+              <h3>Cross-checking the turning points</h3>
+              <p>Bai–Perron multiple-break regression; sup-F, ave-F and exp-F tests; CUSUM and MOSUM; Chow tests. Every
+                test rejected a single steady trend.</p>
+            </div>
           </div>
-          <div class="border rounded-lg p-6 shadow-sm">
-            <div class="text-tor-orange font-bold text-sm mb-1">STEPS 5–6</div>
-            <h4 class="font-bold text-lg text-ink-900 mb-2">Searching for shocks</h4>
-            <p class="text-ink-700 text-sm leading-relaxed">A forward search over every year for one-off shocks and
-              permanent level shifts, with simulation-based critical values (299 replications); then direct tests of
-              known dates such as 1998 and 2020.</p>
+          <div class="step">
+            <div class="step-no wide">5–6</div>
+            <div>
+              <h3>Searching for shocks</h3>
+              <p>A forward search over every year for one-off shocks and permanent level shifts, with simulation-based
+                critical values (299 replications); then direct tests of known dates such as 1998 and 2020.</p>
+            </div>
           </div>
-          <div class="border rounded-lg p-6 shadow-sm">
-            <div class="text-tor-orange font-bold text-sm mb-1">STEPS 7–8</div>
-            <h4 class="font-bold text-lg text-ink-900 mb-2">Diagnostics and category groups</h4>
-            <p class="text-ink-700 text-sm leading-relaxed">Residual and assumption checks, then the full analysis
-              repeated for seven groups built from 91 licence categories.</p>
+          <div class="step">
+            <div class="step-no wide">7–8</div>
+            <div>
+              <h3>Diagnostics and category groups</h3>
+              <p>Residual and assumption checks, then the full analysis repeated for seven groups built from 91 licence
+                categories.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-          <figure class="chart">
-            <div class="chart-label mb-1">Chart A1</div>
-            <p class="font-semibold text-ink-900 mb-3">Four turning points give the best balance of fit and simplicity
-            </p>
+          <figure>
             <img src="../images/toronto-licences/chartA1-bic.png"
               alt="Bayesian Information Criterion by number of turning points" loading="lazy">
-            <figcaption>BIC by number of turning points (lower is better).</figcaption>
+            <figcaption><b>Chart A1. Four turning points give the best balance of fit and simplicity.</b> BIC by number of
+              turning points (lower is better).</figcaption>
           </figure>
-          <div>
-            <h3 class="text-2xl font-bold text-ink-900 mb-4">Tools &amp; Techniques</h3>
-            <div class="flex flex-wrap gap-2 mb-6">
-              <span class="bg-tor-navy text-white text-sm font-semibold px-3 py-1.5 rounded-full">R</span>
-              <span class="bg-tor-navy text-white text-sm font-semibold px-3 py-1.5 rounded-full">R Markdown</span>
-              <span class="bg-tor-navy text-white text-sm font-semibold px-3 py-1.5 rounded-full">Python</span>
-              <span class="bg-brand-100 text-brand-800 text-sm font-semibold px-3 py-1.5 rounded-full">Joinpoint
-                regression</span>
-              <span class="bg-brand-100 text-brand-800 text-sm font-semibold px-3 py-1.5 rounded-full">Bai–Perron</span>
-              <span class="bg-brand-100 text-brand-800 text-sm font-semibold px-3 py-1.5 rounded-full">Negative-binomial
-                GLM</span>
-              <span class="bg-brand-100 text-brand-800 text-sm font-semibold px-3 py-1.5 rounded-full">CUSUM /
-                MOSUM</span>
-              <span class="bg-brand-100 text-brand-800 text-sm font-semibold px-3 py-1.5 rounded-full">Interrupted time
-                series</span>
-              <span class="bg-brand-100 text-brand-800 text-sm font-semibold px-3 py-1.5 rounded-full">Monte Carlo
-                critical values</span>
+
+          <h3>Tools &amp; Techniques</h3>
+          <p>
+            <span class="chip">R</span><span class="chip">R Markdown</span><span class="chip">Python</span><span class="chip">Joinpoint regression</span><span class="chip">Bai–Perron</span><span class="chip">Negative-binomial GLM</span><span class="chip">CUSUM / MOSUM</span><span class="chip">Interrupted time series</span><span class="chip">Monte Carlo critical values</span>
+          </p>
+
+          <h3>Data caveats</h3>
+          <ul>
+            <li><strong>Surviving records:</strong> years before about 1990 most likely contain only licences still on
+              file.</li>
+            <li><strong>Placeholder dates:</strong> many records from 1957, 1961–1972 and some from 2004 are dated January
+              1, creating artificial spikes.</li>
+            <li><strong>Small groups</strong> (entertainment, permits and signs) give less certain results.</li>
+          </ul>
+        </section>
+
+        <!-- Implications -->
+        <section id="implications">
+          <p class="kicker">Implications</p>
+          <h2>What the Findings Mean</h2>
+          <p>Toronto's licence history is best described as a sequence of growth phases separated by statistically
+            confirmed changes in pace, not a smooth curve or a series of one-off jumps. For anyone using these data to
+            plan, forecast or evaluate policy, three implications stand out.</p>
+          <ol class="questions">
+            <li><b>Use the plateau as the baseline</b><span>Projecting the long-run average or the 1990s pace forward would
+              greatly overstate issuance. Since 2007 the best description is a stable ~6,200 licences a year.</span></li>
+            <li><b>Treat 2020–21 as temporary</b><span>Model the pandemic years as a one-off dip. Treating them as ordinary
+              years would bend estimated trends downward.</span></li>
+            <li><b>Look beneath the total</b><span>Personal care, and especially trades and contractors, warrant closer
+              monitoring. The trades decline began before the pandemic, pointing to longer-term causes.</span></li>
+          </ol>
+
+          <div class="insight-grid" style="margin-top:28px">
+            <div>
+              <h4>Strengthening the data</h4>
+              <ul>
+                <li>Flag migrated records whose issue date is a placeholder.</li>
+                <li>Retain records of expired and cancelled licences, so early years reflect all licences issued.</li>
+                <li>Document changes in licence categories, so regulatory breaks can be told apart from changes in
+                  business activity.</li>
+              </ul>
             </div>
-            <h3 class="text-xl font-bold text-ink-900 mb-3">Data caveats</h3>
-            <ul class="list-disc pl-5 text-ink-700 space-y-2 text-sm">
-              <li><strong>Surviving records:</strong> years before about 1990 most likely contain only licences still
-                on file.</li>
-              <li><strong>Placeholder dates:</strong> many records from 1957, 1961–1972 and some from 2004 are dated
-                January 1, creating artificial spikes.</li>
-              <li><strong>Small groups</strong> (entertainment, permits and signs) give less certain results.</li>
-            </ul>
+            <div>
+              <h4>Limitations</h4>
+              <p>The extract is not a complete historical register, results for small groups are less certain, and
+                category results depend on how categories were grouped. The analysis describes <em>when</em> the pace
+                changed; it does not by itself establish <em>why</em>.</p>
+            </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        </section>
 
-  <!-- Implications -->
-  <section id="tab-implications" class="tab-content section-fade py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-2xl shadow-xl p-6 md:p-12">
-        <h2 class="text-3xl font-bold text-ink-900 mb-6">What the Findings Mean</h2>
-        <p class="text-lg text-ink-700 leading-relaxed mb-8">Toronto's licence history is best described as a sequence
-          of growth phases separated by statistically confirmed changes in pace, not a smooth curve or a series of
-          one-off jumps. For anyone using these data to plan, forecast or evaluate policy, three implications stand
-          out.</p>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-          <div class="bg-tor-panel rounded-xl p-6">
-            <div class="text-4xl font-bold text-tor-orange mb-2">1</div>
-            <h4 class="font-bold text-lg text-ink-900 mb-2">Use the plateau as the baseline</h4>
-            <p class="text-ink-700 text-sm leading-relaxed">Projecting the long-run average or the 1990s pace forward
-              would greatly overstate issuance. Since 2007 the best description is a stable ~6,200 licences a year.</p>
-          </div>
-          <div class="bg-tor-panel rounded-xl p-6">
-            <div class="text-4xl font-bold text-tor-orange mb-2">2</div>
-            <h4 class="font-bold text-lg text-ink-900 mb-2">Treat 2020–21 as temporary</h4>
-            <p class="text-ink-700 text-sm leading-relaxed">Model the pandemic years as a one-off dip. Treating them as
-              ordinary years would bend estimated trends downward.</p>
-          </div>
-          <div class="bg-tor-panel rounded-xl p-6">
-            <div class="text-4xl font-bold text-tor-orange mb-2">3</div>
-            <h4 class="font-bold text-lg text-ink-900 mb-2">Look beneath the total</h4>
-            <p class="text-ink-700 text-sm leading-relaxed">Personal care, and especially trades and contractors,
-              warrant closer monitoring. The trades decline began before the pandemic, pointing to longer-term causes.
-            </p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="read-full">
           <div>
-            <h3 class="text-xl font-bold text-ink-900 mb-3">Strengthening the data</h3>
-            <ul class="list-disc pl-5 text-ink-700 space-y-2">
-              <li>Flag migrated records whose issue date is a placeholder.</li>
-              <li>Retain records of expired and cancelled licences, so early years reflect all licences issued.</li>
-              <li>Document changes in licence categories, so regulatory breaks can be told apart from changes in
-                business activity.</li>
-            </ul>
+            <h2>Read the full data briefing</h2>
+            <p>Read it online or download the PDF: 23 pages including all nine charts, the full methodology (Appendix A),
+              detailed statistical results (Appendix B) and bibliography.</p>
           </div>
-          <div>
-            <h3 class="text-xl font-bold text-ink-900 mb-3">Limitations</h3>
-            <p class="text-ink-700 leading-relaxed">The extract is not a complete historical register, results for
-              small groups are less certain, and category results depend on how categories were grouped. The analysis
-              describes <em>when</em> the pace changed; it does not by itself establish <em>why</em>.</p>
+          <div class="links">
+            <a class="btn" href="../files/Toronto_Business_Licences_Briefing_2026.pdf" download>Download PDF</a>
+            <a class="btn ghost" href="../files/Toronto_Business_Licences_Briefing_2026.html" target="_blank" rel="noopener">Read online (HTML)</a>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Download -->
-  <section class="section-fade py-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-2xl shadow-xl p-8 md:p-10 text-white flex flex-col md:flex-row md:items-center gap-6"
-        style="background: linear-gradient(120deg, #012265 0%, #074169 60%, #2a74ab 100%);">
-        <div class="flex-1">
-          <h2 class="text-2xl md:text-3xl font-bold mb-2">Read the full data briefing</h2>
-          <p class="text-blue-100 leading-relaxed">Read it online or download the PDF: 23 pages including all nine charts, the full methodology (Appendix
-            A), detailed statistical results (Appendix B) and bibliography.</p>
+      </article>
+    </div>
+
+    <!-- Related research -->
+    <section class="related">
+      <div class="wrap">
+        <div class="related-head">
+          <h2>Related Research</h2>
+          <a href="../projects.html">See All Projects</a>
         </div>
-        <div class="flex flex-col sm:flex-row gap-3">
-          <a href="../files/Toronto_Business_Licences_Briefing_2026.pdf" download
-            class="inline-flex items-center justify-center bg-tor-orange text-white font-semibold px-6 py-3 rounded-lg hover:brightness-110 transition shadow-lg">
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
-            </svg>
-            Download PDF
+        <div class="cards">
+          <a class="card" href="labor_market.html">
+            <img src="../images/canadaLaborMarket1.png" alt="In-demand skills for economics graduates">
+            <span class="cat">Labour Markets</span>
+            <h3>Labour Market Landscape for Economics Graduates in Canada</h3>
+            <span class="info">Web-Scraping, NLP, Network Analysis</span>
           </a>
-          <a href="../files/Toronto_Business_Licences_Briefing_2026.html" target="_blank" rel="noopener"
-            class="inline-flex items-center justify-center bg-white text-tor-navy font-semibold px-6 py-3 rounded-lg hover:bg-blue-50 transition shadow-lg">
-            Read online (HTML)
+          <a class="card" href="regional_innovation.html">
+            <img src="../images/regional innovation.jpg" alt="Regional innovation">
+            <span class="cat">Innovation Policy</span>
+            <h3>Regional Innovative Behaviour: Evidence from Iran</h3>
+            <span class="info">Regional innovation analysis</span>
+          </a>
+          <a class="card" href="nis_efficiency_project.html">
+            <img src="../images/national innovation system.jpg" alt="National innovation system">
+            <span class="cat">Innovation Policy</span>
+            <h3>Enhancing Efficiency of National Innovation System</h3>
+            <span class="info">Principal Component Analysis (PCA)</span>
           </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
-  <footer class="bg-ink-800 text-white py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center">
-        <p class="text-ink-400 mb-2">&copy; 2026 Mojgan Samandar. All rights reserved.</p>
-        <div class="mt-4">
-          <a href="../index.html" class="text-amber-400 hover:text-brand-300 transition mx-3">Home</a>
-          <a href="../index.html#content-contact" class="text-amber-400 hover:text-brand-300 transition mx-3">Contact</a>
+    <!-- Questions band -->
+    <section class="ask">
+      <div class="wrap">
+        <div>
+          <h2>Questions?</h2>
+          <p>Interested in this briefing, the licence data, or a similar time-series study? Get in touch.</p>
         </div>
+        <a class="btn ghost" href="../index.html#content-contact">Contact</a>
       </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <div>&copy; 2026 Mojgan Samandar. All rights reserved.</div>
+        <div class="cite">Data: City of Toronto, Business Licences and Permits (Toronto Open Data). Author's analysis.</div>
+      </div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../index.html#content-contact">Contact</a>
+      </nav>
     </div>
   </footer>
 
   <script>
-    const TABS = ['overview', 'findings', 'sectors', 'methodology', 'implications'];
-
-    function switchTab(tab) {
-      TABS.forEach(t => {
-        const content = document.getElementById('tab-' + t);
-        if (content) content.classList.toggle('active', t === tab);
+    // Highlight the current section in the contents rail
+    const links = [...document.querySelectorAll('.toc ol a[href^="#"]')];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+        }
       });
-      document.querySelectorAll('.tab-button').forEach(b => {
-        const oc = b.getAttribute('onclick') || '';
-        b.classList.toggle('active', oc.includes("'" + tab + "'"));
-      });
-      // newly shown sections should be visible straight away
-      document.querySelectorAll('#tab-' + tab + ', #tab-' + tab + ' .section-fade')
-        .forEach(el => el.classList.add('visible'));
-      window.scrollTo({ top: document.getElementById('tabs').offsetTop - 80, behavior: 'smooth' });
-    }
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    links.forEach(l => { const s = document.querySelector(l.getAttribute('href')); if (s) spy.observe(s); });
 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    }, { threshold: 0.05 });
-
-    document.querySelectorAll('.section-fade').forEach(section => observer.observe(section));
+    // Share links use this page's own address
+    const pageUrl = encodeURIComponent(location.href.split('#')[0]);
+    const pageTitle = encodeURIComponent(document.title);
+    const shareTo = {
+      linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + pageUrl,
+      x: 'https://twitter.com/intent/tweet?url=' + pageUrl + '&text=' + pageTitle,
+      email: 'mailto:?subject=' + pageTitle + '&body=' + pageUrl
+    };
+    document.querySelectorAll('[data-share]').forEach(a => { a.href = shareTo[a.dataset.share]; });
   </script>
+
 
   <script>
     // Interactive "series and five-segment trend" chart.

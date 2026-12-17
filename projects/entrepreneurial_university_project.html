@@ -14,7 +14,7 @@
 <body>
 
   <!-- Utility bar -->
-  <div class="utility">
+  <div class="utility" id="top">
     <a href="../index.html">Home</a><span>|</span><a href="../projects.html">Projects</a><span>|</span><a href="../index.html#content-contact">Contact</a>
   </div>
 
@@ -52,7 +52,7 @@
             <span><span class="meta-label">Commissioned by:</span> Ministry of Science, Research and Technology of Iran</span>
           </p>
           <p class="meta-row">
-            <span><span class="meta-label">Delivered by:</span> National Research Institute for Science Policy (NRISP)</span>
+            <span><span class="meta-label">Facilitated by:</span> National Research Institute for Science Policy (NRISP)</span>
           </p>
 
           <p class="lede">
@@ -83,10 +83,10 @@
 
       <!-- Contents rail -->
       <nav class="toc" aria-label="In this project">
-        <h2>In this project</h2>
+        <h2><a href="#top" title="Back to the top of the page">In this project <span aria-hidden="true">&uarr;</span></a></h2>
         <ol>
           <li><a href="#overview">Project Overview</a></li>
-          <li><a href="#role">My Role</a></li>
+          <li><a href="#phases">Project Phases</a></li>
           <li><a href="#policy">Policy Context</a></li>
           <li><a href="#outputs">Project Outputs</a></li>
           <li><a href="#events">Workshops &amp; Seminars</a></li>
@@ -126,10 +126,10 @@
           </ul>
         </section>
 
-        <!-- My role -->
-        <section id="role">
-          <p class="kicker">Responsibilities</p>
-          <h2>My Role</h2>
+        <!-- Project phases -->
+        <section id="phases">
+          <p class="kicker">How the project unfolded</p>
+          <h2>Project Phases</h2>
 
           <div class="step">
             <div class="step-no">1</div>
@@ -172,21 +172,22 @@
             </div>
           </div>
 
-          <h3>Skills demonstrated</h3>
+          <h3>How the project was carried out</h3>
           <table>
+            <thead><tr><th>Area</th><th>What the project did</th></tr></thead>
             <tbody>
-              <tr><td>Research</td><td>Primary research leadership: evidence synthesis, policy review, and strategy development.</td></tr>
-              <tr><td></td><td>Qualitative research design and execution (focus groups, expert consultations).</td></tr>
-              <tr><td></td><td>Strategy validation and refinement through iterative stakeholder feedback.</td></tr>
-              <tr><td>Policy</td><td>Policy drafting and documentation: translating expert input into formal policy reports.</td></tr>
-              <tr><td></td><td>Policy implementation thinking: aligning actors, identifying barriers, structuring action pathways.</td></tr>
-              <tr><td>Stakeholders</td><td>Stakeholder recruitment and coordination across universities, science &amp; technology parks, and government bodies.</td></tr>
-              <tr><td></td><td>Senior stakeholder engagement (university presidents, innovation leaders, former government officials).</td></tr>
-              <tr><td></td><td>Cross-institution communication and coordination.</td></tr>
-              <tr><td>Programs</td><td>Workshop and roundtable program design (agenda setting, session structuring).</td></tr>
-              <tr><td></td><td>Virtual program management under COVID constraints.</td></tr>
-              <tr><td></td><td>End-to-end meeting operations: logistics, facilitation support, and documentation.</td></tr>
-              <tr><td></td><td>Qualitative synthesis: consolidating discussions into implementation-ready insights.</td></tr>
+              <tr><td>Research</td><td>Built the evidence base for the initiative by reviewing academic and policy literature and turning it into a first set of strategies.</td></tr>
+              <tr><td></td><td>Tested those strategies through focus groups and expert consultations.</td></tr>
+              <tr><td></td><td>Refined the strategies in rounds, based on stakeholder feedback.</td></tr>
+              <tr><td>Policy</td><td>Turned expert input into formal policy reports.</td></tr>
+              <tr><td></td><td>Planned for implementation: which actors needed to be aligned, what barriers stood in the way, and what steps would follow.</td></tr>
+              <tr><td>Stakeholders</td><td>Brought together universities, science &amp; technology parks and government bodies.</td></tr>
+              <tr><td></td><td>Involved senior decision-makers: university presidents, innovation leaders and former government officials.</td></tr>
+              <tr><td></td><td>Kept communication open between these institutions throughout the project.</td></tr>
+              <tr><td>Programs</td><td>Ran workshops and roundtables with set agendas and structured sessions.</td></tr>
+              <tr><td></td><td>Moved the program online to continue under COVID-19 restrictions.</td></tr>
+              <tr><td></td><td>Organized each meeting from start to finish: logistics, facilitation and written records.</td></tr>
+              <tr><td></td><td>Summarized the discussions into insights ready for implementation.</td></tr>
             </tbody>
           </table>
         </section>
@@ -282,7 +283,7 @@
 
           <h3>What these sessions achieved</h3>
           <ul class="findings">
-            <li>Created a national platform for alignment between the Ministry, NRISP, and universities.</li>
+            <li>Gave Ministry delegates, university presidents and higher-education activists a shared space, facilitated by NRISP, to discuss how to make universities more entrepreneurial.</li>
             <li>Collected leadership feedback to identify barriers and implementation needs.</li>
             <li>Supported popularization so the policy became operational, not just a document.</li>
             <li>Helped translate concerns into actionable recommendations and follow-up items.</li>
@@ -417,7 +418,7 @@
 
   <script>
     // Highlight the current section in the contents rail
-    const links = [...document.querySelectorAll('.toc a[href^="#"]')];
+    const links = [...document.querySelectorAll('.toc ol a[href^="#"]')];
     const spy = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (e.isIntersecting) {

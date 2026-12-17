@@ -14,7 +14,7 @@
 <body>
 
   <!-- Utility bar -->
-  <div class="utility">
+  <div class="utility" id="top">
     <a href="../index.html">Home</a><span>|</span><a href="../projects.html">Projects</a><span>|</span><a href="../index.html#content-contact">Contact</a>
   </div>
 
@@ -88,7 +88,7 @@
 
       <!-- Contents rail -->
       <nav class="toc" aria-label="In this project">
-        <h2>In this project</h2>
+        <h2><a href="#top" title="Back to the top of the page">In this project <span aria-hidden="true">&uarr;</span></a></h2>
         <ol>
           <li><a href="#summary">Why This Study</a></li>
           <li><a href="#key-findings">Key Findings</a></li>
@@ -805,7 +805,7 @@
 
   <script>
     // Highlight the current section in the contents rail
-    const links = [...document.querySelectorAll('.toc a[href^="#"]')];
+    const links = [...document.querySelectorAll('.toc ol a[href^="#"]')];
     const spy = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (e.isIntersecting) {
