@@ -42,7 +42,31 @@
 
     a { color: var(--blue); }
 
-    .page-shell { max-width: 1180px; margin: 0 auto; padding: 18px 20px 60px; }
+    .page-shell { max-width: 1440px; margin: 0 auto; padding: 18px 20px 60px; }
+
+    /* ---------- side navigation ---------- */
+    .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 22px; align-items: start; }
+    .sidenav {
+      position: sticky; top: 18px; background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 16px 12px; box-shadow: var(--shadow);
+      max-height: calc(100vh - 36px); overflow-y: auto;
+    }
+    .sidenav .label {
+      margin: 0 8px 10px; font-size: .74rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .sidenav ol { list-style: none; margin: 0; padding: 0; }
+    .sidenav a {
+      display: flex; gap: 10px; align-items: baseline; padding: 8px 10px; border-radius: 10px;
+      text-decoration: none; color: var(--ink); font-size: .9rem; font-weight: 600; line-height: 1.3;
+      border-left: 3px solid transparent;
+    }
+    .sidenav a .n { color: var(--muted); font-size: .8rem; min-width: 1em; }
+    .sidenav a:hover { background: var(--blue-pale); color: var(--blue); }
+    .sidenav a.active { background: var(--blue-soft); color: var(--blue); border-left-color: var(--blue); }
+    .sidenav a.active .n { color: var(--blue); }
+    .sidenav .back-link { display: block; margin-top: 12px; padding: 10px 10px 0; border-top: 1px solid var(--line); font-size: .84rem; font-weight: 600; }
+    section.block { scroll-margin-top: 18px; }
 
     /* ---------- top bar ---------- */
     .topbar {
@@ -57,7 +81,7 @@
     }
     .topbar .back:hover { background: var(--blue); color: var(--white); }
     .topbar .crumb { color: var(--muted); font-size: .92rem; font-weight: 500; }
-    .topbar nav { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+    .topbar nav { margin-left: auto; display: none; gap: 4px; flex-wrap: wrap; }
     .topbar nav a {
       text-decoration: none; color: var(--ink); font-size: .86rem; font-weight: 600;
       padding: 6px 11px; border-radius: 999px;
@@ -262,7 +286,6 @@
     /* ---------- practice ---------- */
     .reveal-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
     .solution[hidden] { display: none; }
-
     /* ---------- knowledge sharing ---------- */
     .script {
       background: var(--navy); color: #e6edf5; border-radius: 14px; padding: 18px 22px;
@@ -277,6 +300,11 @@
 
     footer.end { text-align: center; margin-top: 28px; color: var(--muted); font-size: .9rem; }
 
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidenav { display: none; }
+      .topbar nav { display: flex; }
+    }
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; padding: 28px 24px; }
       .two-col, .reading, .builder-top { grid-template-columns: 1fr; }
@@ -289,7 +317,8 @@
       dl.gloss dt { border-bottom: none; padding-bottom: 0; }
     }
     @media print {
-      .topbar, .tabs, .builder-steps, .reveal-row { display: none; }
+      .topbar, .sidenav, .tabs, .builder-steps, .reveal-row { display: none; }
+      .layout { display: block; }
       .example-panel[hidden], .solution[hidden] { display: block; }
       section.block, .hero { box-shadow: none; break-inside: avoid; }
     }
@@ -307,12 +336,31 @@
         <a href="#symbols">Symbols</a>
         <a href="#build">Draw it</a>
         <a href="#examples">Examples</a>
-        <a href="#practice">Practise</a>
         <a href="#sharing">Use it</a>
+        <a href="#practice">Practise</a>
+        <a href="#glossary">Key terms</a>
       </nav>
     </div>
 
-    <header class="hero">
+    <div class="layout">
+    <aside class="sidenav" aria-label="Page sections">
+      <p class="label">On this page</p>
+      <ol>
+        <li><a href="#top"><span class="n">·</span>Introduction</a></li>
+        <li><a href="#what"><span class="n">1</span>What it is</a></li>
+        <li><a href="#symbols"><span class="n">2</span>Learn the symbols</a></li>
+        <li><a href="#build"><span class="n">3</span>Draw it step by step</a></li>
+        <li><a href="#examples"><span class="n">4</span>Worked examples</a></li>
+        <li><a href="#sharing"><span class="n">5</span>Use it in your analysis</a></li>
+        <li><a href="#practice"><span class="n">6</span>Practise</a></li>
+        <li><a href="#glossary"><span class="n">7</span>Key terms</a></li>
+      </ol>
+      <a class="back-link" href="cra_index.html#assessment-step-1">← Back to the credit course</a>
+    </aside>
+
+    <main>
+
+    <header class="hero" id="top">
       <div>
         <p class="eyebrow">Knowledge Sharing · Commercial Credit</p>
         <h1>How to Draw and Use an Organizational Chart</h1>
@@ -690,53 +738,9 @@
       </div>
     </section>
 
-    <!-- ================= 5. PRACTICE ================= -->
-    <section class="block" id="practice">
-      <h2><span class="num">5</span>Practise: draw your own chart</h2>
-      <p class="lede">
-        Read the case and draw the chart on paper (or in PowerPoint, Visio or draw.io) before you reveal the model answer.
-      </p>
-      <div class="facts">
-        <strong>Summit Auto Sales Ltd.</strong>
-        <ul>
-          <li>Brothers Alex Novak and Ben Novak each own 50% of Novak Holdings Inc.</li>
-          <li>Novak Holdings owns 100% of Summit Auto Sales Ltd., a car dealership and the applicant. It requests an operating line of $2.0M and a term loan of $1.0M.</li>
-          <li>Novak Holdings also owns 100% of Summit Auto Realty Inc., which owns the dealership property. The property has a $2.5M mortgage at another bank and is leased to Summit Auto Sales for $300k a year.</li>
-          <li>Summit Auto Realty offers a guarantee limited to $1.0M. Alex and Ben offer joint and several personal guarantees limited to $1.0M.</li>
-          <li>Separately, Alex personally owns 30% of Lakeside Car Wash Inc. The other 70% belongs to an unrelated investor.</li>
-        </ul>
-      </div>
-      <p><strong>Tasks:</strong> (1) Draw the chart. (2) Mark the borrower and guarantors. (3) Work out the bank's connected exposure. (4) List three questions you would ask the relationship manager.</p>
-
-      <div class="reveal-row">
-        <button class="btn" type="button" id="reveal-btn" aria-expanded="false" aria-controls="solution">Show model answer</button>
-      </div>
-
-      <div class="solution" id="solution" hidden>
-        <div class="chart-frame"><div data-chart="practice"></div></div>
-        <div class="node-note" data-note="practice"><span class="who">Tip:</span> select a box in the chart.</div>
-        <div class="reading">
-          <div class="card">
-            <h4>How to read the model chart</h4>
-            <ul>
-              <li><strong>Borrower:</strong> Summit Auto Sales Ltd. <strong>Guarantors:</strong> Summit Auto Realty (limited to $1.0M), Alex and Ben (joint and several, limited to $1.0M).</li>
-              <li><strong>Missing support:</strong> Novak Holdings owns both companies but has offered no guarantee. Ask for one.</li>
-              <li><strong>Realty's guarantee</strong> ranks behind its $2.5M mortgage at the other bank. Its value depends on the equity left in the property.</li>
-              <li><strong>Lakeside Car Wash</strong> is outside the group: a 30% stake gives Alex no control. Note it as an outside interest and a possible use of his personal cash, not as connected exposure.</li>
-              <li><strong>Questions to ask:</strong> What is the property's appraised value? Will Novak Holdings guarantee? Is the lease written, and at market rent? Are there floor-plan lenders with priority over the vehicle inventory?</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h4>Connected exposure</h4>
-            <div data-exposure="practice"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 6. USE THE CHART ================= -->
+    <!-- ================= 5. USE THE CHART ================= -->
     <section class="block" id="sharing">
-      <h2><span class="num">6</span>Use the chart in your credit analysis</h2>
+      <h2><span class="num">5</span>Use the chart in your credit analysis</h2>
       <p class="lede">
         Drawing the boxes is only the first half. The chart becomes useful when you
         <strong>turn the picture into credit risks and conditions</strong>. Work through these questions
@@ -759,10 +763,13 @@
       <p>
         When you share the chart with a relationship manager, an adjudicator or your team, walk through it
         in the same order every time: borrower, owners, related companies, money flows, support, total
-        exposure, and what you recommend. Here is a one-minute example for Harbourview.
+        exposure, and what you recommend. Here is a one-minute walk-through of
+        <a href="#examples" data-open-tab="tab-ex3">Example 3 · Harbourview Marine</a> from Part 4. Open its chart
+        and follow along. In the Practise section that comes next, each model answer ends with a walk-through
+        for that exercise, so you can compare it with your own.
       </p>
       <div class="script">
-        <span class="lbl">Example walk-through</span>
+        <span class="lbl">Example 3 walk-through · Harbourview Marine (Part 4)</span>
         "The borrower is <b>Harbourview Marine Supply Ltd.</b>, the operating company. It is 100% owned by
         <b>Harbourview Holdings</b>, which in turn is owned 60/40 by Mark Chen and Sofia Rossi, so Mark is the
         controlling shareholder and both are beneficial owners. HoldCo also owns <b>Harbourview Realty</b>,
@@ -778,6 +785,79 @@
         Ownership changes over time. Date every chart, note its source, and redraw it at each annual review
         or whenever shares are sold, a company is added, or a guarantee changes.
       </p>
+    </section>
+
+    <!-- ================= 6. PRACTICE ================= -->
+    <section class="block" id="practice">
+      <h2><span class="num">6</span>Practise: draw your own chart</h2>
+      <p class="lede">
+        Work through eleven cases, from simple to tricky. For each case, read the facts and draw the chart on
+        paper (or in PowerPoint, Visio or draw.io), then reveal the model answer and compare how you read it.
+        The full credit decision for each borrower is practised in the course Practice tab.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Practice exercises" id="practice-tabs">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="pr-practice" id="tab-pr-practice">Exercise 1<small>Summit Auto Sales</small></button>
+      </div>
+
+      <div class="example-panel" role="tabpanel" id="pr-practice" aria-labelledby="tab-pr-practice">
+      <div class="example-head">
+        <h3 style="margin-top:0">Exercise 1 · HoldCo with a car dealership and its property</h3>
+        <span class="level">Intermediate</span>
+      </div>
+      <div class="facts">
+        <strong>Summit Auto Sales Ltd.</strong>
+        <ul>
+          <li>Brothers Alex Novak and Ben Novak each own 50% of Novak Holdings Inc.</li>
+          <li>Novak Holdings owns 100% of Summit Auto Sales Ltd., a car dealership and the applicant. It requests an operating line of $2.0M and a term loan of $1.0M.</li>
+          <li>Novak Holdings also owns 100% of Summit Auto Realty Inc., which owns the dealership property. The property has a $2.5M mortgage at another bank and is leased to Summit Auto Sales for $300k a year.</li>
+          <li>Summit Auto Realty offers a guarantee limited to $1.0M. Alex and Ben offer joint and several personal guarantees limited to $1.0M.</li>
+          <li>Separately, Alex personally owns 30% of Lakeside Car Wash Inc. The other 70% belongs to an unrelated investor.</li>
+        </ul>
+      </div>
+      <p><strong>Your task.</strong> (1) Draw the chart. (2) Mark the borrower and guarantors. (3) Work out the bank's connected exposure. (4) List three questions you would ask the relationship manager.</p>
+
+      <div class="reveal-row">
+        <button class="btn" type="button" data-reveal aria-expanded="false" aria-controls="solution">Show model answer</button>
+      </div>
+
+      <div class="solution" id="solution" hidden>
+        <div class="chart-frame"><div data-chart="practice"></div></div>
+        <div class="node-note" data-note="practice"><span class="who">Tip:</span> select a box in the chart.</div>
+        <div class="reading">
+          <div class="card">
+            <h4>How to read the model chart</h4>
+            <ul>
+              <li><strong>Borrower:</strong> Summit Auto Sales Ltd. <strong>Guarantors:</strong> Summit Auto Realty (limited to $1.0M), Alex and Ben (joint and several, limited to $1.0M).</li>
+              <li><strong>Missing support:</strong> Novak Holdings owns both companies but has offered no guarantee. Ask for one.</li>
+              <li><strong>Realty's guarantee</strong> ranks behind its $2.5M mortgage at the other bank. Its value depends on the equity left in the property.</li>
+              <li><strong>Lakeside Car Wash</strong> is outside the group: a 30% stake gives Alex no control. Note it as an outside interest and a possible use of his personal cash, not as connected exposure.</li>
+              <li><strong>Questions to ask:</strong> What is the property's appraised value? Will Novak Holdings guarantee? Is the lease written, and at market rent? Are there floor-plan lenders with priority over the vehicle inventory?</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Connected exposure</h4>
+            <div data-exposure="practice"></div>
+          </div>
+        </div>
+        <h3>Explain the chart to others</h3>
+        <div class="script">
+          <span class="lbl">Model one-minute walk-through · Exercise 1</span>
+          "The borrower is <b>Summit Auto Sales Ltd.</b>, a car dealership. It is 100% owned by
+          <b>Novak Holdings</b>, which brothers Alex and Ben Novak own 50/50, so both are beneficial owners.
+          Holdings also owns <b>Summit Auto Realty</b>, which owns the dealership property and leases it to
+          Summit Auto Sales for $300k a year. The property carries a $2.5M mortgage at another bank, so Realty's
+          $1.0M guarantee ranks behind that lender. Support is Realty's guarantee and joint and several personal
+          guarantees from Alex and Ben, limited to $1.0M. <b>Novak Holdings gives no guarantee</b>, and we should
+          ask for one. Alex's 30% of Lakeside Car Wash is an outside interest, not part of the group. Total
+          exposure to the bank is <b>$3.0M</b>. Before we go further, we need the property appraisal, a written
+          lease at market rent, and the floor-plan lender's claim on the vehicles."
+        </div>
+      </div>
+      </div>
+
+      <!-- Exercises 2-11 are built from the PRACTICE data in the script below -->
+      <div id="practice-panels"></div>
     </section>
 
     <!-- ================= 7. GLOSSARY ================= -->
@@ -800,6 +880,8 @@
     <footer class="end">
       <a href="cra_index.html#assessment-step-1">← Back to Step 1 · Understand the Borrower, Business and Management</a>
     </footer>
+    </main>
+    </div>
   </div>
 
   <script>
@@ -1174,9 +1256,521 @@
         <tbody>${rows}<tr class="total"><td colspan="2">Total exposure to the bank</td><td class="amt">${fmt(total)}</td></tr></tbody></table>`;
     }
 
+    /* ---------------- practice exercises 2-11 ---------------- */
+    const TASKS = '(1) Draw the chart. (2) Mark the borrower and guarantors. (3) Work out the bank\'s connected exposure. (4) List three questions you would ask the relationship manager.';
+    const PRACTICE = [
+      {
+        key: 'p2', tab: 'Ridge Foods', level: 'Intermediate',
+        title: 'Holding company with a property company and a partly owned subsidiary',
+        name: 'Ridge Foods Manufacturing Ltd.',
+        facts: [
+          `Maple Ridge Holdings Inc. is a holding company with no operations. Sara Khan owns 60% and David Lee owns 40%.`,
+          `Maple Ridge Holdings owns 100% of Ridge Foods Manufacturing Ltd., the operating company in Mississauga, with $18M in revenue.`,
+          `It also owns 100% of Ridge Properties Inc., which owns the factory building that Ridge Foods leases.`,
+          `It owns 75% of Ridge Logistics Ltd., a trucking company. The other 25% belongs to an outside investor, Northway Capital.`,
+          `Ridge Foods asks for a $2M operating line, secured by accounts receivable and inventory, and a $3M term loan to buy equipment.`,
+          `The bank wants corporate guarantees from Maple Ridge Holdings and Ridge Properties, a personal guarantee from Sara Khan limited to $1M, and a collateral mortgage on the factory owned by Ridge Properties.`,
+          `Ridge Logistics has its own loan with another bank.`
+        ],
+        tasks: TASKS + ' (5) Work out Sara\'s and David\'s effective ownership of each company.',
+        extra: `<h3>Effective ownership (multiply down the chain)</h3>
+          <table class="plain"><thead><tr><th>Individual</th><th>Ridge Foods &amp; Ridge Properties</th><th>Ridge Logistics</th><th>Beneficial owner (≥ 25%)?</th></tr></thead>
+          <tbody><tr><td>Sara Khan</td><td>60% × 100% = <strong>60%</strong></td><td>60% × 75% = <strong>45%</strong></td><td class="flag-yes">Yes, of all three</td></tr>
+          <tr><td>David Lee</td><td>40% × 100% = <strong>40%</strong></td><td>40% × 75% = <strong>30%</strong></td><td class="flag-yes">Yes, of all three</td></tr></tbody></table>`,
+        answer: [
+          `<strong>Borrower:</strong> Ridge Foods Manufacturing Ltd. <strong>Guarantors:</strong> Maple Ridge Holdings, Ridge Properties (backed by a collateral mortgage on the factory) and Sara Khan (limited to $1M).`,
+          `<strong>Ridge Properties</strong> owns the factory the borrower operates from, and the rent moves cash from Ridge Foods to Ridge Properties. Treat them as one credit risk. The guarantee and collateral mortgage bring the building into the bank's security.`,
+          `<strong>Maple Ridge Holdings</strong> has no operations, so its guarantee is only worth the shares it holds. It still matters: it catches dividends and fees moved up from the operating companies.`,
+          `<strong>David Lee</strong> is a 40% beneficial owner but gives no guarantee. Ask why, and whether Sara's $1M limit is enough against $5M of new debt.`,
+          `<strong>Ridge Logistics</strong> is controlled by the group (75%) but gives no guarantee and borrows from another bank. Its loan is not this bank's exposure, but trouble there could pull cash and attention from the group. Northway's 25% makes a Logistics guarantee hard to get.`,
+          `<strong>Questions to ask:</strong> Is there a written lease at market rent? What is the factory's appraised value, and is there an existing mortgage? How much does Ridge Logistics owe, and does it haul Ridge Foods' products? Why is David not guaranteeing?`
+        ],
+        chart: {
+          w: 1000, h: 480,
+          nodes: [
+            { id: 'sk', kind: 'person', x: 200, y: 20, w: 240, role: 'pg', name: 'Sara Khan', sub: ['60% · PG limited to $1M'],
+              note: 'Controlling shareholder through Maple Ridge Holdings and a beneficial owner of every company in the group. The guarantee is capped at $1M: check that Sara\'s personal net worth supports it.' },
+            { id: 'dl', kind: 'person', x: 560, y: 20, w: 240, name: 'David Lee', sub: ['40% · no guarantee'],
+              note: 'A 40% indirect owner, above the 25% threshold, so a beneficial owner who must be identified. Gives no personal guarantee: a gap to discuss.' },
+            { id: 'mh', x: 400, y: 160, w: 290, role: 'guarantor', name: 'Maple Ridge Holdings Inc.', sub: ['HoldCo · no operations'],
+              note: 'No operations, so no cash flow of its own. Its guarantee captures the value of its shares and any cash moved up from the operating companies.' },
+            { id: 'nw', x: 760, y: 160, w: 220, role: 'third', name: 'Northway Capital', sub: ['Outside investor'],
+              note: 'An outside investor in Ridge Logistics only. It sits outside the group, but its 25% gives it rights that limit what the group can make Ridge Logistics do.' },
+            { id: 'rf', x: 10, y: 330, w: 270, role: 'borrower', name: 'Ridge Foods Manufacturing Ltd.', sub: ['OpCo · Mississauga · $18M revenue'],
+              fac: [['Operating line (requested)', 2000], ['Term loan (requested)', 3000]],
+              note: 'The borrower and the source of repayment. The operating line is secured by its receivables and inventory; the term loan by the new equipment.' },
+            { id: 'rp', x: 420, y: 330, w: 250, role: 'guarantor', name: 'Ridge Properties Inc.', sub: ['PropCo · owns the factory'],
+              note: 'Owns the factory Ridge Foods leases. It guarantees the loan and gives a collateral mortgage on the factory, so the building becomes part of the bank\'s security.' },
+            { id: 'rl', x: 720, y: 330, w: 270, role: 'related', name: 'Ridge Logistics Ltd.', sub: ['Trucking · 75% owned', 'Loan at another bank'],
+              note: 'Controlled (75%) but not supporting the loan, and financed by another bank. Not counted in this bank\'s exposure, but watch for intercompany trading and cash moving between it and Ridge Foods.' }
+          ],
+          edges: [
+            { k: 'own', f: 'sk', t: 'mh', tx: -45, pct: '60%' },
+            { k: 'own', f: 'dl', t: 'mh', tx: 45, pct: '40%' },
+            { k: 'own', f: 'mh', t: 'rf', sx: -70, my: 290, pct: '100%' },
+            { k: 'own', f: 'mh', t: 'rp', my: 290, pct: '100%' },
+            { k: 'own', f: 'mh', t: 'rl', sx: 70, tx: -40, my: 290, pct: '75%' },
+            { k: 'own', f: 'nw', t: 'rl', tx: 40, my: 290, pct: '25%' },
+            { k: 'flow', f: 'rf', t: 'rp', fs: 'r', ts: 'l', fo: .35, to: .35, k2: 40, label: 'Rent · factory lease' },
+            { k: 'guar', f: 'rp', t: 'rf', fs: 'l', ts: 'r', fo: .75, to: .75, k2: 40, label: 'Guarantee + mortgage' }
+          ]
+        }
+      },
+      {
+        key: 'p3', tab: 'Lotus Dental', level: 'Basic',
+        title: 'One owner who holds the building personally',
+        name: 'Lotus Dental Care Inc.',
+        facts: [
+          `Dr. Mina Farahani owns 100% of Lotus Dental Care Inc., a dental clinic.`,
+          `The clinic building is owned personally (not through a company) by Mina and spouse Reza Farahani, 50/50. It is worth about $1.4M, with a $500k mortgage at another lender.`,
+          `The clinic pays them $120k a year in rent, with no written lease.`,
+          `Mina has lent the clinic $200k (shareholder loan).`,
+          `Request: an $800k term loan for imaging equipment and dental chairs, and a $150k operating line.`,
+          `Mina offers an unlimited personal guarantee. Reza offers nothing.`
+        ],
+        answer: [
+          `<strong>Borrower:</strong> Lotus Dental Care Inc. <strong>Guarantor:</strong> Mina Farahani (unlimited).`,
+          `<strong>The building is a personal asset, not a company.</strong> Draw it as its own box owned by two people, so it is clear the bank has no claim on it through the clinic.`,
+          `<strong>Rent</strong> leaves the clinic and goes to the owners personally. It is also part of the income behind Mina's guarantee.`,
+          `<strong>Ask for a collateral mortgage</strong> on the building, behind the $500k mortgage (about $900k of equity). Both owners must sign, so Reza would have to agree.`,
+          `Ask for a <strong>postponement</strong> of the $200k shareholder loan and a <strong>written lease</strong>.`,
+          `<strong>Key-person risk:</strong> the clinic depends on one dentist. Consider assigned life and disability insurance.`
+        ],
+        chart: {
+          w: 900, h: 390,
+          nodes: [
+            { id: 'mf', kind: 'person', x: 120, y: 20, w: 240, role: 'pg', name: 'Dr. Mina Farahani', sub: ['100% shareholder · unlimited PG'],
+              note: 'Sole owner, sole dentist and sole guarantor. The clinic\'s success depends on Mina personally.' },
+            { id: 'rz', kind: 'person', x: 540, y: 20, w: 240, name: 'Reza Farahani', sub: ['Spouse · no guarantee'],
+              note: 'Not a shareholder of the clinic, but co-owner of the building. Reza\'s signature is needed for any mortgage on the building.' },
+            { id: 'ld', x: 80, y: 230, w: 320, role: 'borrower', name: 'Lotus Dental Care Inc.', sub: ['Dental clinic'],
+              fac: [['Term loan (requested)', 800], ['Operating line (requested)', 150]],
+              note: 'The borrower. It owns the equipment and receivables but not the building it operates from.' },
+            { id: 'bd', x: 540, y: 230, w: 300, role: 'related', badge: 'PERSONAL ASSET', name: 'Clinic building', sub: ['Owned by Mina & Reza personally', '≈ $1.4M · $500k mortgage elsewhere'],
+              note: 'Not a company: a property held by two individuals. The bank has no claim on it unless both owners give a collateral mortgage.' }
+          ],
+          edges: [
+            { k: 'own', f: 'mf', t: 'ld', sx: -30, tx: -30, pct: '100%' },
+            { k: 'own', f: 'mf', t: 'bd', sx: 30, tx: -50, my: 160, pct: '50%' },
+            { k: 'own', f: 'rz', t: 'bd', tx: 50, my: 180, pct: '50%' },
+            { k: 'flow', f: 'ld', t: 'bd', fs: 'r', ts: 'l', fo: .4, to: .4, k2: 40, label: 'Rent $120k/yr' },
+            { k: 'flow', f: 'mf', t: 'ld', fs: 'l', ts: 'l', fo: .5, to: .35, k2: 70, label: 'Shareholder loan $200k', lx: 55 }
+          ]
+        }
+      },
+      {
+        key: 'p4', tab: 'Greenfield Landscaping', level: 'Basic',
+        title: 'Three owners and no single controller',
+        name: 'Greenfield Landscaping Ltd.',
+        facts: [
+          `Greenfield Landscaping Ltd. is owned by Tom Walsh 45%, Nadia Ali 35% and Kevin Park 20%.`,
+          `Request: a $600k operating line and a $900k equipment loan.`,
+          `Tom and Nadia each give a personal guarantee limited to $500k (several, not joint). Kevin gives none.`,
+          `Kevin also owns 100% of Park Snow Removal Inc., which has a $250k term loan with the same bank.`,
+          `Greenfield pays Park Snow Removal about $180k a year for winter snow-clearing subcontracts.`
+        ],
+        tasks: TASKS + ' (5) Decide whether Park Snow Removal belongs in the connected exposure.',
+        answer: [
+          `<strong>Borrower:</strong> Greenfield Landscaping Ltd. <strong>Guarantors:</strong> Tom and Nadia, $500k each. "Several" means each owes only their own $500k, so the most the bank can collect is $1M.`,
+          `<strong>No one controls alone.</strong> Tom and Nadia are beneficial owners (≥ 25%); Kevin (20%) is below the threshold but is still identified if a director or signing officer.`,
+          `<strong>Park Snow Removal</strong> is owned by a minority shareholder who does not control Greenfield, so it is usually <em>not</em> added to Greenfield's connected exposure. Check the bank's own policy.`,
+          `It is still a <strong>related party</strong>: $180k a year goes to a shareholder's company. Test that the subcontract price is at market.`,
+          `<strong>Questions to ask:</strong> Is there a shareholders' agreement (deadlock, buy-sell, life insurance)? Are the Park Snow contracts at market rates? How seasonal is the working-capital need?`
+        ],
+        chart: {
+          w: 940, h: 400,
+          nodes: [
+            { id: 'tw', kind: 'person', x: 20, y: 20, w: 220, role: 'pg', name: 'Tom Walsh', sub: ['45% · PG $500k'],
+              note: 'Largest shareholder but not a majority. A beneficial owner and a several guarantor up to $500k.' },
+            { id: 'na', kind: 'person', x: 280, y: 20, w: 220, role: 'pg', name: 'Nadia Ali', sub: ['35% · PG $500k'],
+              note: 'A beneficial owner and a several guarantor up to $500k. With Tom, controls 80%.' },
+            { id: 'kp', kind: 'person', x: 600, y: 20, w: 220, name: 'Kevin Park', sub: ['20% · no guarantee'],
+              note: 'Below the 25% beneficial-ownership threshold. Controls Park Snow Removal, which earns money from Greenfield.' },
+            { id: 'gl', x: 160, y: 250, w: 320, role: 'borrower', name: 'Greenfield Landscaping Ltd.', sub: ['Commercial landscaping'],
+              fac: [['Operating line (requested)', 600], ['Equipment loan (requested)', 900]],
+              note: 'The borrower. Seasonal business: receivables and inventory swing through the year.' },
+            { id: 'ps', x: 620, y: 250, w: 280, role: 'related', badge: 'RELATED · NOT CONNECTED', name: 'Park Snow Removal Inc.', sub: ['Kevin Park 100%'],
+              fac: [['Term loan (same bank)', 250, 'ext']],
+              note: 'A separate borrower of the bank, but not under the control of Greenfield\'s owners. Not counted in Greenfield\'s exposure; its dealings with Greenfield are related-party transactions.' }
+          ],
+          edges: [
+            { k: 'own', f: 'tw', t: 'gl', tx: -60, my: 180, pct: '45%' },
+            { k: 'own', f: 'na', t: 'gl', my: 180, pct: '35%' },
+            { k: 'own', f: 'kp', t: 'gl', sx: -30, tx: 60, my: 200, pct: '20%' },
+            { k: 'own', f: 'kp', t: 'ps', sx: 30, tx: -20, my: 200, pct: '100%' },
+            { k: 'flow', f: 'gl', t: 'ps', fs: 'r', ts: 'l', fo: .4, to: .4, k2: 40, label: 'Pays $180k/yr' }
+          ]
+        }
+      },
+      {
+        key: 'p5', tab: 'Coastal Brewing', level: 'Intermediate',
+        title: 'Borrower with a wholly owned and a majority-owned subsidiary',
+        name: 'Coastal Brewing Co. Ltd.',
+        facts: [
+          `Jenna Moore owns 100% of Coastal Holdings Inc., which owns 100% of Coastal Brewing Co. Ltd., a craft brewery and the applicant.`,
+          `Coastal Brewing owns 100% of Coastal Taproom Inc. (a retail taproom) and 51% of Hops &amp; Barley Distribution Ltd. The other 49% belongs to Diego Ramos, who runs the distributor.`,
+          `Coastal Brewing requests a $1.0M operating line and a $2.5M term loan for a canning line. Coastal Taproom already has a $400k term loan with the bank.`,
+          `About 40% of the brewery's sales go through Hops &amp; Barley, which owes Coastal Brewing $350k.`,
+          `Support: guarantees from Coastal Holdings and Coastal Taproom, and Jenna's personal guarantee limited to $750k. Hops &amp; Barley offers none.`
+        ],
+        answer: [
+          `<strong>Borrower:</strong> Coastal Brewing Co. Ltd. <strong>Guarantors:</strong> Coastal Holdings, Coastal Taproom and Jenna Moore (limited to $750k).`,
+          `<strong>Exposure</strong> includes the Taproom's existing loan: $1.0M + $2.5M + $0.4M = $3.9M.`,
+          `<strong>Hops &amp; Barley</strong> is 51% owned, so it is controlled and part of the group, but it gives no guarantee. Diego's 49% means any guarantee needs Diego's consent.`,
+          `<strong>Concentration:</strong> 40% of sales go through a related distributor. The $350k it owes is a related-party receivable, usually excluded from the borrowing base.`,
+          `Consolidated statements include 100% of Hops &amp; Barley even though only 51% is owned. Compare them with the borrower-only statements.`,
+          `<strong>Questions to ask:</strong> What are the distribution agreement's terms? How old is the $350k receivable? How is the Taproom performing against its loan?`
+        ],
+        chart: {
+          w: 940, h: 600,
+          nodes: [
+            { id: 'jm', kind: 'person', x: 350, y: 20, w: 240, role: 'pg', name: 'Jenna Moore', sub: ['Sole owner · PG $750k'],
+              note: 'Sole beneficial owner of the brewery and the Taproom, and a 51% indirect owner of Hops & Barley.' },
+            { id: 'ch', x: 330, y: 150, w: 280, role: 'guarantor', name: 'Coastal Holdings Inc.', sub: ['Holding company'],
+              note: 'HoldCo guarantor. Check what it owns besides the brewery shares.' },
+            { id: 'cb', x: 310, y: 290, w: 320, role: 'borrower', name: 'Coastal Brewing Co. Ltd.', sub: ['Craft brewery'],
+              fac: [['Operating line (requested)', 1000], ['Term loan (requested)', 2500]],
+              note: 'The borrower, in the middle of the chart with owners above and subsidiaries below.' },
+            { id: 'dr', kind: 'person', x: 690, y: 300, w: 220, name: 'Diego Ramos', sub: ['49% partner'],
+              note: 'Minority partner in Hops & Barley (49%), so also a beneficial owner of that company. Outside the borrowing group.' },
+            { id: 'ct', x: 40, y: 480, w: 280, role: 'guarantor', name: 'Coastal Taproom Inc.', sub: ['Retail taproom · 100%'],
+              fac: [['Term loan (existing)', 400]],
+              note: 'A wholly owned guarantor with its own loan from the bank, so its debt is part of the connected exposure.' },
+            { id: 'hb', x: 560, y: 480, w: 320, role: 'related', name: 'Hops & Barley Distribution Ltd.', sub: ['51% owned · no guarantee', 'Owes Coastal $350k'],
+              note: 'Controlled but not supporting. It sells 40% of the brewery\'s output, so its health directly affects the borrower\'s sales and receivables.' }
+          ],
+          edges: [
+            { k: 'own', f: 'jm', t: 'ch', pct: '100%' },
+            { k: 'own', f: 'ch', t: 'cb', pct: '100%' },
+            { k: 'own', f: 'cb', t: 'ct', sx: -60, my: 450, pct: '100%' },
+            { k: 'own', f: 'cb', t: 'hb', sx: 60, tx: -40, my: 450, pct: '51%' },
+            { k: 'own', f: 'dr', t: 'hb', tx: 40, my: 450, pct: '49%' },
+            { k: 'guar', f: 'ct', t: 'cb', fs: 't', ts: 'l', fo: .3, to: .6, k2: 60, label: 'Guarantee' }
+          ]
+        }
+      },
+      {
+        key: 'p6', tab: 'Whitfield Construction', level: 'Advanced',
+        title: 'Ownership through a family trust',
+        name: 'Whitfield Construction Ltd.',
+        facts: [
+          `The Whitfield Family Trust owns 100% of Whitfield Holdings Inc., which owns 100% of Whitfield Construction Ltd., a general contractor and the applicant.`,
+          `The trustees are Paul and Anne Whitfield. The beneficiaries are Paul, Anne and their three adult children.`,
+          `Request: a $3.0M operating line and a $1.5M equipment loan.`,
+          `Whitfield Construction pays Whitfield Holdings a $250k management fee each year. Holdings holds about $1.2M in cash and investments.`,
+          `Support: Whitfield Holdings gives a corporate guarantee; Paul gives a personal guarantee limited to $1M. Anne gives none.`
+        ],
+        tasks: TASKS + ' (5) List who the bank must identify for KYC.',
+        answer: [
+          `<strong>Borrower:</strong> Whitfield Construction Ltd. <strong>Guarantors:</strong> Whitfield Holdings and Paul Whitfield (limited to $1M).`,
+          `<strong>Draw the trust</strong> between the people and the companies. A trust is not a company: the trustees hold and control the shares, and the beneficiaries benefit. Label those lines with the role, not a %.`,
+          `<strong>KYC:</strong> for a trust, the bank identifies the trustees, the settlor and the beneficiaries, and reviews the trust deed. A simple 25% test is not enough.`,
+          `<strong>Holdings has real assets</strong> ($1.2M), so its guarantee adds value. The $250k management fee moves cash up to Holdings: limit it with a covenant if debt service coverage weakens.`,
+          `The trust itself gives no guarantee. Trustees can pledge trust property only if the trust deed allows it.`,
+          `<strong>Questions to ask:</strong> What does the trust deed allow? Who is the settlor? When is the trust's 21-year deemed-disposition date (it can force a reorganization)? Why is Anne not guaranteeing?`
+        ],
+        chart: {
+          w: 940, h: 570,
+          nodes: [
+            { id: 'pw', kind: 'person', x: 20, y: 20, w: 260, role: 'pg', name: 'Paul Whitfield', sub: ['Trustee & beneficiary · PG $1M'],
+              note: 'Trustee and beneficiary, and the only personal guarantor.' },
+            { id: 'aw', kind: 'person', x: 340, y: 20, w: 240, name: 'Anne Whitfield', sub: ['Trustee & beneficiary'],
+              note: 'Trustee and beneficiary with no personal guarantee. Must be identified for KYC.' },
+            { id: 'kids', kind: 'person', x: 640, y: 20, w: 260, name: 'Three adult children', sub: ['Beneficiaries'],
+              note: 'They benefit from the trust but do not control it. Each must be identified for KYC.' },
+            { id: 'tr', x: 330, y: 160, w: 280, name: 'Whitfield Family Trust', sub: ['Discretionary family trust'],
+              note: 'Not a legal person: the trustees act for it. It owns the group but gives no guarantee.' },
+            { id: 'wh', x: 330, y: 280, w: 280, role: 'guarantor', name: 'Whitfield Holdings Inc.', sub: ['Holding company · $1.2M liquid'],
+              note: 'A guarantor with real liquid assets, and the receiver of the $250k management fee.' },
+            { id: 'wc', x: 310, y: 420, w: 320, role: 'borrower', name: 'Whitfield Construction Ltd.', sub: ['General contractor'],
+              fac: [['Operating line (requested)', 3000], ['Equipment loan (requested)', 1500]],
+              note: 'The borrower. Construction cash flow is lumpy: look at work in progress, holdbacks and bonding lines.' }
+          ],
+          edges: [
+            { k: 'own', f: 'pw', t: 'tr', tx: -100, my: 125, pct: 'Trustee' },
+            { k: 'own', f: 'aw', t: 'tr', sx: 10, my: 125, pct: 'Trustee' },
+            { k: 'own', f: 'kids', t: 'tr', tx: 100, my: 125, pct: 'Beneficiaries' },
+            { k: 'own', f: 'tr', t: 'wh', pct: '100%' },
+            { k: 'own', f: 'wh', t: 'wc', pct: '100%' },
+            { k: 'flow', f: 'wc', t: 'wh', fs: 'l', ts: 'l', fo: .3, to: .5, k2: 80, label: 'Mgmt fee $250k/yr' }
+          ]
+        }
+      },
+      {
+        key: 'p7', tab: 'Elm Street Plaza', level: 'Intermediate',
+        title: 'The borrower is a property company',
+        name: 'Elm Street Plaza Inc.',
+        facts: [
+          `Elm Street Plaza Inc. owns a retail plaza with nine tenants, appraised at $9.5M. Net operating income is about $720k a year.`,
+          `It is owned 50/50 by Hassan Holdings Inc. (100% owned by Karim Hassan) and Liu Holdings Inc. (100% owned by Wei Liu).`,
+          `Wei Liu also owns 100% of Golden Wok Restaurants Ltd., which leases 30% of the plaza's space for $150k a year.`,
+          `Request: a $6.0M first mortgage on the plaza.`,
+          `Support: each holding company guarantees 50% of the loan ($3.0M each). No personal guarantees are offered.`
+        ],
+        answer: [
+          `<strong>Borrower:</strong> Elm Street Plaza Inc., a property company. Repayment comes from the tenants' rent, not from an operating business. Loan-to-value is about 63% ($6.0M ÷ $9.5M).`,
+          `<strong>Guarantors:</strong> Hassan Holdings and Liu Holdings, $3.0M each. If one holding company has nothing, the bank can claim only $3.0M from the other. Check each one's assets, and ask for personal guarantees.`,
+          `<strong>Golden Wok</strong> is a related tenant with 30% of the space. Is its rent at market? How long is its lease? Could a partner give a related tenant easy terms?`,
+          `<strong>50/50 ownership</strong> can deadlock. Ask for the shareholders' agreement.`,
+          `Karim and Wei are each 50% beneficial owners. Golden Wok has no bank loans, so it adds nothing to the exposure.`
+        ],
+        chart: {
+          w: 940, h: 430,
+          nodes: [
+            { id: 'kh', kind: 'person', x: 60, y: 20, w: 220, name: 'Karim Hassan', sub: ['Hassan Holdings 100%'],
+              note: '50% indirect owner and beneficial owner. Gives no personal guarantee.' },
+            { id: 'wl', kind: 'person', x: 560, y: 20, w: 220, name: 'Wei Liu', sub: ['Liu Holdings & Golden Wok'],
+              note: '50% indirect owner of the plaza and 100% owner of its largest tenant: a possible conflict of interest.' },
+            { id: 'hh', x: 40, y: 140, w: 260, role: 'guarantor', name: 'Hassan Holdings Inc.', sub: ['Guarantee limited $3.0M'],
+              note: 'Guarantees half of the loan. Its value depends on what it owns besides the plaza shares.' },
+            { id: 'lh', x: 420, y: 140, w: 260, role: 'guarantor', name: 'Liu Holdings Inc.', sub: ['Guarantee limited $3.0M'],
+              note: 'Guarantees the other half. Same question: what else does it own?' },
+            { id: 'ep', x: 200, y: 300, w: 320, role: 'borrower', name: 'Elm Street Plaza Inc.', sub: ['Retail plaza · 9 tenants'],
+              fac: [['First mortgage (requested)', 6000]],
+              note: 'A property company: its cash flow is the rent roll. Review the lease terms, vacancies and tenant quality.' },
+            { id: 'gw', x: 640, y: 300, w: 280, role: 'related', badge: 'RELATED TENANT', name: 'Golden Wok Restaurants Ltd.', sub: ['Wei Liu 100%'],
+              note: 'Leases 30% of the plaza. A related party: test that the rent and lease terms are at market.' }
+          ],
+          edges: [
+            { k: 'own', f: 'kh', t: 'hh', pct: '100%' },
+            { k: 'own', f: 'wl', t: 'lh', sx: -30, pct: '100%' },
+            { k: 'own', f: 'wl', t: 'gw', sx: 40, my: 260, pct: '100%' },
+            { k: 'own', f: 'hh', t: 'ep', tx: -50, my: 260, pct: '50%' },
+            { k: 'own', f: 'lh', t: 'ep', tx: 50, my: 260, pct: '50%' },
+            { k: 'flow', f: 'gw', t: 'ep', fs: 'l', ts: 'r', fo: .5, to: .5, k2: 40, label: 'Rent $150k/yr' }
+          ]
+        }
+      },
+      {
+        key: 'p8', tab: 'Patel Pharmacy', level: 'Intermediate',
+        title: 'One owner, three sister companies',
+        name: 'Patel Pharmacy Ltd.',
+        facts: [
+          `Anil Patel owns 100% of three companies: Patel Pharmacy Ltd., Patel Medical Supplies Inc. and Anil Patel Realty Inc.`,
+          `Patel Pharmacy (the applicant) runs two pharmacies and wants to buy a third. It requests a $1.2M acquisition term loan and a $300k operating line.`,
+          `Patel Medical Supplies has an existing $500k operating line with the bank.`,
+          `Anil Patel Realty owns the main pharmacy's building, leased to Patel Pharmacy for $96k a year. It has an existing $1.8M mortgage with the bank.`,
+          `Support: Anil Patel Realty guarantees, and Anil gives an unlimited personal guarantee. Patel Medical Supplies gives none.`
+        ],
+        answer: [
+          `<strong>Borrower:</strong> Patel Pharmacy Ltd. <strong>Guarantors:</strong> Anil Patel Realty and Anil Patel (unlimited). The three companies are sisters: none owns another.`,
+          `<strong>Connected exposure</strong> covers every bank loan under Anil's control: $1.2M + $0.3M + $0.5M + $1.8M = $3.8M, even though Medical Supplies is not part of this request.`,
+          `<strong>Medical Supplies</strong> is connected but not supporting. Ask for a cross-guarantee, or record why it is not needed.`,
+          `<strong>Realty's rent</strong> of $96k a year may not cover payments on a $1.8M mortgage. Does the building have other tenants, or does Realty rely on Anil?`,
+          `Anil's unlimited guarantee adds less than it seems: most of Anil's wealth is likely the shares of these same companies.`,
+          `<strong>Questions to ask:</strong> What is being bought (prescription files, goodwill) and at what price? What are the target pharmacy's earnings? How is Medical Supplies performing?`
+        ],
+        chart: {
+          w: 960, h: 450,
+          nodes: [
+            { id: 'ap', kind: 'person', x: 360, y: 20, w: 240, role: 'pg', name: 'Anil Patel', sub: ['100% of all three · unlimited PG'],
+              note: 'The anchor of the connected group and the sole beneficial owner of every company.' },
+            { id: 'pp', x: 10, y: 200, w: 300, role: 'borrower', name: 'Patel Pharmacy Ltd.', sub: ['Two pharmacies, buying a third'],
+              fac: [['Acquisition loan (requested)', 1200], ['Operating line (requested)', 300]],
+              note: 'The borrower. An acquisition loan is mostly paid for goodwill, so it relies heavily on future cash flow.' },
+            { id: 'ms', x: 340, y: 200, w: 280, role: 'connected', name: 'Patel Medical Supplies Inc.', sub: ['Home-care equipment'],
+              fac: [['Operating line (existing)', 500]],
+              note: 'A sister company that borrows from the bank but does not guarantee this request. Its loan counts in the connected exposure.' },
+            { id: 'ar', x: 650, y: 200, w: 300, role: 'guarantor', name: 'Anil Patel Realty Inc.', sub: ['Owns main pharmacy building'],
+              fac: [['Mortgage (existing)', 1800]],
+              note: 'A guarantor and an existing borrower. Its main income is the pharmacy\'s rent, so assess it with the pharmacy on a combined basis.' }
+          ],
+          edges: [
+            { k: 'own', f: 'ap', t: 'pp', sx: -40, my: 150, pct: '100%' },
+            { k: 'own', f: 'ap', t: 'ms', my: 150, pct: '100%' },
+            { k: 'own', f: 'ap', t: 'ar', sx: 40, my: 150, pct: '100%' },
+            { k: 'flow', f: 'pp', t: 'ar', fs: 'b', ts: 'b', fo: .5, to: .5, k2: 70, label: 'Rent $96k/yr' },
+            { k: 'guar', f: 'ar', t: 'pp', fs: 'b', ts: 'b', fo: .35, to: .7, k2: 110, label: 'Guarantee' }
+          ]
+        }
+      },
+      {
+        key: 'p9', tab: 'Nordlys Equipment', level: 'Advanced',
+        title: 'Canadian subsidiary of a foreign parent',
+        name: 'Nordlys Equipment Canada Ltd.',
+        facts: [
+          `Nordlys Equipment Canada Ltd. distributes forestry equipment in Canada. It is 100% owned by Nordlys AS, a Norwegian manufacturer.`,
+          `Nordlys AS is owned 70% by its founder, Erik Lund, and 30% by Fjord Capital Partners Fund II, a private equity fund.`,
+          `Nordlys Canada buys all its equipment from the parent and owes it $2.0M for inventory purchases.`,
+          `Request: a $5.0M operating line secured by receivables and inventory.`,
+          `The parent offers a comfort letter instead of a guarantee.`
+        ],
+        answer: [
+          `<strong>Borrower:</strong> Nordlys Equipment Canada Ltd. <strong>Guarantors:</strong> none.`,
+          `<strong>A comfort letter is not a guarantee.</strong> It states the parent's intention to support, but is usually not legally binding. Ask for a guarantee, or lend only on the borrower's own strength.`,
+          `<strong>The $2.0M owed to the parent</strong> should be postponed or subordinated, so the parent cannot be repaid ahead of the bank.`,
+          `<strong>Supplier dependence:</strong> the parent is the only supplier, and it sets the transfer prices that decide the borrower's margins.`,
+          `<strong>Beneficial owners:</strong> Erik Lund (70% indirect). For the fund, look through to who controls it (its general partner) and any individual with 25% or more.`,
+          `<strong>Questions to ask:</strong> What are the parent's financials and its own lenders' terms? What are the supply agreement and payment terms? Is there currency risk on purchases?`
+        ],
+        chart: {
+          w: 940, h: 470,
+          nodes: [
+            { id: 'el', kind: 'person', x: 120, y: 20, w: 240, name: 'Erik Lund', sub: ['Founder · 70%'],
+              note: 'Beneficial owner through the Norwegian parent (70% × 100% = 70%). Gives no guarantee.' },
+            { id: 'fc', x: 560, y: 20, w: 300, role: 'third', badge: 'MINORITY INVESTOR', name: 'Fjord Capital Partners Fund II', sub: ['Private equity fund · 30%'],
+              note: 'A private equity fund. Look through it to the people who control it. Funds usually plan an exit within a few years, which could change the ownership.' },
+            { id: 'na', x: 320, y: 170, w: 300, role: 'related', badge: 'PARENT · COMFORT LETTER ONLY', name: 'Nordlys AS', sub: ['Manufacturer · Norway'],
+              note: 'Owns the borrower and supplies all its equipment, but offers only a comfort letter. Outside Canada, so even a guarantee would be harder to enforce.' },
+            { id: 'nc', x: 300, y: 340, w: 340, role: 'borrower', name: 'Nordlys Equipment Canada Ltd.', sub: ['Distributes forestry equipment'],
+              fac: [['Operating line (requested)', 5000]],
+              note: 'The borrower. Its inventory and receivables are the bank\'s main security, and its main creditor is its own parent.' }
+          ],
+          edges: [
+            { k: 'own', f: 'el', t: 'na', tx: -40, pct: '70%' },
+            { k: 'own', f: 'fc', t: 'na', tx: 40, pct: '30%' },
+            { k: 'own', f: 'na', t: 'nc', pct: '100%' },
+            { k: 'flow', f: 'nc', t: 'na', fs: 'l', ts: 'l', fo: .4, to: .5, k2: 80, label: 'Owes parent $2.0M' }
+          ]
+        }
+      },
+      {
+        key: 'p10', tab: 'Sunrise Café', level: 'Intermediate',
+        title: 'A new store supported by its sister stores',
+        name: 'Sunrise Café 4 Ltd.',
+        facts: [
+          `Hana Kim (55%) and Marcus Cho (45%) own Sunrise Café Holdings Inc.`,
+          `Holdings owns four coffee shop companies, one per location: Sunrise Café 1 Ltd. (open 8 years, $200k bank term loan), Sunrise Café 2 Ltd. (open 5 years, $350k bank term loan), Sunrise Café 3 Ltd. (open 2 years, no debt) and Sunrise Café 4 Ltd. (new).`,
+          `Sunrise Café 4 Ltd. requests a $700k term loan to build and equip its new store. It has no operating history.`,
+          `Support: Holdings and Cafés 1, 2 and 3 give cross-guarantees. Hana and Marcus give joint and several personal guarantees limited to $400k.`
+        ],
+        answer: [
+          `<strong>Borrower:</strong> Sunrise Café 4 Ltd. <strong>Guarantors:</strong> Holdings, Cafés 1–3, and Hana and Marcus (joint and several, limited to $400k).`,
+          `<strong>The borrower has no history</strong>, so early repayment depends on the group. Assess the combined cash flow of all four stores.`,
+          `Putting each store in its own company limits the owners' risk. <strong>Cross-guarantees</strong> undo that for the bank, so one store's assets support another's debt.`,
+          `<strong>Connected exposure:</strong> $0.2M + $0.35M + $0.7M = $1.25M.`,
+          `Hana (55%) and Marcus (45%) are both beneficial owners.`,
+          `<strong>Questions to ask:</strong> What are each store's results? Is any store losing money? Is the new lease signed, and is there a contingency for construction overruns?`
+        ],
+        chart: {
+          w: 1000, h: 440,
+          nodes: [
+            { id: 'hk', kind: 'person', x: 220, y: 20, w: 240, role: 'pg', name: 'Hana Kim', sub: ['55% · PG J&S $400k'],
+              note: 'Majority owner and beneficial owner. Shares the $400k joint and several guarantee.' },
+            { id: 'mc', kind: 'person', x: 540, y: 20, w: 240, role: 'pg', name: 'Marcus Cho', sub: ['45% · PG J&S $400k'],
+              note: 'Minority owner and beneficial owner. The bank can claim the full $400k from either owner.' },
+            { id: 'sh', x: 360, y: 150, w: 280, role: 'guarantor', name: 'Sunrise Café Holdings Inc.', sub: ['Holding company'],
+              note: 'Owns all four stores and guarantees the new one.' },
+            { id: 's1', x: 10, y: 300, w: 230, role: 'guarantor', name: 'Sunrise Café 1 Ltd.', sub: ['Open 8 years'],
+              fac: [['Term loan', 200]], note: 'The most established store: likely the strongest cash flow behind the cross-guarantee.' },
+            { id: 's2', x: 260, y: 300, w: 230, role: 'guarantor', name: 'Sunrise Café 2 Ltd.', sub: ['Open 5 years'],
+              fac: [['Term loan', 350]], note: 'Proven store with its own bank loan, which counts in the connected exposure.' },
+            { id: 's3', x: 510, y: 300, w: 230, role: 'guarantor', name: 'Sunrise Café 3 Ltd.', sub: ['Open 2 years · no debt'],
+              note: 'Young but debt-free. Check whether it is profitable yet.' },
+            { id: 's4', x: 760, y: 300, w: 230, role: 'borrower', name: 'Sunrise Café 4 Ltd.', sub: ['New store'],
+              fac: [['Term loan (requested)', 700]], note: 'The borrower: a start-up with no track record, supported by its sister stores.' }
+          ],
+          edges: [
+            { k: 'own', f: 'hk', t: 'sh', tx: -40, pct: '55%' },
+            { k: 'own', f: 'mc', t: 'sh', tx: 40, pct: '45%' },
+            { k: 'own', f: 'sh', t: 's1', my: 270, pct: '100%' },
+            { k: 'own', f: 'sh', t: 's2', my: 270, pct: '100%' },
+            { k: 'own', f: 'sh', t: 's3', my: 270, pct: '100%' },
+            { k: 'own', f: 'sh', t: 's4', my: 270, pct: '100%' }
+          ]
+        }
+      },
+      {
+        key: 'p11', tab: 'Blue Heron Marine', level: 'Advanced',
+        title: 'Direct and indirect ownership, and a family-owned landlord',
+        name: 'Blue Heron Marine Services Ltd.',
+        facts: [
+          `Blue Heron Marine Services Ltd. repairs and services boats. Maria Lopez owns 40% directly; Lopez Family Holdings Inc. owns the other 60%.`,
+          `Lopez Family Holdings is owned 50% by Maria and 50% by spouse Carlos Lopez.`,
+          `Carlos also owns 100% of CL Boat Storage Inc., which owns the boatyard. Blue Heron rents yard space from CL Boat Storage for $60k a year. CL Boat Storage has a $600k loan with another bank.`,
+          `Request: a $500k operating line and a $1.4M term loan for a new travel lift and a service building on the boatyard.`,
+          `Support: Lopez Family Holdings guarantees; Maria and Carlos give joint and several personal guarantees limited to $600k.`
+        ],
+        tasks: TASKS + ' (5) Work out Maria\'s and Carlos\'s effective ownership of the borrower.',
+        extra: `<h3>Effective ownership (add the direct and indirect paths)</h3>
+          <table class="plain"><thead><tr><th>Individual</th><th>Direct</th><th>Through Holdings</th><th>Total</th><th>Beneficial owner?</th></tr></thead>
+          <tbody><tr><td>Maria Lopez</td><td>40%</td><td>50% × 60% = 30%</td><td><strong>70%</strong></td><td class="flag-yes">Yes</td></tr>
+          <tr><td>Carlos Lopez</td><td>0%</td><td>50% × 60% = 30%</td><td><strong>30%</strong></td><td class="flag-yes">Yes</td></tr></tbody></table>`,
+        answer: [
+          `<strong>Borrower:</strong> Blue Heron Marine Services Ltd. <strong>Guarantors:</strong> Lopez Family Holdings, Maria and Carlos (joint and several, limited to $600k).`,
+          `<strong>Add the paths:</strong> Maria owns 40% directly and 30% through Holdings, 70% in total. Carlos owns 30%.`,
+          `<strong>CL Boat Storage</strong> is controlled by a guarantor and is the borrower's landlord, so it is a related company. It gives no guarantee and borrows elsewhere, so its $600k is not this bank's exposure.`,
+          `<strong>The key risk:</strong> the new service building would sit on land owned by CL Boat Storage and mortgaged to another bank. If CL defaults, that bank could take the yard, building included.`,
+          `Protect the bank with a long written lease, a non-disturbance agreement from the other lender, or a guarantee and mortgage from CL Boat Storage (which needs the other bank's consent).`,
+          `<strong>Connected exposure:</strong> $0.5M + $1.4M = $1.9M.`
+        ],
+        chart: {
+          w: 940, h: 470,
+          nodes: [
+            { id: 'ml', kind: 'person', x: 60, y: 20, w: 260, role: 'pg', name: 'Maria Lopez', sub: ['PG · J&S limited $600k'],
+              note: 'Owns 40% directly and 30% through Holdings: 70% in total, the controlling owner.' },
+            { id: 'cl', kind: 'person', x: 600, y: 20, w: 260, role: 'pg', name: 'Carlos Lopez', sub: ['PG · J&S limited $600k'],
+              note: '30% indirect owner of the borrower, and 100% owner of the landlord, CL Boat Storage.' },
+            { id: 'lh', x: 330, y: 160, w: 280, role: 'guarantor', name: 'Lopez Family Holdings Inc.', sub: ['Holding company'],
+              note: 'Owns 60% of the borrower and guarantees it.' },
+            { id: 'bh', x: 220, y: 320, w: 320, role: 'borrower', name: 'Blue Heron Marine Services Ltd.', sub: ['Boat repair & service'],
+              fac: [['Operating line (requested)', 500], ['Term loan (requested)', 1400]],
+              note: 'The borrower. Its new building would be on land it does not own.' },
+            { id: 'cs', x: 680, y: 320, w: 250, role: 'related', name: 'CL Boat Storage Inc.', sub: ['Carlos 100% · owns the yard'],
+              note: 'The landlord, owned by a guarantor and financed by another bank. If it fails, the borrower could lose its yard.' }
+          ],
+          edges: [
+            { k: 'own', f: 'ml', t: 'lh', sx: 30, tx: -40, my: 125, pct: '50%' },
+            { k: 'own', f: 'cl', t: 'lh', sx: -30, tx: 40, my: 125, pct: '50%' },
+            { k: 'own', f: 'ml', t: 'bh', sx: -40, tx: -50, my: 280, pct: '40%' },
+            { k: 'own', f: 'lh', t: 'bh', sx: -20, tx: 40, my: 280, pct: '60%' },
+            { k: 'own', f: 'cl', t: 'cs', sx: 40, tx: -35, my: 280, pct: '100%' },
+            { k: 'flow', f: 'bh', t: 'cs', fs: 'r', ts: 'l', fo: .4, to: .4, k2: 40, label: 'Yard rent $60k/yr' }
+          ]
+        }
+      }
+    ];
+
+    /* ---------------- explain the chart: one walk-through per practice exercise ---------------- */
+    const EXPLAIN = {
+      p2: `"The borrower is <b>Ridge Foods Manufacturing Ltd.</b>, an $18M food manufacturer. It is 100% owned by <b>Maple Ridge Holdings</b>, a holding company with no operations, owned 60% by Sara Khan and 40% by David Lee; both are beneficial owners. Holdings also owns <b>Ridge Properties</b>, which owns the factory and leases it to Ridge Foods, so we treat OpCo and PropCo as one credit risk. Holdings also controls 75% of <b>Ridge Logistics</b>; Northway Capital owns the rest, and Logistics borrows from another bank and gives no guarantee. Support is guarantees from Holdings and Ridge Properties, a collateral mortgage on the factory, and Sara's personal guarantee limited to $1M. <b>David gives no guarantee.</b> Total exposure to the bank is <b>$5.0M</b>. Next we need the lease terms, the factory's value, and the size of the Logistics loan."`,
+      p3: `"The borrower is <b>Lotus Dental Care Inc.</b>, a clinic 100% owned by Dr. Mina Farahani. The building is <b>not in a company</b>: Mina and her spouse Reza own it personally, 50/50, with a $500k mortgage at another lender, so the bank has no claim on it through the clinic. The clinic pays them $120k a year in rent, with no written lease, and owes Mina a $200k shareholder loan. Support is Mina's unlimited personal guarantee; Reza gives nothing. Total exposure to the bank is <b>$950k</b>. I would ask for a collateral mortgage on the building, which needs Reza's signature, a postponement of the shareholder loan, a written lease, and insurance on Mina as the key person."`,
+      p4: `"The borrower is <b>Greenfield Landscaping Ltd.</b> No one controls it alone: Tom Walsh owns 45%, Nadia Ali 35% and Kevin Park 20%. Tom and Nadia are beneficial owners. Kevin also owns <b>Park Snow Removal</b>, which Greenfield pays about $180k a year for snow clearing; that is a related-party payment we should test against market rates. Because Kevin does not control Greenfield, Park Snow's $250k loan is <b>not added</b> to Greenfield's exposure, subject to our policy. Support is several personal guarantees from Tom and Nadia, $500k each, so at most $1M; Kevin gives none. Total exposure to the bank is <b>$1.5M</b>. We should see the shareholders' agreement before we decide."`,
+      p5: `"The borrower is <b>Coastal Brewing Co. Ltd.</b> Jenna Moore owns it 100% through <b>Coastal Holdings</b>. Below the borrower sit two subsidiaries: <b>Coastal Taproom</b>, 100% owned, which already has a $400k loan with us, and <b>Hops &amp; Barley Distribution</b>, 51% owned, with Diego Ramos holding 49%. About 40% of sales go through Hops &amp; Barley, and it owes the brewery $350k, a related-party receivable we leave out of the borrowing base. Support is guarantees from Holdings and the Taproom, and Jenna's personal guarantee limited to $750k. <b>Hops &amp; Barley gives none</b>, and any guarantee needs Diego's consent. Total exposure to the bank is <b>$3.9M</b>, including the Taproom loan."`,
+      p6: `"The borrower is <b>Whitfield Construction Ltd.</b>, a general contractor, 100% owned by <b>Whitfield Holdings</b>. Holdings is owned by the <b>Whitfield Family Trust</b>. Paul and Anne Whitfield are the trustees; they and their three adult children are the beneficiaries. For KYC we identify the trustees, the settlor and the beneficiaries and review the trust deed. Cash moves up through a $250k management fee to Holdings, which holds about $1.2M in cash and investments, so its guarantee has real value. Support is the Holdings guarantee and Paul's personal guarantee limited to $1M; <b>Anne and the trust give none</b>. Total exposure to the bank is <b>$4.5M</b>. I would limit the management fee by covenant if coverage weakens."`,
+      p7: `"The borrower is <b>Elm Street Plaza Inc.</b>, a property company that owns a nine-tenant plaza worth $9.5M, so repayment comes from rent. It is owned 50/50 by <b>Hassan Holdings</b> and <b>Liu Holdings</b>, each 100% owned by one person, so Karim Hassan and Wei Liu are each 50% beneficial owners. Wei also owns <b>Golden Wok Restaurants</b>, which rents 30% of the plaza for $150k a year: a related tenant we must test for market rent and lease length. Support is a $3.0M guarantee from each holding company; there are no personal guarantees. Total exposure to the bank is <b>$6.0M</b>, about 63% of value. We should check each holding company's assets and the shareholders' agreement."`,
+      p8: `"The borrower is <b>Patel Pharmacy Ltd.</b> Anil Patel owns it 100%, and he also owns two <b>sister companies</b>: Patel Medical Supplies and Anil Patel Realty. None owns another. Realty owns the main pharmacy building and leases it to the borrower for $96k a year. All three companies bank with us, so the connected exposure is <b>$3.8M</b>: $1.5M requested by the pharmacy, $500k for Medical Supplies and the $1.8M Realty mortgage. Support is Realty's guarantee and Anil's unlimited personal guarantee. <b>Medical Supplies gives none</b>, and we should ask for a cross-guarantee. Anil's guarantee adds less than it seems, because most of his wealth is these same companies."`,
+      p9: `"The borrower is <b>Nordlys Equipment Canada Ltd.</b>, a distributor 100% owned by <b>Nordlys AS</b> in Norway. Nordlys AS is owned 70% by its founder, Erik Lund, and 30% by <b>Fjord Capital Partners Fund II</b>. Erik is a beneficial owner, and for the fund we look through to who controls it. The borrower buys all its equipment from the parent and owes it $2.0M, which must be postponed so the parent is not repaid ahead of us. <b>There is no guarantee</b>: the parent offers only a comfort letter, which is usually not binding. Total exposure to the bank is <b>$5.0M</b>. Either we get a parent guarantee or we lend on the borrower's own strength."`,
+      p10: `"The borrower is <b>Sunrise Café 4 Ltd.</b>, a new store with no history. It is one of four café companies owned 100% by <b>Sunrise Café Holdings</b>, which Hana Kim (55%) and Marcus Cho (45%) own; both are beneficial owners. Cafés 1 and 2 already borrow from us, $200k and $350k; Café 3 has no debt. Because the new store has no track record, we assess the <b>combined cash flow</b> of all four. Support is cross-guarantees from Holdings and Cafés 1 to 3, so every store backs the new loan, plus joint and several personal guarantees from Hana and Marcus limited to $400k. Total exposure to the bank is <b>$1.25M</b>. We need each store's results and the signed lease."`,
+      p11: `"The borrower is <b>Blue Heron Marine Services Ltd.</b> Maria Lopez owns 40% directly and 30% through <b>Lopez Family Holdings</b>, 70% in total; her spouse Carlos owns the other 30% through Holdings. Both are beneficial owners. Carlos also owns <b>CL Boat Storage</b>, which owns the boatyard, rents it to Blue Heron for $60k a year, and has a $600k loan at another bank. Support is the Holdings guarantee and joint and several personal guarantees from Maria and Carlos, limited to $600k; <b>CL Boat Storage gives none</b>. Total exposure to the bank is <b>$1.9M</b>. The key risk is that the new service building would sit on CL's mortgaged land, so we need a long lease and non-disturbance agreement, or CL's guarantee and mortgage."`
+    };
+
+    const prTabs = document.getElementById('practice-tabs');
+    const prHost = document.getElementById('practice-panels');
+    PRACTICE.forEach((p, i) => {
+      const n = i + 2;
+      CHARTS[p.key] = p.chart;
+      const tab = document.createElement('button');
+      tab.className = 'tab'; tab.type = 'button';
+      tab.setAttribute('role', 'tab'); tab.setAttribute('aria-selected', 'false');
+      tab.setAttribute('aria-controls', 'pr-' + p.key); tab.id = 'tab-pr-' + p.key;
+      tab.innerHTML = `Exercise ${n}<small>${p.tab}</small>`;
+      prTabs.appendChild(tab);
+      const panel = document.createElement('div');
+      panel.className = 'example-panel'; panel.id = 'pr-' + p.key; panel.hidden = true;
+      panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', 'tab-pr-' + p.key);
+      panel.innerHTML = `
+        <div class="example-head"><h3 style="margin-top:0">Exercise ${n} · ${p.title}</h3><span class="level">${p.level}</span></div>
+        <div class="facts"><strong>${p.name}</strong><ul>${p.facts.map(f => `<li>${f}</li>`).join('')}</ul></div>
+        <p><strong>Your task.</strong> ${p.tasks || TASKS}</p>
+        <div class="reveal-row"><button class="btn" type="button" data-reveal aria-expanded="false" aria-controls="sol-${p.key}">Show model answer</button></div>
+        <div class="solution" id="sol-${p.key}" hidden>
+          <div class="chart-frame"><div data-chart="${p.key}"></div></div>
+          <div class="node-note" data-note="${p.key}"><span class="who">Tip:</span> select a box in the chart.</div>
+          ${p.extra || ''}
+          <div class="reading">
+            <div class="card"><h4>How to read the model chart</h4><ul>${p.answer.map(a => `<li>${a}</li>`).join('')}</ul></div>
+            <div class="card"><h4>Connected exposure</h4><div data-exposure="${p.key}"></div></div>
+          </div>
+          ${EXPLAIN[p.key] ? `<h3>Explain the chart to others</h3>
+          <div class="script"><span class="lbl">Model one-minute walk-through · Exercise ${n}</span>${EXPLAIN[p.key]}</div>` : ''}
+        </div>`;
+      prHost.appendChild(panel);
+    });
+
     /* ---------------- static charts ---------------- */
     render('hero', CHARTS.hero, document.querySelector('[data-chart="hero"]'), { label: 'Simple HoldCo, OpCo and PropCo structure' });
-    ['ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'practice'].forEach(k => {
+    ['ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'practice'].concat(PRACTICE.map(p => p.key)).forEach(k => {
       render(k, CHARTS[k], document.querySelector(`[data-chart="${k}"]`), { noteKey: k });
       const ex = document.querySelector(`[data-exposure="${k}"]`);
       if (ex) exposureTable(CHARTS[k], ex);
@@ -1214,32 +1808,61 @@
     go(1);
 
     /* ---------------- tabs ---------------- */
-    const tabs = [...document.querySelectorAll('.tab')];
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => select(i));
-      t.addEventListener('keydown', ev => {
-        if (ev.key === 'ArrowRight') { ev.preventDefault(); select((i + 1) % tabs.length, true); }
-        if (ev.key === 'ArrowLeft') { ev.preventDefault(); select((i - 1 + tabs.length) % tabs.length, true); }
+    document.querySelectorAll('.tabs').forEach(list => {
+      const tabs = [...list.querySelectorAll('.tab')];
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(i));
+        t.addEventListener('keydown', ev => {
+          if (ev.key === 'ArrowRight') { ev.preventDefault(); select((i + 1) % tabs.length, true); }
+          if (ev.key === 'ArrowLeft') { ev.preventDefault(); select((i - 1 + tabs.length) % tabs.length, true); }
+        });
+      });
+      function select(i, focus) {
+        tabs.forEach((t, j) => {
+          const on = i === j;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (focus) tabs[i].focus();
+      }
+      select(0);
+    });
+
+    /* ---------------- links that open a worked-example tab ---------------- */
+    document.querySelectorAll('[data-open-tab]').forEach(link => {
+      link.addEventListener('click', ev => {
+        const tab = document.getElementById(link.dataset.openTab);
+        if (!tab) return;
+        ev.preventDefault();
+        tab.click();
+        document.getElementById('examples').scrollIntoView({ behavior: 'smooth' });
       });
     });
-    function select(i, focus) {
-      tabs.forEach((t, j) => {
-        const on = i === j;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
-      if (focus) tabs[i].focus();
+
+    /* ---------------- side navigation: highlight the section in view ---------------- */
+    const navLinks = [...document.querySelectorAll('.sidenav a[href^="#"]')];
+    const navTargets = navLinks.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+    function markActive() {
+      let current = navTargets[0];
+      navTargets.forEach(t => { if (t.getBoundingClientRect().top <= 120) current = t; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = navTargets[navTargets.length - 1];
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
     }
-    select(0);
+    window.addEventListener('scroll', markActive, { passive: true });
+    window.addEventListener('resize', markActive);
+    markActive();
 
     /* ---------------- practice reveal ---------------- */
-    const rb = document.getElementById('reveal-btn'), sol = document.getElementById('solution');
-    rb.addEventListener('click', () => {
-      const open = sol.hidden;
-      sol.hidden = !open;
-      rb.setAttribute('aria-expanded', String(open));
-      rb.textContent = open ? 'Hide model answer' : 'Show model answer';
+    document.querySelectorAll('[data-reveal]').forEach(rb => {
+      const sol = document.getElementById(rb.getAttribute('aria-controls'));
+      rb.addEventListener('click', () => {
+        const open = sol.hidden;
+        sol.hidden = !open;
+        rb.setAttribute('aria-expanded', String(open));
+        const label = rb.dataset.label || 'model answer';
+        rb.textContent = (open ? 'Hide ' : 'Show ') + label;
+      });
     });
   })();
   </script>

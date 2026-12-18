@@ -2,333 +2,201 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Society-Oriented & Entrepreneurial Universities — National Policy Project</title>
-
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com"></script>
-    <script>/* site palette (see styles/palette.css): brand = #095489 family, ink = neutral greys */ tailwind.config = { theme: { extend: { colors: { brand: { 50: '#f1f7fb', 100: '#dfedf7', 200: '#bfdaed', 300: '#91bede', 400: '#5e9dca', 500: '#2a74ab', 600: '#095489', 700: '#074169', 800: '#063556', 900: '#052b45', 950: '#031c2d' }, ink: { 50: '#f4f4f4', 100: '#e8e7e7', 200: '#c8cbcb', 300: '#b3b6b9', 400: '#9c9c9c', 500: '#63698b', 600: '#4a5072', 700: '#353a5a', 800: '#232845', 900: '#151a3d', 950: '#0b1030' } } } } };</script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-    }
-
-    .section-fade {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity .6s ease-out, transform .6s ease-out;
-    }
-
-    .section-fade.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .stat-card {
-      transition: transform .25s ease, box-shadow .25s ease;
-    }
-
-    .stat-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, .10);
-    }
-
-    .tab-button {
-      transition: all .25s ease;
-    }
-
-    .tab-button.active {
-      background-color: #2a74ab;
-      color: white;
-    }
-
-    .tab-content {
-      display: none;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    .card {
-      transition: transform .25s ease, box-shadow .25s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, .10);
-    }
-
-    .key-point {
-      border-left: 4px solid transparent;
-      transition: all .25s ease;
-    }
-
-    .key-point:hover {
-      border-left-color: #2a74ab;
-      background: rgba(244, 63, 94, .10);
-    }
-
-    .figure-box {
-      background: linear-gradient(135deg, #f4f4f4 0%, #dfedf7 100%);
-      min-height: 260px;
-      border-radius: 16px;
-      border: 2px dashed #bfdaed;
-    }
-
-    .badge {
-      background: rgba(255, 255, 255, .18);
-      backdrop-filter: blur(6px);
-    }
-
-    .pill {
-      background: #fffbeb;
-      color: #92400e;
-      border: 1px solid #fcd34d;
-    }
-  </style>
-  <link rel="stylesheet" href="../styles/project-fonts.css" />
+  <meta name="description" content="A ministry-commissioned national policy project on society-oriented and entrepreneurial universities: two national policy documents, virtual workshops with university leadership, and two peer-reviewed articles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/report.css">
 </head>
 
-<body class="bg-ink-50">
+<body>
 
-  <!-- Nav -->
-  <nav class="bg-white shadow-sm sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <!-- Adjust this path to match your site structure -->
-      <a href="../projects.html"
-        class="text-ink-700 hover:text-ink-900 font-medium transition inline-flex items-center">
-        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
-        </svg>
+  <!-- Utility bar -->
+  <div class="utility" id="top">
+    <a href="../index.html">Home</a><span>|</span><a href="../projects.html">Projects</a><span>|</span><a href="../index.html#content-contact">Contact</a>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="wrap">
+      <a class="back" href="../projects.html" aria-label="Back to Portfolio">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
         Back to Portfolio
       </a>
+      <a class="wordmark" href="../index.html"><b>Mojgan Samandar</b><small>Research</small></a>
+      <div class="right"><a href="../projects.html">All projects</a></div>
     </div>
-  </nav>
+  </header>
 
-  <!-- Hero -->
-  <section class="project-hero text-white py-20" style="background-image: linear-gradient(90deg, rgba(5,43,69,.95) 0%, rgba(5,43,69,.86) 50%, rgba(5,43,69,.45) 100%), url('../images/entrepreneurial-university.jpg'); background-size: cover; background-position: center;">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <div class="inline-block badge px-4 py-2 rounded-full text-sm font-semibold mb-6">
-          National Higher Education Policy Project • Innovation & Societal Impact
-        </div>
+  <main>
 
-        <h1 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight">
-          Society-Oriented & Entrepreneurial Universities
-        </h1>
+    <!-- Title band -->
+    <section class="title-band">
+      <div class="wrap">
+        <img class="cover" src="../images/entrepreneurial-university.jpg" alt="Entrepreneurial university">
+        <div>
+          <h1>Society-Oriented &amp; Entrepreneurial Universities</h1>
 
-        <p class="text-lg md:text-xl text-white/90 mb-8 leading-relaxed">
-          A ministry-commissioned initiative to accelerate the transition of universities toward stronger engagement
-          with
-          society and industry. The project produced national policy documents and a series of virtual workshops and
-          roundtables
-          (COVID-era) with university leadership across the country to support implementation and adoption.
-        </p>
+          <p class="meta-row">
+            <a href="../projects.html">Higher Education Policy</a>
+            <span>2020–2021</span>
+          </p>
+          <p class="meta-row" style="margin-bottom:8px">
+            <span>
+              <span class="chip">National Higher Education Policy Project</span><span class="chip">Innovation &amp; Societal Impact</span><span class="chip">Policy design</span><span class="chip">Stakeholder engagement</span><span class="chip">Workshop facilitation</span><span class="chip">Implementation support</span>
+            </span>
+          </p>
+          <p class="meta-row">
+            <span><span class="meta-label">Commissioned by:</span> Ministry of Science, Research and Technology of Iran</span>
+          </p>
+          <p class="meta-row">
+            <span><span class="meta-label">Facilitated by:</span> National Research Institute for Science Policy (NRISP)</span>
+          </p>
 
-        <div class="flex flex-wrap gap-4">
-          <a href="https://nrisp.ac.ir/society-oriented-and-entrepreneurship-in-universities/" target="_blank"
-            class="inline-flex items-center bg-white text-ink-900 font-semibold px-6 py-3 rounded-lg hover:bg-ink-50 transition shadow-lg">
-            Initiative Page (NRISP)
-            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </a>
+          <p class="lede">
+            A ministry-commissioned initiative to accelerate the transition of universities toward stronger engagement
+            with society and industry. The project produced national policy documents and a series of virtual workshops and
+            roundtables (COVID-era) with university leadership across the country to support implementation and adoption.
+          </p>
 
-          <a href="#tab-research" onclick="switchTab('research'); return false;"
-            class="inline-flex items-center bg-white/10 border border-white/20 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/15 transition">
-            View Research Articles
-            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </a>
-        </div>
-
-        <div class="mt-8 flex flex-wrap gap-2">
-          <span class="pill text-xs font-bold px-3 py-1 rounded-full">Policy design</span>
-          <span class="pill text-xs font-bold px-3 py-1 rounded-full">Stakeholder engagement</span>
-          <span class="pill text-xs font-bold px-3 py-1 rounded-full">Workshop facilitation</span>
-          <span class="pill text-xs font-bold px-3 py-1 rounded-full">Implementation support</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Quick Stats -->
-  <section class="section-fade -mt-12 relative z-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div class="stat-card bg-white rounded-xl shadow-lg p-6 text-center">
-          <div class="text-4xl font-extrabold text-ink-900 mb-2">2</div>
-          <div class="text-ink-600 font-medium">National Policy Documents</div>
-        </div>
-        <div class="stat-card bg-white rounded-xl shadow-lg p-6 text-center">
-          <div class="text-4xl font-extrabold text-ink-900 mb-2">5+</div>
-          <div class="text-ink-600 font-medium">Workshops & Roundtables</div>
-        </div>
-        <div class="stat-card bg-white rounded-xl shadow-lg p-6 text-center">
-          <div class="text-4xl font-extrabold text-ink-900 mb-2">All</div>
-          <div class="text-ink-600 font-medium">University Leadership Invited</div>
-        </div>
-        <div class="stat-card bg-white rounded-xl shadow-lg p-6 text-center">
-          <div class="text-4xl font-extrabold text-ink-900 mb-2">2</div>
-          <div class="text-ink-600 font-medium">Peer-Reviewed Articles</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tabs -->
-  <section class="section-fade py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-xl shadow-lg p-2 flex flex-wrap gap-2">
-        <button onclick="switchTab('overview')"
-          class="tab-button active px-6 py-3 rounded-lg font-semibold">Overview</button>
-        <button onclick="switchTab('policy')" class="tab-button px-6 py-3 rounded-lg font-semibold">Policy
-          Context</button>
-        <button onclick="switchTab('outputs')" class="tab-button px-6 py-3 rounded-lg font-semibold">Project
-          Outputs</button>
-        <button onclick="switchTab('events')" class="tab-button px-6 py-3 rounded-lg font-semibold">Workshops &
-          Seminars</button>
-        <button onclick="switchTab('research')" class="tab-button px-6 py-3 rounded-lg font-semibold">Research
-          Articles</button>
-        <button onclick="switchTab('figures')" class="tab-button px-6 py-3 rounded-lg font-semibold">Figures</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Overview -->
-  <section id="tab-overview" class="tab-content active section-fade py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
-        <h2 class="text-3xl font-extrabold text-ink-900 mb-6">Project Overview</h2>
-
-        <p class="text-lg text-ink-700 leading-relaxed mb-6">
-          This initiative was commissioned by the Ministry of Science, Research and Technology of Iran to facilitate
-          innovation
-          and strengthen universities’ impact on society and industry. The goal was to accelerate the shift toward a
-          <span class="font-semibold">society-oriented and entrepreneurial university model</span> by translating
-          high-level policy
-          vision into actionable documents and implementation support.
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-          <div class="bg-ink-50 border border-ink-200 p-6 rounded-xl">
-            <h3 class="font-extrabold text-ink-900 mb-3">What the project aimed to achieve</h3>
-            <ul class="text-ink-700 space-y-2">
-              <li>• Provide a national policy direction for “society-oriented & entrepreneurial universities.”</li>
-              <li>• Produce implementation-ready documents to guide universities and institutes.</li>
-              <li>• Engage university leaders to surface concerns, barriers, and workable solutions.</li>
-              <li>• Support adoption through workshops, roundtables, and structured discussions.</li>
-            </ul>
-          </div>
-
-          <div class="bg-ink-50 border border-ink-200 p-6 rounded-xl">
-            <h3 class="font-extrabold text-ink-900 mb-3">What made it different</h3>
-            <ul class="text-ink-700 space-y-2">
-              <li>• National scope (university leadership across the country).</li>
-              <li>• COVID-era execution (virtual convening + remote coordination).</li>
-              <li>• Focus on adoption: popularization, feedback capture, and implementation pathways.</li>
-              <li>• Outputs included policy documents and a structured stakeholder engagement program.</li>
-            </ul>
+          <div class="actions">
+            <a class="btn" href="https://nrisp.ac.ir/society-oriented-and-entrepreneurship-in-universities/" target="_blank" rel="noopener">Initiative Page (NRISP)</a>
+            <a class="btn ghost" href="#research">View Research Articles</a>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- My Role -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
-        <h2 class="text-3xl font-extrabold text-ink-900 mb-6">My Role</h2>
+    <!-- At a glance -->
+    <section class="stats" aria-label="At a glance">
+      <div class="wrap">
+        <div class="stat"><b>2</b><span>National Policy Documents</span></div>
+        <div class="stat"><b>5+</b><span>Workshops &amp; Roundtables</span></div>
+        <div class="stat"><b>All</b><span>University Leadership Invited</span></div>
+        <div class="stat"><b>2</b><span>Peer-Reviewed Articles</span></div>
+      </div>
+    </section>
 
+    <div class="wrap report">
 
-        <div class="grid grid-cols-1  gap-6">
-          <div class="bg-ink-50 border border-ink-200 rounded-2xl p-6">
-            <h3 class="text-xl font-extrabold text-ink-900 mb-3">Responsibilities</h3>
-              <ul class="text-ink-700 space-y-4">
+      <!-- Contents rail -->
+      <nav class="toc" aria-label="In this project">
+        <h2><a href="#top" title="Back to the top of the page">In this project <span aria-hidden="true">&uarr;</span></a></h2>
+        <ol>
+          <li><a href="#overview">Project Overview</a></li>
+          <li><a href="#phases">Project Phases</a></li>
+          <li><a href="#policy">Policy Context</a></li>
+          <li><a href="#outputs">Project Outputs</a></li>
+          <li><a href="#events">Workshops &amp; Seminars</a></li>
+          <li><a href="#research">Research Articles</a></li>
+          <li><a href="#figures">Figures</a></li>
+        </ol>
+        <a class="pdf" href="https://nrisp.ac.ir/society-oriented-and-entrepreneurship-in-universities/" target="_blank" rel="noopener">NRISP Page &rarr;</a>
+      </nav>
 
-                <!-- Phase 1 -->
-                <li>
-                  <span class="font-semibold text-ink-900">
-                    Phase 1 — Research & Strategy Architecture
-                  </span>
-                  <ul class="list-disc pl-5 mt-2 space-y-1">
-                    <li>Led the primary research stream underpinning the national initiative, including evidence synthesis and strategy development.</li>
-                    <li>Benchmarked global entrepreneurial university models and extracted transferable strategic pillars.</li>
-                    <li>Drafted the initial set of “society-oriented & entrepreneurial university” strategies based on academic and policy review.</li>
-                  </ul>
-                </li>
+      <article>
 
-                <!-- Phase 2 -->
-                <li>
-                  <span class="font-semibold text-ink-900">
-                    Phase 2 — Expert Validation & Policy Drafting
-                  </span>
-                  <ul class="list-disc pl-5 mt-2 space-y-1">
-                    <li>Designed and ran multi-session focus groups and expert panels over ~1 year to validate and operationalize strategies.</li>
-                    <li>Recruited and coordinated experts from science & technology ecosystems, innovation bodies, and former senior government stakeholders.</li>
-                    <li>Managed end-to-end session logistics (agendas, invitations, virtual platforms, facilitation support, troubleshooting).</li>
-                    <li>Collected, synthesized, and documented expert feedback; iteratively refined policy drafts.</li>
-                    <li>Produced consolidated outputs and action items, culminating in two national policy reports.</li>
-                    <li>Integrated formal feedback from the Ministry of Education to finalize the policy frameworks.</li>
-                  </ul>
-                </li>
+        <!-- Overview -->
+        <section id="overview">
+          <p class="kicker">Summary</p>
+          <h2>Project Overview</h2>
+          <p>
+            This initiative was commissioned by the Ministry of Science, Research and Technology of Iran to facilitate
+            innovation and strengthen universities’ impact on society and industry. The goal was to accelerate the shift toward a
+            <strong>society-oriented and entrepreneurial university model</strong> by translating high-level policy
+            vision into actionable documents and implementation support.
+          </p>
 
-                <!-- Phase 3 -->
-                <li>
-                  <span class="font-semibold text-ink-900">
-                    Phase 3 — National Dissemination & Popularization
-                  </span>
-                  <ul class="list-disc pl-5 mt-2 space-y-1">
-                    <li>Designed national workshops and seminars to promote the entrepreneurial university concept.</li>
-                    <li>Planned agendas and session structures for virtual roundtables and dissemination events.</li>
-                    <li>Coordinated invitations and participation of university presidents and senior leadership.</li>
-                    <li>Managed virtual delivery logistics and panel coordination.</li>
-                    <li>Documented proceedings and consolidated institutional feedback for ongoing policy alignment.</li>
-                  </ul>
-                </li>
+          <h3>What the project aimed to achieve</h3>
+          <ul class="findings">
+            <li>Provide a national policy direction for “society-oriented &amp; entrepreneurial universities.”</li>
+            <li>Produce implementation-ready documents to guide universities and institutes.</li>
+            <li>Engage university leaders to surface concerns, barriers, and workable solutions.</li>
+            <li>Support adoption through workshops, roundtables, and structured discussions.</li>
+          </ul>
 
+          <h3>What made it different</h3>
+          <ul class="findings">
+            <li><strong>National scope</strong> (university leadership across the country).</li>
+            <li><strong>COVID-era execution</strong> (virtual convening + remote coordination).</li>
+            <li><strong>Focus on adoption:</strong> popularization, feedback capture, and implementation pathways.</li>
+            <li><strong>Outputs</strong> included policy documents and a structured stakeholder engagement program.</li>
+          </ul>
+        </section>
+
+        <!-- Project phases -->
+        <section id="phases">
+          <p class="kicker">How the project unfolded</p>
+          <h2>Project Phases</h2>
+
+          <div class="step">
+            <div class="step-no">1</div>
+            <div>
+              <h3>Phase 1 — Research &amp; Strategy Architecture</h3>
+              <ul>
+                <li>Led the primary research stream underpinning the national initiative, including evidence synthesis and strategy development.</li>
+                <li>Benchmarked global entrepreneurial university models and extracted transferable strategic pillars.</li>
+                <li>Drafted the initial set of “society-oriented &amp; entrepreneurial university” strategies based on academic and policy review.</li>
               </ul>
-
+            </div>
           </div>
 
-          <div class="bg-ink-50 border border-ink-200 rounded-2xl p-6">
-            <h3 class="text-xl font-extrabold text-ink-900 mb-3">Skills demonstrated</h3>
-            <ul class="text-ink-700 space-y-2">
-              <li>• Primary research leadership: evidence synthesis, policy review, and strategy development.</li>
-              <li>• Qualitative research design and execution (focus groups, expert consultations).</li>
-              <li>• Strategy validation and refinement through iterative stakeholder feedback.</li>
-              <li>• Policy drafting and documentation: translating expert input into formal policy reports.</li>
-              <li>• Stakeholder recruitment and coordination across universities, science & technology parks, and
-                government bodies.</li>
-              <li>• Senior stakeholder engagement (university presidents, innovation leaders, former government
-                officials).</li>
-              <li>• Workshop and roundtable program design (agenda setting, session structuring).</li>
-              <li>• Virtual program management under COVID constraints.</li>
-              <li>• End-to-end meeting operations: logistics, facilitation support, and documentation.</li>
-              <li>• Qualitative synthesis: consolidating discussions into implementation-ready insights.</li>
-              <li>• Policy implementation thinking: aligning actors, identifying barriers, structuring action pathways.
-              </li>
-              <li>• Cross-institution communication and coordination.</li>
-            </ul>
+          <div class="step">
+            <div class="step-no">2</div>
+            <div>
+              <h3>Phase 2 — Expert Validation &amp; Policy Drafting</h3>
+              <ul>
+                <li>Designed and ran multi-session focus groups and expert panels over ~1 year to validate and operationalize strategies.</li>
+                <li>Recruited and coordinated experts from science &amp; technology ecosystems, innovation bodies, and former senior government stakeholders.</li>
+                <li>Managed end-to-end session logistics (agendas, invitations, virtual platforms, facilitation support, troubleshooting).</li>
+                <li>Collected, synthesized, and documented expert feedback; iteratively refined policy drafts.</li>
+                <li>Produced consolidated outputs and action items, culminating in two national policy reports.</li>
+                <li>Integrated formal feedback from the Ministry of Education to finalize the policy frameworks.</li>
+              </ul>
+            </div>
           </div>
-        </div>
-      </div>
-    </div>
 
-  </section>
+          <div class="step">
+            <div class="step-no">3</div>
+            <div>
+              <h3>Phase 3 — National Dissemination &amp; Popularization</h3>
+              <ul>
+                <li>Designed national workshops and seminars to promote the entrepreneurial university concept.</li>
+                <li>Planned agendas and session structures for virtual roundtables and dissemination events.</li>
+                <li>Coordinated invitations and participation of university presidents and senior leadership.</li>
+                <li>Managed virtual delivery logistics and panel coordination.</li>
+                <li>Documented proceedings and consolidated institutional feedback for ongoing policy alignment.</li>
+              </ul>
+            </div>
+          </div>
 
-  <!-- Policy Context -->
-  <section id="tab-policy" class="tab-content section-fade py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
-        <h2 class="text-3xl font-extrabold text-ink-900 mb-6">Policy Context </h2>
+          <h3>How the project was carried out</h3>
+          <table>
+            <thead><tr><th>Area</th><th>What the project did</th></tr></thead>
+            <tbody>
+              <tr><td>Research</td><td>Built the evidence base for the initiative by reviewing academic and policy literature and turning it into a first set of strategies.</td></tr>
+              <tr><td></td><td>Tested those strategies through focus groups and expert consultations.</td></tr>
+              <tr><td></td><td>Refined the strategies in rounds, based on stakeholder feedback.</td></tr>
+              <tr><td>Policy</td><td>Turned expert input into formal policy reports.</td></tr>
+              <tr><td></td><td>Planned for implementation: which actors needed to be aligned, what barriers stood in the way, and what steps would follow.</td></tr>
+              <tr><td>Stakeholders</td><td>Brought together universities, science &amp; technology parks and government bodies.</td></tr>
+              <tr><td></td><td>Involved senior decision-makers: university presidents, innovation leaders and former government officials.</td></tr>
+              <tr><td></td><td>Kept communication open between these institutions throughout the project.</td></tr>
+              <tr><td>Programs</td><td>Ran workshops and roundtables with set agendas and structured sessions.</td></tr>
+              <tr><td></td><td>Moved the program online to continue under COVID-19 restrictions.</td></tr>
+              <tr><td></td><td>Organized each meeting from start to finish: logistics, facilitation and written records.</td></tr>
+              <tr><td></td><td>Summarized the discussions into insights ready for implementation.</td></tr>
+            </tbody>
+          </table>
+        </section>
 
-        <div class="bg-ink-50 border border-ink-200 p-6 rounded-xl">
-          <p class="text-ink-800 leading-relaxed">
+        <!-- Policy context -->
+        <section id="policy">
+          <p class="kicker">Background</p>
+          <h2>Policy Context</h2>
+          <p>
             Given the importance of accelerating the movement of the country’s universities toward society-orientation
             and entrepreneurship, the Ministry of Science, Research and Technology — with its overarching policy-making
             mandate in the field of higher education — formulated the statement “The Future of Universities in Iran:
@@ -337,369 +205,228 @@
             the Ministry of Science, Research and Technology assigned this mission — through official letter No. 34689
             dated January 16, 2021 — to the National Research Institute for Science Policy (NRISP).
           </p>
-          <p class="text-ink-600 text-sm mt-4">
-            Source: <a class="text-ink-900 underline underline-offset-4"
-              href="https://nrisp.ac.ir/society-oriented-and-entrepreneurship-in-universities/" target="_blank">NRISP
-              initiative page</a>
+          <p class="small">
+            Source: <a href="https://nrisp.ac.ir/society-oriented-and-entrepreneurship-in-universities/" target="_blank" rel="noopener">NRISP initiative page</a>
           </p>
-        </div>
 
-        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="card bg-white border border-ink-200 rounded-2xl p-6">
-            <h3 class="text-xl font-extrabold text-ink-900 mb-2">English summary</h3>
-            <ul class="text-ink-700 space-y-2">
-              <li>• National policy direction announced by the Ministry (June 2020).</li>
-              <li>• NRISP tasked with operationalization and implementation planning (official letter no. 34689).</li>
-              <li>• Focus: societal engagement + entrepreneurship as the future trajectory of universities.</li>
-              <li>• Required broad consultation with university leadership nationwide.</li>
-            </ul>
+          <div class="audiences">
+            <div>
+              <h3>English summary</h3>
+              <ul class="small">
+                <li>National policy direction announced by the Ministry (June 2020).</li>
+                <li>NRISP tasked with operationalization and implementation planning (official letter no. 34689).</li>
+                <li>Focus: societal engagement + entrepreneurship as the future trajectory of universities.</li>
+                <li>Required broad consultation with university leadership nationwide.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Project scope</h3>
+              <ul class="small">
+                <li>Policy documents + executive planning (implementation pathway).</li>
+                <li>Popularization and adoption through workshops and roundtables.</li>
+                <li>Capturing barriers, concerns, and practical feedback from universities.</li>
+                <li>Supporting the Ministry’s coordination role across higher education institutions.</li>
+              </ul>
+            </div>
           </div>
+        </section>
 
-          <div class="card bg-white border border-ink-200 rounded-2xl p-6">
-            <h3 class="text-xl font-extrabold text-ink-900 mb-2">Project scope</h3>
-            <ul class="text-ink-700 space-y-2">
-              <li>• Policy documents + executive planning (implementation pathway).</li>
-              <li>• Popularization and adoption through workshops and roundtables.</li>
-              <li>• Capturing barriers, concerns, and practical feedback from universities.</li>
-              <li>• Supporting the Ministry’s coordination role across higher education institutions.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project Outputs -->
-  <section id="tab-outputs" class="tab-content section-fade py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-extrabold text-ink-900 mb-10 text-center">Project Outputs</h2>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="card bg-white rounded-2xl shadow-lg p-8">
-          <div
-            class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-ink-700 bg-ink-100 px-3 py-1 rounded-full">
-            National Document 1
-          </div>
-          <!-- <h3 class="text-xl font-extrabold text-ink-900 mt-4" dir="rtl">
-            بیانیه آینده دانشگاه‌ها در ایران؛ جامعه‌محوری و کارآفرینی
-          </h3> -->
-          <p class="text-ink-700 mt-3">
-            National statement defining the strategic direction and expected transformation of universities.
-          </p>
-          <a href="https://nrisp.ac.ir/wp-content/uploads/2021/11/bayanie.pdf" target="_blank"
-            class="mt-6 inline-flex items-center px-4 py-2 rounded-lg bg-ink-900 text-white font-semibold hover:bg-ink-800 transition">
-            Link to the document
-            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </a>
-        </div>
-
-        <div class="card bg-white rounded-2xl shadow-lg p-8">
-          <div
-            class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-ink-700 bg-ink-100 px-3 py-1 rounded-full">
-            National Document 2
-          </div>
-          <!-- <h3 class="text-xl font-extrabold text-ink-900 mt-4" dir="rtl">
-            طرح تحول همکاری‌های دانشگاه‌ها و موسسات آموزشی، پژوهشی و فناوری با جامعه و صنعت
-          </h3> -->
-          <p class="text-ink-700 mt-3">
-            Executive transformation plan describing collaboration structures between universities/institutes and
-            society/industry.
-          </p>
-          <a href="https://nrisp.ac.ir/wp-content/uploads/2021/11/1592977890-.pdf" target="_blank"
-            class="mt-6 inline-flex items-center px-4 py-2 rounded-lg bg-ink-900 text-white font-semibold hover:bg-ink-800 transition">
-            Link to the document
-            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </a>
-        </div>
-
-      </div>
-
-      <div class="mt-8 bg-white rounded-2xl shadow-lg p-8">
-        <h3 class="text-xl font-extrabold text-ink-900 mb-3">Also produced</h3>
-        <ul class="text-ink-700 space-y-2">
-          <li>• Policy notes and supporting research pieces.</li>
-          <li>• A national engagement series (workshops, seminars, roundtables) to popularize the concept and support
-            adoption.</li>
-          <li>• Structured feedback capture from university leaders (concerns, barriers, and implementation needs).</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Workshops & Seminars -->
-  <section id="tab-events" class="tab-content section-fade py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-extrabold text-ink-900 mb-10 text-center">Workshops & Seminars</h2>
-
-      <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
-        <p class="text-ink-700 text-lg leading-relaxed mb-8">
-          During COVID, the project ran a national series of virtual sessions where heads of universities were invited
-          by the Ministry
-          to participate, share ideas, and raise concerns about implementation.
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="card bg-ink-50 border border-ink-200 rounded-2xl p-6">
-            <h3 class="text-xl font-extrabold text-ink-900 mb-2">
-              Past events (from the initiative page)
-            </h3>
-
-            <ul class="list-disc pl-5 space-y-3 text-ink-800">
-              <li class="key-point rounded-lg">
-                Entrepreneurial University: From Theory to Practice
-              </li>
-
-              <li class="key-point rounded-lg">
-                Entrepreneurial University: From Theory to Practice — Presenting a
-                Conceptual and Executive Model of the Entrepreneurial University
-              </li>
-
-              <li class="key-point rounded-lg">
-                Panel Discussion: Future Drivers of Universities in Iran — Community
-                Orientation and Entrepreneurship
-              </li>
-
-              <li class="key-point rounded-lg">
-                Panel Discussion: Transformational Changes in the Future of Universities
-              </li>
-
-              <li class="key-point rounded-lg">
-                Panel Discussion: Values and Macro-Policies Governing the Universities of
-                the Future
-              </li>
-
-              <li class="key-point rounded-lg">
-                Open Dialogue Between the Audience and Panel Members Focusing on the
-                Future of Universities in Iran — Community Orientation and Entrepreneurship
-              </li>
-            </ul>
-          </div>
-
-
-          <div class="card bg-white border border-ink-200 rounded-2xl p-6">
-            <h3 class="text-xl font-extrabold text-ink-900 mb-2"> What these sessions achieved
-            </h3>
-            <ul class="space-y-2 text-ink-700">
-              <li>• Created a national platform for alignment between the Ministry, NRISP, and universities.</li>
-              <li>• Collected leadership feedback to identify barriers and implementation needs.</li>
-              <li>• Supported popularization so the policy became operational, not just a document.</li>
-              <li>• Helped translate concerns into actionable recommendations and follow-up items.</li>
-            </ul>
-
-            <div class="mt-6 bg-amber-50 border-l-4 border-amber-500 p-4 rounded-xl">
-              <div class="font-bold text-amber-900">My responsibility</div>
-              <div class="text-amber-900">
-                I managed the coordination of these meetings end-to-end (planning, invitations, logistics, facilitation
-                support, and documentation).
+        <!-- Outputs -->
+        <section id="outputs">
+          <p class="kicker">Deliverables</p>
+          <h2>Project Outputs</h2>
+          <ul class="link-list">
+            <li>
+              <div>
+                <span class="label">National Document 1</span>
+                <!-- بیانیه آینده دانشگاه‌ها در ایران؛ جامعه‌محوری و کارآفرینی -->
+                <span class="desc">National statement defining the strategic direction and expected transformation of universities.</span>
               </div>
-            </div>
-          </div>
-        </div>
+              <a class="more" href="https://nrisp.ac.ir/wp-content/uploads/2021/11/bayanie.pdf" target="_blank" rel="noopener">Link to the document &rarr;</a>
+            </li>
+            <li>
+              <div>
+                <span class="label">National Document 2</span>
+                <!-- طرح تحول همکاری‌های دانشگاه‌ها و موسسات آموزشی، پژوهشی و فناوری با جامعه و صنعت -->
+                <span class="desc">Executive transformation plan describing collaboration structures between universities/institutes and society/industry.</span>
+              </div>
+              <a class="more" href="https://nrisp.ac.ir/wp-content/uploads/2021/11/1592977890-.pdf" target="_blank" rel="noopener">Link to the document &rarr;</a>
+            </li>
+          </ul>
 
-        <div class="mt-8 text-ink-600 text-sm">
-          Source page for the list of events and sections: <a class="text-ink-900 underline underline-offset-4"
-            href="https://nrisp.ac.ir/society-oriented-and-entrepreneurship-in-universities/" target="_blank">NRISP
-            initiative page</a>
-        </div>
-      </div>
-    </div>
-  </section>
+          <h3>Also produced</h3>
+          <ul>
+            <li>Policy notes and supporting research pieces.</li>
+            <li>A national engagement series (workshops, seminars, roundtables) to popularize the concept and support adoption.</li>
+            <li>Structured feedback capture from university leaders (concerns, barriers, and implementation needs).</li>
+          </ul>
+        </section>
 
-
-
-  <!-- Research Articles -->
-  <section id="tab-research" class="tab-content section-fade py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-extrabold text-ink-900 mb-10 text-center">Research Articles</h2>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="card bg-white rounded-2xl shadow-lg p-8">
-          <div
-            class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#2a74ab] bg-rose-50 px-3 py-1 rounded-full">
-            Article 1
-          </div>
-          <h3 class="text-xl font-extrabold text-ink-900 mt-4">
-            Strategies to Fulfill the Mission of Education in an Entrepreneurial University in Iran
-          </h3>
-          <p class="text-sm text-ink-600 mt-2">
-            Systematic review + framework synthesis + focus group (strategy identification)
+        <!-- Events -->
+        <section id="events">
+          <p class="kicker">Engagement</p>
+          <h2>Workshops &amp; Seminars</h2>
+          <p>
+            During COVID, the project ran a national series of virtual sessions where heads of universities were invited
+            by the Ministry to participate, share ideas, and raise concerns about implementation.
           </p>
-          <a href="https://journal.irphe.ac.ir/article_703054.html?lang=en" target="_blank"
-            class="mt-6 inline-flex items-center px-4 py-2 rounded-lg bg-ink-900 text-white font-semibold hover:bg-ink-800 transition">
-            Link to the article
-            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
+
+          <h3>Past events (from the initiative page)</h3>
+          <ol class="questions" style="grid-template-columns:1fr">
+            <li><b>Entrepreneurial University: From Theory to Practice</b></li>
+            <li><b>Entrepreneurial University: From Theory to Practice</b><span>Presenting a Conceptual and Executive Model of the Entrepreneurial University</span></li>
+            <li><b>Panel Discussion: Future Drivers of Universities in Iran</b><span>Community Orientation and Entrepreneurship</span></li>
+            <li><b>Panel Discussion: Transformational Changes in the Future of Universities</b></li>
+            <li><b>Panel Discussion: Values and Macro-Policies Governing the Universities of the Future</b></li>
+            <li><b>Open Dialogue Between the Audience and Panel Members</b><span>Focusing on the Future of Universities in Iran — Community Orientation and Entrepreneurship</span></li>
+          </ol>
+
+          <h3>What these sessions achieved</h3>
+          <ul class="findings">
+            <li>Gave Ministry delegates, university presidents and higher-education activists a shared space, facilitated by NRISP, to discuss how to make universities more entrepreneurial.</li>
+            <li>Collected leadership feedback to identify barriers and implementation needs.</li>
+            <li>Supported popularization so the policy became operational, not just a document.</li>
+            <li>Helped translate concerns into actionable recommendations and follow-up items.</li>
+          </ul>
+          <div class="callout">
+            <strong>My responsibility:</strong>
+            I managed the coordination of these meetings end-to-end (planning, invitations, logistics, facilitation
+            support, and documentation).
+          </div>
+          <p class="small">
+            Source page for the list of events and sections:
+            <a href="https://nrisp.ac.ir/society-oriented-and-entrepreneurship-in-universities/" target="_blank" rel="noopener">NRISP initiative page</a>
+          </p>
+        </section>
+
+        <!-- Research articles -->
+        <section id="research">
+          <p class="kicker">Publications</p>
+          <h2>Research Articles</h2>
+          <ul class="link-list">
+            <li>
+              <div>
+                <span class="label">Article 1</span>
+                <b>Strategies to Fulfill the Mission of Education in an Entrepreneurial University in Iran</b>
+                <span class="desc">Systematic review + framework synthesis + focus group (strategy identification)</span>
+              </div>
+              <a class="more" href="https://journal.irphe.ac.ir/article_703054.html?lang=en" target="_blank" rel="noopener">Link to the article &rarr;</a>
+            </li>
+            <li>
+              <div>
+                <span class="label">Article 2</span>
+                <b>Structural-Interpretive Modeling of Strategies for Achieving the Education Mission</b>
+                <span class="desc">Interpretive Structural Modeling (ISM) (strategy prioritization &amp; dependencies)</span>
+              </div>
+              <a class="more" href="https://sspp.iranjournals.ir/article_697072.html" target="_blank" rel="noopener">Link to the article &rarr;</a>
+            </li>
+          </ul>
+          <h3>How the articles fit the project</h3>
+          <p>
+            These publications are research outputs linked to the broader national policy project. They provide analytical
+            structure (strategy frameworks and dependency modeling) to support implementation planning.
+          </p>
+        </section>
+
+        <!-- Figures -->
+        <section id="figures">
+          <p class="kicker">Charts</p>
+          <h2>Figures</h2>
+          <figure>
+            <img src="../images/EUS_framework.png" alt="Conceptual framework for entrepreneurial university strategies">
+            <figcaption><b>Figure 1. Conceptual Framework for Entrepreneurial University Strategies.</b></figcaption>
+          </figure>
+          <figure>
+            <img src="../images/ISM.png" alt="Interpretive structural model of the strategies">
+            <figcaption><b>Figure 2. Framework / ISM Model.</b></figcaption>
+          </figure>
+        </section>
+
+        <div class="read-full">
+          <div>
+            <h2>Project Page</h2>
+            <p>Society-Oriented &amp; Entrepreneurial Universities • National Policy + Stakeholder Engagement</p>
+          </div>
+          <div class="links">
+            <a class="btn" href="https://nrisp.ac.ir/society-oriented-and-entrepreneurship-in-universities/" target="_blank" rel="noopener">NRISP Page</a>
+            <a class="btn ghost" href="https://nrisp.ac.ir/wp-content/uploads/2021/11/bayanie.pdf" target="_blank" rel="noopener">National Document 1</a>
+            <a class="btn ghost" href="https://nrisp.ac.ir/wp-content/uploads/2021/11/1592977890-.pdf" target="_blank" rel="noopener">National Document 2</a>
+            <a class="btn ghost" href="https://journal.irphe.ac.ir/article_703054.html?lang=en" target="_blank" rel="noopener">Article 1</a>
+            <a class="btn ghost" href="https://sspp.iranjournals.ir/article_697072.html" target="_blank" rel="noopener">Article 2</a>
+          </div>
+        </div>
+
+      </article>
+    </div>
+
+    <!-- Related research -->
+    <section class="related">
+      <div class="wrap">
+        <div class="related-head">
+          <h2>Related Research</h2>
+          <a href="../projects.html">See All Projects</a>
+        </div>
+        <div class="cards">
+          <a class="card" href="labor_market.html">
+            <img src="../images/canadaLaborMarket1.png" alt="Labour market for economics graduates">
+            <span class="cat">Labour Markets</span>
+            <h3>Labour Market Landscape for Economics Graduates in Canada</h3>
+            <span class="info">Dictionary Construction, Network Analysis</span>
+          </a>
+          <a class="card" href="nis_efficiency_project.html">
+            <img src="../images/national innovation system.jpg" alt="National innovation system">
+            <span class="cat">Innovation Policy</span>
+            <h3>Enhancing Efficiency of National Innovation System</h3>
+            <span class="info">Principal Component Analysis (PCA)</span>
+          </a>
+          <a class="card" href="regional_innovation.html">
+            <img src="../images/regional innovation.jpg" alt="Regional innovation">
+            <span class="cat">Innovation Policy</span>
+            <h3>Regional Innovative Behaviour: Evidence from Iran</h3>
+            <span class="info">Regional innovation analysis</span>
           </a>
         </div>
-
-        <div class="card bg-white rounded-2xl shadow-lg p-8">
-          <div
-            class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#f43f5e] bg-amber-50 px-3 py-1 rounded-full">
-            Article 2
-          </div>
-          <h3 class="text-xl font-extrabold text-ink-900 mt-4">
-            Structural-Interpretive Modeling of Strategies for Achieving the Education Mission
-          </h3>
-          <p class="text-sm text-ink-600 mt-2">
-            Interpretive Structural Modeling (ISM) (strategy prioritization & dependencies)
-          </p>
-          <a href="https://sspp.iranjournals.ir/article_697072.html" target="_blank"
-            class="mt-6 inline-flex items-center px-4 py-2 rounded-lg bg-ink-900 text-white font-semibold hover:bg-ink-800 transition">
-            Link to the article
-            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </a>
-        </div>
       </div>
+    </section>
 
-      <div class="mt-8 bg-white rounded-2xl shadow-lg p-8">
-        <h3 class="text-xl font-extrabold text-ink-900 mb-3">How the articles fit the project</h3>
-        <p class="text-ink-700 leading-relaxed">
-          These publications are research outputs linked to the broader national policy project. They provide analytical
-          structure
-          (strategy frameworks and dependency modeling) to support implementation planning.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Figures -->
-  <section id="tab-figures" class="tab-content section-fade py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-extrabold text-ink-900 mb-10 text-center">Figures </h2>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white rounded-2xl shadow-lg p-8">
-          <h3 class="text-lg font-bold text-ink-900 mb-3">Conceptual Framework for Entrepreneurial University Strategies</h3>
-          <div class="figure-box flex items-center justify-center text-center p-6 text-ink-600">
-            <div>
-              <div class="ism-image"><img src="../images/EUS_framework.png"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl shadow-lg p-8">
-          <h3 class="text-lg font-bold text-ink-900 mb-3">Framework / ISM Model</h3>
-          <div class="figure-box flex items-center justify-center text-center p-6 text-ink-600">
-            <div>
-              <div class="ism-image"><img src="../images/ISM.png"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <section class="py-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div
-        class="bg-white rounded-2xl shadow-lg p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <!-- Questions band -->
+    <section class="ask">
+      <div class="wrap">
         <div>
-          <div class="font-extrabold text-ink-900">Project Page</div>
-          <div class="text-ink-600 text-sm">
-            Society-Oriented & Entrepreneurial Universities • National Policy + Stakeholder Engagement
-          </div>
+          <h2>Questions?</h2>
+          <p>Interested in this project, the policy documents, or similar higher education policy work? Get in touch.</p>
         </div>
-        <div class="flex flex-wrap gap-3">
-
-          <!-- NRISP Page -->
-          <a href="https://nrisp.ac.ir/society-oriented-and-entrepreneurship-in-universities/" target="_blank"
-            class="inline-flex items-center px-4 py-2 rounded-lg bg-[#be123c] text-white font-semibold hover:bg-[#9f1239] transition">
-            NRISP Page
-          </a>
-
-          <!-- National Document 1 -->
-          <a href="https://nrisp.ac.ir/wp-content/uploads/2021/11/bayanie.pdf" target="_blank"
-            class="inline-flex items-center px-4 py-2 rounded-lg bg-[#2a74ab] text-white font-semibold hover:bg-[#be123c] transition">
-            National Document 1
-          </a>
-
-          <!-- National Document 2 -->
-          <a href="https://nrisp.ac.ir/wp-content/uploads/2021/11/1592977890-.pdf" target="_blank"
-            class="inline-flex items-center px-4 py-2 rounded-lg bg-[#2a74ab] text-white font-semibold hover:bg-[#2a74ab] transition">
-            National Document 2
-          </a>
-
-          <!-- Article 1 -->
-          <a href="https://sspp.iranjournals.ir/article_697072.html" target="_blank"
-            class="inline-flex items-center px-4 py-2 rounded-lg bg-[#2a74ab] text-white font-semibold hover:bg-[#2a74ab] transition">
-            Article 1
-          </a>
-
-          <!-- Article 2 -->
-          <a href="https://journal.irphe.ac.ir/article_703054.html?lang=en" target="_blank"
-            class="inline-flex items-center px-4 py-2 rounded-lg bg-[#5e9dca] text-white font-semibold hover:bg-[#2a74ab] transition">
-            Article 2
-          </a>
-
-        </div>
-
-
-
-
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-ink-800 text-white py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center">
-        <p class="text-ink-400 mb-2">&copy; 2025 Mojgan Samandar. All rights reserved.</p>
-
-        <div class="mt-4">
-          <a href="../index.html" class="text-brand-400 hover:text-brand-300 transition mx-3">Home</a>
-          <a href="../index.html#content-contact" class="text-brand-400 hover:text-brand-300 transition mx-3">
-            Contact
-          </a>
-        </div>
+        <a class="btn ghost" href="../index.html#content-contact">Contact</a>
       </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <div>&copy; 2025 Mojgan Samandar. All rights reserved.</div>
+        <div class="cite">Society-Oriented &amp; Entrepreneurial Universities • National Policy + Stakeholder Engagement</div>
+      </div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../index.html#content-contact">Contact</a>
+      </nav>
     </div>
   </footer>
 
   <script>
-    function switchTab(tab) {
-      document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.remove('active'));
-
-      const btn = Array.from(document.querySelectorAll('.tab-button'))
-        .find(b => b.getAttribute('onclick') === `switchTab('${tab}')`);
-      if (btn) btn.classList.add('active');
-
-      const section = document.getElementById(`tab-${tab}`);
-      if (section) section.classList.add('active');
-
-      requestAnimationFrame(() => {
-        section && section.classList.add('visible');
-        window.scrollTo({ top: section ? section.offsetTop - 90 : 0, behavior: 'smooth' });
+    // Highlight the current section in the contents rail
+    const links = [...document.querySelectorAll('.toc ol a[href^="#"]')];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+        }
       });
-    }
-
-    function revealOnScroll() {
-      const els = document.querySelectorAll('.section-fade');
-      const trigger = window.innerHeight * 0.88;
-      els.forEach(el => {
-        const box = el.getBoundingClientRect();
-        if (box.top < trigger) el.classList.add('visible');
-      });
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const yearEl = document.getElementById('year');
-      if (yearEl) yearEl.textContent = new Date().getFullYear(); // <-- prevents crash
-
-      revealOnScroll();
-      window.addEventListener('scroll', revealOnScroll, { passive: true });
-    });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    links.forEach(l => { const s = document.querySelector(l.getAttribute('href')); if (s) spy.observe(s); });
   </script>
 </body>
 

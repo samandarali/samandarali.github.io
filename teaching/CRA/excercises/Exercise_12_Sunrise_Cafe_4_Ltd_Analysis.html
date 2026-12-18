@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Model credit analysis for Exercise 12 – Sunrise Café 4 Ltd..">
+  <title>Credit Analysis | Sunrise Café 4 Ltd.</title>
+    <link rel="stylesheet" href="../../../styles/palette.css" />
+  <style>
+    :root {
+      --navy: #232845;
+      --blue: #2a74ab;
+      --blue-soft: #dfedf7;
+      --green: #047857;
+      --green-soft: #d1fae5;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #9f1239;
+      --red-soft: #fff1f2;
+      --ink: #232845;
+      --muted: #63698b;
+      --line: #bfdaed;
+      --page: #f4f4f4;
+      --white: #fff;
+      --shadow: 0 12px 30px rgba(35, 40, 69, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .page-shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 32px auto 64px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 48px;
+      color: var(--white);
+      border-radius: 22px;
+      background: linear-gradient(135deg, #232845 0%, #4a5072 65%, #047857 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      bottom: -130px;
+      width: 330px;
+      height: 330px;
+      border: 55px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: #a7f3d0;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 20px 0 0;
+      color: #dfedf7;
+      font-size: 1.08rem;
+    }
+
+    .decision-pills {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .decision-pills span {
+      padding: 7px 13px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .instruction {
+      margin: 24px 0;
+      padding: 19px 22px;
+      border-left: 5px solid var(--amber);
+      border-radius: 12px;
+      background: var(--amber-soft);
+      box-shadow: var(--shadow);
+    }
+
+    .instruction strong { color: #92400e; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    main { min-width: 0; }
+
+    nav {
+      position: sticky;
+      top: 20px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    nav h2 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: .82rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      display: block;
+      padding: 6px 0;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .9rem;
+      line-height: 1.35;
+    }
+
+    nav a:hover { color: var(--blue); }
+
+    .card {
+      margin-bottom: 22px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .section-number {
+      display: inline-grid;
+      width: 32px;
+      height: 32px;
+      margin-right: 9px;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--white);
+      background: var(--blue);
+      font-size: .88rem;
+      vertical-align: 3px;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      color: var(--navy);
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 24px 0 8px;
+      color: var(--green);
+      font-size: 1.06rem;
+    }
+
+    p { margin: 10px 0; }
+    ul, ol { margin: 10px 0; padding-left: 24px; }
+    li + li { margin-top: 5px; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+    }
+
+    .fact {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+    }
+
+    .fact dt {
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .fact dd {
+      margin: 2px 0 0;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 4px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    caption {
+      padding: 12px 15px;
+      color: var(--muted);
+      background: #f4f4f4;
+      text-align: left;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child { text-align: left; }
+    thead th { color: var(--white); background: var(--navy); }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) { background: #f4f4f4; }
+    .total td { color: var(--navy); background: var(--blue-soft); font-weight: 800; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .note-box {
+      padding: 17px 18px;
+      border-radius: 12px;
+      background: var(--green-soft);
+    }
+
+    .note-box.warning { background: var(--red-soft); }
+    .note-box h3 { margin-top: 0; }
+    .note-box.warning h3 { color: var(--red); }
+
+    .formula {
+      margin: 18px 0;
+      padding: 18px;
+      border: 1px dashed var(--blue);
+      border-radius: 12px;
+      color: var(--navy);
+      background: var(--blue-soft);
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .assignment {
+      border-top: 6px solid var(--green);
+    }
+
+    .assignment ol {
+      columns: 2;
+      column-gap: 40px;
+    }
+
+    .assignment li { break-inside: avoid; }
+
+    .writing-area {
+      min-height: 170px;
+      margin-top: 20px;
+      padding: 20px;
+      border: 2px dashed #91bede;
+      border-radius: 12px;
+      color: var(--muted);
+      background: #f4f4f4;
+    }
+
+    footer {
+      margin-top: 26px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .84rem;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: static; order: -1; }
+      nav div { columns: 2; }
+      .hero { padding: 34px 28px; }
+    }
+
+    @media (max-width: 600px) {
+      .page-shell { width: min(100% - 20px, 1120px); margin-top: 10px; }
+      .hero, .card { border-radius: 13px; }
+      .card { padding: 22px 17px; }
+      .facts, .two-col { grid-template-columns: 1fr; }
+      .assignment ol { columns: 1; }
+      nav div { columns: 1; }
+      th, td { padding: 10px 11px; font-size: .88rem; }
+    }
+
+    @media print {
+      @page { size: letter; margin: .55in; }
+      body { background: white; font-size: 10.5pt; }
+      .page-shell { width: 100%; margin: 0; }
+      .hero { padding: 28px; border-radius: 0; box-shadow: none; }
+      .hero h1 { font-size: 26pt; }
+      .layout { display: block; }
+      nav { display: none; }
+      .card, .instruction { break-inside: avoid; box-shadow: none; }
+      .table-wrap { overflow: visible; }
+      .writing-area { min-height: 130px; }
+      footer { display: none; }
+    }
+    /* Compact layout: keep the full case intact while showing more content at once. */
+    body { font-size: 14px; line-height: 1.48; }
+    .page-shell { width: min(1480px, calc(100% - 28px)); margin: 16px auto 28px; }
+    .hero { padding: 26px 30px; border-radius: 16px; }
+    .hero::after { right: -110px; bottom: -170px; width: 270px; height: 270px; border-width: 42px; }
+    .eyebrow { margin-bottom: 5px; font-size: .7rem; }
+    h1 { font-size: clamp(1.7rem, 3.6vw, 2.7rem); }
+    .hero p { margin-top: 10px; font-size: 1rem; }
+    .decision-pills { gap: 7px; margin-top: 14px; }
+    .decision-pills span { padding: 5px 10px; font-size: .8rem; }
+    .instruction { margin: 12px 0; padding: 11px 15px; border-radius: 9px; }
+    .layout { grid-template-columns: minmax(0, 1fr) 205px; gap: 14px; }
+    nav { top: 12px; padding: 14px; border-radius: 12px; }
+    nav h2 { margin-bottom: 6px; font-size: .75rem; }
+    nav a { padding: 4px 0; font-size: .82rem; }
+    .card { margin-bottom: 12px; padding: 18px; border-radius: 12px; }
+    .section-number { width: 26px; height: 26px; margin-right: 6px; border-radius: 7px; font-size: .78rem; }
+    h2 { margin-bottom: 10px; font-size: 1.2rem; }
+    h3 { margin: 14px 0 5px; font-size: .96rem; }
+    p { margin: 6px 0; }
+    ul, ol { margin: 6px 0; padding-left: 20px; }
+    li + li { margin-top: 2px; }
+    .facts { gap: 8px; }
+    .fact { padding: 8px 10px; border-radius: 8px; }
+    .fact dt { font-size: .68rem; }
+    .fact dd { margin-top: 1px; }
+    .table-wrap { margin: 9px 0 3px; border-radius: 8px; }
+    caption { padding: 7px 9px; font-size: .75rem; }
+    th, td { padding: 5px 8px; font-size: .82rem; }
+    th:first-child, td:first-child { white-space: normal; }
+    .two-col { gap: 10px; }
+    .note-box { padding: 10px 12px; border-radius: 9px; }
+    .formula { margin: 10px 0; padding: 10px; font-size: 1rem; }
+    .assignment { border-top-width: 4px; }
+    .assignment ol { column-gap: 24px; }
+    .writing-area { min-height: 105px; margin-top: 12px; padding: 12px; }
+    footer { margin-top: 14px; font-size: .76rem; }
+
+    @media (min-width: 1100px) {
+      .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: static; order: -1; }
+      nav div { columns: 3; }
+    }
+    @media (max-width: 600px) {
+      .page-shell { width: calc(100% - 16px); margin: 8px auto 18px; }
+      .hero { padding: 20px 18px; }
+      .card { padding: 14px 12px; }
+      .facts, .two-col { grid-template-columns: 1fr; }
+      .assignment ol { columns: 1; }
+      nav div { columns: 2; }
+      th, td { padding: 5px 6px; font-size: .76rem; }
+    }
+    @media print {
+      @page { size: letter; margin: .3in; }
+      body { font-size: 8.5pt; line-height: 1.28; }
+      .page-shell { width: 100%; margin: 0; }
+      .hero { padding: 14px 18px; border-radius: 0; box-shadow: none; }
+      .hero h1 { font-size: 19pt; }
+      .hero p { margin-top: 5px; font-size: 9pt; }
+      .decision-pills { margin-top: 7px; }
+      .instruction { margin: 7px 0; padding: 8px 10px; box-shadow: none; }
+      .layout { display: block; }
+      nav { display: none; }
+      .card { margin-bottom: 7px; padding: 10px; border-radius: 0; box-shadow: none; }
+      h2 { margin-bottom: 6px; font-size: 11pt; }
+      h3 { margin: 8px 0 3px; font-size: 9pt; }
+      p { margin: 4px 0; }
+      ul, ol { margin: 4px 0; }
+      li + li { margin-top: 1px; }
+      .fact, .note-box { padding: 6px 8px; }
+      .table-wrap { margin: 5px 0 2px; }
+      caption { padding: 4px 6px; }
+      th, td { padding: 3px 5px; font-size: 7.5pt; }
+      .writing-area { min-height: 70px; margin-top: 7px; padding: 8px; }
+      .card, .instruction { break-inside: avoid; }
+      footer { display: none; }
+    }
+  
+    .exec { border-top: 4px solid var(--green); }
+    .verdict { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin: 4px 0 10px; }
+    .verdict .badge { padding: 6px 14px; border-radius: 999px; background: var(--amber-soft); color: #92400e;
+      border: 1px solid #fbbf24; font-weight: 800; letter-spacing:.02em; }
+    .kpis { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin: 10px 0; }
+    .kpi { padding: 9px 11px; border-radius: 9px; background: var(--blue-soft); }
+    .kpi .k { color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .kpi .v { color: var(--navy); font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .kpi .s { color: var(--muted); font-size: .76rem; }
+    td.good { color: var(--green); background: var(--green-soft) !important; font-weight: 700; }
+    td.warn { color: var(--amber); background: var(--amber-soft) !important; font-weight: 700; }
+    td.bad  { color: var(--red); background: var(--red-soft) !important; font-weight: 700; }
+    td.muted { color: var(--muted); }
+    .grid td, .grid th { text-align: center; }
+    .grid td:first-child, .grid th:first-child { text-align: left; }
+    .legend { display:flex; flex-wrap:wrap; gap:12px; font-size:.78rem; color: var(--muted); margin: 4px 0 8px; }
+    .legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+    .legend .lg::before { background: var(--green-soft); border:1px solid var(--green); }
+    .legend .lw::before { background: var(--amber-soft); border:1px solid var(--amber); }
+    .legend .lb::before { background: var(--red-soft); border:1px solid var(--red); }
+    .small { font-size: .8rem; color: var(--muted); }
+    .assume li { font-size: .84rem; }
+    .risk-table td { white-space: normal; text-align: left; vertical-align: top; }
+    .risk-table td:nth-child(2) { white-space: nowrap; }
+    .cond-list li { margin-top: 4px; }
+    @media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media print { .kpis { grid-template-columns: repeat(4, 1fr); } }
+
+.exnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:8px 10px;border:1px solid #bfdaed;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(35, 40, 69, .06);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.exnav .exhome{color:#63698b;text-decoration:none;font-size:.8rem;font-weight:700;padding:4px 8px}
+.exnav .exhome:hover{color:#2a74ab}
+.exnav .extitle{color:#232845;font-weight:800;font-size:.86rem;margin-right:auto}
+.exnav ol{display:flex;gap:4px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.exnav li{margin:0}
+.exnav a.step{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;color:#353a5a;text-decoration:none;font-size:.8rem;font-weight:700;border:1px solid #bfdaed;background:#f4f4f4}
+.exnav a.step:hover{border-color:#2a74ab;color:#2a74ab}
+.exnav a.step .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#bfdaed;color:#232845;font-size:.7rem}
+.exnav a.step.on{background:#232845;border-color:#232845;color:#fff}
+.exnav a.step.on .n{background:#047857;color:#fff}
+.exnav{position:static}
+@media print{.exnav{display:none}}
+@media (max-width:600px){.exnav .extitle{width:100%}}
+
+.orgchart{margin:16px 0 6px;padding:14px;border:1px solid #bfdaed;border-radius:14px;background:#fff;overflow-x:auto}
+.orgchart-svg{display:block;width:100%;min-width:640px;height:auto}
+.org-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 0;font-size:.78rem;color:#63698b}
+.org-legend span{display:inline-flex;align-items:center;gap:6px}
+.org-legend i{display:inline-block;width:18px;height:12px;border-radius:3px;background:#fff}
+.exposure-table td:last-child,.exposure-table th:last-child{text-align:right}
+.exposure-table tr.ext td{color:#63698b;font-style:italic}
+</style>
+</head>
+<body>
+  <div class="page-shell">
+    <nav class="exnav" aria-label="Exercise 12 pages"><a class="exhome" href="../cra_index.html#practice-section">← Exercises</a><span class="extitle">Exercise 12 · Sunrise Café 4 Ltd.</span><ol><li><a class="step" href="Exercise_12_Sunrise_Cafe_4_Ltd.html"><span class="n">1</span>Case</a></li><li><a class="step on" href="Exercise_12_Sunrise_Cafe_4_Ltd_Analysis.html" aria-current="page"><span class="n">2</span>Credit analysis</a></li><li><a class="step" href="Exercise_12_Sunrise_Cafe_4_Ltd_Dashboard.html"><span class="n">3</span>Model dashboard</a></li><li><a class="step" href="Exercise_12_Sunrise_Cafe_4_Ltd_Credit_Memo.html"><span class="n">4</span>Credit memo</a></li></ol></nav>
+    <header class="hero">
+      <p class="eyebrow">Daily Commercial Credit Practice · Exercise 12 · Model Solution · Step 2 of 4</p>
+      <h1>Credit Analysis – Sunrise Café 4 Ltd.</h1>
+      <p>$700k start-up loan to a new coffee shop that is one of four sister companies. Organizational chart, group cash flow, cross-guarantees and a restructured recommendation.</p>
+      <div class="decision-pills" aria-label="Recommendation"><span>Recommendation: Approve With Conditions</span><span>Risk rating 6 – Satisfactory / Watch</span><span>Amounts in $000s</span></div>
+    </header>
+    <aside class="instruction"><strong>How to use this analysis:</strong> This is the worked analysis behind the <a href="Exercise_12_Sunrise_Cafe_4_Ltd_Credit_Memo.html">credit memo</a> for <a href="Exercise_12_Sunrise_Cafe_4_Ltd.html">Exercise 12</a>. The live calculations are in the <a href="Exercise_12_Sunrise_Cafe_4_Ltd_Dashboard.html">model dashboard</a>. Colour coding marks coverage that meets policy (green), is thin (amber) or falls short (red).</aside>
+    <div class="layout">
+      <main>
+<section class="card exec" id="summary"><h2><span class="section-number">★</span>Executive Summary</h2>
+<div class="verdict"><span class="badge">Recommendation: APPROVE WITH CONDITIONS</span>
+<span class="small">Term loan $700,000 approved with 6–12 months interest-only, staged advances and an $85k owner contingency · risk rating 6 – Satisfactory / Watch</span></div>
+<div class="kpis"><div class="kpi"><div class="k">2026 EBITDA margin</div><div class="v">10.3%</div><div class="s">13.8% in 2024</div></div><div class="kpi"><div class="k">Pro forma debt / EBITDA</div><div class="v">3.68x</div><div class="s">funded debt at close ÷ 2026 EBITDA</div></div><div class="kpi"><div class="k">DSCR – mgmt / downside</div><div class="v">1.20x / 0.94x</div><div class="s">EBITDA ÷ term debt service $317.8k</div></div><div class="kpi"><div class="k">Lender DSCR – downside</div><div class="v">0.76x</div><div class="s">after tax, maint. CapEx, line interest</div></div><div class="kpi"><div class="k">Free cash flow 2026</div><div class="v">$89k</div><div class="s">CFO − unfinanced CapEx − distributions</div></div><div class="kpi"><div class="k">Borrowing base</div><div class="v">n/a</div><div class="s">no operating line requested</div></div><div class="kpi"><div class="k">Hard collateral ÷ term loans</div><div class="v">36%</div><div class="s">$250k vs $700k</div></div><div class="kpi"><div class="k">Connected exposure</div><div class="v">$1,250k</div><div class="s">all entities under common control</div></div></div>
+<p>The borrower is a company with no history, so the loan is really a loan to the <strong>group</strong>. With Café 4 earning only $40k in its first year, group EBITDA of $380k covers group term-debt service of $317.8k only <strong>1.20x</strong>, just below the 1.25x policy minimum; in 2028 it rises to 1.54x. In the downside it is 0.94x.</p><p>The organizational chart explains the structure. Putting each store in its own company limits the owners' risk; the <strong>cross-guarantees undo that for the bank</strong>, so the profits and assets of Cafés 1 and 2 stand behind Café 4. But the chart also shows that one guarantor, Café 3, is still losing money, and that the personal guarantees are limited ($400k) and rest mainly on Hana.</p><p>We recommend approval with interest-only payments during build-out and ramp-up, staged advances against certified costs, an $85k contingency from the owners, and a group coverage covenant tested on combined statements.</p>
+</section><section class="card" id="scorecard"><h2><span class="section-number">R</span>Financial Ratio Scorecard</h2>
+<p>All core ratio groups for 2024–2026 and pro forma after the transaction.</p><div class="table-wrap"><table class=""><caption>Scorecard summary</caption><thead><tr><th>Category</th><th>Rating</th><th>Direction</th><th>Key ratio</th></tr></thead><tbody><tr><td>Liquidity</td><td class="bad">Weak</td><td class="bad">Weakening</td><td>Current ratio 0.45x PF</td></tr><tr><td>Efficiency</td><td class="bad">Weak</td><td class="bad">Weakening</td><td>CCC (29) → (26) days</td></tr><tr><td>Leverage</td><td class="bad">Weak</td><td class="bad">Rising</td><td>FD/EBITDA 3.68x PF</td></tr><tr><td>Coverage</td><td class="bad">Weak</td><td class="good">Improving</td><td>Lender DSCR downside 0.76x</td></tr><tr><td>Profitability</td><td class="good">Strong</td><td class="bad">Weakening</td><td>EBITDA margin 10.3%</td></tr></tbody></table></div><h3>1. Liquidity</h3><div class="table-wrap"><table class=""><caption>1. Liquidity ratios</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th><th>Typical lender guideline</th><th>Assessment*</th></tr></thead><tbody><tr><td>Current ratio</td><td>1.10x</td><td>1.01x</td><td>0.61x</td><td>0.45x</td><td class="muted">≥ 1.20x</td><td class="bad">Weak</td></tr><tr><td>Quick ratio</td><td>0.90x</td><td>0.81x</td><td>0.37x</td><td>0.27x</td><td class="muted">≥ 1.00x</td><td class="bad">Weak</td></tr><tr><td>Working capital ($000s)</td><td>30</td><td>2</td><td>(139)</td><td>(265)</td><td class="muted">Positive</td><td class="bad">Weak</td></tr></tbody></table></div><p class="small"><strong>Reading:</strong> The current ratio was 0.61x at the end of 2026 and is 0.45x after closing.</p><h3>2. Efficiency (activity)</h3><div class="table-wrap"><table class=""><caption>2. Efficiency (activity) ratios</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th><th>Typical lender guideline</th><th>Assessment*</th></tr></thead><tbody><tr><td>Days sales outstanding</td><td>1.5</td><td>1.3</td><td>1.1</td><td>—</td><td class="muted">≤ 45 days</td><td class="good">Strong</td></tr><tr><td>Days inventory outstanding</td><td>8.8</td><td>9.1</td><td>9.6</td><td>—</td><td class="muted">Industry norm</td><td class=""></td></tr><tr><td>Days payables outstanding</td><td>39.8</td><td>38.3</td><td>36.7</td><td>—</td><td class="muted">Close to terms</td><td class=""></td></tr><tr><td>Cash conversion cycle (days)</td><td>(29.4)</td><td>(27.9)</td><td>(26.0)</td><td>—</td><td class="muted">Stable or shortening</td><td class=""></td></tr><tr><td>Total asset turnover</td><td>1.88x</td><td>1.93x</td><td>2.49x</td><td>1.52x</td><td class="muted">Stable or rising</td><td class=""></td></tr></tbody></table></div><p class="small"><strong>Reading:</strong> Collection period 1 days, inventory 10 days; cash conversion cycle (29) → (26) days.</p><h3>3. Leverage</h3><div class="table-wrap"><table class=""><caption>3. Leverage ratios</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th><th>Typical lender guideline</th><th>Assessment*</th></tr></thead><tbody><tr><td>Funded debt ($000s)</td><td>650</td><td>780</td><td>550</td><td>1,250</td><td class="muted"></td><td class=""></td></tr><tr><td>Funded debt / EBITDA</td><td>1.97x</td><td>2.17x</td><td>1.62x</td><td>3.68x</td><td class="muted">≤ 3.00–3.50x</td><td class="bad">Weak</td></tr><tr><td>Total liabilities / equity</td><td>1.84x</td><td>1.93x</td><td>1.43x</td><td>2.13x</td><td class="muted">≤ 2.00x</td><td class="warn">Acceptable</td></tr><tr><td>Total liabilities / tangible net worth</td><td>2.02x</td><td>2.14x</td><td>1.60x</td><td>2.33x</td><td class="muted">≤ 2.50x</td><td class="warn">Acceptable</td></tr><tr><td>Equity / total assets</td><td>35.2%</td><td>34.1%</td><td>41.2%</td><td>32.0%</td><td class="muted">≥ 30%</td><td class="warn">Acceptable</td></tr></tbody></table></div><p class="small"><strong>Reading:</strong> Funded debt / EBITDA 1.62x → 3.68x after closing; total liabilities / equity 2.13x pro forma.</p><h3>4. Coverage</h3><div class="table-wrap"><table class=""><caption>4. Coverage ratios</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th><th>Typical lender guideline</th><th>Assessment*</th></tr></thead><tbody><tr><td>EBITDA interest coverage</td><td>7.33x</td><td>9.00x</td><td>10.62x</td><td>5.09x</td><td class="muted">≥ 3.00x</td><td class="good">Strong</td></tr><tr><td>Debt service ($000s)</td><td>—</td><td>170</td><td>172</td><td>318</td><td class="muted">PF: term DS + line interest</td><td class=""></td></tr><tr><td>DSCR – EBITDA ÷ debt service</td><td>—</td><td>2.12x</td><td>1.98x</td><td>1.07x</td><td class="muted">≥ 1.25x</td><td class="bad">Weak</td></tr><tr><td>DSCR – lender basis</td><td>—</td><td>0.95x</td><td>0.67x</td><td>0.81x</td><td class="muted">≥ 1.20–1.25x</td><td class="bad">Weak</td></tr><tr><td>Free cash flow after distributions ($000s)</td><td>(31)</td><td>142</td><td>89</td><td>—</td><td class="muted">Positive</td><td class="good">Strong</td></tr></tbody></table></div><p class="small"><strong>Reading:</strong> EBITDA ÷ total debt service 1.07x on 2026 results; lender DSCR 0.86x (run-rate), 0.97x (plan), 0.76x (downside).</p><h3>5. Profitability</h3><div class="table-wrap"><table class=""><caption>5. Profitability ratios</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th><th>Typical lender guideline</th><th>Assessment*</th></tr></thead><tbody><tr><td>Revenue growth</td><td>—</td><td>20.8%</td><td>13.8%</td><td>—</td><td class="muted">Positive</td><td class="good">Strong</td></tr><tr><td>Gross margin</td><td>31.2%</td><td>31.0%</td><td>30.6%</td><td>—</td><td class="muted">Stable or rising</td><td class=""></td></tr><tr><td>EBITDA margin</td><td>13.8%</td><td>12.4%</td><td>10.3%</td><td>—</td><td class="muted">Industry norm</td><td class=""></td></tr><tr><td>Net profit margin</td><td>6.2%</td><td>5.6%</td><td>4.1%</td><td>—</td><td class="muted">≥ 3%</td><td class="warn">Acceptable</td></tr><tr><td>Return on equity</td><td>33.1%</td><td>31.6%</td><td>24.5%</td><td>—</td><td class="muted">≥ 12%</td><td class="good">Strong</td></tr><tr><td>Distribution payout</td><td>67.1%</td><td>61.7%</td><td>74.6%</td><td>—</td><td class="muted">≤ 50% of NI</td><td class=""></td></tr></tbody></table></div><p class="small"><strong>Reading:</strong> EBITDA margin 13.8% → 10.3%; distributions 75% of 2026 net income.</p><p class="small">*Assessment applies to the pro forma figure where shown, otherwise to 2026. Guidelines are typical teaching reference points, not a specific bank's policy.</p>
+</section><section class="card" id="overview"><h2><span class="section-number">1</span>Borrower and Business Overview</h2>
+<dl class="facts"><div class="fact"><dt>Borrower</dt><dd>Sunrise Café 4 Ltd. (new)</dd></div><div class="fact"><dt>Industry</dt><dd>Specialty coffee shops</dd></div><div class="fact"><dt>Location</dt><dd>Victoria, British Columbia</dd></div><div class="fact"><dt>Group history</dt><dd>First store opened 2018</dd></div><div class="fact"><dt>Group employees</dt><dd>48</dd></div><div class="fact"><dt>Ownership</dt><dd>100% Sunrise Café Holdings Inc. (Hana Kim 55%, Marcus Cho 45%)</dd></div></dl><p>Sunrise runs three specialty coffee shops in Victoria; combined revenue was $3,300k in 2026. Cafés 1 and 2 are mature and profitable; Café 3 is still ramping up.</p><p><strong>Business risk assessment:</strong> coffee shops are competitive and location-driven, with high fixed costs. New stores often take 12–24 months to reach normal profit.</p>
+</section><section class="card" id="orgchart"><h2><span class="section-number">2</span>Organizational Chart and Connected Exposure</h2>
+<p>The model organizational chart. Boxes show who owns what; badges show each entity's role in the credit; dotted arrows show the money flows a lender must watch.</p><figure class="orgchart"><svg class="orgchart-svg" viewBox="0 0 1000 440" role="img" aria-label="Organizational chart – Sunrise Café 4 Ltd." font-family="Inter, DM Sans, sans-serif"><defs><marker id="p10-mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#047857"/></marker><marker id="p10-mf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker></defs><g><path d="M340 99 V124.5 H460 V150" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M660 99 V124.5 H540 V150" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M500 229 V270 H125 V300" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M500 229 V270 H375 V300" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M500 229 V270 H625 V300" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M500 229 V270 H875 V300" fill="none" stroke="#4a5072" stroke-width="2"/></g><g><rect x="222" y="24" width="240" height="79" rx="28" fill="rgba(21,26,61,.06)"/><rect x="220" y="20" width="240" height="79" rx="28" fill="#f4f4f4" stroke="#047857" stroke-width="2.2"/><rect x="277.1" y="32" width="125.8" height="17" rx="8.5" fill="#d1fae5"/><text x="340" y="44" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#047857">PERSONAL GUARANTOR</text><text x="340" y="67" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Hana Kim</text><text x="340" y="84" text-anchor="middle" font-size="12" fill="#63698b">55% · PG J&amp;S $400k</text><rect x="542" y="24" width="240" height="79" rx="28" fill="rgba(21,26,61,.06)"/><rect x="540" y="20" width="240" height="79" rx="28" fill="#f4f4f4" stroke="#047857" stroke-width="2.2"/><rect x="597.1" y="32" width="125.8" height="17" rx="8.5" fill="#d1fae5"/><text x="660" y="44" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#047857">PERSONAL GUARANTOR</text><text x="660" y="67" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Marcus Cho</text><text x="660" y="84" text-anchor="middle" font-size="12" fill="#63698b">45% · PG J&amp;S $400k</text><rect x="362" y="154" width="280" height="79" rx="10" fill="rgba(21,26,61,.06)"/><rect x="360" y="150" width="280" height="79" rx="10" fill="#fff" stroke="#047857" stroke-width="2.2"/><rect x="464.6" y="162" width="70.9" height="17" rx="8.5" fill="#d1fae5"/><text x="500" y="174" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#047857">GUARANTOR</text><text x="500" y="197" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Sunrise Café Holdings Inc.</text><text x="500" y="214" text-anchor="middle" font-size="12" fill="#63698b">Holding company</text><rect x="12" y="304" width="230" height="106" rx="10" fill="rgba(21,26,61,.06)"/><rect x="10" y="300" width="230" height="106" rx="10" fill="#fff" stroke="#047857" stroke-width="2.2"/><rect x="89.5" y="312" width="70.9" height="17" rx="8.5" fill="#d1fae5"/><text x="125" y="324" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#047857">GUARANTOR</text><text x="125" y="347" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Sunrise Café 1 Ltd.</text><text x="125" y="364" text-anchor="middle" font-size="12" fill="#63698b">Open 8 years</text><line x1="22" x2="228" y1="373" y2="373" stroke="#91bede" stroke-width="1"/><text x="24" y="391" font-size="12" fill="#232845">Term loan</text><text x="226" y="391" text-anchor="end" font-size="12" font-weight="700" fill="#095489">$200k</text><rect x="262" y="304" width="230" height="106" rx="10" fill="rgba(21,26,61,.06)"/><rect x="260" y="300" width="230" height="106" rx="10" fill="#fff" stroke="#047857" stroke-width="2.2"/><rect x="339.6" y="312" width="70.9" height="17" rx="8.5" fill="#d1fae5"/><text x="375" y="324" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#047857">GUARANTOR</text><text x="375" y="347" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Sunrise Café 2 Ltd.</text><text x="375" y="364" text-anchor="middle" font-size="12" fill="#63698b">Open 5 years</text><line x1="272" x2="478" y1="373" y2="373" stroke="#91bede" stroke-width="1"/><text x="274" y="391" font-size="12" fill="#232845">Term loan</text><text x="476" y="391" text-anchor="end" font-size="12" font-weight="700" fill="#095489">$350k</text><rect x="512" y="304" width="230" height="79" rx="10" fill="rgba(21,26,61,.06)"/><rect x="510" y="300" width="230" height="79" rx="10" fill="#fff" stroke="#047857" stroke-width="2.2"/><rect x="589.5" y="312" width="70.9" height="17" rx="8.5" fill="#d1fae5"/><text x="625" y="324" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#047857">GUARANTOR</text><text x="625" y="347" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Sunrise Café 3 Ltd.</text><text x="625" y="364" text-anchor="middle" font-size="12" fill="#63698b">Open 2 years · no debt</text><rect x="762" y="304" width="230" height="106" rx="10" fill="rgba(21,26,61,.06)"/><rect x="760" y="300" width="230" height="106" rx="10" fill="#f1f7fb" stroke="#095489" stroke-width="3"/><rect x="842.6" y="312" width="64.8" height="17" rx="8.5" fill="#095489"/><text x="875" y="324" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#fff">BORROWER</text><text x="875" y="347" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Sunrise Café 4 Ltd.</text><text x="875" y="364" text-anchor="middle" font-size="12" fill="#63698b">New store</text><line x1="772" x2="978" y1="373" y2="373" stroke="#91bede" stroke-width="1"/><text x="774" y="391" font-size="12" fill="#232845">Term loan (requested)</text><text x="976" y="391" text-anchor="end" font-size="12" font-weight="700" fill="#095489">$700k</text></g><g><rect x="443.3" y="125.8" width="33.3" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="460" y="140.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">55%</text><rect x="523.3" y="125.8" width="33.3" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="540" y="140.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">45%</text><rect x="105.1" y="275.8" width="39.8" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="125" y="290.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">100%</text><rect x="355.1" y="275.8" width="39.8" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="375" y="290.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">100%</text><rect x="605.1" y="275.8" width="39.8" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="625" y="290.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">100%</text><rect x="855.1" y="275.8" width="39.8" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="875" y="290.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">100%</text></g></svg><div class="org-legend"><span><i style="border:3px solid #095489;background:#f1f7fb"></i>Borrower</span><span><i style="border:2px solid #047857"></i>Guarantor</span><span><i style="border:2px dashed #b45309"></i>Related · no guarantee</span><span><i style="border:2px dashed #2a74ab"></i>Connected borrower</span><span><i style="border:2px dashed #9c9c9c;background:#fafafa"></i>Third party</span><span><b style="color:#4a5072">━</b> Ownership %</span><span><b style="color:#047857">╍▶</b> Guarantee</span><span><b style="color:#b45309">┈▶</b> Money flow (rent, loans, fees)</span></div></figure><div class="two-col"><div class="note-box"><h3>How to read the chart</h3><ul class=""><li><strong>Borrower:</strong> Sunrise Café 4. <strong>Guarantors:</strong> Holdings, Cafés 1–3, and Hana and Marcus (joint and several, limited to $400k).</li><li><strong>The borrower has no history</strong>, so early repayment depends on the group. Assess the combined cash flow of all four stores.</li><li>Putting each store in its own company limits the owners' risk. <strong>Cross-guarantees</strong> undo that for the bank, so one store's assets support another's debt.</li><li><strong>Connected exposure:</strong> $0.2M + $0.35M + $0.7M = $1.25M.</li><li>Hana (55%) and Marcus (45%) are both beneficial owners.</li></ul></div><div><div class="table-wrap"><table class="exposure-table"><caption>Connected exposure to the bank</caption><thead><tr><th>Entity</th><th>Facility</th><th>Amount</th></tr></thead><tbody><tr class=""><td>Sunrise Café 1 Ltd.</td><td>Term loan</td><td>$200k</td></tr><tr class=""><td>Sunrise Café 2 Ltd.</td><td>Term loan</td><td>$350k</td></tr><tr class=""><td>Sunrise Café 4 Ltd.</td><td>Term loan (requested)</td><td>$700k</td></tr><tr class="total"><td colspan="2">Total connected exposure</td><td>$1.25M</td></tr></tbody></table></div><div class="table-wrap"><table class=""><caption>Effective ownership of the borrower</caption><thead><tr><th>Individual</th><th>Effective ownership</th><th>Beneficial owner (≥ 25%)?</th><th>How calculated</th></tr></thead><tbody><tr><td>Hana Kim</td><td>55%</td><td class="good">Yes</td><td>55% of Holdings × 100%</td></tr><tr><td>Marcus Cho</td><td>45%</td><td class="good">Yes</td><td>45% of Holdings × 100%</td></tr></tbody></table></div></div></div><p><strong>Café 3</strong> is a guarantor but a loss-making one: its guarantee adds little and its losses drain the group. The owners need a plan to fix or close it.</p>
+</section><section class="card" id="request"><h2><span class="section-number">3</span>Financing Request and Purpose</h2>
+<div class="two-col"><div class="note-box"><h3>Facility – Term loan to Café 4</h3><ul class=""><li>$700,000, 5-year amortization, 5.25% fixed</li><li>Annual payment: <strong>$162.8k</strong></li><li>Funds 82% of an $850k build</li><li>GSA over Café 4; cross-guarantees from the group</li></ul></div></div><div class="table-wrap"><table class=""><caption>Sources and uses of funds ($000s)</caption><thead><tr><th>Uses</th><th>Amount</th><th>Sources</th><th>Amount</th></tr></thead><tbody><tr><td>Leasehold improvements and equipment</td><td>850</td><td>Term loan</td><td>700</td></tr><tr><td>Contingency (recommended)</td><td>85</td><td>Owners' equity</td><td>150</td></tr><tr><td></td><td></td><td>Additional owners' equity (recommended)</td><td>85</td></tr><tr class="total"><td>Total uses</td><td>935</td><td>Total sources</td><td>935</td></tr></tbody></table></div><p><strong>Purpose assessment:</strong> the location is good and the brand is proven, but a start-up store is the riskiest kind of loan. The budget has no contingency, which is the most common reason fit-outs fail.</p>
+</section><section class="card" id="performance"><h2><span class="section-number">4</span>Historical Financial Performance</h2>
+<div class="table-wrap"><table class=""><caption>Profitability and growth</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Formula</th></tr></thead><tbody><tr><td>Revenue growth</td><td>—</td><td>20.8%</td><td>13.8%</td><td>Revₜ ÷ Revₜ₋₁ − 1</td></tr><tr><td>Gross margin</td><td>31.2%</td><td>31.0%</td><td>30.6%</td><td>Gross profit ÷ Revenue</td></tr><tr><td>EBITDA margin</td><td>13.8%</td><td>12.4%</td><td>10.3%</td><td>EBITDA ÷ Revenue</td></tr><tr><td>Net profit margin</td><td>6.2%</td><td>5.6%</td><td>4.1%</td><td>Net income ÷ Revenue</td></tr><tr><td>Return on equity</td><td>33.1%</td><td>31.6%</td><td>24.5%</td><td>Net income ÷ Equity</td></tr></tbody></table></div><p>Revenue grew 37.5% from 2024 to 2026, reaching $3,300k. Gross margin moved from 31.2% to 30.6% and EBITDA from $330k to $340k, so the EBITDA margin is weakening (13.8% → 10.3%). Net income was $134k in 2026 and return on equity 24.5%.</p>
+</section><section class="card" id="liquidity"><h2><span class="section-number">5</span>Liquidity and Working Capital</h2>
+<div class="table-wrap"><table class=""><caption>Liquidity and working capital</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th></tr></thead><tbody><tr><td>Current ratio</td><td>1.10x</td><td>1.01x</td><td>0.61x</td><td>0.45x</td></tr><tr><td>Quick ratio</td><td>0.90x</td><td>0.81x</td><td>0.37x</td><td>0.27x</td></tr><tr><td>Working capital ($000s)</td><td>30</td><td>2</td><td>(139)</td><td>(265)</td></tr><tr><td>DSO (days)</td><td>1.5</td><td>1.3</td><td>1.1</td><td>—</td></tr><tr><td>DIO (days)</td><td>8.8</td><td>9.1</td><td>9.6</td><td>—</td></tr><tr><td>DPO (days)</td><td>39.8</td><td>38.3</td><td>36.7</td><td>—</td></tr><tr><td>Cash conversion cycle (days)</td><td>(29.4)</td><td>(27.9)</td><td>(26.0)</td><td>—</td></tr></tbody></table></div><p>The current ratio was 0.61x at the end of 2026 and is 0.45x after closing; the quick ratio after closing is 0.27x, with cash of about $121k. Receivables are collected in about 1 days (2024: 2) and inventory is held for about 10 days (2024: 9); the cash conversion cycle moved from (29) to (26) days.</p>
+</section><section class="card" id="leverage"><h2><span class="section-number">6</span>Leverage and Capitalization</h2>
+<div class="table-wrap"><table class=""><caption>Leverage and capitalization</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th></tr></thead><tbody><tr><td>Funded debt ($000s)</td><td>650</td><td>780</td><td>550</td><td>1,250</td></tr><tr><td>Funded debt / EBITDA</td><td>1.97x</td><td>2.17x</td><td>1.62x</td><td>3.68x</td></tr><tr><td>Total liabilities / equity</td><td>1.84x</td><td>1.93x</td><td>1.43x</td><td>2.13x</td></tr><tr><td>Total liabilities / TNW</td><td>2.02x</td><td>2.14x</td><td>1.60x</td><td>2.33x</td></tr><tr><td>Equity / total assets</td><td>35.2%</td><td>34.1%</td><td>41.2%</td><td>32.0%</td></tr><tr><td>EBITDA interest coverage</td><td>7.33x</td><td>9.00x</td><td>10.62x</td><td>5.09x</td></tr></tbody></table></div><p>Funded debt was 1.62x of EBITDA in 2026 and becomes 3.68x after closing, above the 3.0–3.5x range typical for a mid-market borrower. Total liabilities to equity moves from 1.43x to 2.13x, and equity is 41.2% of total assets. EBITDA covers 2027 pro forma interest 5.09x.</p>
+</section><section class="card" id="cashflow"><h2><span class="section-number">7</span>Cash Flow and Debt-Service Capacity</h2>
+<div class="table-wrap"><table class=""><caption>Historical cash flow and coverage ($000s)</caption><thead><tr><th>Item</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody><tr><td>EBITDA</td><td>330</td><td>360</td><td>340</td></tr><tr><td>Cash flow from operations</td><td>219</td><td>312</td><td>289</td></tr><tr><td>− Unfinanced CapEx</td><td>(150)</td><td>(70)</td><td>(100)</td></tr><tr><td>− Distributions</td><td>(100)</td><td>(100)</td><td>(100)</td></tr><tr class="total"><td>= Free cash flow after distributions</td><td class="bad">(31)</td><td class="good">142</td><td class="good">89</td></tr><tr><td>Debt service (interest + prior-year CPLTD)</td><td>—</td><td>170</td><td>172</td></tr><tr><td>DSCR – EBITDA basis</td><td>—</td><td class="good">2.12x</td><td class="good">1.98x</td></tr><tr><td>DSCR – lender basis</td><td>—</td><td class="bad">0.95x</td><td class="bad">0.67x</td></tr></tbody></table></div><div class="table-wrap"><table class=""><caption>Pro forma annual debt service ($000s)</caption><thead><tr><th>Obligation</th><th>Balance</th><th>Annual service</th></tr></thead><tbody><tr><td>Café 1 term loan</td><td>200</td><td>60.0</td></tr><tr><td>Café 2 term loan</td><td>350</td><td>95.0</td></tr><tr><td>Café 4 term loan (5-yr, 5.25%)</td><td>700</td><td>$162.8k</td></tr><tr class="total"><td>Total group term-debt service</td><td>1,250</td><td>$317.8k</td></tr></tbody></table></div><p>Cash flow from operations was $289k in 2026. After $100k of unfinanced CapEx and $100k of distributions (75% of net income), free cash flow was $89k. The lender-basis DSCR on existing debt was 0.67x.</p><p>On the new structure, term-debt service is $317.8k and total debt service including line interest is $317.8k. On 2026 earnings EBITDA covers total debt service 1.07x, and the lender DSCR (after cash taxes, maintenance CapEx and distributions) falls short of 1.00x at 0.86x.</p>
+</section><section class="card" id="proforma"><h2><span class="section-number">8</span>Pro Forma Analysis</h2>
+<div class="table-wrap"><table class=""><caption>Pro forma coverage on the new structure (distributions $0k)</caption><thead><tr><th>($000s)</th><th>2026 run-rate</th><th>Mgmt 2027</th><th>Downside 2027</th><th>Mgmt 2028</th></tr></thead><tbody><tr><td>Revenue</td><td>3,300</td><td>4,100</td><td>3,700</td><td>4,600</td></tr><tr><td>EBITDA</td><td>340</td><td>380</td><td>300</td><td>490</td></tr><tr><td>Depreciation</td><td>235</td><td>235</td><td>235</td><td>235</td></tr><tr><td>Interest</td><td>67</td><td>67</td><td>67</td><td>67</td></tr><tr><td>Cash taxes</td><td>6</td><td>12</td><td>0</td><td>28</td></tr><tr class="total"><td>Cash available for debt service</td><td>274</td><td>308</td><td>240</td><td>402</td></tr><tr><td>Term-debt service</td><td>317.8</td><td>317.8</td><td>317.8</td><td>317.8</td></tr><tr><td>Line interest</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr class="total"><td>Surplus / (deficit)</td><td>(44)</td><td>(10)</td><td>(78)</td><td>84</td></tr><tr><td>DSCR – EBITDA ÷ term DS</td><td class="warn">1.07x</td><td class="warn">1.20x</td><td class="bad">0.94x</td><td class="good">1.54x</td></tr><tr><td>DSCR – EBITDA ÷ total DS</td><td class="warn">1.07x</td><td class="warn">1.20x</td><td class="bad">0.94x</td><td class="good">1.54x</td></tr><tr><td>Lender DSCR</td><td class="bad">0.86x</td><td class="bad">0.97x</td><td class="bad">0.76x</td><td class="good">1.26x</td></tr></tbody></table></div><p>On the new structure the lender DSCR is 0.97x on management's 2027 plan (falls short of 1.00x) and 1.26x in 2028. In the lender downside it is <strong>0.76x</strong>, which falls short of 1.00x; the surplus after debt service is $(78)k.</p>
+</section><section class="card" id="sensitivity"><h2><span class="section-number">9</span>Projections, Downside and Sensitivity</h2>
+<div class="legend"><span class="lg">≥ policy</span><span class="lw">1.00x – policy (thin)</span><span class="lb">&lt; 1.00x (shortfall)</span></div><div class="table-wrap"><table class="grid"><caption>EBITDA below management 2027 ($000s)</caption><thead><tr><th>Shortfall</th><th>EBITDA</th><th>EBITDA ÷ term DS</th><th>Lender DSCR</th><th>Surplus / (deficit)</th></tr></thead><tbody><tr><td>−0%</td><td>380</td><td class="warn">1.20x</td><td class="bad">0.97x</td><td class="bad">(10)</td></tr><tr><td>−5%</td><td>361</td><td class="warn">1.14x</td><td class="bad">0.92x</td><td class="bad">(26)</td></tr><tr><td>−10%</td><td>342</td><td class="warn">1.08x</td><td class="bad">0.87x</td><td class="bad">(42)</td></tr><tr><td>−15%</td><td>323</td><td class="warn">1.02x</td><td class="bad">0.82x</td><td class="bad">(58)</td></tr><tr><td>−20%</td><td>304</td><td class="bad">0.96x</td><td class="bad">0.77x</td><td class="bad">(74)</td></tr><tr><td>−30%</td><td>266</td><td class="bad">0.84x</td><td class="bad">0.65x</td><td class="bad">(112)</td></tr></tbody></table></div><div class="table-wrap"><table class=""><caption>Break-even EBITDA ($000s)</caption><thead><tr><th>Threshold</th><th>EBITDA required</th><th>vs 2026 actual</th><th>vs mgmt 2027</th><th>vs downside 2027</th></tr></thead><tbody><tr><td>EBITDA ÷ total DS = 1.00x</td><td>318</td><td>(22)</td><td>(62)</td><td>18</td></tr><tr><td>EBITDA ÷ total DS = 1.25x</td><td>397</td><td>57</td><td>17</td><td>97</td></tr><tr><td>Lender DSCR = 1.00x</td><td>391</td><td>51</td><td>11</td><td>91</td></tr><tr><td>Lender DSCR = 1.25x</td><td>485</td><td>145</td><td>105</td><td>185</td></tr></tbody></table></div><p>Management projects EBITDA of $380k in 2027 and $490k in 2028, against $340k in 2026. The lender downside gives $300k. To reach a 1.00x lender DSCR the business needs about $391k of EBITDA, and $485k for 1.25x.</p><h3>What the sensitivities tell us</h3><ul class=""><li><strong>Break-even:</strong> EBITDA ÷ total debt service stays at or above 1.25x down to about $397k of EBITDA.</li><li><strong>Lender basis:</strong> after taxes, maintenance CapEx and distributions, 1.25x needs about $485k of EBITDA (downside: $300k).</li><li><strong>Interest rates:</strong> the term debt is fixed; the shock table on the dashboard shows the cost of +100 to +300 bp on a fully drawn line.</li></ul>
+</section><section class="card" id="repayment"><h2><span class="section-number">10</span>Primary and Secondary Repayment Sources</h2>
+<div class="two-col"><div class="note-box"><h3>Primary – operating cash flow</h3><p>Group cash flow from Cafés 1–3, then Café 4 once it matures. Year-1 coverage 1.20x; year-2 1.54x. <strong>Assessment: thin in year 1, adequate after.</strong></p></div><div class="note-box warning"><h3>Secondary – collateral and guarantees</h3><ul class=""><li>Café 4 equipment and improvements: orderly liquidation value about $250k.</li><li>Cross-guarantees and GSAs from all group companies.</li><li>Joint and several personal guarantees, $400k (Hana can cover it; Marcus cannot alone).</li></ul></div></div>
+</section><section class="card" id="collateral"><h2><span class="section-number">11</span>Collateral and Line Availability</h2>
+<div class="table-wrap"><table class=""><caption>Borrowing base and collateral ($000s)</caption><thead><tr><th>Item</th><th>Value</th><th>Coverage / comment</th></tr></thead><tbody><tr><td>New term loans</td><td>700</td><td></td></tr><tr><td>Equipment OLV</td><td>250</td><td></td></tr><tr><td>Real-estate lending value</td><td>0</td><td></td></tr><tr><td>Hard collateral</td><td>250</td><td class="bad">36% of new term loans</td></tr><tr><td>+ Guarantees (realistic)</td><td>400</td><td class="warn">93% with guarantees</td></tr><tr><td>Total connected exposure</td><td>1,250</td><td>see organizational chart</td></tr></tbody></table></div><p>Hard collateral of $250k covers 36% of the loan: leasehold improvements have little resale value. With guarantees, coverage is 93%. This is a cash-flow loan.</p>
+</section><section class="card" id="risks"><h2><span class="section-number">12</span>Key Risks</h2>
+<div class="table-wrap"><table class="risk-table"><caption>Key risk register</caption><thead><tr><th>Risk</th><th>Severity</th><th>Evidence</th></tr></thead><tbody><tr><td>Start-up risk</td><td class="bad">High</td><td>No history; year-1 group coverage 1.20x</td></tr><tr><td>Construction overrun</td><td class="bad">High</td><td>No contingency in an $850k budget</td></tr><tr><td>Weak guarantor</td><td class="warn">Medium</td><td>Café 3 loses $30k a year</td></tr><tr><td>Limited personal support</td><td class="warn">Medium</td><td>$400k cap; Marcus's net worth $250k</td></tr></tbody></table></div>
+</section><section class="card" id="mitigants"><h2><span class="section-number">13</span>Risk Mitigants</h2>
+<ul class=""><li><strong>Proven brand</strong> and two strong stores.</li><li><strong>Cross-guarantees</strong> bind the group together.</li><li><strong>Owner equity</strong> of $150k plus the recommended $85k.</li><li><strong>Small connected exposure</strong> ($1,250k).</li></ul>
+</section><section class="card" id="structure"><h2><span class="section-number">14</span>Recommended Structure and Conditions</h2>
+<div class="two-col"><div class="note-box"><h3>Term loan – $700,000</h3><ul class=""><li>Interest-only for 6–12 months (until 6 months after opening), then 5-year amortization</li><li>Advanced in stages against certified construction costs; owners' equity first</li><li>10% holdback until opening</li></ul></div><div class="note-box"><h3>Support</h3><ul class=""><li>Cross-guarantees and GSAs from Holdings and Cafés 1–3</li><li>Joint and several guarantees of Hana and Marcus, $400k</li></ul></div></div><h3>Conditions precedent</h3><ol class="cond-list"><li>Owners inject $150k plus an $85k contingency before the first advance.</li><li>Signed lease for Café 4 (at least 10 years with renewal options) with landlord consent to the bank's security.</li><li>Fixed-price construction contract and cost consultant's reports for each advance.</li><li>Cross-guarantees and GSAs from Holdings and Cafés 1–3.</li><li>Turnaround plan for Café 3.</li></ol><h3>Financial covenants</h3><ul class=""><li><strong>Group debt service coverage ≥ 1.25x</strong> on combined statements, tested from FY2028.</li><li><strong>No distributions</strong> until group coverage ≥ 1.25x.</li><li><strong>No new store</strong> or debt without the bank's consent.</li></ul><h3>Monitoring</h3><ul class=""><li>Quarterly store-by-store results for the first two years.</li><li>Annual review of the full connected group, with the organizational chart redrawn and dated.</li><li>Watch-list trigger if any covenant is breached or quarterly results fall below the lender downside case.</li></ul>
+</section><section class="card" id="recommendation"><h2><span class="section-number">15</span>Final Recommendation</h2>
+<p>We recommend <strong>approval with conditions</strong> of the $700,000 term loan, restructured with an interest-only period and staged advances. Connected exposure is $1,250k. The decision rests on the group, so the cross-guarantees and the group covenant are essential.</p>
+</section><section class="card" id="appendix"><h2><span class="section-number">A</span>Appendix – Definitions and Key Assumptions</h2>
+<ul class="assume"><li>Funded debt = operating line + current portion of LTD + long-term debt (shareholder loans shown separately).</li><li>DSCR – EBITDA basis = EBITDA ÷ debt service. Lender DSCR = (EBITDA − cash taxes − maintenance CapEx − distributions) ÷ (term-debt service + line interest).</li><li>Prime rate assumed 4.45%; tax rate 15.0%; line interest calculated on the full limit (conservative).</li><li>Pro forma distributions: $0k a year (recommended level).</li><li>Connected exposure adds every facility owed to the bank by entities under common control (see the organizational chart).</li></ul>
+</section>
+      </main>
+      <nav aria-label="Report sections"><h2>Report contents</h2><div><a href="#summary">Executive summary</a><a href="#scorecard">Financial Ratio Scorecard</a><a href="#overview">1. Borrower</a><a href="#orgchart">2. Organizational Chart</a><a href="#request">3. Financing Request</a><a href="#performance">4. Historical Financial Performance</a><a href="#liquidity">5. Liquidity</a><a href="#leverage">6. Leverage</a><a href="#cashflow">7. Cash Flow</a><a href="#proforma">8. Pro Forma Analysis</a><a href="#sensitivity">9. Projections, Downside</a><a href="#repayment">10. Primary</a><a href="#collateral">11. Collateral</a><a href="#risks">12. Key Risks</a><a href="#mitigants">13. Risk Mitigants</a><a href="#structure">14. Recommended Structure</a><a href="#recommendation">15. Final Recommendation</a><a href="#appendix">Appendix – Definitions and Key Assumptions</a></div></nav>
+    </div>
+    <footer>Fictional case prepared for commercial credit-analysis teaching. Amounts in $000s unless stated. <p class="site-footnote" style="margin:8px 0 0;font-size:13px;opacity:.85;">&copy; 2026 Mojgan Samandar. All rights reserved.</p></footer>
+  </div>
+</body>
+</html>

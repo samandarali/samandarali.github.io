@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Credit memorandum to the relationship manager and independent credit approval for Exercise 3 – Summit Auto Sales Ltd..">
+<title>Credit Memo | Summit Auto Sales Ltd.</title>
+    <link rel="stylesheet" href="../../../styles/palette.css" />
+<style>
+    :root {
+      --navy: #232845;
+      --blue: #2a74ab;
+      --blue-soft: #dfedf7;
+      --green: #047857;
+      --green-soft: #d1fae5;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #9f1239;
+      --red-soft: #fff1f2;
+      --ink: #232845;
+      --muted: #63698b;
+      --line: #bfdaed;
+      --page: #f4f4f4;
+      --white: #fff;
+      --shadow: 0 12px 30px rgba(35, 40, 69, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .page-shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 32px auto 64px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 48px;
+      color: var(--white);
+      border-radius: 22px;
+      background: linear-gradient(135deg, #232845 0%, #4a5072 65%, #047857 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      bottom: -130px;
+      width: 330px;
+      height: 330px;
+      border: 55px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: #a7f3d0;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 20px 0 0;
+      color: #dfedf7;
+      font-size: 1.08rem;
+    }
+
+    .decision-pills {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .decision-pills span {
+      padding: 7px 13px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .instruction {
+      margin: 24px 0;
+      padding: 19px 22px;
+      border-left: 5px solid var(--amber);
+      border-radius: 12px;
+      background: var(--amber-soft);
+      box-shadow: var(--shadow);
+    }
+
+    .instruction strong { color: #92400e; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    main { min-width: 0; }
+
+    nav {
+      position: sticky;
+      top: 20px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    nav h2 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: .82rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      display: block;
+      padding: 6px 0;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .9rem;
+      line-height: 1.35;
+    }
+
+    nav a:hover { color: var(--blue); }
+
+    .card {
+      margin-bottom: 22px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .section-number {
+      display: inline-grid;
+      width: 32px;
+      height: 32px;
+      margin-right: 9px;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--white);
+      background: var(--blue);
+      font-size: .88rem;
+      vertical-align: 3px;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      color: var(--navy);
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 24px 0 8px;
+      color: var(--green);
+      font-size: 1.06rem;
+    }
+
+    p { margin: 10px 0; }
+    ul, ol { margin: 10px 0; padding-left: 24px; }
+    li + li { margin-top: 5px; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+    }
+
+    .fact {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+    }
+
+    .fact dt {
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .fact dd {
+      margin: 2px 0 0;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 4px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    caption {
+      padding: 12px 15px;
+      color: var(--muted);
+      background: #f4f4f4;
+      text-align: left;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child { text-align: left; }
+    thead th { color: var(--white); background: var(--navy); }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) { background: #f4f4f4; }
+    .total td { color: var(--navy); background: var(--blue-soft); font-weight: 800; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .note-box {
+      padding: 17px 18px;
+      border-radius: 12px;
+      background: var(--green-soft);
+    }
+
+    .note-box.warning { background: var(--red-soft); }
+    .note-box h3 { margin-top: 0; }
+    .note-box.warning h3 { color: var(--red); }
+
+    .formula {
+      margin: 18px 0;
+      padding: 18px;
+      border: 1px dashed var(--blue);
+      border-radius: 12px;
+      color: var(--navy);
+      background: var(--blue-soft);
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .assignment {
+      border-top: 6px solid var(--green);
+    }
+
+    .assignment ol {
+      columns: 2;
+      column-gap: 40px;
+    }
+
+    .assignment li { break-inside: avoid; }
+
+    .writing-area {
+      min-height: 170px;
+      margin-top: 20px;
+      padding: 20px;
+      border: 2px dashed #91bede;
+      border-radius: 12px;
+      color: var(--muted);
+      background: #f4f4f4;
+    }
+
+    footer {
+      margin-top: 26px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .84rem;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: static; order: -1; }
+      nav div { columns: 2; }
+      .hero { padding: 34px 28px; }
+    }
+
+    @media (max-width: 600px) {
+      .page-shell { width: min(100% - 20px, 1120px); margin-top: 10px; }
+      .hero, .card { border-radius: 13px; }
+      .card { padding: 22px 17px; }
+      .facts, .two-col { grid-template-columns: 1fr; }
+      .assignment ol { columns: 1; }
+      nav div { columns: 1; }
+      th, td { padding: 10px 11px; font-size: .88rem; }
+    }
+
+    @media print {
+      @page { size: letter; margin: .55in; }
+      body { background: white; font-size: 10.5pt; }
+      .page-shell { width: 100%; margin: 0; }
+      .hero { padding: 28px; border-radius: 0; box-shadow: none; }
+      .hero h1 { font-size: 26pt; }
+      .layout { display: block; }
+      nav { display: none; }
+      .card, .instruction { break-inside: avoid; box-shadow: none; }
+      .table-wrap { overflow: visible; }
+      .writing-area { min-height: 130px; }
+      footer { display: none; }
+    }
+    /* Compact layout: keep the full case intact while showing more content at once. */
+    body { font-size: 14px; line-height: 1.48; }
+    .page-shell { width: min(1480px, calc(100% - 28px)); margin: 16px auto 28px; }
+    .hero { padding: 26px 30px; border-radius: 16px; }
+    .hero::after { right: -110px; bottom: -170px; width: 270px; height: 270px; border-width: 42px; }
+    .eyebrow { margin-bottom: 5px; font-size: .7rem; }
+    h1 { font-size: clamp(1.7rem, 3.6vw, 2.7rem); }
+    .hero p { margin-top: 10px; font-size: 1rem; }
+    .decision-pills { gap: 7px; margin-top: 14px; }
+    .decision-pills span { padding: 5px 10px; font-size: .8rem; }
+    .instruction { margin: 12px 0; padding: 11px 15px; border-radius: 9px; }
+    .layout { grid-template-columns: minmax(0, 1fr) 205px; gap: 14px; }
+    nav { top: 12px; padding: 14px; border-radius: 12px; }
+    nav h2 { margin-bottom: 6px; font-size: .75rem; }
+    nav a { padding: 4px 0; font-size: .82rem; }
+    .card { margin-bottom: 12px; padding: 18px; border-radius: 12px; }
+    .section-number { width: 26px; height: 26px; margin-right: 6px; border-radius: 7px; font-size: .78rem; }
+    h2 { margin-bottom: 10px; font-size: 1.2rem; }
+    h3 { margin: 14px 0 5px; font-size: .96rem; }
+    p { margin: 6px 0; }
+    ul, ol { margin: 6px 0; padding-left: 20px; }
+    li + li { margin-top: 2px; }
+    .facts { gap: 8px; }
+    .fact { padding: 8px 10px; border-radius: 8px; }
+    .fact dt { font-size: .68rem; }
+    .fact dd { margin-top: 1px; }
+    .table-wrap { margin: 9px 0 3px; border-radius: 8px; }
+    caption { padding: 7px 9px; font-size: .75rem; }
+    th, td { padding: 5px 8px; font-size: .82rem; }
+    th:first-child, td:first-child { white-space: normal; }
+    .two-col { gap: 10px; }
+    .note-box { padding: 10px 12px; border-radius: 9px; }
+    .formula { margin: 10px 0; padding: 10px; font-size: 1rem; }
+    .assignment { border-top-width: 4px; }
+    .assignment ol { column-gap: 24px; }
+    .writing-area { min-height: 105px; margin-top: 12px; padding: 12px; }
+    footer { margin-top: 14px; font-size: .76rem; }
+
+    @media (min-width: 1100px) {
+      .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: static; order: -1; }
+      nav div { columns: 3; }
+    }
+    @media (max-width: 600px) {
+      .page-shell { width: calc(100% - 16px); margin: 8px auto 18px; }
+      .hero { padding: 20px 18px; }
+      .card { padding: 14px 12px; }
+      .facts, .two-col { grid-template-columns: 1fr; }
+      .assignment ol { columns: 1; }
+      nav div { columns: 2; }
+      th, td { padding: 5px 6px; font-size: .76rem; }
+    }
+    @media print {
+      @page { size: letter; margin: .3in; }
+      body { font-size: 8.5pt; line-height: 1.28; }
+      .page-shell { width: 100%; margin: 0; }
+      .hero { padding: 14px 18px; border-radius: 0; box-shadow: none; }
+      .hero h1 { font-size: 19pt; }
+      .hero p { margin-top: 5px; font-size: 9pt; }
+      .decision-pills { margin-top: 7px; }
+      .instruction { margin: 7px 0; padding: 8px 10px; box-shadow: none; }
+      .layout { display: block; }
+      nav { display: none; }
+      .card { margin-bottom: 7px; padding: 10px; border-radius: 0; box-shadow: none; }
+      h2 { margin-bottom: 6px; font-size: 11pt; }
+      h3 { margin: 8px 0 3px; font-size: 9pt; }
+      p { margin: 4px 0; }
+      ul, ol { margin: 4px 0; }
+      li + li { margin-top: 1px; }
+      .fact, .note-box { padding: 6px 8px; }
+      .table-wrap { margin: 5px 0 2px; }
+      caption { padding: 4px 6px; }
+      th, td { padding: 3px 5px; font-size: 7.5pt; }
+      .writing-area { min-height: 70px; margin-top: 7px; padding: 8px; }
+      .card, .instruction { break-inside: avoid; }
+      footer { display: none; }
+    }
+  
+    .exec { border-top: 4px solid var(--green); }
+    .verdict { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin: 4px 0 10px; }
+    .verdict .badge { padding: 6px 14px; border-radius: 999px; background: var(--amber-soft); color: #92400e;
+      border: 1px solid #fbbf24; font-weight: 800; letter-spacing:.02em; }
+    .kpis { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin: 10px 0; }
+    .kpi { padding: 9px 11px; border-radius: 9px; background: var(--blue-soft); }
+    .kpi .k { color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .kpi .v { color: var(--navy); font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .kpi .s { color: var(--muted); font-size: .76rem; }
+    td.good { color: var(--green); background: var(--green-soft) !important; font-weight: 700; }
+    td.warn { color: var(--amber); background: var(--amber-soft) !important; font-weight: 700; }
+    td.bad  { color: var(--red); background: var(--red-soft) !important; font-weight: 700; }
+    td.muted { color: var(--muted); }
+    .grid td, .grid th { text-align: center; }
+    .grid td:first-child, .grid th:first-child { text-align: left; }
+    .legend { display:flex; flex-wrap:wrap; gap:12px; font-size:.78rem; color: var(--muted); margin: 4px 0 8px; }
+    .legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+    .legend .lg::before { background: var(--green-soft); border:1px solid var(--green); }
+    .legend .lw::before { background: var(--amber-soft); border:1px solid var(--amber); }
+    .legend .lb::before { background: var(--red-soft); border:1px solid var(--red); }
+    .small { font-size: .8rem; color: var(--muted); }
+    .assume li { font-size: .84rem; }
+    .risk-table td { white-space: normal; text-align: left; vertical-align: top; }
+    .risk-table td:nth-child(2) { white-space: nowrap; }
+    .cond-list li { margin-top: 4px; }
+    @media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media print { .kpis { grid-template-columns: repeat(4, 1fr); } }
+
+.exnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:8px 10px;border:1px solid #bfdaed;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(35, 40, 69, .06);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.exnav .exhome{color:#63698b;text-decoration:none;font-size:.8rem;font-weight:700;padding:4px 8px}
+.exnav .exhome:hover{color:#2a74ab}
+.exnav .extitle{color:#232845;font-weight:800;font-size:.86rem;margin-right:auto}
+.exnav ol{display:flex;gap:4px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.exnav li{margin:0}
+.exnav a.step{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;color:#353a5a;text-decoration:none;font-size:.8rem;font-weight:700;border:1px solid #bfdaed;background:#f4f4f4}
+.exnav a.step:hover{border-color:#2a74ab;color:#2a74ab}
+.exnav a.step .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#bfdaed;color:#232845;font-size:.7rem}
+.exnav a.step.on{background:#232845;border-color:#232845;color:#fff}
+.exnav a.step.on .n{background:#047857;color:#fff}
+@media print{.exnav{display:none}}
+@media (max-width:600px){.exnav .extitle{width:100%}}
+
+body{background:#dfedf7}
+.memo{width:min(1000px,calc(100% - 28px));margin:16px auto 32px}
+.paper{background:#fff;border:1px solid #bfdaed;border-radius:10px;box-shadow:0 12px 30px rgba(35, 40, 69, .08);padding:34px 40px}
+.letterhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border-bottom:3px solid #232845;padding-bottom:12px;margin-bottom:14px}
+.letterhead .org{color:#232845;font-weight:800;font-size:1.05rem;letter-spacing:.02em}
+.letterhead .org small{display:block;color:#63698b;font-weight:600;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+.letterhead .cls{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9f1239;border:1px solid #fda4af;padding:4px 8px;border-radius:5px;background:#f4f4f4}
+.memo h1{margin:4px 0 12px;color:#232845;font-size:1.5rem;letter-spacing:-.01em}
+.mhdr{display:grid;grid-template-columns:150px 1fr 150px 1fr;border:1px solid #bfdaed;border-radius:8px;overflow:hidden;font-size:.86rem;margin-bottom:14px}
+.mhdr div{padding:6px 10px;border-bottom:1px solid #dfedf7}
+.mhdr .k{background:#f4f4f4;color:#63698b;font-weight:700;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
+.decision{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border-left:5px solid #b45309;background:#fef3c7;border-radius:8px;margin:10px 0 16px}
+.decision strong{color:#92400e;font-size:1.02rem}
+.memo h2{font-size:1.02rem;color:#232845;border-bottom:1px solid #bfdaed;padding-bottom:4px;margin:22px 0 8px}
+.memo h2 .num{color:#047857;margin-right:6px}
+.memo p,.memo li{font-size:.9rem;line-height:1.55}
+.memo td{white-space:normal}
+.memo-fac td:nth-child(n+6){text-align:left;font-size:.78rem}
+.sign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.sigbox{border:1px solid #bfdaed;border-radius:8px;padding:12px;font-size:.84rem;background:#f4f4f4}
+.sigbox h3{margin:0 0 6px;color:#232845;font-size:.86rem}
+.sigline{border-bottom:1px solid #9c9c9c;height:26px;margin:8px 0 2px}
+.sigcap{color:#63698b;font-size:.72rem}
+.chk{display:block;margin:3px 0}
+.chk::before{content:"☐";margin-right:6px;font-size:1rem}
+.commentbox{border:1px dashed #91bede;border-radius:6px;min-height:70px;margin-top:6px;padding:6px;color:#9c9c9c;font-size:.78rem}
+.printbar{display:flex;justify-content:flex-end;gap:8px;margin:0 0 10px}
+.printbar button{border:1px solid #232845;background:#232845;color:#fff;border-radius:7px;padding:6px 12px;font:600 .82rem inherit;cursor:pointer}
+@media (max-width:760px){.paper{padding:20px 16px}.mhdr{grid-template-columns:110px 1fr}.sign{grid-template-columns:1fr}}
+@media print{body{background:#fff}.memo{width:100%;margin:0}.paper{border:0;box-shadow:none;padding:0}.printbar{display:none}.memo h2{break-after:avoid}.sigbox,.table-wrap{break-inside:avoid}}
+
+.orgchart{margin:16px 0 6px;padding:14px;border:1px solid #bfdaed;border-radius:14px;background:#fff;overflow-x:auto}
+.orgchart-svg{display:block;width:100%;min-width:640px;height:auto}
+.org-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 0;font-size:.78rem;color:#63698b}
+.org-legend span{display:inline-flex;align-items:center;gap:6px}
+.org-legend i{display:inline-block;width:18px;height:12px;border-radius:3px;background:#fff}
+.exposure-table td:last-child,.exposure-table th:last-child{text-align:right}
+.exposure-table tr.ext td{color:#63698b;font-style:italic}
+</style>
+</head>
+<body>
+<div class="memo">
+<nav class="exnav" aria-label="Exercise 3 pages"><a class="exhome" href="../cra_index.html#practice-section">← Exercises</a><span class="extitle">Exercise 3 · Summit Auto Sales Ltd.</span><ol><li><a class="step" href="Exercise_3_Summit_Auto_Sales_Ltd.html"><span class="n">1</span>Case</a></li><li><a class="step" href="Exercise_3_Summit_Auto_Sales_Ltd_Analysis.html"><span class="n">2</span>Credit analysis</a></li><li><a class="step" href="Exercise_3_Summit_Auto_Sales_Ltd_Dashboard.html"><span class="n">3</span>Model dashboard</a></li><li><a class="step on" href="Exercise_3_Summit_Auto_Sales_Ltd_Credit_Memo.html" aria-current="page"><span class="n">4</span>Credit memo</a></li></ol></nav>
+
+<div class="printbar"><button type="button" onclick="window.print()">Print / save as PDF</button></div>
+<article class="paper">
+<header class="letterhead">
+  <div class="org">Commercial Banking – Credit Risk Management<small>Credit Application &amp; Approval Memorandum</small></div>
+  <div class="cls">Confidential – Internal use only</div>
+</header>
+<h1>Credit Memorandum – Summit Auto Sales Ltd.</h1>
+<div class="mhdr"><div class="k">To</div><div>Relationship Manager, Commercial Banking<br>Independent Credit Approval (Credit Adjudication)</div><div class="k">From</div><div>Credit Risk Analyst</div><div class="k">Date</div><div>[dd mmm yyyy]</div><div class="k">Review type</div><div>New relationship – term loan and operating line</div><div class="k">Borrower</div><div>Summit Auto Sales Ltd., Barrie ON</div><div class="k">Industry</div><div>Franchised car dealership</div><div class="k">Request</div><div>$1.0M term loan; $2.0M operating line</div><div class="k">Total connection</div><div><strong>$3,000k</strong> requested · $1,750k recommended</div><div class="k">Risk rating</div><div>Proposed 5 – Satisfactory</div><div class="k">Financials</div><div>FY2024–FY2026 annual; FY2027–28 projections</div></div>
+<div class="decision"><strong>Recommendation: APPROVE WITH CONDITIONS</strong><span>Term loan as requested; line reduced to $750k and margined; Holdings and Realty guarantees; distribution covenant.</span></div>
+
+<h2><span class="num">1.</span>Purpose and summary</h2>
+<p>We request approval of a $1,000,000 four-year term loan to renovate the showroom and add service bays, and an operating line to replace the borrower's existing $750k line at another bank. The borrower asked for a $2.0M line; we recommend $750k.</p><p>Cash flow is strong (EBITDA ÷ total debt service 2.21x), but the borrowing base supports only $650k and the key assets of the group sit with other creditors or in other companies. The recommended structure brings the holding company and the property company into the support package.</p>
+
+<h2><span class="num">2.</span>Facilities</h2>
+<div class="table-wrap"><table class=""><caption>Facility summary ($000s)</caption><thead><tr><th>Facility</th><th>Requested</th><th>Recommended</th><th>Pricing</th><th>Term / amortization</th><th>Security</th></tr></thead><tbody><tr><td>Term loan</td><td>1,000</td><td>1,000</td><td>7.00% fixed</td><td>4-year amortization</td><td>GSA; guarantees</td></tr><tr><td>Operating line</td><td>2,000</td><td>750</td><td>Prime + 2.25%</td><td>Revolving, annual review</td><td>GSA; margined</td></tr><tr><td>Total</td><td>3,000</td><td>1,750</td><td></td><td></td><td></td></tr></tbody></table></div>
+
+<h2><span class="num">3.</span>Borrower, ownership and management</h2>
+<p>Summit Auto Sales is a 17-year-old franchised dealership in Barrie with 64 employees, owned 100% by Novak Holdings Inc. Brothers Alex (dealer principal) and Ben Novak (service and parts) each own 50% of Holdings.</p>
+
+<h2><span class="num">3a.</span>Organizational chart and connected exposure</h2>
+<figure class="orgchart"><svg class="orgchart-svg" viewBox="0 0 900 470" role="img" aria-label="Organizational chart – Summit Auto Sales Ltd." font-family="Inter, DM Sans, sans-serif"><defs><marker id="practice-mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#047857"/></marker><marker id="practice-mf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker></defs><g><path d="M300 99 V130 H390 V165" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M610 99 V130 H470 V165" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M240 99 V130 H125 V165" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M390 244 V290 H240 V330" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M470 244 V290 H670 V330" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M390 373.1 C430 373.1 480 367.1 520 367.1" fill="none" stroke="#b45309" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#practice-mf)"/><path d="M520 406.3 C480 406.3 430 418.6 390 418.6" fill="none" stroke="#047857" stroke-width="2.4" stroke-dasharray="8 5" stroke-linecap="round" marker-end="url(#practice-mg)"/></g><g><rect x="162" y="24" width="220" height="79" rx="28" fill="rgba(21,26,61,.06)"/><rect x="160" y="20" width="220" height="79" rx="28" fill="#f4f4f4" stroke="#047857" stroke-width="2.2"/><rect x="207.1" y="32" width="125.8" height="17" rx="8.5" fill="#d1fae5"/><text x="270" y="44" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#047857">PERSONAL GUARANTOR</text><text x="270" y="67" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Alex Novak</text><text x="270" y="84" text-anchor="middle" font-size="12" fill="#63698b">PG · J&amp;S, limited $1.0M</text><rect x="502" y="24" width="220" height="79" rx="28" fill="rgba(21,26,61,.06)"/><rect x="500" y="20" width="220" height="79" rx="28" fill="#f4f4f4" stroke="#047857" stroke-width="2.2"/><rect x="547.1" y="32" width="125.8" height="17" rx="8.5" fill="#d1fae5"/><text x="610" y="44" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#047857">PERSONAL GUARANTOR</text><text x="610" y="67" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Ben Novak</text><text x="610" y="84" text-anchor="middle" font-size="12" fill="#63698b">PG · J&amp;S, limited $1.0M</text><rect x="12" y="169" width="230" height="79" rx="10" fill="rgba(21,26,61,.06)"/><rect x="10" y="165" width="230" height="79" rx="10" fill="#fafafa" stroke="#9c9c9c" stroke-width="1.6" stroke-dasharray="5 4"/><rect x="77.3" y="177" width="95.3" height="17" rx="8.5" fill="#e8e7e7"/><text x="125" y="189" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#63698b">OUTSIDE GROUP</text><text x="125" y="212" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Lakeside Car Wash Inc.</text><text x="125" y="229" text-anchor="middle" font-size="12" fill="#63698b">Alex 30% · investor 70%</text><rect x="302" y="169" width="260" height="79" rx="10" fill="rgba(21,26,61,.06)"/><rect x="300" y="165" width="260" height="79" rx="10" fill="#fff" stroke="#b45309" stroke-width="2" stroke-dasharray="7 5"/><rect x="354.9" y="177" width="150.2" height="17" rx="8.5" fill="#fef3c7"/><text x="430" y="189" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#b45309">RELATED · NO GUARANTEE</text><text x="430" y="212" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Novak Holdings Inc.</text><text x="430" y="229" text-anchor="middle" font-size="12" fill="#63698b">Holding company</text><rect x="92" y="334" width="300" height="123" rx="10" fill="rgba(21,26,61,.06)"/><rect x="90" y="330" width="300" height="123" rx="10" fill="#f1f7fb" stroke="#095489" stroke-width="3"/><rect x="207.6" y="342" width="64.8" height="17" rx="8.5" fill="#095489"/><text x="240" y="354" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#fff">BORROWER</text><text x="240" y="377" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Summit Auto Sales Ltd.</text><text x="240" y="394" text-anchor="middle" font-size="12" fill="#63698b">Car dealership · the applicant</text><line x1="102" x2="378" y1="403" y2="403" stroke="#91bede" stroke-width="1"/><text x="104" y="421" font-size="12" fill="#232845">Operating line (requested)</text><text x="376" y="421" text-anchor="end" font-size="12" font-weight="700" fill="#095489">$2.0M</text><text x="104" y="438" font-size="12" fill="#232845">Term loan (requested)</text><text x="376" y="438" text-anchor="end" font-size="12" font-weight="700" fill="#095489">$1.0M</text><rect x="522" y="334" width="300" height="106" rx="10" fill="rgba(21,26,61,.06)"/><rect x="520" y="330" width="300" height="106" rx="10" fill="#fff" stroke="#047857" stroke-width="2.2"/><rect x="634.5" y="342" width="70.9" height="17" rx="8.5" fill="#d1fae5"/><text x="670" y="354" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#047857">GUARANTOR</text><text x="670" y="377" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Summit Auto Realty Inc.</text><text x="670" y="394" text-anchor="middle" font-size="12" fill="#63698b">Owns dealership property</text><line x1="532" x2="808" y1="403" y2="403" stroke="#91bede" stroke-width="1"/><text x="534" y="421" font-size="12" fill="#63698b" font-style="italic">Mortgage (other bank)</text><text x="806" y="421" text-anchor="end" font-size="12" font-weight="700" fill="#63698b" font-style="italic">$2.5M</text></g><g><rect x="373.3" y="140.8" width="33.3" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="390" y="155.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">50%</text><rect x="453.3" y="140.8" width="33.3" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="470" y="155.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">50%</text><rect x="108.3" y="140.8" width="33.3" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="125" y="155.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">30%</text><rect x="220.1" y="305.8" width="39.8" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="240" y="320.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">100%</text><rect x="650.1" y="305.8" width="39.8" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="670" y="320.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">100%</text><rect x="408" y="360.1" width="94.1" height="20" rx="10" fill="#fffaf0" stroke="#b45309" stroke-width="1.2"/><text x="455" y="374" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Rent $300k/yr</text><rect x="395.6" y="402.4" width="118.7" height="20" rx="10" fill="#f3fdf8" stroke="#047857" stroke-width="1.2"/><text x="455" y="416.4" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">Guarantee ≤ $1.0M</text></g></svg><div class="org-legend"><span><i style="border:3px solid #095489;background:#f1f7fb"></i>Borrower</span><span><i style="border:2px solid #047857"></i>Guarantor</span><span><i style="border:2px dashed #b45309"></i>Related · no guarantee</span><span><i style="border:2px dashed #2a74ab"></i>Connected borrower</span><span><i style="border:2px dashed #9c9c9c;background:#fafafa"></i>Third party</span><span><b style="color:#4a5072">━</b> Ownership %</span><span><b style="color:#047857">╍▶</b> Guarantee</span><span><b style="color:#b45309">┈▶</b> Money flow (rent, loans, fees)</span></div></figure>
+<p>Novak Holdings owns both the borrower and Summit Auto Realty, which owns the dealership property and leases it to the borrower for $300k a year. Realty's guarantee ranks behind a $2.5M mortgage at another bank. Holdings, which received $450k of dividends in 2026, gives no guarantee; we require one. Alex's 30% interest in Lakeside Car Wash is outside the group.</p>
+<div class="table-wrap"><table class="exposure-table"><caption>Connected exposure to the bank</caption><thead><tr><th>Entity</th><th>Facility</th><th>Amount</th></tr></thead><tbody><tr class=""><td>Summit Auto Sales Ltd.</td><td>Operating line (requested)</td><td>$2.0M</td></tr><tr class=""><td>Summit Auto Sales Ltd.</td><td>Term loan (requested)</td><td>$1.0M</td></tr><tr class="ext"><td>Summit Auto Realty Inc.</td><td>Mortgage (other bank) (not counted)</td><td>$2.5M</td></tr><tr class="total"><td colspan="2">Total connected exposure</td><td>$3.0M</td></tr></tbody></table></div>
+
+<h2><span class="num">4.</span>Financial analysis</h2>
+<div class="table-wrap"><table class=""><caption>Financial summary ($000s)</caption><thead><tr><th></th><th>FY2024</th><th>FY2025</th><th>FY2026</th><th>Pro forma / 2027</th></tr></thead><tbody><tr><td>Revenue</td><td>24,800</td><td>26,900</td><td>28,400</td><td>30,500 mgmt</td></tr><tr><td>EBITDA</td><td>900</td><td>940</td><td>950</td><td>1,150 mgmt</td></tr><tr><td>EBITDA margin</td><td>3.6%</td><td>3.5%</td><td>3.3%</td><td>—</td></tr><tr><td>Net income</td><td>522</td><td>548</td><td>542</td><td>471</td></tr><tr><td>Funded debt / EBITDA</td><td>0.52x</td><td>0.41x</td><td>0.52x</td><td>1.58x PF</td></tr><tr><td>Total liabilities / equity</td><td>3.69x</td><td>3.39x</td><td>3.51x</td><td>3.99x PF</td></tr><tr><td>Current ratio</td><td>1.09x</td><td>1.12x</td><td>1.11x</td><td>1.04x PF</td></tr><tr><td>Free cash flow after distributions</td><td>142</td><td>123</td><td>(58)</td><td>—</td></tr></tbody></table></div>
+<p>Revenue grew to $28,400k with stable EBITDA of $950k (margin 3.3%). Free cash flow was $(58)k in 2026 only because dividends of $450k were paid. Funded debt after closing is a low 1.58x of EBITDA.</p>
+<p>Full ratio detail is in the <a href="Exercise_3_Summit_Auto_Sales_Ltd_Analysis.html">credit analysis</a> and the <a href="Exercise_3_Summit_Auto_Sales_Ltd_Dashboard.html">model dashboard</a>.</p>
+
+<h2><span class="num">5.</span>Repayment capacity</h2>
+<div class="table-wrap"><table class=""><caption>Repayment capacity on the new structure ($000s)</caption><thead><tr><th>Scenario</th><th>EBITDA</th><th>EBITDA ÷ term DS</th><th>Lender DSCR</th></tr></thead><tbody><tr><td>2026 run-rate</td><td>950</td><td class="good">3.22x</td><td class="good">1.31x</td></tr><tr><td>Management 2027</td><td>1,150</td><td class="good">3.90x</td><td class="good">1.65x</td></tr><tr><td>Lender downside 2027</td><td>900</td><td class="good">3.05x</td><td class="warn">1.23x</td></tr><tr><td>Management 2028</td><td>1,250</td><td class="good">4.23x</td><td class="good">1.83x</td></tr></tbody></table></div>
+<p>Lender DSCR deducts cash taxes, $120k maintenance CapEx and $150k of distributions. Coverage meets policy in every case except the downside (1.23x), which is close to the minimum and would be met if distributions were stopped.</p>
+
+<h2><span class="num">6.</span>Security and margin</h2>
+<div class="table-wrap"><table class=""><caption>Security and margin ($000s)</caption><thead><tr><th>Item</th><th>Value</th><th>Coverage / comment</th></tr></thead><tbody><tr><td>Receivables</td><td>600</td><td>less ineligible 0 × 75%</td></tr><tr><td>Inventory</td><td>6,900</td><td>less ineligible 6,500 × 50%</td></tr><tr><td>Borrowing base</td><td>650</td><td class="bad">0.33x of the $2,000k limit</td></tr><tr><td>New term loans</td><td>1,000</td><td></td></tr><tr><td>Equipment OLV</td><td>250</td><td></td></tr><tr><td>Real-estate lending value</td><td>0</td><td></td></tr><tr><td>Hard collateral</td><td>250</td><td class="bad">25% of new term loans</td></tr><tr><td>+ Guarantees (realistic)</td><td>1,380</td><td class="good">163% with guarantees</td></tr><tr><td>Total connected exposure</td><td>3,000</td><td>see organizational chart</td></tr></tbody></table></div>
+<p>GSA over all assets (behind the floor-plan lender on vehicles); Holdings guarantee with share pledge; Realty guarantee with a second collateral mortgage; joint and several personal guarantees of $1.0M. The line is available only against the borrowing base.</p>
+
+<h2><span class="num">7.</span>Risk rating</h2>
+<div class="table-wrap"><table class="risk-table"><caption>Borrower risk rating rationale</caption><thead><tr><th>Factor</th><th>Assessment</th><th>Comment</th></tr></thead><tbody><tr><td>Repayment capacity</td><td class="good">Strong</td><td>EBITDA ÷ total DS 2.21x</td></tr><tr><td>Profitability</td><td class="warn">Acceptable</td><td>Thin but stable margins (3.3%)</td></tr><tr><td>Leverage</td><td class="good">Strong</td><td>Funded debt / EBITDA 1.58x</td></tr><tr><td>Security</td><td class="bad">Weak</td><td>Assets pledged to other creditors; borrowing base $650k</td></tr><tr><td>Management and structure</td><td class="warn">Acceptable</td><td>Experienced owners; 50/50 deadlock risk; dividends to HoldCo</td></tr></tbody></table></div>
+
+<h2><span class="num">8.</span>Key risks and mitigants</h2>
+<div class="table-wrap"><table class="risk-table"><caption>Key risks and mitigants</caption><thead><tr><th>Risk</th><th>Mitigant / structure response</th></tr></thead><tbody><tr><td>Security largely held by other creditors</td><td>Line sized to borrowing base; inter-creditor agreement; second mortgage from Realty</td></tr><tr><td>Cash leaving to the holding company</td><td>Holdings guarantee; distribution covenant tied to DSCR</td></tr><tr><td>Thin margins in a cyclical industry</td><td>Coverage strong at 2.21x; service growth diversifies earnings</td></tr><tr><td>Property-company dependence</td><td>Written 10-year lease at market rent; assess OpCo and PropCo together</td></tr><tr><td>Ownership deadlock</td><td>Shareholders' agreement and buy-sell insurance as a condition</td></tr></tbody></table></div>
+
+<h2><span class="num">9.</span>Policy exceptions</h2>
+<p>No policy exceptions are requested.</p>
+
+<h2><span class="num">10.</span>Terms and conditions</h2>
+<p><strong>Conditions precedent to first advance</strong></p>
+<ol class=""><li>Unlimited guarantee from Novak Holdings Inc., supported by a pledge of its shares in Summit Auto Sales and Summit Auto Realty.</li><li>Guarantee from Summit Auto Realty limited to $1.0M, supported by a second collateral mortgage on the dealership property (first mortgagee's consent required).</li><li>Joint and several personal guarantees of Alex and Ben Novak, limited to $1.0M, with current net worth statements.</li><li>Written 10-year lease between Realty and Summit Auto Sales at market rent, with the bank's right to step in.</li><li>Inter-creditor agreement with the floor-plan lender confirming the bank's priority on receivables and parts.</li><li>Signed shareholders' agreement with buy-sell provisions funded by life insurance.</li></ol>
+<div class="table-wrap"><table class=""><caption>Financial covenants</caption><thead><tr><th>Covenant</th><th>Requirement</th><th>Testing</th></tr></thead><tbody><tr><td>Lender DSCR</td><td>≥ 1.25x</td><td>Annual</td></tr><tr><td>Distributions</td><td>Only if DSCR after payment ≥ 1.25x; ≤ 50% of NI</td><td>Annual</td></tr><tr><td>Funded debt / EBITDA</td><td>≤ 2.50x</td><td>Annual</td></tr></tbody></table></div>
+<div class="table-wrap"><table class=""><caption>Reporting requirements</caption><thead><tr><th>Report</th><th>Frequency</th><th>Due</th></tr></thead><tbody><tr><td>Borrowing-base certificate with aged A/R and A/P listings</td><td>Monthly</td><td>20 days after month-end</td></tr><tr><td>Annual financial statements (review engagement or better) with covenant certificate</td><td>Annual</td><td>120 days after year-end</td></tr><tr><td>Internal quarterly financial statements</td><td>Quarterly</td><td>45 days after quarter-end</td></tr><tr><td>Personal net worth statements of guarantors</td><td>Annual</td><td>With annual statements</td></tr></tbody></table></div>
+
+<h2><span class="num">11.</span>Recommendation</h2>
+<p>We recommend <strong>approval with conditions</strong> of the $1,000,000 term loan and a $750,000 operating line, for a total connection of $1,750k, risk rating 5 (Satisfactory). Any later increase in the line should depend on growth in eligible receivables and parts.</p>
+
+<h2><span class="num">12.</span>Sign-off</h2>
+<div class="sign">
+  <div class="sigbox"><h3>Prepared by – Credit Risk Analyst</h3>
+    <span class="chk">Analysis complete; recommendation as above</span>
+    <div class="sigline"></div><div class="sigcap">Name / signature</div>
+    <div class="sigline"></div><div class="sigcap">Date</div></div>
+  <div class="sigbox"><h3>Relationship Manager</h3>
+    <span class="chk">Concur with recommendation</span>
+    <span class="chk">Do not concur (comments below)</span>
+    <div class="sigline"></div><div class="sigcap">Name / signature</div>
+    <div class="sigline"></div><div class="sigcap">Date</div>
+    <div class="commentbox">RM comments</div></div>
+  <div class="sigbox"><h3>Independent Credit Approval</h3>
+    <span class="chk">Approved as recommended</span>
+    <span class="chk">Approved with amendments</span>
+    <span class="chk">Declined</span>
+    <div class="sigline"></div><div class="sigcap">Approver / authority level</div>
+    <div class="sigline"></div><div class="sigcap">Date</div>
+    <div class="commentbox">Approval conditions / comments</div></div>
+</div>
+<p class="small" style="margin-top:16px">Fictional case prepared for commercial credit-analysis teaching. Amounts in $000s unless stated. Assumptions not given in the case are listed in the credit analysis appendix.</p>
+</article>
+
+</div>
+
+<footer class="site-footnote" style="clear:both;position:relative;z-index:1;text-align:center;padding:24px 16px;font-family:Inter,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:13px;color:#63698b;">&copy; 2026 Mojgan Samandar. All rights reserved.</footer>
+</body>
+</html>

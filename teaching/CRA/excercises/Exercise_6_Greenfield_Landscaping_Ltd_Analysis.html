@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Model credit analysis for Exercise 6 – Greenfield Landscaping Ltd..">
+  <title>Credit Analysis | Greenfield Landscaping Ltd.</title>
+    <link rel="stylesheet" href="../../../styles/palette.css" />
+  <style>
+    :root {
+      --navy: #232845;
+      --blue: #2a74ab;
+      --blue-soft: #dfedf7;
+      --green: #047857;
+      --green-soft: #d1fae5;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #9f1239;
+      --red-soft: #fff1f2;
+      --ink: #232845;
+      --muted: #63698b;
+      --line: #bfdaed;
+      --page: #f4f4f4;
+      --white: #fff;
+      --shadow: 0 12px 30px rgba(35, 40, 69, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .page-shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 32px auto 64px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 48px;
+      color: var(--white);
+      border-radius: 22px;
+      background: linear-gradient(135deg, #232845 0%, #4a5072 65%, #047857 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      bottom: -130px;
+      width: 330px;
+      height: 330px;
+      border: 55px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: #a7f3d0;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 20px 0 0;
+      color: #dfedf7;
+      font-size: 1.08rem;
+    }
+
+    .decision-pills {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .decision-pills span {
+      padding: 7px 13px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .instruction {
+      margin: 24px 0;
+      padding: 19px 22px;
+      border-left: 5px solid var(--amber);
+      border-radius: 12px;
+      background: var(--amber-soft);
+      box-shadow: var(--shadow);
+    }
+
+    .instruction strong { color: #92400e; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    main { min-width: 0; }
+
+    nav {
+      position: sticky;
+      top: 20px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    nav h2 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: .82rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      display: block;
+      padding: 6px 0;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .9rem;
+      line-height: 1.35;
+    }
+
+    nav a:hover { color: var(--blue); }
+
+    .card {
+      margin-bottom: 22px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .section-number {
+      display: inline-grid;
+      width: 32px;
+      height: 32px;
+      margin-right: 9px;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--white);
+      background: var(--blue);
+      font-size: .88rem;
+      vertical-align: 3px;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      color: var(--navy);
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 24px 0 8px;
+      color: var(--green);
+      font-size: 1.06rem;
+    }
+
+    p { margin: 10px 0; }
+    ul, ol { margin: 10px 0; padding-left: 24px; }
+    li + li { margin-top: 5px; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+    }
+
+    .fact {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+    }
+
+    .fact dt {
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .fact dd {
+      margin: 2px 0 0;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 4px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    caption {
+      padding: 12px 15px;
+      color: var(--muted);
+      background: #f4f4f4;
+      text-align: left;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child { text-align: left; }
+    thead th { color: var(--white); background: var(--navy); }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) { background: #f4f4f4; }
+    .total td { color: var(--navy); background: var(--blue-soft); font-weight: 800; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .note-box {
+      padding: 17px 18px;
+      border-radius: 12px;
+      background: var(--green-soft);
+    }
+
+    .note-box.warning { background: var(--red-soft); }
+    .note-box h3 { margin-top: 0; }
+    .note-box.warning h3 { color: var(--red); }
+
+    .formula {
+      margin: 18px 0;
+      padding: 18px;
+      border: 1px dashed var(--blue);
+      border-radius: 12px;
+      color: var(--navy);
+      background: var(--blue-soft);
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .assignment {
+      border-top: 6px solid var(--green);
+    }
+
+    .assignment ol {
+      columns: 2;
+      column-gap: 40px;
+    }
+
+    .assignment li { break-inside: avoid; }
+
+    .writing-area {
+      min-height: 170px;
+      margin-top: 20px;
+      padding: 20px;
+      border: 2px dashed #91bede;
+      border-radius: 12px;
+      color: var(--muted);
+      background: #f4f4f4;
+    }
+
+    footer {
+      margin-top: 26px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .84rem;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: static; order: -1; }
+      nav div { columns: 2; }
+      .hero { padding: 34px 28px; }
+    }
+
+    @media (max-width: 600px) {
+      .page-shell { width: min(100% - 20px, 1120px); margin-top: 10px; }
+      .hero, .card { border-radius: 13px; }
+      .card { padding: 22px 17px; }
+      .facts, .two-col { grid-template-columns: 1fr; }
+      .assignment ol { columns: 1; }
+      nav div { columns: 1; }
+      th, td { padding: 10px 11px; font-size: .88rem; }
+    }
+
+    @media print {
+      @page { size: letter; margin: .55in; }
+      body { background: white; font-size: 10.5pt; }
+      .page-shell { width: 100%; margin: 0; }
+      .hero { padding: 28px; border-radius: 0; box-shadow: none; }
+      .hero h1 { font-size: 26pt; }
+      .layout { display: block; }
+      nav { display: none; }
+      .card, .instruction { break-inside: avoid; box-shadow: none; }
+      .table-wrap { overflow: visible; }
+      .writing-area { min-height: 130px; }
+      footer { display: none; }
+    }
+    /* Compact layout: keep the full case intact while showing more content at once. */
+    body { font-size: 14px; line-height: 1.48; }
+    .page-shell { width: min(1480px, calc(100% - 28px)); margin: 16px auto 28px; }
+    .hero { padding: 26px 30px; border-radius: 16px; }
+    .hero::after { right: -110px; bottom: -170px; width: 270px; height: 270px; border-width: 42px; }
+    .eyebrow { margin-bottom: 5px; font-size: .7rem; }
+    h1 { font-size: clamp(1.7rem, 3.6vw, 2.7rem); }
+    .hero p { margin-top: 10px; font-size: 1rem; }
+    .decision-pills { gap: 7px; margin-top: 14px; }
+    .decision-pills span { padding: 5px 10px; font-size: .8rem; }
+    .instruction { margin: 12px 0; padding: 11px 15px; border-radius: 9px; }
+    .layout { grid-template-columns: minmax(0, 1fr) 205px; gap: 14px; }
+    nav { top: 12px; padding: 14px; border-radius: 12px; }
+    nav h2 { margin-bottom: 6px; font-size: .75rem; }
+    nav a { padding: 4px 0; font-size: .82rem; }
+    .card { margin-bottom: 12px; padding: 18px; border-radius: 12px; }
+    .section-number { width: 26px; height: 26px; margin-right: 6px; border-radius: 7px; font-size: .78rem; }
+    h2 { margin-bottom: 10px; font-size: 1.2rem; }
+    h3 { margin: 14px 0 5px; font-size: .96rem; }
+    p { margin: 6px 0; }
+    ul, ol { margin: 6px 0; padding-left: 20px; }
+    li + li { margin-top: 2px; }
+    .facts { gap: 8px; }
+    .fact { padding: 8px 10px; border-radius: 8px; }
+    .fact dt { font-size: .68rem; }
+    .fact dd { margin-top: 1px; }
+    .table-wrap { margin: 9px 0 3px; border-radius: 8px; }
+    caption { padding: 7px 9px; font-size: .75rem; }
+    th, td { padding: 5px 8px; font-size: .82rem; }
+    th:first-child, td:first-child { white-space: normal; }
+    .two-col { gap: 10px; }
+    .note-box { padding: 10px 12px; border-radius: 9px; }
+    .formula { margin: 10px 0; padding: 10px; font-size: 1rem; }
+    .assignment { border-top-width: 4px; }
+    .assignment ol { column-gap: 24px; }
+    .writing-area { min-height: 105px; margin-top: 12px; padding: 12px; }
+    footer { margin-top: 14px; font-size: .76rem; }
+
+    @media (min-width: 1100px) {
+      .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: static; order: -1; }
+      nav div { columns: 3; }
+    }
+    @media (max-width: 600px) {
+      .page-shell { width: calc(100% - 16px); margin: 8px auto 18px; }
+      .hero { padding: 20px 18px; }
+      .card { padding: 14px 12px; }
+      .facts, .two-col { grid-template-columns: 1fr; }
+      .assignment ol { columns: 1; }
+      nav div { columns: 2; }
+      th, td { padding: 5px 6px; font-size: .76rem; }
+    }
+    @media print {
+      @page { size: letter; margin: .3in; }
+      body { font-size: 8.5pt; line-height: 1.28; }
+      .page-shell { width: 100%; margin: 0; }
+      .hero { padding: 14px 18px; border-radius: 0; box-shadow: none; }
+      .hero h1 { font-size: 19pt; }
+      .hero p { margin-top: 5px; font-size: 9pt; }
+      .decision-pills { margin-top: 7px; }
+      .instruction { margin: 7px 0; padding: 8px 10px; box-shadow: none; }
+      .layout { display: block; }
+      nav { display: none; }
+      .card { margin-bottom: 7px; padding: 10px; border-radius: 0; box-shadow: none; }
+      h2 { margin-bottom: 6px; font-size: 11pt; }
+      h3 { margin: 8px 0 3px; font-size: 9pt; }
+      p { margin: 4px 0; }
+      ul, ol { margin: 4px 0; }
+      li + li { margin-top: 1px; }
+      .fact, .note-box { padding: 6px 8px; }
+      .table-wrap { margin: 5px 0 2px; }
+      caption { padding: 4px 6px; }
+      th, td { padding: 3px 5px; font-size: 7.5pt; }
+      .writing-area { min-height: 70px; margin-top: 7px; padding: 8px; }
+      .card, .instruction { break-inside: avoid; }
+      footer { display: none; }
+    }
+  
+    .exec { border-top: 4px solid var(--green); }
+    .verdict { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin: 4px 0 10px; }
+    .verdict .badge { padding: 6px 14px; border-radius: 999px; background: var(--amber-soft); color: #92400e;
+      border: 1px solid #fbbf24; font-weight: 800; letter-spacing:.02em; }
+    .kpis { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin: 10px 0; }
+    .kpi { padding: 9px 11px; border-radius: 9px; background: var(--blue-soft); }
+    .kpi .k { color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .kpi .v { color: var(--navy); font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .kpi .s { color: var(--muted); font-size: .76rem; }
+    td.good { color: var(--green); background: var(--green-soft) !important; font-weight: 700; }
+    td.warn { color: var(--amber); background: var(--amber-soft) !important; font-weight: 700; }
+    td.bad  { color: var(--red); background: var(--red-soft) !important; font-weight: 700; }
+    td.muted { color: var(--muted); }
+    .grid td, .grid th { text-align: center; }
+    .grid td:first-child, .grid th:first-child { text-align: left; }
+    .legend { display:flex; flex-wrap:wrap; gap:12px; font-size:.78rem; color: var(--muted); margin: 4px 0 8px; }
+    .legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+    .legend .lg::before { background: var(--green-soft); border:1px solid var(--green); }
+    .legend .lw::before { background: var(--amber-soft); border:1px solid var(--amber); }
+    .legend .lb::before { background: var(--red-soft); border:1px solid var(--red); }
+    .small { font-size: .8rem; color: var(--muted); }
+    .assume li { font-size: .84rem; }
+    .risk-table td { white-space: normal; text-align: left; vertical-align: top; }
+    .risk-table td:nth-child(2) { white-space: nowrap; }
+    .cond-list li { margin-top: 4px; }
+    @media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media print { .kpis { grid-template-columns: repeat(4, 1fr); } }
+
+.exnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:8px 10px;border:1px solid #bfdaed;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(35, 40, 69, .06);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.exnav .exhome{color:#63698b;text-decoration:none;font-size:.8rem;font-weight:700;padding:4px 8px}
+.exnav .exhome:hover{color:#2a74ab}
+.exnav .extitle{color:#232845;font-weight:800;font-size:.86rem;margin-right:auto}
+.exnav ol{display:flex;gap:4px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.exnav li{margin:0}
+.exnav a.step{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;color:#353a5a;text-decoration:none;font-size:.8rem;font-weight:700;border:1px solid #bfdaed;background:#f4f4f4}
+.exnav a.step:hover{border-color:#2a74ab;color:#2a74ab}
+.exnav a.step .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#bfdaed;color:#232845;font-size:.7rem}
+.exnav a.step.on{background:#232845;border-color:#232845;color:#fff}
+.exnav a.step.on .n{background:#047857;color:#fff}
+@media print{.exnav{display:none}}
+@media (max-width:600px){.exnav .extitle{width:100%}}
+
+.orgchart{margin:16px 0 6px;padding:14px;border:1px solid #bfdaed;border-radius:14px;background:#fff;overflow-x:auto}
+.orgchart-svg{display:block;width:100%;min-width:640px;height:auto}
+.org-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 0;font-size:.78rem;color:#63698b}
+.org-legend span{display:inline-flex;align-items:center;gap:6px}
+.org-legend i{display:inline-block;width:18px;height:12px;border-radius:3px;background:#fff}
+.exposure-table td:last-child,.exposure-table th:last-child{text-align:right}
+.exposure-table tr.ext td{color:#63698b;font-style:italic}
+.exnav{position:static}
+</style>
+</head>
+<body>
+  <div class="page-shell">
+    <nav class="exnav" aria-label="Exercise 6 pages"><a class="exhome" href="../cra_index.html#practice-section">← Exercises</a><span class="extitle">Exercise 6 · Greenfield Landscaping Ltd.</span><ol><li><a class="step" href="Exercise_6_Greenfield_Landscaping_Ltd.html"><span class="n">1</span>Case</a></li><li><a class="step on" href="Exercise_6_Greenfield_Landscaping_Ltd_Analysis.html" aria-current="page"><span class="n">2</span>Credit analysis</a></li><li><a class="step" href="Exercise_6_Greenfield_Landscaping_Ltd_Dashboard.html"><span class="n">3</span>Model dashboard</a></li><li><a class="step" href="Exercise_6_Greenfield_Landscaping_Ltd_Credit_Memo.html"><span class="n">4</span>Credit memo</a></li></ol></nav>
+    <header class="hero">
+      <p class="eyebrow">Daily Commercial Credit Practice · Exercise 6 · Model Solution · Step 2 of 4</p>
+      <h1>Credit Analysis – Greenfield Landscaping Ltd.</h1>
+      <p>$900k equipment loan and a $600k seasonal line for a landscaping company with three owners. Organizational chart, related-party test, seasonal borrowing base and a recommendation.</p>
+      <div class="decision-pills" aria-label="Recommendation"><span>Recommendation: Approve With Conditions</span><span>Risk rating 5 – Satisfactory</span><span>Amounts in $000s</span></div>
+    </header>
+    <aside class="instruction"><strong>How to use this analysis:</strong> This is the worked analysis behind the <a href="Exercise_6_Greenfield_Landscaping_Ltd_Credit_Memo.html">credit memo</a> for <a href="Exercise_6_Greenfield_Landscaping_Ltd.html">Exercise 6</a>. The live calculations are in the <a href="Exercise_6_Greenfield_Landscaping_Ltd_Dashboard.html">model dashboard</a>. Colour coding marks coverage that meets policy (green), is thin (amber) or falls short (red).</aside>
+    <div class="layout">
+      <main>
+<section class="card exec" id="summary"><h2><span class="section-number">★</span>Executive Summary</h2>
+<div class="verdict"><span class="badge">Recommendation: APPROVE WITH CONDITIONS</span>
+<span class="small">Equipment loan $900,000 and line $600,000 approved · seasonal clean-up, related-party covenant and shareholders' agreement · risk rating 5 – Satisfactory</span></div>
+<div class="kpis"><div class="kpi"><div class="k">2026 EBITDA margin</div><div class="v">14.8%</div><div class="s">14.4% in 2024</div></div><div class="kpi"><div class="k">Pro forma debt / EBITDA</div><div class="v">1.71x</div><div class="s">funded debt at close ÷ 2026 EBITDA</div></div><div class="kpi"><div class="k">DSCR – mgmt / downside</div><div class="v">2.41x / 1.98x</div><div class="s">EBITDA ÷ term debt service $282.4k</div></div><div class="kpi"><div class="k">Lender DSCR – downside</div><div class="v">1.27x</div><div class="s">after tax, maint. CapEx, line interest</div></div><div class="kpi"><div class="k">Free cash flow 2026</div><div class="v">$76k</div><div class="s">CFO − unfinanced CapEx − distributions</div></div><div class="kpi"><div class="k">Borrowing base</div><div class="v">$250k</div><div class="s">0.42x of the line limit</div></div><div class="kpi"><div class="k">Hard collateral ÷ term loans</div><div class="v">72%</div><div class="s">$650k vs $900k</div></div><div class="kpi"><div class="k">Connected exposure</div><div class="v">$1,500k</div><div class="s">all entities under common control</div></div></div>
+<p>Greenfield is a growing, profitable seasonal business. EBITDA of $620k covers total debt service of $324.1k <strong>1.91x</strong>; the lender DSCR is 1.57x on plan and 1.27x in the downside.</p><p>The organizational chart answers two questions. <strong>Who stands behind the loan?</strong> Tom and Nadia, but their guarantees are several ($500k each) and Nadia's net worth ($400k) cannot cover her share, so realistic support is about $900k. <strong>Is Park Snow Removal connected?</strong> Not by control: Kevin owns only 20% of Greenfield. But Greenfield pays Park Snow about $40k a year above market, and Park Snow depends on Greenfield for 60% of its revenue, so the bank should treat the two as economically linked.</p><p>Coverage meets policy only if distributions ($200k in 2026) are held back while the new loan beds in. We recommend approval with a distribution covenant, a seasonal clean-up, a covenant that related-party contracts stay at market rates, and a shareholders' agreement.</p>
+</section><section class="card" id="scorecard"><h2><span class="section-number">R</span>Financial Ratio Scorecard</h2>
+<p>All core ratio groups for 2024–2026 and pro forma after the transaction.</p><div class="table-wrap"><table class=""><caption>Scorecard summary</caption><thead><tr><th>Category</th><th>Rating</th><th>Direction</th><th>Key ratio</th></tr></thead><tbody><tr><td>Liquidity</td><td class="bad">Weak</td><td class="bad">Weakening</td><td>Current ratio 0.94x PF</td></tr><tr><td>Efficiency</td><td class="warn">Acceptable</td><td class="good">Improving</td><td>CCC 3 → 2 days</td></tr><tr><td>Leverage</td><td class="good">Strong</td><td class="bad">Rising</td><td>FD/EBITDA 1.71x PF</td></tr><tr><td>Coverage</td><td class="warn">Acceptable</td><td class="good">Improving</td><td>Lender DSCR downside 1.27x</td></tr><tr><td>Profitability</td><td class="good">Strong</td><td class="good">Improving</td><td>EBITDA margin 14.8%</td></tr></tbody></table></div><h3>1. Liquidity</h3><div class="table-wrap"><table class=""><caption>1. Liquidity ratios</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th><th>Typical lender guideline</th><th>Assessment*</th></tr></thead><tbody><tr><td>Current ratio</td><td>1.68x</td><td>1.66x</td><td>1.74x</td><td>0.94x</td><td class="muted">≥ 1.20x</td><td class="bad">Weak</td></tr><tr><td>Quick ratio</td><td>1.30x</td><td>1.30x</td><td>1.36x</td><td>0.69x</td><td class="muted">≥ 1.00x</td><td class="bad">Weak</td></tr><tr><td>Working capital ($000s)</td><td>180</td><td>192</td><td>228</td><td>(27)</td><td class="muted">Positive</td><td class="bad">Weak</td></tr></tbody></table></div><p class="small"><strong>Reading:</strong> The current ratio was 1.74x at the end of 2026 and is 0.94x after closing.</p><h3>2. Efficiency (activity)</h3><div class="table-wrap"><table class=""><caption>2. Efficiency (activity) ratios</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th><th>Typical lender guideline</th><th>Assessment*</th></tr></thead><tbody><tr><td>Days sales outstanding</td><td>26.4</td><td>26.2</td><td>26.1</td><td>—</td><td class="muted">≤ 45 days</td><td class="good">Strong</td></tr><tr><td>Days inventory outstanding</td><td>11.1</td><td>10.9</td><td>10.7</td><td>—</td><td class="muted">Industry norm</td><td class=""></td></tr><tr><td>Days payables outstanding</td><td>34.9</td><td>34.8</td><td>34.8</td><td>—</td><td class="muted">Close to terms</td><td class=""></td></tr><tr><td>Cash conversion cycle (days)</td><td>2.6</td><td>2.3</td><td>2.0</td><td>—</td><td class="muted">Stable or shortening</td><td class=""></td></tr><tr><td>Total asset turnover</td><td>2.30x</td><td>2.32x</td><td>2.32x</td><td>1.55x</td><td class="muted">Stable or rising</td><td class=""></td></tr></tbody></table></div><p class="small"><strong>Reading:</strong> Collection period 26 days, inventory 11 days; cash conversion cycle 3 → 2 days.</p><h3>3. Leverage</h3><div class="table-wrap"><table class=""><caption>3. Leverage ratios</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th><th>Typical lender guideline</th><th>Assessment*</th></tr></thead><tbody><tr><td>Funded debt ($000s)</td><td>195</td><td>180</td><td>160</td><td>1,060</td><td class="muted"></td><td class=""></td></tr><tr><td>Funded debt / EBITDA</td><td>0.38x</td><td>0.32x</td><td>0.26x</td><td>1.71x</td><td class="muted">≤ 3.00–3.50x</td><td class="good">Strong</td></tr><tr><td>Total liabilities / equity</td><td>0.36x</td><td>0.33x</td><td>0.30x</td><td>0.95x</td><td class="muted">≤ 2.00x</td><td class="good">Strong</td></tr><tr><td>Total liabilities / tangible net worth</td><td>0.37x</td><td>0.34x</td><td>0.31x</td><td>0.96x</td><td class="muted">≤ 2.50x</td><td class="good">Strong</td></tr><tr><td>Equity / total assets</td><td>73.5%</td><td>75.0%</td><td>76.8%</td><td>51.3%</td><td class="muted">≥ 30%</td><td class="good">Strong</td></tr></tbody></table></div><p class="small"><strong>Reading:</strong> Funded debt / EBITDA 0.26x → 1.71x after closing; total liabilities / equity 0.95x pro forma.</p><h3>4. Coverage</h3><div class="table-wrap"><table class=""><caption>4. Coverage ratios</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th><th>Typical lender guideline</th><th>Assessment*</th></tr></thead><tbody><tr><td>EBITDA interest coverage</td><td>17.33x</td><td>18.67x</td><td>19.38x</td><td>5.20x</td><td class="muted">≥ 3.00x</td><td class="good">Strong</td></tr><tr><td>Debt service ($000s)</td><td>—</td><td>75</td><td>82</td><td>324</td><td class="muted">PF: term DS + line interest</td><td class=""></td></tr><tr><td>DSCR – EBITDA ÷ debt service</td><td>—</td><td>7.47x</td><td>7.56x</td><td>1.91x</td><td class="muted">≥ 1.25x</td><td class="good">Strong</td></tr><tr><td>DSCR – lender basis</td><td>—</td><td>1.23x</td><td>1.44x</td><td>1.29x</td><td class="muted">≥ 1.20–1.25x</td><td class="warn">Acceptable</td></tr><tr><td>Free cash flow after distributions ($000s)</td><td>32</td><td>57</td><td>76</td><td>—</td><td class="muted">Positive</td><td class="good">Strong</td></tr></tbody></table></div><p class="small"><strong>Reading:</strong> EBITDA ÷ total debt service 1.91x on 2026 results; lender DSCR 1.42x (run-rate), 1.57x (plan), 1.27x (downside).</p><h3>5. Profitability</h3><div class="table-wrap"><table class=""><caption>5. Profitability ratios</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th><th>Typical lender guideline</th><th>Assessment*</th></tr></thead><tbody><tr><td>Revenue growth</td><td>—</td><td>8.3%</td><td>7.7%</td><td>—</td><td class="muted">Positive</td><td class="good">Strong</td></tr><tr><td>Gross margin</td><td>36.1%</td><td>35.4%</td><td>35.0%</td><td>—</td><td class="muted">Stable or rising</td><td class=""></td></tr><tr><td>EBITDA margin</td><td>14.4%</td><td>14.4%</td><td>14.8%</td><td>—</td><td class="muted">Industry norm</td><td class=""></td></tr><tr><td>Net profit margin</td><td>7.6%</td><td>7.5%</td><td>7.8%</td><td>—</td><td class="muted">≥ 3%</td><td class="good">Strong</td></tr><tr><td>Return on equity</td><td>23.7%</td><td>23.1%</td><td>23.5%</td><td>—</td><td class="muted">≥ 12%</td><td class="good">Strong</td></tr><tr><td>Distribution payout</td><td>55.1%</td><td>61.6%</td><td>61.3%</td><td>—</td><td class="muted">≤ 50% of NI</td><td class=""></td></tr></tbody></table></div><p class="small"><strong>Reading:</strong> EBITDA margin 14.4% → 14.8%; distributions 61% of 2026 net income.</p><p class="small">*Assessment applies to the pro forma figure where shown, otherwise to 2026. Guidelines are typical teaching reference points, not a specific bank's policy.</p>
+</section><section class="card" id="overview"><h2><span class="section-number">1</span>Borrower and Business Overview</h2>
+<dl class="facts"><div class="fact"><dt>Borrower</dt><dd>Greenfield Landscaping Ltd.</dd></div><div class="fact"><dt>Industry</dt><dd>Commercial landscaping and grounds maintenance</dd></div><div class="fact"><dt>Location</dt><dd>Oakville, Ontario</dd></div><div class="fact"><dt>Operating history</dt><dd>15 years</dd></div><div class="fact"><dt>Employees</dt><dd>22 year-round; up to 70 in season</dd></div><div class="fact"><dt>Ownership</dt><dd>Tom Walsh 45%, Nadia Ali 35%, Kevin Park 20%</dd></div></dl><p>Greenfield designs, builds and maintains commercial landscaping in Oakville. Revenue grew 16.7% to $4,200k.</p><p><strong>Business risk assessment:</strong> contracted, recurring maintenance work gives a stable base, but the business is seasonal and weather-dependent. With three owners and no controlling shareholder, a written shareholders' agreement matters.</p>
+</section><section class="card" id="orgchart"><h2><span class="section-number">2</span>Organizational Chart and Connected Exposure</h2>
+<p>The model organizational chart. Boxes show who owns what; badges show each entity's role in the credit; dotted arrows show the money flows a lender must watch.</p><figure class="orgchart"><svg class="orgchart-svg" viewBox="0 0 940 400" role="img" aria-label="Organizational chart – Greenfield Landscaping Ltd." font-family="Inter, DM Sans, sans-serif"><defs><marker id="p4-mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#047857"/></marker><marker id="p4-mf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker></defs><g><path d="M130 99 V180 H260 V250" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M390 99 V180 H320 V250" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M680 79 V200 H380 V250" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M740 79 V200 H740 V250" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M480 299.2 C520 299.2 580 292.4 620 292.4" fill="none" stroke="#b45309" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#p4-mf)"/></g><g><rect x="22" y="24" width="220" height="79" rx="28" fill="rgba(21,26,61,.06)"/><rect x="20" y="20" width="220" height="79" rx="28" fill="#f4f4f4" stroke="#047857" stroke-width="2.2"/><rect x="67.1" y="32" width="125.8" height="17" rx="8.5" fill="#d1fae5"/><text x="130" y="44" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#047857">PERSONAL GUARANTOR</text><text x="130" y="67" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Tom Walsh</text><text x="130" y="84" text-anchor="middle" font-size="12" fill="#63698b">45% · PG $500k</text><rect x="282" y="24" width="220" height="79" rx="28" fill="rgba(21,26,61,.06)"/><rect x="280" y="20" width="220" height="79" rx="28" fill="#f4f4f4" stroke="#047857" stroke-width="2.2"/><rect x="327.1" y="32" width="125.8" height="17" rx="8.5" fill="#d1fae5"/><text x="390" y="44" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#047857">PERSONAL GUARANTOR</text><text x="390" y="67" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Nadia Ali</text><text x="390" y="84" text-anchor="middle" font-size="12" fill="#63698b">35% · PG $500k</text><rect x="602" y="24" width="220" height="59" rx="28" fill="rgba(21,26,61,.06)"/><rect x="600" y="20" width="220" height="59" rx="28" fill="#f4f4f4" stroke="#63698b" stroke-width="1.6"/><text x="710" y="47" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Kevin Park</text><text x="710" y="64" text-anchor="middle" font-size="12" fill="#63698b">20% · no guarantee</text><rect x="162" y="254" width="320" height="123" rx="10" fill="rgba(21,26,61,.06)"/><rect x="160" y="250" width="320" height="123" rx="10" fill="#f1f7fb" stroke="#095489" stroke-width="3"/><rect x="287.6" y="262" width="64.8" height="17" rx="8.5" fill="#095489"/><text x="320" y="274" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#fff">BORROWER</text><text x="320" y="297" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Greenfield Landscaping Ltd.</text><text x="320" y="314" text-anchor="middle" font-size="12" fill="#63698b">Commercial landscaping</text><line x1="172" x2="468" y1="323" y2="323" stroke="#91bede" stroke-width="1"/><text x="174" y="341" font-size="12" fill="#232845">Operating line (requested)</text><text x="466" y="341" text-anchor="end" font-size="12" font-weight="700" fill="#095489">$600k</text><text x="174" y="358" font-size="12" fill="#232845">Equipment loan (requested)</text><text x="466" y="358" text-anchor="end" font-size="12" font-weight="700" fill="#095489">$900k</text><rect x="622" y="254" width="280" height="106" rx="10" fill="rgba(21,26,61,.06)"/><rect x="620" y="250" width="280" height="106" rx="10" fill="#fff" stroke="#b45309" stroke-width="2" stroke-dasharray="7 5"/><rect x="681.9" y="262" width="156.3" height="17" rx="8.5" fill="#fef3c7"/><text x="760" y="274" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#b45309">RELATED · NOT CONNECTED</text><text x="760" y="297" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Park Snow Removal Inc.</text><text x="760" y="314" text-anchor="middle" font-size="12" fill="#63698b">Kevin Park 100%</text><line x1="632" x2="888" y1="323" y2="323" stroke="#91bede" stroke-width="1"/><text x="634" y="341" font-size="12" fill="#63698b" font-style="italic">Term loan (same bank)</text><text x="886" y="341" text-anchor="end" font-size="12" font-weight="700" fill="#63698b" font-style="italic">$250k</text></g><g><rect x="243.3" y="225.8" width="33.3" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="260" y="240.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">45%</text><rect x="303.3" y="225.8" width="33.3" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="320" y="240.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">35%</text><rect x="363.3" y="225.8" width="33.3" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="380" y="240.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">20%</text><rect x="720.1" y="225.8" width="39.8" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="740" y="240.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">100%</text><rect x="503" y="285.8" width="94.1" height="20" rx="10" fill="#fffaf0" stroke="#b45309" stroke-width="1.2"/><text x="550" y="299.8" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Pays $180k/yr</text></g></svg><div class="org-legend"><span><i style="border:3px solid #095489;background:#f1f7fb"></i>Borrower</span><span><i style="border:2px solid #047857"></i>Guarantor</span><span><i style="border:2px dashed #b45309"></i>Related · no guarantee</span><span><i style="border:2px dashed #2a74ab"></i>Connected borrower</span><span><i style="border:2px dashed #9c9c9c;background:#fafafa"></i>Third party</span><span><b style="color:#4a5072">━</b> Ownership %</span><span><b style="color:#047857">╍▶</b> Guarantee</span><span><b style="color:#b45309">┈▶</b> Money flow (rent, loans, fees)</span></div></figure><div class="two-col"><div class="note-box"><h3>How to read the chart</h3><ul class=""><li><strong>Borrower:</strong> Greenfield Landscaping. <strong>Guarantors:</strong> Tom and Nadia, $500k each. "Several" means each owes only their own $500k, so the most the bank can collect is $1M.</li><li><strong>No one controls alone.</strong> Tom (45%) and Nadia (35%) are beneficial owners; Kevin (20%) is below the threshold but is identified if a director or signing officer.</li><li><strong>Park Snow Removal</strong> is owned by a minority shareholder who does not control Greenfield, so it is usually not added to Greenfield's connected exposure by control.</li><li>It is still a <strong>related party</strong>: about $180k a year goes to a shareholder's company, roughly $40k above independent quotes.</li><li><strong>Economic dependence:</strong> Park Snow earns 60% of its revenue from Greenfield, so its $250k loan with the bank depends on Greenfield. Link the two files.</li></ul></div><div><div class="table-wrap"><table class="exposure-table"><caption>Connected exposure to the bank</caption><thead><tr><th>Entity</th><th>Facility</th><th>Amount</th></tr></thead><tbody><tr class=""><td>Greenfield Landscaping Ltd.</td><td>Operating line (requested)</td><td>$600k</td></tr><tr class=""><td>Greenfield Landscaping Ltd.</td><td>Equipment loan (requested)</td><td>$900k</td></tr><tr class="ext"><td>Park Snow Removal Inc.</td><td>Term loan (same bank) (not counted)</td><td>$250k</td></tr><tr class="total"><td colspan="2">Total connected exposure</td><td>$1.5M</td></tr></tbody></table></div><div class="table-wrap"><table class=""><caption>Effective ownership of the borrower</caption><thead><tr><th>Individual</th><th>Effective ownership</th><th>Beneficial owner (≥ 25%)?</th><th>How calculated</th></tr></thead><tbody><tr><td>Tom Walsh</td><td>45%</td><td class="good">Yes</td><td>Direct</td></tr><tr><td>Nadia Ali</td><td>35%</td><td class="good">Yes</td><td>Direct</td></tr><tr><td>Kevin Park</td><td>20%</td><td class="muted">No</td><td>Direct (identify if a director or signing officer)</td></tr></tbody></table></div></div></div>
+</section><section class="card" id="request"><h2><span class="section-number">3</span>Financing Request and Purpose</h2>
+<div class="two-col"><div class="note-box"><h3>Facility 1 – Equipment loan</h3><ul class=""><li>$900,000, 5-year amortization, 7.5% fixed</li><li>Annual payment: <strong>$222.4k</strong></li><li>Funds 90% of $1.0M of equipment</li><li>First charge on equipment</li></ul></div><div class="note-box"><h3>Facility 2 – Seasonal line</h3><ul class=""><li>$600,000, prime + 2.50%</li><li>Margined 75% A/R, 50% inventory</li><li>Peaks May–July; near nil at year-end</li></ul></div></div><div class="table-wrap"><table class=""><caption>Sources and uses of funds ($000s)</caption><thead><tr><th>Uses</th><th>Amount</th><th>Sources</th><th>Amount</th></tr></thead><tbody><tr><td>Trucks, mowers, excavator</td><td>1,000</td><td>Equipment loan</td><td>900</td></tr><tr><td></td><td></td><td>Company cash</td><td>100</td></tr><tr class="total"><td>Total uses</td><td>1,000</td><td>Total sources</td><td>1,000</td></tr></tbody></table></div><p><strong>Purpose assessment:</strong> the equipment replaces rentals and old trucks and supports new municipal contracts; a five-year term matches its life. The line funds the seasonal build-up of receivables.</p>
+</section><section class="card" id="performance"><h2><span class="section-number">4</span>Historical Financial Performance</h2>
+<div class="table-wrap"><table class=""><caption>Profitability and growth</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Formula</th></tr></thead><tbody><tr><td>Revenue growth</td><td>—</td><td>8.3%</td><td>7.7%</td><td>Revₜ ÷ Revₜ₋₁ − 1</td></tr><tr><td>Gross margin</td><td>36.1%</td><td>35.4%</td><td>35.0%</td><td>Gross profit ÷ Revenue</td></tr><tr><td>EBITDA margin</td><td>14.4%</td><td>14.4%</td><td>14.8%</td><td>EBITDA ÷ Revenue</td></tr><tr><td>Net profit margin</td><td>7.6%</td><td>7.5%</td><td>7.8%</td><td>Net income ÷ Revenue</td></tr><tr><td>Return on equity</td><td>23.7%</td><td>23.1%</td><td>23.5%</td><td>Net income ÷ Equity</td></tr></tbody></table></div><p>Revenue grew 16.7% from 2024 to 2026, reaching $4,200k. Gross margin moved from 36.1% to 35.0% and EBITDA from $520k to $620k, so the EBITDA margin is improving (14.4% → 14.8%). Net income was $326k in 2026 and return on equity 23.5%.</p>
+</section><section class="card" id="liquidity"><h2><span class="section-number">5</span>Liquidity and Working Capital</h2>
+<div class="table-wrap"><table class=""><caption>Liquidity and working capital</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th></tr></thead><tbody><tr><td>Current ratio</td><td>1.68x</td><td>1.66x</td><td>1.74x</td><td>0.94x</td></tr><tr><td>Quick ratio</td><td>1.30x</td><td>1.30x</td><td>1.36x</td><td>0.69x</td></tr><tr><td>Working capital ($000s)</td><td>180</td><td>192</td><td>228</td><td>(27)</td></tr><tr><td>DSO (days)</td><td>26.4</td><td>26.2</td><td>26.1</td><td>—</td></tr><tr><td>DIO (days)</td><td>11.1</td><td>10.9</td><td>10.7</td><td>—</td></tr><tr><td>DPO (days)</td><td>34.9</td><td>34.8</td><td>34.8</td><td>—</td></tr><tr><td>Cash conversion cycle (days)</td><td>2.6</td><td>2.3</td><td>2.0</td><td>—</td></tr></tbody></table></div><p>The current ratio was 1.74x at the end of 2026 and is 0.94x after closing; the quick ratio after closing is 0.69x, with cash of about $23k. Receivables are collected in about 26 days (2024: 26) and inventory is held for about 11 days (2024: 11); the cash conversion cycle moved from 3 to 2 days.</p>
+</section><section class="card" id="leverage"><h2><span class="section-number">6</span>Leverage and Capitalization</h2>
+<div class="table-wrap"><table class=""><caption>Leverage and capitalization</caption><thead><tr><th>Ratio</th><th>2024</th><th>2025</th><th>2026</th><th>Pro forma</th></tr></thead><tbody><tr><td>Funded debt ($000s)</td><td>195</td><td>180</td><td>160</td><td>1,060</td></tr><tr><td>Funded debt / EBITDA</td><td>0.38x</td><td>0.32x</td><td>0.26x</td><td>1.71x</td></tr><tr><td>Total liabilities / equity</td><td>0.36x</td><td>0.33x</td><td>0.30x</td><td>0.95x</td></tr><tr><td>Total liabilities / TNW</td><td>0.37x</td><td>0.34x</td><td>0.31x</td><td>0.96x</td></tr><tr><td>Equity / total assets</td><td>73.5%</td><td>75.0%</td><td>76.8%</td><td>51.3%</td></tr><tr><td>EBITDA interest coverage</td><td>17.33x</td><td>18.67x</td><td>19.38x</td><td>5.20x</td></tr></tbody></table></div><p>Funded debt was 0.26x of EBITDA in 2026 and becomes 1.71x after closing, within the 3.0–3.5x range typical for a mid-market borrower. Total liabilities to equity moves from 0.30x to 0.95x, and equity is 76.8% of total assets. EBITDA covers 2027 pro forma interest 5.20x.</p>
+</section><section class="card" id="cashflow"><h2><span class="section-number">7</span>Cash Flow and Debt-Service Capacity</h2>
+<div class="table-wrap"><table class=""><caption>Historical cash flow and coverage ($000s)</caption><thead><tr><th>Item</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody><tr><td>EBITDA</td><td>520</td><td>560</td><td>620</td></tr><tr><td>Cash flow from operations</td><td>382</td><td>452</td><td>496</td></tr><tr><td>− Unfinanced CapEx</td><td>(200)</td><td>(215)</td><td>(220)</td></tr><tr><td>− Distributions</td><td>(150)</td><td>(180)</td><td>(200)</td></tr><tr class="total"><td>= Free cash flow after distributions</td><td class="good">32</td><td class="good">57</td><td class="good">76</td></tr><tr><td>Debt service (interest + prior-year CPLTD)</td><td>—</td><td>75</td><td>82</td></tr><tr><td>DSCR – EBITDA basis</td><td>—</td><td class="good">7.47x</td><td class="good">7.56x</td></tr><tr><td>DSCR – lender basis</td><td>—</td><td class="warn">1.23x</td><td class="good">1.44x</td></tr></tbody></table></div><div class="table-wrap"><table class=""><caption>Pro forma annual debt service ($000s)</caption><thead><tr><th>Obligation</th><th>Balance</th><th>Annual service</th></tr></thead><tbody><tr><td>Existing equipment leases</td><td>160</td><td>60.0</td></tr><tr><td>New equipment loan (5-yr, 7.5%)</td><td>900</td><td>$222.4k</td></tr><tr><td>Total term-debt service</td><td>1,060</td><td>$282.4k</td></tr><tr><td>Line interest (full $600k)</td><td>600</td><td>$41.7k</td></tr><tr class="total"><td>Total</td><td>1,660</td><td>$324.1k</td></tr></tbody></table></div><p>Cash flow from operations was $496k in 2026. After $220k of unfinanced CapEx and $200k of distributions (61% of net income), free cash flow was $76k. The lender-basis DSCR on existing debt was 1.44x.</p><p>On the new structure, term-debt service is $282.4k and total debt service including line interest is $324.1k. On 2026 earnings EBITDA covers total debt service 1.91x, and the lender DSCR (after cash taxes, maintenance CapEx and distributions) meets policy at 1.42x.</p>
+</section><section class="card" id="proforma"><h2><span class="section-number">8</span>Pro Forma Analysis</h2>
+<div class="table-wrap"><table class=""><caption>Pro forma coverage on the new structure (distributions $0k)</caption><thead><tr><th>($000s)</th><th>2026 run-rate</th><th>Mgmt 2027</th><th>Downside 2027</th><th>Mgmt 2028</th></tr></thead><tbody><tr><td>Revenue</td><td>4,200</td><td>4,500</td><td>4,100</td><td>4,800</td></tr><tr><td>EBITDA</td><td>620</td><td>680</td><td>560</td><td>730</td></tr><tr><td>Depreciation</td><td>305</td><td>305</td><td>305</td><td>305</td></tr><tr><td>Interest</td><td>119</td><td>119</td><td>119</td><td>119</td></tr><tr><td>Cash taxes</td><td>39</td><td>51</td><td>27</td><td>61</td></tr><tr class="total"><td>Cash available for debt service</td><td>461</td><td>509</td><td>413</td><td>549</td></tr><tr><td>Term-debt service</td><td>282.4</td><td>282.4</td><td>282.4</td><td>282.4</td></tr><tr><td>Line interest</td><td>41.7</td><td>41.7</td><td>41.7</td><td>41.7</td></tr><tr class="total"><td>Surplus / (deficit)</td><td>137</td><td>185</td><td>89</td><td>225</td></tr><tr><td>DSCR – EBITDA ÷ term DS</td><td class="good">2.20x</td><td class="good">2.41x</td><td class="good">1.98x</td><td class="good">2.58x</td></tr><tr><td>DSCR – EBITDA ÷ total DS</td><td class="good">1.91x</td><td class="good">2.10x</td><td class="good">1.73x</td><td class="good">2.25x</td></tr><tr><td>Lender DSCR</td><td class="good">1.42x</td><td class="good">1.57x</td><td class="good">1.27x</td><td class="good">1.69x</td></tr></tbody></table></div><p>On the new structure the lender DSCR is 1.57x on management's 2027 plan (meets policy) and 1.69x in 2028. In the lender downside it is <strong>1.27x</strong>, which meets policy; the surplus after debt service is $89k.</p>
+</section><section class="card" id="sensitivity"><h2><span class="section-number">9</span>Projections, Downside and Sensitivity</h2>
+<div class="legend"><span class="lg">≥ policy</span><span class="lw">1.00x – policy (thin)</span><span class="lb">&lt; 1.00x (shortfall)</span></div><div class="table-wrap"><table class="grid"><caption>EBITDA below management 2027 ($000s)</caption><thead><tr><th>Shortfall</th><th>EBITDA</th><th>EBITDA ÷ term DS</th><th>Lender DSCR</th><th>Surplus / (deficit)</th></tr></thead><tbody><tr><td>−0%</td><td>680</td><td class="good">2.41x</td><td class="good">1.57x</td><td class="good">185</td></tr><tr><td>−5%</td><td>646</td><td class="good">2.29x</td><td class="good">1.49x</td><td class="good">157</td></tr><tr><td>−10%</td><td>612</td><td class="good">2.17x</td><td class="good">1.40x</td><td class="good">130</td></tr><tr><td>−15%</td><td>578</td><td class="good">2.05x</td><td class="good">1.32x</td><td class="good">103</td></tr><tr><td>−20%</td><td>544</td><td class="good">1.93x</td><td class="warn">1.23x</td><td class="good">76</td></tr><tr><td>−30%</td><td>476</td><td class="good">1.69x</td><td class="warn">1.07x</td><td class="good">21</td></tr></tbody></table></div><div class="table-wrap"><table class=""><caption>Break-even EBITDA ($000s)</caption><thead><tr><th>Threshold</th><th>EBITDA required</th><th>vs 2026 actual</th><th>vs mgmt 2027</th><th>vs downside 2027</th></tr></thead><tbody><tr><td>EBITDA ÷ total DS = 1.00x</td><td>324</td><td>(296)</td><td>(356)</td><td>(236)</td></tr><tr><td>EBITDA ÷ total DS = 1.25x</td><td>405</td><td>(215)</td><td>(275)</td><td>(155)</td></tr><tr><td>Lender DSCR = 1.00x</td><td>449</td><td>(171)</td><td>(231)</td><td>(111)</td></tr><tr><td>Lender DSCR = 1.25x</td><td>550</td><td>(70)</td><td>(130)</td><td>(10)</td></tr></tbody></table></div><p>Management projects EBITDA of $680k in 2027 and $730k in 2028, against $620k in 2026. The lender downside gives $560k. To reach a 1.00x lender DSCR the business needs about $449k of EBITDA, and $550k for 1.25x.</p><h3>What the sensitivities tell us</h3><ul class=""><li><strong>Break-even:</strong> EBITDA ÷ total debt service stays at or above 1.25x down to about $405k of EBITDA.</li><li><strong>Lender basis:</strong> after taxes, maintenance CapEx and distributions, 1.25x needs about $550k of EBITDA (downside: $560k).</li><li><strong>Interest rates:</strong> the term debt is fixed; the shock table on the dashboard shows the cost of +100 to +300 bp on a fully drawn line.</li></ul>
+</section><section class="card" id="repayment"><h2><span class="section-number">10</span>Primary and Secondary Repayment Sources</h2>
+<div class="two-col"><div class="note-box"><h3>Primary – operating cash flow</h3><p>Cash flow from contracted landscaping and maintenance. EBITDA covers total debt service 1.91x. <strong>Assessment: adequate to strong.</strong></p></div><div class="note-box warning"><h3>Secondary – collateral and guarantees</h3><ul class=""><li>New equipment: orderly liquidation value about $650k.</li><li>Peak-season borrowing base about $625k.</li><li>Several guarantees: realistically about $900k (Tom $500k, Nadia about $400k).</li></ul></div></div>
+</section><section class="card" id="collateral"><h2><span class="section-number">11</span>Collateral and Line Availability</h2>
+<div class="table-wrap"><table class=""><caption>Borrowing base and collateral ($000s)</caption><thead><tr><th>Item</th><th>Value</th><th>Coverage / comment</th></tr></thead><tbody><tr><td>Receivables</td><td>300</td><td>less ineligible 20 × 75%</td></tr><tr><td>Inventory</td><td>80</td><td>less ineligible 0 × 50%</td></tr><tr><td>Borrowing base</td><td>250</td><td class="bad">0.42x of the $600k limit</td></tr><tr><td>New term loans</td><td>900</td><td></td></tr><tr><td>Equipment OLV</td><td>650</td><td></td></tr><tr><td>Real-estate lending value</td><td>0</td><td></td></tr><tr><td>Hard collateral</td><td>650</td><td class="bad">72% of new term loans</td></tr><tr><td>+ Guarantees (realistic)</td><td>900</td><td class="good">172% with guarantees</td></tr><tr><td>Total connected exposure</td><td>1,500</td><td>see organizational chart</td></tr></tbody></table></div><p><strong>Is the $600k line supported?</strong> At year-end the borrowing base is only $250k, but the line is then almost unused. At the June peak, receivables of $700k (less $20k over 90 days) × 75% = $510k plus $200k of materials × 50% = $100k gives about <strong>$610k</strong>: just enough. Monthly borrowing-base reporting in season is essential.</p><p>Equipment OLV of $650k covers 72% of the equipment loan; with guarantees, coverage is 172%.</p>
+</section><section class="card" id="risks"><h2><span class="section-number">12</span>Key Risks</h2>
+<div class="table-wrap"><table class="risk-table"><caption>Key risk register</caption><thead><tr><th>Risk</th><th>Severity</th><th>Evidence</th></tr></thead><tbody><tr><td>Related-party pricing</td><td class="warn">Medium</td><td>$180k a year to Park Snow vs about $140k market</td></tr><tr><td>Economic dependence</td><td class="warn">Medium</td><td>Park Snow relies on Greenfield for 60% of revenue; $250k loan at the bank</td></tr><tr><td>Weak several guarantee</td><td class="warn">Medium</td><td>Nadia's net worth $400k vs $500k guarantee</td></tr><tr><td>Seasonality and weather</td><td class="warn">Medium</td><td>Line peaks in spring and summer</td></tr><tr><td>Ownership deadlock</td><td class="good">Low</td><td>Three owners, no shareholders' agreement</td></tr></tbody></table></div>
+</section><section class="card" id="mitigants"><h2><span class="section-number">13</span>Risk Mitigants</h2>
+<ul class=""><li><strong>Growing earnings</strong> and recurring contracts.</li><li><strong>Line proven seasonal:</strong> near nil at each year-end.</li><li><strong>Equipment security</strong> of about $650k.</li><li><strong>Owner equity</strong> in the equipment purchase.</li></ul>
+</section><section class="card" id="structure"><h2><span class="section-number">14</span>Recommended Structure and Conditions</h2>
+<div class="two-col"><div class="note-box"><h3>Equipment loan – $900,000</h3><ul class=""><li>5-year amortization, 7.5% fixed</li><li>First charge on the new equipment</li></ul></div><div class="note-box"><h3>Seasonal line – $600,000</h3><ul class=""><li>Margined; monthly borrowing base April–October</li><li>Clean-up: below $100k for 30 consecutive days each winter</li></ul></div></div><h3>Conditions precedent</h3><ol class="cond-list"><li>Signed shareholders' agreement (deadlock, buy-sell, life insurance).</li><li>Several guarantees of Tom Walsh and Nadia Ali, $500k each, with net worth statements.</li><li>Shareholders' resolution approving the Park Snow subcontract at market rates.</li><li>Equipment invoices and registration of the bank's charge.</li></ol><h3>Financial covenants</h3><ul class=""><li><strong>Fixed-charge coverage ≥ 1.25x</strong>, tested annually.</li><li><strong>Related-party contracts at market rates</strong>, disclosed annually.</li><li><strong>Annual clean-up</strong> of the line.</li><li><strong>Distributions</strong> only if fixed-charge coverage after the payment stays ≥ 1.25x (2026: $200k; none assumed in 2027).</li></ul><h3>Monitoring</h3><ul class=""><li>Park Snow Removal file cross-referenced; reviewed together each year.</li><li>Annual review of the full connected group, with the organizational chart redrawn and dated.</li><li>Watch-list trigger if any covenant is breached or quarterly results fall below the lender downside case.</li></ul>
+</section><section class="card" id="recommendation"><h2><span class="section-number">15</span>Final Recommendation</h2>
+<p>We recommend <strong>approval with conditions</strong> of the $900,000 equipment loan and $600,000 seasonal line ($1,500k connected exposure). Park Snow's $250k loan is recorded separately but monitored with Greenfield because of the economic link.</p>
+</section><section class="card" id="appendix"><h2><span class="section-number">A</span>Appendix – Definitions and Key Assumptions</h2>
+<ul class="assume"><li>Funded debt = operating line + current portion of LTD + long-term debt (shareholder loans shown separately).</li><li>DSCR – EBITDA basis = EBITDA ÷ debt service. Lender DSCR = (EBITDA − cash taxes − maintenance CapEx − distributions) ÷ (term-debt service + line interest).</li><li>Prime rate assumed 4.45%; tax rate 20.0%; line interest calculated on the full limit (conservative).</li><li>Pro forma distributions: $0k a year (recommended level).</li><li>Connected exposure adds every facility owed to the bank by entities under common control (see the organizational chart).</li></ul>
+</section>
+      </main>
+      <nav aria-label="Report sections"><h2>Report contents</h2><div><a href="#summary">Executive summary</a><a href="#scorecard">Financial Ratio Scorecard</a><a href="#overview">1. Borrower</a><a href="#orgchart">2. Organizational Chart</a><a href="#request">3. Financing Request</a><a href="#performance">4. Historical Financial Performance</a><a href="#liquidity">5. Liquidity</a><a href="#leverage">6. Leverage</a><a href="#cashflow">7. Cash Flow</a><a href="#proforma">8. Pro Forma Analysis</a><a href="#sensitivity">9. Projections, Downside</a><a href="#repayment">10. Primary</a><a href="#collateral">11. Collateral</a><a href="#risks">12. Key Risks</a><a href="#mitigants">13. Risk Mitigants</a><a href="#structure">14. Recommended Structure</a><a href="#recommendation">15. Final Recommendation</a><a href="#appendix">Appendix – Definitions and Key Assumptions</a></div></nav>
+    </div>
+    <footer>Fictional case prepared for commercial credit-analysis teaching. Amounts in $000s unless stated. <p class="site-footnote" style="margin:8px 0 0;font-size:13px;opacity:.85;">&copy; 2026 Mojgan Samandar. All rights reserved.</p></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Credit memorandum to the relationship manager and independent credit approval for Exercise 5 – Lotus Dental Care Inc..">
+<title>Credit Memo | Lotus Dental Care Inc.</title>
+    <link rel="stylesheet" href="../../../styles/palette.css" />
+<style>
+    :root {
+      --navy: #232845;
+      --blue: #2a74ab;
+      --blue-soft: #dfedf7;
+      --green: #047857;
+      --green-soft: #d1fae5;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #9f1239;
+      --red-soft: #fff1f2;
+      --ink: #232845;
+      --muted: #63698b;
+      --line: #bfdaed;
+      --page: #f4f4f4;
+      --white: #fff;
+      --shadow: 0 12px 30px rgba(35, 40, 69, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .page-shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 32px auto 64px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 48px;
+      color: var(--white);
+      border-radius: 22px;
+      background: linear-gradient(135deg, #232845 0%, #4a5072 65%, #047857 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      bottom: -130px;
+      width: 330px;
+      height: 330px;
+      border: 55px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: #a7f3d0;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 20px 0 0;
+      color: #dfedf7;
+      font-size: 1.08rem;
+    }
+
+    .decision-pills {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .decision-pills span {
+      padding: 7px 13px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .instruction {
+      margin: 24px 0;
+      padding: 19px 22px;
+      border-left: 5px solid var(--amber);
+      border-radius: 12px;
+      background: var(--amber-soft);
+      box-shadow: var(--shadow);
+    }
+
+    .instruction strong { color: #92400e; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    main { min-width: 0; }
+
+    nav {
+      position: sticky;
+      top: 20px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    nav h2 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: .82rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      display: block;
+      padding: 6px 0;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .9rem;
+      line-height: 1.35;
+    }
+
+    nav a:hover { color: var(--blue); }
+
+    .card {
+      margin-bottom: 22px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .section-number {
+      display: inline-grid;
+      width: 32px;
+      height: 32px;
+      margin-right: 9px;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--white);
+      background: var(--blue);
+      font-size: .88rem;
+      vertical-align: 3px;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      color: var(--navy);
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 24px 0 8px;
+      color: var(--green);
+      font-size: 1.06rem;
+    }
+
+    p { margin: 10px 0; }
+    ul, ol { margin: 10px 0; padding-left: 24px; }
+    li + li { margin-top: 5px; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+    }
+
+    .fact {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+    }
+
+    .fact dt {
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .fact dd {
+      margin: 2px 0 0;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 4px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    caption {
+      padding: 12px 15px;
+      color: var(--muted);
+      background: #f4f4f4;
+      text-align: left;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child { text-align: left; }
+    thead th { color: var(--white); background: var(--navy); }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) { background: #f4f4f4; }
+    .total td { color: var(--navy); background: var(--blue-soft); font-weight: 800; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .note-box {
+      padding: 17px 18px;
+      border-radius: 12px;
+      background: var(--green-soft);
+    }
+
+    .note-box.warning { background: var(--red-soft); }
+    .note-box h3 { margin-top: 0; }
+    .note-box.warning h3 { color: var(--red); }
+
+    .formula {
+      margin: 18px 0;
+      padding: 18px;
+      border: 1px dashed var(--blue);
+      border-radius: 12px;
+      color: var(--navy);
+      background: var(--blue-soft);
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .assignment {
+      border-top: 6px solid var(--green);
+    }
+
+    .assignment ol {
+      columns: 2;
+      column-gap: 40px;
+    }
+
+    .assignment li { break-inside: avoid; }
+
+    .writing-area {
+      min-height: 170px;
+      margin-top: 20px;
+      padding: 20px;
+      border: 2px dashed #91bede;
+      border-radius: 12px;
+      color: var(--muted);
+      background: #f4f4f4;
+    }
+
+    footer {
+      margin-top: 26px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .84rem;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: static; order: -1; }
+      nav div { columns: 2; }
+      .hero { padding: 34px 28px; }
+    }
+
+    @media (max-width: 600px) {
+      .page-shell { width: min(100% - 20px, 1120px); margin-top: 10px; }
+      .hero, .card { border-radius: 13px; }
+      .card { padding: 22px 17px; }
+      .facts, .two-col { grid-template-columns: 1fr; }
+      .assignment ol { columns: 1; }
+      nav div { columns: 1; }
+      th, td { padding: 10px 11px; font-size: .88rem; }
+    }
+
+    @media print {
+      @page { size: letter; margin: .55in; }
+      body { background: white; font-size: 10.5pt; }
+      .page-shell { width: 100%; margin: 0; }
+      .hero { padding: 28px; border-radius: 0; box-shadow: none; }
+      .hero h1 { font-size: 26pt; }
+      .layout { display: block; }
+      nav { display: none; }
+      .card, .instruction { break-inside: avoid; box-shadow: none; }
+      .table-wrap { overflow: visible; }
+      .writing-area { min-height: 130px; }
+      footer { display: none; }
+    }
+    /* Compact layout: keep the full case intact while showing more content at once. */
+    body { font-size: 14px; line-height: 1.48; }
+    .page-shell { width: min(1480px, calc(100% - 28px)); margin: 16px auto 28px; }
+    .hero { padding: 26px 30px; border-radius: 16px; }
+    .hero::after { right: -110px; bottom: -170px; width: 270px; height: 270px; border-width: 42px; }
+    .eyebrow { margin-bottom: 5px; font-size: .7rem; }
+    h1 { font-size: clamp(1.7rem, 3.6vw, 2.7rem); }
+    .hero p { margin-top: 10px; font-size: 1rem; }
+    .decision-pills { gap: 7px; margin-top: 14px; }
+    .decision-pills span { padding: 5px 10px; font-size: .8rem; }
+    .instruction { margin: 12px 0; padding: 11px 15px; border-radius: 9px; }
+    .layout { grid-template-columns: minmax(0, 1fr) 205px; gap: 14px; }
+    nav { top: 12px; padding: 14px; border-radius: 12px; }
+    nav h2 { margin-bottom: 6px; font-size: .75rem; }
+    nav a { padding: 4px 0; font-size: .82rem; }
+    .card { margin-bottom: 12px; padding: 18px; border-radius: 12px; }
+    .section-number { width: 26px; height: 26px; margin-right: 6px; border-radius: 7px; font-size: .78rem; }
+    h2 { margin-bottom: 10px; font-size: 1.2rem; }
+    h3 { margin: 14px 0 5px; font-size: .96rem; }
+    p { margin: 6px 0; }
+    ul, ol { margin: 6px 0; padding-left: 20px; }
+    li + li { margin-top: 2px; }
+    .facts { gap: 8px; }
+    .fact { padding: 8px 10px; border-radius: 8px; }
+    .fact dt { font-size: .68rem; }
+    .fact dd { margin-top: 1px; }
+    .table-wrap { margin: 9px 0 3px; border-radius: 8px; }
+    caption { padding: 7px 9px; font-size: .75rem; }
+    th, td { padding: 5px 8px; font-size: .82rem; }
+    th:first-child, td:first-child { white-space: normal; }
+    .two-col { gap: 10px; }
+    .note-box { padding: 10px 12px; border-radius: 9px; }
+    .formula { margin: 10px 0; padding: 10px; font-size: 1rem; }
+    .assignment { border-top-width: 4px; }
+    .assignment ol { column-gap: 24px; }
+    .writing-area { min-height: 105px; margin-top: 12px; padding: 12px; }
+    footer { margin-top: 14px; font-size: .76rem; }
+
+    @media (min-width: 1100px) {
+      .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: static; order: -1; }
+      nav div { columns: 3; }
+    }
+    @media (max-width: 600px) {
+      .page-shell { width: calc(100% - 16px); margin: 8px auto 18px; }
+      .hero { padding: 20px 18px; }
+      .card { padding: 14px 12px; }
+      .facts, .two-col { grid-template-columns: 1fr; }
+      .assignment ol { columns: 1; }
+      nav div { columns: 2; }
+      th, td { padding: 5px 6px; font-size: .76rem; }
+    }
+    @media print {
+      @page { size: letter; margin: .3in; }
+      body { font-size: 8.5pt; line-height: 1.28; }
+      .page-shell { width: 100%; margin: 0; }
+      .hero { padding: 14px 18px; border-radius: 0; box-shadow: none; }
+      .hero h1 { font-size: 19pt; }
+      .hero p { margin-top: 5px; font-size: 9pt; }
+      .decision-pills { margin-top: 7px; }
+      .instruction { margin: 7px 0; padding: 8px 10px; box-shadow: none; }
+      .layout { display: block; }
+      nav { display: none; }
+      .card { margin-bottom: 7px; padding: 10px; border-radius: 0; box-shadow: none; }
+      h2 { margin-bottom: 6px; font-size: 11pt; }
+      h3 { margin: 8px 0 3px; font-size: 9pt; }
+      p { margin: 4px 0; }
+      ul, ol { margin: 4px 0; }
+      li + li { margin-top: 1px; }
+      .fact, .note-box { padding: 6px 8px; }
+      .table-wrap { margin: 5px 0 2px; }
+      caption { padding: 4px 6px; }
+      th, td { padding: 3px 5px; font-size: 7.5pt; }
+      .writing-area { min-height: 70px; margin-top: 7px; padding: 8px; }
+      .card, .instruction { break-inside: avoid; }
+      footer { display: none; }
+    }
+  
+    .exec { border-top: 4px solid var(--green); }
+    .verdict { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin: 4px 0 10px; }
+    .verdict .badge { padding: 6px 14px; border-radius: 999px; background: var(--amber-soft); color: #92400e;
+      border: 1px solid #fbbf24; font-weight: 800; letter-spacing:.02em; }
+    .kpis { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin: 10px 0; }
+    .kpi { padding: 9px 11px; border-radius: 9px; background: var(--blue-soft); }
+    .kpi .k { color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .kpi .v { color: var(--navy); font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .kpi .s { color: var(--muted); font-size: .76rem; }
+    td.good { color: var(--green); background: var(--green-soft) !important; font-weight: 700; }
+    td.warn { color: var(--amber); background: var(--amber-soft) !important; font-weight: 700; }
+    td.bad  { color: var(--red); background: var(--red-soft) !important; font-weight: 700; }
+    td.muted { color: var(--muted); }
+    .grid td, .grid th { text-align: center; }
+    .grid td:first-child, .grid th:first-child { text-align: left; }
+    .legend { display:flex; flex-wrap:wrap; gap:12px; font-size:.78rem; color: var(--muted); margin: 4px 0 8px; }
+    .legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+    .legend .lg::before { background: var(--green-soft); border:1px solid var(--green); }
+    .legend .lw::before { background: var(--amber-soft); border:1px solid var(--amber); }
+    .legend .lb::before { background: var(--red-soft); border:1px solid var(--red); }
+    .small { font-size: .8rem; color: var(--muted); }
+    .assume li { font-size: .84rem; }
+    .risk-table td { white-space: normal; text-align: left; vertical-align: top; }
+    .risk-table td:nth-child(2) { white-space: nowrap; }
+    .cond-list li { margin-top: 4px; }
+    @media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media print { .kpis { grid-template-columns: repeat(4, 1fr); } }
+
+.exnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:8px 10px;border:1px solid #bfdaed;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(35, 40, 69, .06);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.exnav .exhome{color:#63698b;text-decoration:none;font-size:.8rem;font-weight:700;padding:4px 8px}
+.exnav .exhome:hover{color:#2a74ab}
+.exnav .extitle{color:#232845;font-weight:800;font-size:.86rem;margin-right:auto}
+.exnav ol{display:flex;gap:4px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.exnav li{margin:0}
+.exnav a.step{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;color:#353a5a;text-decoration:none;font-size:.8rem;font-weight:700;border:1px solid #bfdaed;background:#f4f4f4}
+.exnav a.step:hover{border-color:#2a74ab;color:#2a74ab}
+.exnav a.step .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#bfdaed;color:#232845;font-size:.7rem}
+.exnav a.step.on{background:#232845;border-color:#232845;color:#fff}
+.exnav a.step.on .n{background:#047857;color:#fff}
+@media print{.exnav{display:none}}
+@media (max-width:600px){.exnav .extitle{width:100%}}
+
+body{background:#dfedf7}
+.memo{width:min(1000px,calc(100% - 28px));margin:16px auto 32px}
+.paper{background:#fff;border:1px solid #bfdaed;border-radius:10px;box-shadow:0 12px 30px rgba(35, 40, 69, .08);padding:34px 40px}
+.letterhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border-bottom:3px solid #232845;padding-bottom:12px;margin-bottom:14px}
+.letterhead .org{color:#232845;font-weight:800;font-size:1.05rem;letter-spacing:.02em}
+.letterhead .org small{display:block;color:#63698b;font-weight:600;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+.letterhead .cls{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9f1239;border:1px solid #fda4af;padding:4px 8px;border-radius:5px;background:#f4f4f4}
+.memo h1{margin:4px 0 12px;color:#232845;font-size:1.5rem;letter-spacing:-.01em}
+.mhdr{display:grid;grid-template-columns:150px 1fr 150px 1fr;border:1px solid #bfdaed;border-radius:8px;overflow:hidden;font-size:.86rem;margin-bottom:14px}
+.mhdr div{padding:6px 10px;border-bottom:1px solid #dfedf7}
+.mhdr .k{background:#f4f4f4;color:#63698b;font-weight:700;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
+.decision{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border-left:5px solid #b45309;background:#fef3c7;border-radius:8px;margin:10px 0 16px}
+.decision strong{color:#92400e;font-size:1.02rem}
+.memo h2{font-size:1.02rem;color:#232845;border-bottom:1px solid #bfdaed;padding-bottom:4px;margin:22px 0 8px}
+.memo h2 .num{color:#047857;margin-right:6px}
+.memo p,.memo li{font-size:.9rem;line-height:1.55}
+.memo td{white-space:normal}
+.memo-fac td:nth-child(n+6){text-align:left;font-size:.78rem}
+.sign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.sigbox{border:1px solid #bfdaed;border-radius:8px;padding:12px;font-size:.84rem;background:#f4f4f4}
+.sigbox h3{margin:0 0 6px;color:#232845;font-size:.86rem}
+.sigline{border-bottom:1px solid #9c9c9c;height:26px;margin:8px 0 2px}
+.sigcap{color:#63698b;font-size:.72rem}
+.chk{display:block;margin:3px 0}
+.chk::before{content:"☐";margin-right:6px;font-size:1rem}
+.commentbox{border:1px dashed #91bede;border-radius:6px;min-height:70px;margin-top:6px;padding:6px;color:#9c9c9c;font-size:.78rem}
+.printbar{display:flex;justify-content:flex-end;gap:8px;margin:0 0 10px}
+.printbar button{border:1px solid #232845;background:#232845;color:#fff;border-radius:7px;padding:6px 12px;font:600 .82rem inherit;cursor:pointer}
+@media (max-width:760px){.paper{padding:20px 16px}.mhdr{grid-template-columns:110px 1fr}.sign{grid-template-columns:1fr}}
+@media print{body{background:#fff}.memo{width:100%;margin:0}.paper{border:0;box-shadow:none;padding:0}.printbar{display:none}.memo h2{break-after:avoid}.sigbox,.table-wrap{break-inside:avoid}}
+
+.orgchart{margin:16px 0 6px;padding:14px;border:1px solid #bfdaed;border-radius:14px;background:#fff;overflow-x:auto}
+.orgchart-svg{display:block;width:100%;min-width:640px;height:auto}
+.org-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 0;font-size:.78rem;color:#63698b}
+.org-legend span{display:inline-flex;align-items:center;gap:6px}
+.org-legend i{display:inline-block;width:18px;height:12px;border-radius:3px;background:#fff}
+.exposure-table td:last-child,.exposure-table th:last-child{text-align:right}
+.exposure-table tr.ext td{color:#63698b;font-style:italic}
+</style>
+</head>
+<body>
+<div class="memo">
+<nav class="exnav" aria-label="Exercise 5 pages"><a class="exhome" href="../cra_index.html#practice-section">← Exercises</a><span class="extitle">Exercise 5 · Lotus Dental Care Inc.</span><ol><li><a class="step" href="Exercise_5_Lotus_Dental_Care_Inc.html"><span class="n">1</span>Case</a></li><li><a class="step" href="Exercise_5_Lotus_Dental_Care_Inc_Analysis.html"><span class="n">2</span>Credit analysis</a></li><li><a class="step" href="Exercise_5_Lotus_Dental_Care_Inc_Dashboard.html"><span class="n">3</span>Model dashboard</a></li><li><a class="step on" href="Exercise_5_Lotus_Dental_Care_Inc_Credit_Memo.html" aria-current="page"><span class="n">4</span>Credit memo</a></li></ol></nav>
+
+<div class="printbar"><button type="button" onclick="window.print()">Print / save as PDF</button></div>
+<article class="paper">
+<header class="letterhead">
+  <div class="org">Commercial Banking – Credit Risk Management<small>Credit Application &amp; Approval Memorandum</small></div>
+  <div class="cls">Confidential – Internal use only</div>
+</header>
+<h1>Credit Memorandum – Lotus Dental Care Inc.</h1>
+<div class="mhdr"><div class="k">To</div><div>Relationship Manager, Commercial Banking<br>Independent Credit Approval (Credit Adjudication)</div><div class="k">From</div><div>Credit Risk Analyst</div><div class="k">Date</div><div>[dd mmm yyyy]</div><div class="k">Review type</div><div>New money</div><div class="k">Borrower</div><div>Lotus Dental Care Inc., Markham ON</div><div class="k">Industry</div><div>General dental practice</div><div class="k">Request</div><div>$800k term loan; $150k operating line</div><div class="k">Total connection</div><div><strong>$950k</strong> requested · $950k recommended</div><div class="k">Risk rating</div><div>Proposed 4 – Good</div><div class="k">Financials</div><div>FY2024–FY2026 annual; FY2027–28 projections</div></div>
+<div class="decision"><strong>Recommendation: APPROVE WITH CONDITIONS</strong><span>As requested; second mortgage on the building signed by both owners; assigned life and disability insurance; shareholder loan postponed.</span></div>
+
+<h2><span class="num">1.</span>Purpose and summary</h2>
+<p>We request approval of an $800,000 five-year term loan for new imaging equipment and chairs, and a $150,000 operating line.</p><p>Coverage is healthy (1.65x on 2026 results) as long as no dividends are paid on top of Mina's salary (lender DSCR 1.26x in the downside). The main risks are key-person dependence and security held outside the company.</p>
+
+<h2><span class="num">2.</span>Facilities</h2>
+<div class="table-wrap"><table class=""><caption>Facility summary ($000s)</caption><thead><tr><th>Facility</th><th>Requested</th><th>Recommended</th><th>Pricing</th><th>Term / amortization</th><th>Security</th></tr></thead><tbody><tr><td>Term loan</td><td>800</td><td>800</td><td>6.00% fixed</td><td>5-year amortization</td><td>Equipment; 2nd mortgage on building</td></tr><tr><td>Operating line</td><td>150</td><td>150</td><td>Prime + 2.00%</td><td>Revolving</td><td>GSA</td></tr><tr><td>Total</td><td>950</td><td>950</td><td></td><td></td><td></td></tr></tbody></table></div>
+
+<h2><span class="num">3.</span>Borrower, ownership and management</h2>
+<p>Lotus Dental Care (14 staff, 11 years) is 100% owned by Dr. Mina Farahani, its only full-time dentist.</p>
+
+<h2><span class="num">3a.</span>Organizational chart and connected exposure</h2>
+<figure class="orgchart"><svg class="orgchart-svg" viewBox="0 0 900 390" role="img" aria-label="Organizational chart – Lotus Dental Care Inc." font-family="Inter, DM Sans, sans-serif"><defs><marker id="p3-mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#047857"/></marker><marker id="p3-mf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker></defs><g><path d="M210 99 V164.5 H210 V230" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M270 99 V160 H640 V230" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M660 79 V180 H740 V230" fill="none" stroke="#4a5072" stroke-width="2"/><path d="M400 279.2 C440 279.2 500 268.4 540 268.4" fill="none" stroke="#b45309" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#p3-mf)"/><path d="M120 59.5 C50 59.5 10 273.1 80 273.1" fill="none" stroke="#b45309" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#p3-mf)"/></g><g><rect x="122" y="24" width="240" height="79" rx="28" fill="rgba(21,26,61,.06)"/><rect x="120" y="20" width="240" height="79" rx="28" fill="#f4f4f4" stroke="#047857" stroke-width="2.2"/><rect x="177.1" y="32" width="125.8" height="17" rx="8.5" fill="#d1fae5"/><text x="240" y="44" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#047857">PERSONAL GUARANTOR</text><text x="240" y="67" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Dr. Mina Farahani</text><text x="240" y="84" text-anchor="middle" font-size="12" fill="#63698b">100% shareholder · unlimited PG</text><rect x="542" y="24" width="240" height="59" rx="28" fill="rgba(21,26,61,.06)"/><rect x="540" y="20" width="240" height="59" rx="28" fill="#f4f4f4" stroke="#63698b" stroke-width="1.6"/><text x="660" y="47" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Reza Farahani</text><text x="660" y="64" text-anchor="middle" font-size="12" fill="#63698b">Spouse · no guarantee</text><rect x="82" y="234" width="320" height="123" rx="10" fill="rgba(21,26,61,.06)"/><rect x="80" y="230" width="320" height="123" rx="10" fill="#f1f7fb" stroke="#095489" stroke-width="3"/><rect x="207.6" y="242" width="64.8" height="17" rx="8.5" fill="#095489"/><text x="240" y="254" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#fff">BORROWER</text><text x="240" y="277" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Lotus Dental Care Inc.</text><text x="240" y="294" text-anchor="middle" font-size="12" fill="#63698b">Dental clinic</text><line x1="92" x2="388" y1="303" y2="303" stroke="#91bede" stroke-width="1"/><text x="94" y="321" font-size="12" fill="#232845">Term loan (requested)</text><text x="386" y="321" text-anchor="end" font-size="12" font-weight="700" fill="#095489">$800k</text><text x="94" y="338" font-size="12" fill="#232845">Operating line (requested)</text><text x="386" y="338" text-anchor="end" font-size="12" font-weight="700" fill="#095489">$150k</text><rect x="542" y="234" width="300" height="96" rx="10" fill="rgba(21,26,61,.06)"/><rect x="540" y="230" width="300" height="96" rx="10" fill="#fff" stroke="#b45309" stroke-width="2" stroke-dasharray="7 5"/><rect x="639.3" y="242" width="101.4" height="17" rx="8.5" fill="#fef3c7"/><text x="690" y="254" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="#b45309">PERSONAL ASSET</text><text x="690" y="277" text-anchor="middle" font-size="14.5" font-weight="700" fill="#151a3d">Clinic building</text><text x="690" y="294" text-anchor="middle" font-size="12" fill="#63698b">Owned by Mina &amp; Reza personally</text><text x="690" y="311" text-anchor="middle" font-size="12" fill="#63698b">≈ $1.4M · $500k mortgage elsewhere</text></g><g><rect x="190.1" y="205.8" width="39.8" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="210" y="220.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">100%</text><rect x="623.3" y="205.8" width="33.3" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="640" y="220.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">50%</text><rect x="723.3" y="205.8" width="33.3" height="20.5" rx="10.2" fill="#fff" stroke="#095489" stroke-width="1.2"/><text x="740" y="220.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#095489">50%</text><rect x="423" y="263.8" width="94.1" height="20" rx="10" fill="#fffaf0" stroke="#b45309" stroke-width="1.2"/><text x="470" y="277.8" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Rent $120k/yr</text><rect x="27.7" y="156.3" width="149.5" height="20" rx="10" fill="#fffaf0" stroke="#b45309" stroke-width="1.2"/><text x="102.5" y="170.2" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Shareholder loan $200k</text></g></svg><div class="org-legend"><span><i style="border:3px solid #095489;background:#f1f7fb"></i>Borrower</span><span><i style="border:2px solid #047857"></i>Guarantor</span><span><i style="border:2px dashed #b45309"></i>Related · no guarantee</span><span><i style="border:2px dashed #2a74ab"></i>Connected borrower</span><span><i style="border:2px dashed #9c9c9c;background:#fafafa"></i>Third party</span><span><b style="color:#4a5072">━</b> Ownership %</span><span><b style="color:#047857">╍▶</b> Guarantee</span><span><b style="color:#b45309">┈▶</b> Money flow (rent, loans, fees)</span></div></figure>
+<p>The clinic building is owned personally by Mina and her spouse Reza (50/50), not by the company, and is leased to the clinic for $120k a year without a written lease. Mina has lent the clinic $200k.</p>
+<div class="table-wrap"><table class="exposure-table"><caption>Connected exposure to the bank</caption><thead><tr><th>Entity</th><th>Facility</th><th>Amount</th></tr></thead><tbody><tr class=""><td>Lotus Dental Care Inc.</td><td>Term loan (requested)</td><td>$800k</td></tr><tr class=""><td>Lotus Dental Care Inc.</td><td>Operating line (requested)</td><td>$150k</td></tr><tr class="total"><td colspan="2">Total connected exposure</td><td>$950k</td></tr></tbody></table></div>
+
+<h2><span class="num">4.</span>Financial analysis</h2>
+<div class="table-wrap"><table class=""><caption>Financial summary ($000s)</caption><thead><tr><th></th><th>FY2024</th><th>FY2025</th><th>FY2026</th><th>Pro forma / 2027</th></tr></thead><tbody><tr><td>Revenue</td><td>1,650</td><td>1,780</td><td>1,900</td><td>2,100 mgmt</td></tr><tr><td>EBITDA</td><td>330</td><td>350</td><td>380</td><td>450 mgmt</td></tr><tr><td>EBITDA margin</td><td>20.0%</td><td>19.7%</td><td>20.0%</td><td>—</td></tr><tr><td>Net income</td><td>200</td><td>215</td><td>238</td><td>180</td></tr><tr><td>Funded debt / EBITDA</td><td>0.59x</td><td>0.43x</td><td>0.30x</td><td>2.41x PF</td></tr><tr><td>Total liabilities / equity</td><td>1.94x</td><td>1.48x</td><td>1.14x</td><td>3.22x PF</td></tr><tr><td>Current ratio</td><td>1.71x</td><td>2.07x</td><td>2.37x</td><td>0.73x PF</td></tr><tr><td>Free cash flow after distributions</td><td>20</td><td>80</td><td>83</td><td>—</td></tr></tbody></table></div>
+<p>Revenue grew 15.2% from 2024 to 2026, reaching $1,900k. Gross margin moved from 57.6% to 57.4% and EBITDA from $330k to $380k, so the EBITDA margin is stable (20.0% → 20.0%). Net income was $238k in 2026 and return on equity 62.1%.</p><p>Funded debt was 0.30x of EBITDA in 2026 and becomes 2.41x after closing, within the 3.0–3.5x range typical for a mid-market borrower. Total liabilities to equity moves from 1.14x to 3.22x, and equity is 46.8% of total assets. EBITDA covers 2027 pro forma interest 5.97x.</p>
+<p>Full ratio detail is in the <a href="Exercise_5_Lotus_Dental_Care_Inc_Analysis.html">credit analysis</a> and the <a href="Exercise_5_Lotus_Dental_Care_Inc_Dashboard.html">model dashboard</a>.</p>
+
+<h2><span class="num">5.</span>Repayment capacity</h2>
+<div class="table-wrap"><table class=""><caption>Repayment capacity on the new structure ($000s)</caption><thead><tr><th>Scenario</th><th>EBITDA</th><th>EBITDA ÷ term DS</th><th>Lender DSCR</th></tr></thead><tbody><tr><td>2026 run-rate</td><td>380</td><td class="good">1.65x</td><td class="good">1.33x</td></tr><tr><td>Management 2027</td><td>450</td><td class="good">1.96x</td><td class="good">1.58x</td></tr><tr><td>Lender downside 2027</td><td>360</td><td class="good">1.57x</td><td class="good">1.26x</td></tr><tr><td>Management 2028</td><td>490</td><td class="good">2.13x</td><td class="good">1.72x</td></tr></tbody></table></div>
+<p>On the new structure the lender DSCR is 1.58x on management's 2027 plan (meets policy) and 1.72x in 2028. In the lender downside it is <strong>1.26x</strong>, which meets policy; the surplus after debt service is $62k.</p>
+
+<h2><span class="num">6.</span>Security and margin</h2>
+<div class="table-wrap"><table class=""><caption>Security and margin ($000s)</caption><thead><tr><th>Item</th><th>Value</th><th>Coverage / comment</th></tr></thead><tbody><tr><td>Receivables</td><td>100</td><td>less ineligible 10 × 75%</td></tr><tr><td>Inventory</td><td>50</td><td>less ineligible 0 × 50%</td></tr><tr><td>Borrowing base</td><td>92</td><td class="bad">0.62x of the $150k limit</td></tr><tr><td>New term loans</td><td>800</td><td></td></tr><tr><td>Equipment OLV</td><td>350</td><td></td></tr><tr><td>Real-estate lending value</td><td>550</td><td></td></tr><tr><td>Hard collateral</td><td>900</td><td class="good">112% of new term loans</td></tr><tr><td>+ Guarantees (realistic)</td><td>300</td><td class="good">150% with guarantees</td></tr><tr><td>Total connected exposure</td><td>950</td><td>see organizational chart</td></tr></tbody></table></div>
+<p>First charge on the new equipment; GSA; second collateral mortgage on the building; Mina's unlimited guarantee; assigned insurance.</p>
+
+<h2><span class="num">7.</span>Risk rating</h2>
+<div class="table-wrap"><table class="risk-table"><caption>Borrower risk rating rationale</caption><thead><tr><th>Factor</th><th>Assessment</th><th>Comment</th></tr></thead><tbody><tr><td>Repayment capacity</td><td class="warn">Acceptable</td><td>Lender DSCR 1.58x plan / 1.26x downside</td></tr><tr><td>Profitability</td><td class="good">Strong</td><td>EBITDA margin 20.0%</td></tr><tr><td>Leverage</td><td class="good">Strong</td><td>Funded debt / EBITDA 2.41x pro forma</td></tr><tr><td>Security</td><td class="good">Strong</td><td>Hard collateral 112% of term loans; 150% with guarantees</td></tr></tbody></table></div>
+
+<h2><span class="num">8.</span>Key risks and mitigants</h2>
+<div class="table-wrap"><table class="risk-table"><caption>Key risks and mitigants</caption><thead><tr><th>Risk</th><th>Mitigant / structure response</th></tr></thead><tbody><tr><td>Key-person dependence</td><td>Assigned life ($800k) and disability insurance</td></tr><tr><td>Security outside the company</td><td>Second collateral mortgage signed by both owners</td></tr><tr><td>Cash leaving the clinic</td><td>Written lease at market rent; postponement agreement</td></tr><tr><td>Growth plan</td><td>Downside still covers term-debt service</td></tr></tbody></table></div>
+
+<h2><span class="num">9.</span>Policy exceptions</h2>
+<p>No policy exceptions are requested.</p>
+
+<h2><span class="num">10.</span>Terms and conditions</h2>
+<p><strong>Conditions precedent to first advance</strong></p>
+<ol class=""><li>Second collateral mortgage on the building signed by Mina and Reza Farahani, with independent legal advice for Reza.</li><li>Postponement and subordination of the $200k shareholder loan.</li><li>Written 10-year lease at market rent between the owners and the clinic.</li><li>Life insurance of at least $800k and disability insurance on Mina, assigned to the bank.</li><li>Mina's unlimited guarantee with a current net worth statement.</li></ol>
+<div class="table-wrap"><table class=""><caption>Financial covenants</caption><thead><tr><th>Covenant</th><th>Requirement</th><th>Testing</th></tr></thead><tbody><tr><td>DSCR (EBITDA ÷ term DS)</td><td>≥ 1.25x</td><td>Annual</td></tr><tr><td>Dividends</td><td>Only if lender DSCR after payment ≥ 1.25x</td><td>Annual</td></tr><tr><td>Shareholder loan</td><td>No repayment without consent</td><td>Ongoing</td></tr></tbody></table></div>
+<div class="table-wrap"><table class=""><caption>Reporting requirements</caption><thead><tr><th>Report</th><th>Frequency</th><th>Due</th></tr></thead><tbody><tr><td>Borrowing-base certificate with aged A/R and A/P listings</td><td>Monthly</td><td>20 days after month-end</td></tr><tr><td>Annual financial statements (review engagement or better) with covenant certificate</td><td>Annual</td><td>120 days after year-end</td></tr><tr><td>Internal quarterly financial statements</td><td>Quarterly</td><td>45 days after quarter-end</td></tr><tr><td>Personal net worth statements of guarantors</td><td>Annual</td><td>With annual statements</td></tr></tbody></table></div>
+
+<h2><span class="num">11.</span>Recommendation</h2>
+<p>We recommend <strong>approval with conditions</strong> for a total connection of $950k, risk rating 4 (Good).</p>
+
+<h2><span class="num">12.</span>Sign-off</h2>
+<div class="sign">
+  <div class="sigbox"><h3>Prepared by – Credit Risk Analyst</h3>
+    <span class="chk">Analysis complete; recommendation as above</span>
+    <div class="sigline"></div><div class="sigcap">Name / signature</div>
+    <div class="sigline"></div><div class="sigcap">Date</div></div>
+  <div class="sigbox"><h3>Relationship Manager</h3>
+    <span class="chk">Concur with recommendation</span>
+    <span class="chk">Do not concur (comments below)</span>
+    <div class="sigline"></div><div class="sigcap">Name / signature</div>
+    <div class="sigline"></div><div class="sigcap">Date</div>
+    <div class="commentbox">RM comments</div></div>
+  <div class="sigbox"><h3>Independent Credit Approval</h3>
+    <span class="chk">Approved as recommended</span>
+    <span class="chk">Approved with amendments</span>
+    <span class="chk">Declined</span>
+    <div class="sigline"></div><div class="sigcap">Approver / authority level</div>
+    <div class="sigline"></div><div class="sigcap">Date</div>
+    <div class="commentbox">Approval conditions / comments</div></div>
+</div>
+<p class="small" style="margin-top:16px">Fictional case prepared for commercial credit-analysis teaching. Amounts in $000s unless stated. Assumptions not given in the case are listed in the credit analysis appendix.</p>
+</article>
+
+</div>
+
+<footer class="site-footnote" style="clear:both;position:relative;z-index:1;text-align:center;padding:24px 16px;font-family:Inter,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:13px;color:#63698b;">&copy; 2026 Mojgan Samandar. All rights reserved.</footer>
+</body>
+</html>

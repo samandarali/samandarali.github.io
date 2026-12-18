@@ -74,6 +74,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modalBox">
       <span class="tag" id="modalTag">Method</span>
       <h2 id="modalTitle"></h2>
+      <p class="modal-fullname" id="modalFullName" hidden></p>
       <div id="methodSections">
         <h3>What it is</h3>
         <p id="modalExplain"></p>
@@ -131,6 +132,10 @@
 
   <script>
     // ---- Data ----------------------------------------------------------
+    // Full names for abbreviated method boxes, shown under the title in the pop-up
+    const fullNames = {
+      'PCT': 'Parallel Controlled Trial (parallel-group randomized trial)',
+    };
     const m = (name, d, w, a, slug) => ({ type: 'method', name, d, w, a, link: 'methodologies/' + slug + '.html' });
     const data = {
       name: 'Causal Inference Methods', type: 'root', children: [
@@ -397,6 +402,13 @@
       li.setAttribute('role', 'treeitem');
       const hasKids = !!(node.children && node.children.length);
       if (!hasKids) li.classList.add('no-children');
+      // Known / No Known Treatment and the three levels below them: on wide screens their
+      // options open beside them (see .opens-side in CSS). fitTree() stacks the deepest
+      // of these levels again whenever the tree would not fit the window.
+      if (hasKids && depth >= 1 && depth <= 4) {
+        li.classList.add('opens-side');
+        li.dataset.depth = depth;
+      }
 
       const row = document.createElement('div');
       row.className = 'node-row';
@@ -459,6 +471,7 @@
           const open = toggle.getAttribute('aria-expanded') === 'true';
           toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
           childrenWrap.classList.toggle('collapsed', open);
+          fitTree();
           setActive(li, fullPath);
         };
         toggle.addEventListener('click', doToggle);
@@ -497,21 +510,47 @@
       treeEl.appendChild(rootLi);
     })();
 
+    // Sideways branches only while the window has room: if the tree is wider than the
+    // page, the deepest sideways level opens underneath again, then the next one up.
+    function fitTree() {
+      const sideLis = [...treeEl.querySelectorAll('li.opens-side')];
+      sideLis.forEach(l => l.classList.remove('stacked'));
+      if (!window.matchMedia('(min-width: 900px)').matches) return;
+      const box = treeEl.parentElement;
+      for (let d = 4; d >= 1 && box.scrollWidth > box.clientWidth + 1; d--) {
+        sideLis.forEach(l => { if (l.dataset.depth === String(d)) l.classList.add('stacked'); });
+      }
+    }
+    let fitFrame = 0;
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(fitFrame);
+      fitFrame = requestAnimationFrame(fitTree);
+    });
+    fitTree();
+
     document.getElementById('expandAll').addEventListener('click', () => {
       document.querySelectorAll('.toggle[aria-expanded]').forEach(t => t.setAttribute('aria-expanded', 'true'));
       document.querySelectorAll('.children').forEach(c => c.classList.remove('collapsed'));
+      fitTree();
     });
     document.getElementById('collapseAll').addEventListener('click', () => {
       document.querySelectorAll('.toggle[aria-expanded]').forEach((t, i) => { if (i > 0) t.setAttribute('aria-expanded', 'false'); });
       document.querySelectorAll('.children').forEach((c, i) => { if (i > 0) c.classList.add('collapsed'); });
       document.querySelector('.tree > li > .children') && document.querySelector('.tree > li > .children').classList.remove('collapsed');
       document.querySelector('.tree > li > .node-row > .toggle') && document.querySelector('.tree > li > .node-row > .toggle').setAttribute('aria-expanded', 'true');
+      fitTree();
     });
 
     // ---- Modal ----------------------------------------------------------
     const backdrop = document.getElementById('modalBackdrop');
     const modalBox = document.getElementById('modalBox');
     let lastFocused = null;
+
+    function setFullName(name) {
+      const el = document.getElementById('modalFullName');
+      el.textContent = fullNames[name] || '';
+      el.hidden = !fullNames[name];
+    }
 
     function openModal(node) {
       document.getElementById('modalTag').textContent = 'Method';
@@ -521,6 +560,7 @@
       document.getElementById('modalLink').style.display = 'inline-flex';
 
       document.getElementById('modalTitle').textContent = node.name;
+      setFullName(node.name);
       document.getElementById('modalExplain').textContent = node.d;
       document.getElementById('modalWhen').textContent = node.w;
       document.getElementById('modalAssume').textContent = node.a;
@@ -537,6 +577,7 @@
       document.getElementById('modalLink').style.display = 'none';
 
       document.getElementById('modalTitle').textContent = node.name;
+      setFullName(node.name);
       document.getElementById('defIntro').textContent = node.def.intro;
       document.getElementById('defOutro').textContent = node.def.outro;
       const visualization = document.getElementById('defVisualization');
