@@ -74,12 +74,29 @@
     .flow b.n { width: 32px; height: 32px; border-radius: 50%; background: var(--brand); color: #fff; display: grid;
       place-items: center; font-size: 15px; }
     .flow .what { display: block; font-weight: 600; color: var(--brand-dark); }
+    .toc li.part { padding: 18px 0 4px 16px; font-size: 12px; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--brand); }
+    .toc li.part:first-of-type { padding-top: 4px; }
+    .flow li.flow-part { display: block; padding: 14px 0 0; border: 0; background: none; font-size: 13px; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
+    .flow b.n { font-size: 14px; }
+    .part-head { margin: 24px 0 36px; padding: 28px 0 0; border-top: 2px solid var(--brand-dark); scroll-margin-top: 72px; }
+    .part-head .part-no { margin: 0 0 6px; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--brand); }
+    .part-head h2 { margin: 0 0 14px; font-size: 38px; }
+    .part-head p:last-child { margin: 0; }
+    .toc li.part a { padding: 0; margin: 0; border: 0; color: inherit; }
+    .toc li.part a:hover { color: var(--brand-dark); text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 760px) { .part-head h2 { font-size: 32px; } }
     .flow .why { display: block; color: var(--ink-2); font-size: 15px; }
     ol.criteria li { margin-bottom: 8px; }
     .verdicts tr.yes td { background: var(--brand-tint); }
     .verdicts td:nth-child(3) { white-space: nowrap; }
     .legend td:first-child { white-space: nowrap; }
     .table-scroll { overflow-x: auto; }
+    .audiences > div { min-width: 0; }
+    .audiences .eq { border-top: 1px solid #e3e9ee; padding: 14px 18px; }
+    @media (max-width: 760px) { .legend td:first-child { white-space: normal; } }
     details.code { border: 1px solid #d5dee6; border-radius: 8px; margin: 12px 0 22px; background: #fbfcfd; }
     details.code summary { cursor: pointer; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 4px 14px;
       align-items: baseline; font-size: 14.5px; }
@@ -103,7 +120,26 @@
     .types .mk { stroke: #c4461a; stroke-width: 1; stroke-dasharray: 2 3; }
     .types figcaption { font-size: 14px; color: var(--ink-2); margin-top: 8px; }
     .types figcaption b { display: block; color: var(--ink); }
-    @media (max-width: 760px) { .types { grid-template-columns: 1fr; } }
+    .types.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
+    .types .dot { fill: #1c6aa6; }
+    .types .jump { stroke: #c4461a; stroke-width: 2.5; stroke-dasharray: 3 2; }
+    .types .lbl { font: 600 9px Inter, sans-serif; fill: #c4461a; }
+    .types .axl { font: 8px Inter, sans-serif; fill: #6b7780; }
+    @media (max-width: 760px) { .types, .types.two { grid-template-columns: 1fr; } }
+    /* Pop-up explanation for a clickable term */
+    .term { font: inherit; color: var(--brand); background: none; border: 0; padding: 0; cursor: pointer;
+      text-decoration: underline dotted; text-underline-offset: 3px; }
+    .term:hover, .term:focus-visible { color: var(--brand-dark); text-decoration-style: solid; }
+    dialog.explain { max-width: 640px; width: calc(100% - 32px); border: 0; border-radius: 12px; padding: 28px 28px 22px;
+      box-shadow: 0 18px 50px rgba(6, 53, 86, .25); color: var(--ink); line-height: 1.6; }
+    dialog.explain::backdrop { background: rgba(6, 53, 86, .45); }
+    dialog.explain h3 { margin: 0 32px 12px 0; color: var(--brand-dark); font-size: 21px; }
+    dialog.explain p, dialog.explain li { font-size: 16px; }
+    dialog.explain ol { padding-left: 22px; }
+    dialog.explain .eq { margin: 10px 0 14px; }
+    dialog.explain .close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--rule); background: #fff; font-size: 20px; line-height: 1; cursor: pointer; color: var(--ink-2); }
+    dialog.explain .close:hover { background: var(--brand-tint); color: var(--brand-dark); }
   </style>
 </head>
 
@@ -190,17 +226,21 @@
         <h2><a href="#top" title="Back to the top of the page">On this page <span aria-hidden="true">&uarr;</span></a></h2>
         <ol>
           <li><a href="#overview">Overview</a></li>
-          <li><a href="#step1">1 · Data and what we look for</a></li>
-          <li><a href="#step2">2 · Choosing the models</a></li>
-          <li><a href="#step3">3 · Joinpoint regression</a></li>
-          <li><a href="#step4">4 · Testing each break</a></li>
-          <li><a href="#step5">5 · Robustness checks</a></li>
-          <li><a href="#step6">6 · Searching for shocks</a></li>
-          <li><a href="#step7">7 · Chen–Liu cross-check</a></li>
-          <li><a href="#step8">8 · 1957 and COVID-19</a></li>
-          <li><a href="#step9">9 · Diagnostics</a></li>
-          <li><a href="#step10">10 · By business category</a></li>
-          <li><a href="#step11">11 · Out-of-sample check</a></li>
+          <li class="part"><a href="#part-a">A · Groundwork</a></li>
+          <li><a href="#step1">A1 · Data and what we look for</a></li>
+          <li><a href="#step2">A2 · Choosing the models</a></li>
+          <li class="part"><a href="#part-b">B · Structural breaks</a></li>
+          <li><a href="#step3">B1 · Joinpoint regression</a></li>
+          <li><a href="#step4">B2 · Testing each break</a></li>
+          <li><a href="#step5">B3 · Robustness checks</a></li>
+          <li class="part"><a href="#part-c">C · Shocks</a></li>
+          <li><a href="#step6">C1 · Searching for shocks</a></li>
+          <li><a href="#step7">C2 · Chen–Liu cross-check</a></li>
+          <li><a href="#step8">C3 · 1957 and COVID-19</a></li>
+          <li class="part"><a href="#part-d">D · Checks for both</a></li>
+          <li><a href="#step9">D1 · Diagnostics</a></li>
+          <li><a href="#step10">D2 · By business category</a></li>
+          <li><a href="#step11">D3 · Out-of-sample check</a></li>
           <li><a href="#summary">All methods in one table</a></li>
           <li><a href="#limits">Limitations and code</a></li>
         </ol>
@@ -217,47 +257,48 @@
             year grow at one steady pace, in separate phases, or with sudden shocks?</strong> No single statistical model
             answers all of that. The study uses different models for different sub-questions, and checks each answer with a
             method that makes different assumptions.</p>
-          <p>The whole method has three parts:</p>
-          <div class="audiences three">
-            <div>
-              <h3>1. Find the breaks</h3>
-              <p>When did the long-run growth rate change? <em>Joinpoint regression on log-transformed counts</em>
-                (<a href="#step3">Step 3</a>).</p>
-            </div>
-            <div class="sky">
-              <h3>2. Validate them</h3>
-              <p>Are those breaks real and robust? <em>Four tests per break, Bai–Perron and stability tests</em>
-                (<a href="#step4">Steps 4–5</a>).</p>
-            </div>
-            <div class="warn">
-              <h3>3. Analyse shocks</h3>
-              <p>Were departures from the trend temporary or lasting? <em>Negative-binomial count models, a year-by-year
-                search with a bootstrap, and interrupted time series</em> (<a href="#step6">Steps 6–8</a>).</p>
-            </div>
-          </div>
-          <p>The eleven steps below follow the order of the work. Each one says what it is for, explains its equation in
-            words before showing it, gives a worked example from the data, and ends with the R code that ran it.</p>
-          <ol class="flow">
-            <li><b class="n">1</b><div><a href="#step1" class="what">Prepare the data and define what to look for</a><span class="why">80 annual counts, 1946–2025, and three kinds of change: a bend, a one-off shock, a lasting jump.</span></div></li>
-            <li><b class="n">2</b><div><a href="#step2" class="what">Choose the models</a><span class="why">The counts vary far too much for a Poisson model, so two complementary models are used: a linear model on log(1 + count) and a negative-binomial count model.</span></div></li>
-            <li><b class="n">3</b><div><a href="#step3" class="what">Find the growth phases (joinpoint regression)</a><span class="why">A line that can bend at turning points, with three known one-off years set aside. BIC picks the number of bends.</span></div></li>
-            <li><b class="n">4</b><div><a href="#step4" class="what">Test each break four ways</a><span class="why">OLS, Newey–West, a count-model likelihood-ratio test and a drop-the-break F test.</span></div></li>
-            <li><b class="n">5</b><div><a href="#step5" class="what">Check with other break methods</a><span class="why">Bai–Perron, sup-F, CUSUM, MOSUM and Chow tests.</span></div></li>
-            <li><b class="n">6</b><div><a href="#step6" class="what">Search every year for shocks</a><span class="why">A likelihood-ratio search on the count model, with a bootstrap to allow for testing 80 years.</span></div></li>
-            <li><b class="n">7</b><div><a href="#step7" class="what">Cross-check shocks with Chen–Liu</a><span class="why">An independent time-series (ARIMA) outlier search.</span></div></li>
-            <li><b class="n">8</b><div><a href="#step8" class="what">Test the known events: 1957 and COVID-19</a><span class="why">Competing models compared by AIC, BIC and likelihood-ratio tests.</span></div></li>
-            <li><b class="n">9</b><div><a href="#step9" class="what">Check the assumptions</a><span class="why">Overdispersion, unit roots, autocorrelation and residual tests.</span></div></li>
-            <li><b class="n">10</b><div><a href="#step10" class="what">Repeat for seven business categories</a><span class="why">Do the totals hide different sector stories?</span></div></li>
-            <li><b class="n">11</b><div><a href="#step11" class="what">Check against 2026</a><span class="why">The model's projection against the partial 2026 data.</span></div></li>
-          </ol>
+          <p>The work has two separate analyses: <strong>structural breaks</strong> (Part B) and <strong>shocks</strong>
+            (Part C). Both build on the data and models set up in Part A, and the checks in Part D apply to both.</p>
+          <p><strong><a href="#part-a">Groundwork</a>.</strong> Both analyses start from the same place. The data are turned into one clean
+            series of 80 annual counts, 1946–2025, and the study defines the three kinds of change it looks for: a bend in
+            the trend, a one-off shock and a lasting jump (<a href="#step1">Step A1</a>). The counts vary far too much for a
+            Poisson model, so two complementary models are used throughout: a linear model on log(1 + count) and a
+            negative-binomial count model (<a href="#step2">Step A2</a>).</p>
+          <p><strong><a href="#part-b">Structural breaks</a>.</strong> When did the long-run growth rate change? Joinpoint regression on
+            log-transformed counts fits a line that can bend at turning points, with three known one-off years set aside.
+            The Davies test confirms that there is at least one bend, and the BIC picks how many (<a href="#step3">Step
+            B1</a>). Each bend is then tested four ways: OLS, Newey–West, a count-model likelihood-ratio test and a
+            drop-the-break F test (<a href="#step4">Step B2</a>). Finally, Bai–Perron, sup-F, CUSUM, MOSUM and Chow tests
+            check that the result does not depend on joinpoint regression's assumption that the line stays joined at each
+            break (<a href="#step5">Step B3</a>).</p>
+          <p><strong><a href="#part-c">Shocks</a>.</strong> Were departures from the trend temporary or lasting? Every year is searched for a
+            shock with a likelihood-ratio search on the negative-binomial count model, using a bootstrap to allow for
+            testing 80 years (<a href="#step6">Step C1</a>). An independent time-series (ARIMA) outlier search
+            cross-checks the result (<a href="#step7">Step C2</a>). The two events with known dates, 1957 and COVID-19, are
+            then tested directly: competing models are compared by AIC, BIC and likelihood-ratio tests, an interrupted
+            time-series design (<a href="#step8">Step C3</a>).</p>
+          <p><strong><a href="#part-d">Checks for both</a>.</strong> The assumptions behind the models are checked with overdispersion, unit-root,
+            autocorrelation and residual tests (<a href="#step9">Step D1</a>). Both analyses are repeated for seven business
+            categories, to see whether the totals hide different sector stories (<a href="#step10">Step D2</a>), and the
+            model's projection is compared with the partial 2026 data (<a href="#step11">Step D3</a>).</p>
+          <p>Each step below says what it is for, explains its equation in words before showing it, gives a worked example
+            from the data, and ends with the R code that ran it.</p>
         </section>
 
-        <!-- Step 1 -->
+        <!-- Step A1 -->
+        <div class="part-head" id="part-a">
+          <p class="part-no">Part A</p>
+          <h2>Groundwork</h2>
+          <p>Shared by both analyses: the data, what counts as a change, and the two models used throughout.</p>
+        </div>
         <section id="step1">
-          <p class="kicker">Step 1</p>
+          <p class="kicker">Groundwork · Step A1</p>
           <h2>Data preparation, and the three kinds of change</h2>
           <p class="aim"><b>Aim:</b> build one clean annual series and be precise about what counts as a "change".</p>
-          <h3>1.1 The series</h3>
+          <p class="intro">This is where the work starts. Before any model is fitted, this step builds the annual series that every later
+            step uses, and defines the three kinds of change the study looks for: a bend in the trend, a one-off shock and a
+            lasting jump. The first kind is the subject of Part B; the other two are the subject of Part C.</p>
+          <h3>A1.1 The series</h3>
           <p>The source is the <strong>Business Licences and Permits</strong> dataset of the City of Toronto's Municipal
             Licensing &amp; Standards division on Toronto Open Data (extract dated 2026-11-14, 160,248 records). Each record is
             counted in the calendar year of its <code>Issued</code> date. Four records have no issue date and 23 are dated
@@ -265,14 +306,14 @@
           <p>The variable studied is <var>y<sub>t</sub></var>, <strong>the number of licences issued in year
             <var>t</var></strong>. The estimation sample is the 80 complete years 1946–2025 (154,715 licences). Time is
             counted as <var>t</var> = 1 in 1946, 2 in 1947, … , 80 in 2025. The part-year 2026 (5,506 licences up to
-            14 November) is kept out of the estimation and used only as a check in <a href="#step11">Step 11</a>.</p>
-          <h3>1.2 Data caveats that shape the method</h3>
+            14 November) is kept out of the estimation and used only as a check in <a href="#step11">Step D3</a>.</p>
+          <h3>A1.2 Data caveats that shape the method</h3>
           <ul>
             <li><strong>Surviving records.</strong> Years before about 1990 most likely hold only licences still on file, so
               their counts are small and patchy.</li>
             <li><strong>Placeholder dates.</strong> When old records moved between systems, often only the year was known and
               the record was stamped <strong>1 January</strong>. A pile-up of 1 January dates points to a records event, not
-              to business activity. This matters in <a href="#dummies">Step 3.3</a>.</li>
+              to business activity. This matters in <a href="#dummies">Step B1.3</a>.</li>
           </ul>
           <details class="code"><summary><span class="code-t">R code: build the annual series</span><span class="code-src">analysis.R, lines 10–50</span></summary><pre><code>suppressPackageStartupMessages({
   library(readr); library(MASS); library(strucchange); library(segmented)
@@ -315,7 +356,7 @@ n &lt;- nrow(df)
 pulse &lt;- function(yr) as.numeric(df$year == yr)
 step  &lt;- function(yr) as.numeric(df$year &gt;= yr)
 hinge &lt;- function(yr) pmax(df$year - yr + 1, 0)   # 1 in yr, 2 next year, ...</code></pre></details>
-          <h3>1.3 What are we looking for?</h3>
+          <h3>A1.3 What are we looking for?</h3>
           <p>Looking at the chart suggests periods of fast growth, a plateau and a few odd years, but the eye cannot tell
             which of these are real. The study separates three different kinds of change. Keeping them apart is the basis for
             everything that follows:</p>
@@ -326,7 +367,7 @@ hinge &lt;- function(yr) pmax(df$year - yr + 1, 0)   # 1 in yr, 2 next year, ...
                 <polyline class="tr" points="12,90 100,72 190,18"/><line class="mk" x1="100" y1="100" x2="100" y2="10"/>
               </svg>
               <figcaption><b>A. Change in slope (structural break)</b> The growth rate changes for good, but the line stays
-                joined. Found in Step 3.</figcaption>
+                joined. Found in Step B1.</figcaption>
             </figure>
             <figure>
               <svg viewBox="0 0 200 110" role="img" aria-label="A steady trend with one year far above it, after which the series returns to the trend">
@@ -334,7 +375,7 @@ hinge &lt;- function(yr) pmax(df$year - yr + 1, 0)   # 1 in yr, 2 next year, ...
                 <polyline class="tr" points="12,80 190,40"/><polyline class="ob" points="12,80 86,63 100,20 114,57 190,40"/>
               </svg>
               <figcaption><b>B. Temporary shock (pulse)</b> One or two years jump away from the trend, then the series
-                returns. Found in Steps 6–8.</figcaption>
+                returns. Found in Steps C1–C3.</figcaption>
             </figure>
             <figure>
               <svg viewBox="0 0 200 110" role="img" aria-label="A trend that drops to a lower level and continues at the same slope">
@@ -342,20 +383,24 @@ hinge &lt;- function(yr) pmax(df$year - yr + 1, 0)   # 1 in yr, 2 next year, ...
                 <polyline class="tr" points="12,70 100,45"/><polyline class="tr" points="100,75 190,50"/><line class="mk" x1="100" y1="100" x2="100" y2="10"/>
               </svg>
               <figcaption><b>C. Lasting level shift (step)</b> The level jumps for good, but the growth rate is unchanged.
-                Tested in Steps 6 and 8.</figcaption>
+                Tested in Steps C1 and C3.</figcaption>
             </figure>
           </div>
           <p class="small">Illustrations only, not the licence data.</p>
         </section>
 
-        <!-- Step 2 -->
+        <!-- Step A2 -->
         <section id="step2">
-          <p class="kicker">Step 2</p>
+          <p class="kicker">Groundwork · Step A2</p>
           <h2>Choosing the models: why two of them</h2>
           <p class="aim"><b>Aim:</b> pick models that suit the data. <var>y<sub>t</sub></var> is a <em>count</em> (0, 1, 2, …),
             so ordinary regression on the raw numbers is a poor fit.</p>
+          <p class="intro">Step A1 produced a series of yearly counts. This step chooses models that suit counts like these. It shows that
+            the simplest count model, Poisson, does not fit, and sets up the two models used in the rest of the work: a linear
+            model on log(1 + count) for finding and testing the breaks (Part B), and a negative-binomial count model for
+            testing on the count scale and for the shocks (Part C).</p>
 
-          <h3>2.1 Start with the simplest count model: Poisson</h3>
+          <h3>A2.1 Start with the simplest count model: Poisson</h3>
           <p>The standard model for counts is the Poisson distribution. Its key assumption is that the variance equals the
             mean. <var>μ<sub>t</sub></var> is the expected, or average, count in year <var>t</var>:</p>
           <div class="eq"><math display="block" displaystyle="true"><mrow><mi>E</mi><mrow><mo stretchy="false">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><mo>=</mo><mi>Var</mi><mrow><mo stretchy="false">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>μ</mi><mi>t</mi></msub></mrow></math><span class="eq-no">(1)</span></div>
@@ -375,7 +420,7 @@ hinge &lt;- function(yr) pmax(df$year - yr + 1, 0)   # 1 in yr, 2 next year, ...
             more than a Poisson model allows. Using Poisson anyway would make standard errors far too small and nearly
             every year would look like a "significant" shock.</p>
 
-          <h3>2.2 The fix: the negative-binomial distribution</h3>
+          <h3>A2.2 The fix: the negative-binomial distribution</h3>
           <p>The negative-binomial (NB) model keeps the same mean but adds one parameter, <var>θ</var> (theta), that lets
             the variance grow faster than the mean:</p>
           <div class="eq"><math display="block" displaystyle="true"><mrow><msub><mi>y</mi><mi>t</mi></msub><mo>∼</mo><mi>NegBin</mi><mrow><mo stretchy="false">(</mo><msub><mi>μ</mi><mi>t</mi></msub><mo>,</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><mo>,</mo><mspace width="1em"></mspace><mi>Var</mi><mrow><mo stretchy="false">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>μ</mi><mi>t</mi></msub><mo>+</mo><mfrac><msubsup><mi>μ</mi><mi>t</mi><mn>2</mn></msubsup><mi>θ</mi></mfrac></mrow></math><span class="eq-no">(3)</span></div>
@@ -394,7 +439,7 @@ R$dispersion &lt;- list(pearson_dispersion = disp, lr_nb_vs_poisson = lr_nb,
                      theta = nb0$theta)
 cat(&quot;\nPearson dispersion (Poisson):&quot;, round(disp, 1), &quot; LR NB vs Poisson:&quot;, round(lr_nb, 1), &quot;\n&quot;)</code></pre></details>
 
-          <h3>2.3 Two complementary models</h3>
+          <h3>A2.3 Two complementary models</h3>
           <p>The study then uses two regression frameworks side by side. They are <strong>two parallel approaches, not two
             steps applied to the same variable</strong>:</p>
           <div class="audiences">
@@ -402,21 +447,21 @@ cat(&quot;\nPearson dispersion (Poisson):&quot;, round(disp, 1), &quot; LR NB vs
               <h3>Approach A: linear model on log(1 + count)</h3>
               <p>Transform the counts, then fit ordinary least squares (OLS):</p>
               <div class="eq"><math display="block" displaystyle="true"><mrow><mrow><mi>log</mi><mspace width="0.2em"></mspace><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>y</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><msubsup><mi>x</mi><mi>t</mi><mo>⊤</mo></msubsup><mi>β</mi></mrow><mo>+</mo><msub><mi>ε</mi><mi>t</mi></msub></mrow></math><span class="eq-no">(4)</span></div>
-              <p><b>Used for:</b> finding the break dates (Step 3), most break tests (Step 4) and the robustness checks
-                (Step 5). The break-finding tools only exist for linear models.</p>
+              <p><b>Used for:</b> finding the break dates (Step B1), most break tests (Step B2) and the robustness checks
+                (Step B3). The break-finding tools only exist for linear models.</p>
             </div>
             <div class="sky">
               <h3>Approach B: negative-binomial GLM with a log link</h3>
               <p>Keep the raw counts and model the logarithm of their <em>expected</em> value:</p>
               <div class="eq"><math display="block" displaystyle="true"><mrow><mi>log</mi><mspace width="0.2em"></mspace><mi>E</mi><mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>t</mi></msub><mo>|</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false">]</mo></mrow><mo>=</mo><mrow><msubsup><mi>x</mi><mi>t</mi><mo>⊤</mo></msubsup><mi>β</mi></mrow><mspace width="1em"></mspace><mtext>so</mtext><mspace width="1em"></mspace><mi>E</mi><mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>t</mi></msub><mo>|</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false">]</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><msubsup><mi>x</mi><mi>t</mi><mo>⊤</mo></msubsup><mi>β</mi></mrow></msup></mrow></math><span class="eq-no">(5)</span></div>
-              <p><b>Used for:</b> testing the breaks on the count scale (Step 4), the shock search (Step 6) and the 1957 and
-                COVID-19 tests (Step 8).</p>
+              <p><b>Used for:</b> testing the breaks on the count scale (Step B2), the shock search (Step C1) and the 1957 and
+                COVID-19 tests (Step C3).</p>
             </div>
           </div>
           <table class="phase-table legend">
             <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
             <tbody>
-              <tr><td><var>x<sub>t</sub></var><sup>⊤</sup><var>β</var></td><td>Shorthand for "intercept + coefficient × each explanatory variable". In this study the explanatory variables are time, the turning-point terms and the shock terms built in Step 3.</td></tr>
+              <tr><td><var>x<sub>t</sub></var><sup>⊤</sup><var>β</var></td><td>Shorthand for "intercept + coefficient × each explanatory variable". In this study the explanatory variables are time, the turning-point terms and the shock terms built in Step B1.</td></tr>
               <tr><td><var>ε<sub>t</sub></var></td><td>The error: the part of the year the model does not explain.</td></tr>
               <tr><td>E[<var>y<sub>t</sub></var> | <var>x<sub>t</sub></var>]</td><td>The expected count, given the explanatory variables (the same as <var>μ<sub>t</sub></var>).</td></tr>
             </tbody>
@@ -443,14 +488,26 @@ cat(&quot;\nPearson dispersion (Poisson):&quot;, round(disp, 1), &quot; LR NB vs
           </div>
         </section>
 
-        <!-- Step 3 -->
+        <!-- Step B1 -->
+        <div class="part-head" id="part-b">
+          <p class="part-no">Part B</p>
+          <h2>Structural breaks</h2>
+          <p>When did the long-run growth rate change? B1 first checks whether there is any break at all and finds the
+            candidate turning points. B2 then tests whether the growth rate really differs on each side of every turning
+            point. B3 checks whether these findings depend on
+            the assumptions of joinpoint regression.</p>
+        </div>
         <section id="step3">
-          <p class="kicker">Step 3</p>
+          <p class="kicker">Structural breaks · Step B1</p>
           <h2>Finding the growth phases: joinpoint regression</h2>
           <p class="aim"><b>Aim:</b> decide whether the long-run growth rate changed, how many times, and in which years.
             Model: Approach A (OLS on log(1 + count)).</p>
+          <p class="intro">With the series and the models in place, the structural-break analysis begins. This step starts from a single
+            straight trend, lets it bend at turning points, and sets aside three known one-off years. It then answers three
+            questions in order: is there any turning point at all (B1.5), how many are there (B1.6), and how fast did
+            licences grow in each phase (B1.7)?</p>
 
-          <h3>3.1 Start from a straight line</h3>
+          <h3>B1.1 Start from a straight line</h3>
           <p>The simplest trend on a log scale is a straight line: the count grows by the same <em>percentage</em> every
             year.</p>
           <div class="eq"><math display="block" displaystyle="true"><mrow><mrow><mi>log</mi><mspace width="0.2em"></mspace><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>y</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><mi>t</mi><mo>+</mo><msub><mi>ε</mi><mi>t</mi></msub></mrow></math><span class="eq-no">(7)</span></div>
@@ -458,7 +515,7 @@ cat(&quot;\nPearson dispersion (Poisson):&quot;, round(disp, 1), &quot; LR NB vs
             <var>ε<sub>t</sub></var> is the year's deviation from the line. One straight line clearly does not fit 80 years
             that include fast growth and a long plateau, so the line has to be allowed to bend.</p>
 
-          <h3>3.2 Letting the line bend: the hinge function</h3>
+          <h3>B1.2 Letting the line bend: the hinge function</h3>
           <p>The tool that lets a line bend without breaking is the <strong>hinge function</strong>. For a turning point at
             year <var>ψ<sub>k</sub></var> (psi):</p>
           <div class="eq"><math display="block" displaystyle="true"><mrow><msub><mrow><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><msub><mi>ψ</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow></mrow><mo>+</mo></msub><mo>=</mo><mi>max</mi><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>t</mi><mo>−</mo><msub><mi>ψ</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow></mrow></math><span class="eq-no">(8)</span></div>
@@ -478,8 +535,19 @@ cat(&quot;\nPearson dispersion (Poisson):&quot;, round(disp, 1), &quot; LR NB vs
             <var>ψ<sub>k</sub></var>)<sub>+</sub>. Both the bends <var>δ<sub>k</sub></var> <em>and</em> the dates
             <var>ψ<sub>k</sub></var> are estimated from the data with the R package <code>segmented</code>. The analyst does
             not choose the dates.</p>
+          <p><strong>How the dates are found.</strong> <code>segmented</code> uses Muggeo's iterative algorithm (Muggeo,
+            2003, <em>Statistics in Medicine</em>). It starts from a guess for each turning point, fits the model, and uses
+            the result to move each date in the direction that lowers the residual sum of squares. It repeats this until the
+            dates stop moving. The chosen dates are therefore the ones that fit best: they minimise the residual sum of
+            squares, which is the same as maximising the likelihood. The dates are not limited to whole years. With several
+            turning points, all of them are moved together. Because a search like this can settle on a good but not the best
+            answer, it is restarted up to 50 times from slightly different starting dates (<code>n.boot = 50</code>), and the
+            best fit is kept. These restarts only help the search; they are not a test.</p>
+          <p>This is done separately for each number of turning points, <var>K</var> = 0 to 6. Each <var>K</var> gives its
+            own best-fitting dates; the BIC in B1.6 then decides only <em>how many</em> turning points to keep, not where they
+            are.</p>
 
-          <h3 id="dummies">3.3 Setting aside known one-off years (the dummy variables)</h3>
+          <h3 id="dummies">B1.3 Setting aside known one-off years (the dummy variables)</h3>
           <p><strong>The problem.</strong> A joinpoint line can bend but cannot jump. It is fitted to pass as close as
             possible to every year, so a single extreme year <em>pulls</em> it. Because it cannot jump up to that year and
             back, it bends instead: it moves a turning point or adds a false one. A single odd year then looks like a growth
@@ -519,8 +587,8 @@ cat(&quot;\nPearson dispersion (Poisson):&quot;, round(disp, 1), &quot; LR NB vs
           </div>
           <p><strong>Why COVID-19 gets two dummies.</strong> 2020 and 2021 were both far below the path, by different amounts,
             so each gets its own. They are dummies rather than a permanent step because issuance returned to the plateau in
-            2022. That was an assumption here, so it is tested formally in <a href="#step8">Step 8</a>, where a lasting
-            shift is rejected. A choice made in advance can be wrong, so <a href="#step6">Step 6</a> also searches every
+            2022. That was an assumption here, so it is tested formally in <a href="#step8">Step C3</a>, where a lasting
+            shift is rejected. A choice made in advance can be wrong, so <a href="#step6">Step C1</a> also searches every
             year with no dummies at all, to see whether the data pick out the same years.</p>
           <details class="code"><summary><span class="code-t">R code: the dummy (pulse), step and hinge terms, and the base model with D1957, D2020, D2021</span><span class="code-src">analysis.R, lines 48–50; analysis.R, lines 86–87</span></summary><pre><code>pulse &lt;- function(yr) as.numeric(df$year == yr)
 step  &lt;- function(yr) as.numeric(df$year &gt;= yr)
@@ -531,24 +599,32 @@ hinge &lt;- function(yr) pmax(df$year - yr + 1, 0)   # 1 in yr, 2 next year, ...
 df$p1957 &lt;- pulse(1957); df$p2020 &lt;- pulse(2020); df$p2021 &lt;- pulse(2021)
 base_lm &lt;- lm(ly ~ t + p1957 + p2020 + p2021, data = df)</code></pre></details>
 
-          <h3>3.4 The full model</h3>
+          <h3>B1.4 The full model</h3>
           <p>Putting the pieces together, a straight line plus bends at <var>K</var> turning points plus the three set-aside
             years plus noise, gives the model used to find the growth phases:</p>
           <div class="eq eq-long"><math display="block" displaystyle="true"><mrow><mrow><mi>log</mi><mspace width="0.2em"></mspace><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>y</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><mi>t</mi><mo>+</mo><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msub><mi>δ</mi><mi>k</mi></msub><mspace width="0.15em"></mspace><msub><mrow><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><msub><mi>ψ</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow></mrow><mo>+</mo></msub></mrow><mo>+</mo><mrow><mrow><msub><mi>γ</mi><mn>1</mn></msub><msub><mi>D</mi><mn>1957</mn></msub></mrow><mo>+</mo><mrow><msub><mi>γ</mi><mn>2</mn></msub><msub><mi>D</mi><mn>2020</mn></msub></mrow><mo>+</mo><mrow><msub><mi>γ</mi><mn>3</mn></msub><msub><mi>D</mi><mn>2021</mn></msub></mrow></mrow><mo>+</mo><msub><mi>ε</mi><mi>t</mi></msub></mrow></math><span class="eq-no">(11)</span></div>
+          <div class="table-scroll">
           <table class="phase-table legend">
             <thead><tr><th>Piece</th><th>What it means</th><th>Decided by</th></tr></thead>
             <tbody>
-              <tr><td>log(1 + <var>y<sub>t</sub></var>)</td><td>Log of (1 + licences in year <var>t</var>), <var>t</var> = 1 in 1946, … , 80 in 2025.</td><td>The data (Step 1)</td></tr>
+              <tr><td>log(1 + <var>y<sub>t</sub></var>)</td><td>Log of (1 + licences in year <var>t</var>), <var>t</var> = 1 in 1946, … , 80 in 2025.</td><td>The data (Step A1)</td></tr>
               <tr><td><var>α</var> + <var>βt</var></td><td>Starting level and starting growth rate.</td><td>Estimated</td></tr>
-              <tr><td><var>ψ<sub>k</sub></var></td><td>The <var>k</var>-th turning point (a year).</td><td>Estimated (3.2)</td></tr>
-              <tr><td><var>δ<sub>k</sub></var>(<var>t</var> − <var>ψ<sub>k</sub></var>)<sub>+</sub></td><td>The change in growth rate at turning point <var>k</var>.</td><td>Estimated (3.2), tested in Step 4</td></tr>
-              <tr><td><var>K</var></td><td>Number of turning points.</td><td>BIC (3.5)</td></tr>
-              <tr class="now"><td><var>γ</var><sub>1</sub><var>D</var><sub>1957</sub> + <var>γ</var><sub>2</sub><var>D</var><sub>2020</sub> + <var>γ</var><sub>3</sub><var>D</var><sub>2021</sub></td><td>One-off adjustments for the three set-aside years.</td><td>Chosen in advance (3.3), checked in Steps 6 and 8</td></tr>
+              <tr><td><var>ψ<sub>k</sub></var></td><td>The <var>k</var>-th turning point (a year).</td><td>Estimated (B1.2)</td></tr>
+              <tr><td><var>δ<sub>k</sub></var>(<var>t</var> − <var>ψ<sub>k</sub></var>)<sub>+</sub></td><td>The change in growth rate at turning point <var>k</var>.</td><td>Estimated (B1.2), tested in Step B2</td></tr>
+              <tr><td><var>K</var></td><td>Number of turning points.</td><td>BIC (B1.6)</td></tr>
+              <tr class="now"><td><var>γ</var><sub>1</sub><var>D</var><sub>1957</sub> + <var>γ</var><sub>2</sub><var>D</var><sub>2020</sub> + <var>γ</var><sub>3</sub><var>D</var><sub>2021</sub></td><td>One-off adjustments for the three set-aside years.</td><td>Chosen in advance (B1.3), checked in Steps C1 and C3</td></tr>
               <tr><td><var>ε<sub>t</sub></var></td><td>Year-to-year noise.</td><td>What is left over</td></tr>
             </tbody>
           </table>
+          </div>
 
-          <h3>3.5 How many turning points? The BIC</h3>
+          <h3>B1.5 Is there any turning point at all? The Davies test</h3>
+          <p>Before trusting the dates, one should confirm that the line needs to bend at all. An ordinary <var>t</var>-test
+            cannot do this because the turning-point date is unknown under the alternative and does not exist under the null.
+            The <strong>Davies test</strong> is built for exactly this case: it scans candidate dates and corrects for the
+            scan. Result: <var>p</var> = 6 × 10<sup>−11</sup>, so a single straight line is firmly rejected.</p>
+
+          <h3>B1.6 How many turning points? The BIC</h3>
           <p>More turning points always fit at least a little better, so fit alone would keep adding them. The
             <strong>Bayesian Information Criterion (BIC)</strong> rewards fit but charges a penalty for every parameter. The
             model was fitted with <var>K</var> = 0, 1, … , 6 turning points and the one with the lowest BIC was kept:</p>
@@ -556,10 +632,33 @@ base_lm &lt;- lm(ly ~ t + p1957 + p2020 + p2021, data = df)</code></pre></detail
           <table class="phase-table legend">
             <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
             <tbody>
-              <tr><td>−2 log <var>L̂<sub>K</sub></var></td><td>Lack of fit: smaller when the model with <var>K</var> turning points fits better (<var>L̂</var> is its maximised likelihood).</td></tr>
+              <tr><td>−2 log <var>L̂<sub>K</sub></var></td><td>Lack of fit: smaller when the model with <var>K</var> turning points fits better (<var>L̂</var> is its <button type="button" class="term" data-explain="explain-likelihood">maximised likelihood</button>).</td></tr>
               <tr><td>(<var>p<sub>K</sub></var> + <var>K</var> + 1) log <var>n</var></td><td>Penalty: the number of parameters (coefficients <var>p<sub>K</sub></var>, plus one per estimated turning-point date, plus the error variance) times log(80) ≈ 4.4.</td></tr>
             </tbody>
           </table>
+          <dialog class="explain" id="explain-likelihood" aria-labelledby="explain-likelihood-title">
+            <button type="button" class="close" aria-label="Close">×</button>
+            <h3 id="explain-likelihood-title">What is the maximised likelihood?</h3>
+            <p>The <strong>likelihood</strong> answers one question: if the model and its parameter values were true, how
+              probable would the 80 yearly counts we actually saw be? A model that explains the data well gives them a high
+              probability. The <strong>maximised</strong> likelihood, <var>L̂<sub>K</sub></var>, is that value at the
+              parameter estimates that make the data most probable.</p>
+            <p><strong>Which model?</strong> The likelihood comes from the full joinpoint model of equation (11): a straight line
+              on log(1 + licences) that bends at <var>K</var> turning points, with the three one-off dummies, and with
+              normally distributed year-to-year noise, <var>ε<sub>t</sub></var> ~ Normal(0, <var>σ</var><sup>2</sup>).</p>
+            <p><strong>How it is calculated.</strong> For a model with normal noise, the maximised log-likelihood depends on the
+              data only through the residual sum of squares:</p>
+            <div class="eq"><math display="block" displaystyle="true"><mrow><mi>log</mi><mspace width="0.2em"></mspace><msub><mover><mi>L</mi><mo>^</mo></mover><mi>K</mi></msub><mo>=</mo><mo>−</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mrow><mo>[</mo><mi>log</mi><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><mo stretchy="false">)</mo></mrow><mo>+</mo><mi>log</mi><mfrac><msub><mi>RSS</mi><mi>K</mi></msub><mi>n</mi></mfrac><mo>+</mo><mn>1</mn><mo>]</mo></mrow></mrow></math></div>
+            <ol>
+              <li>Fit the model with <var>K</var> turning points.</li>
+              <li>For each year, take the residual: the actual log(1 + licences) minus the model's fitted value.</li>
+              <li>Square the residuals and add them up. This is <var>RSS<sub>K</sub></var>.</li>
+              <li>Put <var>RSS<sub>K</sub></var> and <var>n</var> = 80 into the formula above.</li>
+            </ol>
+            <p><strong>What this means for the BIC.</strong> Only <var>RSS<sub>K</sub></var> changes with <var>K</var>. Smaller
+              residuals give a higher likelihood and so a smaller −2 log <var>L̂<sub>K</sub></var>. Because the data are logged,
+              the fit is judged on log(1 + licences), not on the raw counts. In R this value is <code>logLik(f)</code>.</p>
+          </dialog>
           <p>The BIC fell from 187 with no turning points to 143 (one), 136 (two), 131 (three) and <strong>112 with
             four</strong>, then rose again to 124 (five) and 133 (six). Four turning points, five growth phases, give the best
             balance of fit and simplicity.</p>
@@ -569,13 +668,7 @@ base_lm &lt;- lm(ly ~ t + p1957 + p2020 + p2021, data = df)</code></pre></detail
               points (lower is better).</figcaption>
           </figure>
 
-          <h3>3.6 Is there any turning point at all? The Davies test</h3>
-          <p>Before trusting the dates, one should confirm that the line needs to bend at all. An ordinary <var>t</var>-test
-            cannot do this because the turning-point date is unknown under the alternative and does not exist under the null.
-            The <strong>Davies test</strong> is built for exactly this case: it scans candidate dates and corrects for the
-            scan. Result: <var>p</var> = 6 × 10<sup>−11</sup>, so a single straight line is firmly rejected.</p>
-
-          <h3>3.7 From slopes to annual growth rates</h3>
+          <h3>B1.7 From slopes to annual growth rates</h3>
           <p>The slope of phase <var>j</var> is the starting slope plus every bend before it. A log-scale slope converts to a
             percentage growth rate:</p>
           <div class="eq"><math display="block" displaystyle="true"><mtable columnalign="left" rowspacing="0.7em" displaystyle="true"><mtr><mtd><mrow><msub><mi>β</mi><mi>j</mi></msub><mo>=</mo><mi>β</mi><mo>+</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><msub><mi>δ</mi><mi>k</mi></msub></mrow></mtd></mtr><mtr><mtd><mrow><msub><mtext>growth</mtext><mi>j</mi></msub><mo>=</mo><mn>100</mn><mo>×</mo><mrow><mo stretchy="false">(</mo><msup><mi>e</mi><msub><mi>β</mi><mi>j</mi></msub></msup><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mtext>&#160;% per year</mtext></mrow></mtd></mtr></mtable></math><span class="eq-no">(13)</span></div>
@@ -636,26 +729,30 @@ ci_psi &lt;- confint(seg4)
 print(summary(seg4)); print(sl)</code></pre></details>
         </section>
 
-        <!-- Step 4 -->
+        <!-- Step B2 -->
         <section id="step4">
-          <p class="kicker">Step 4</p>
+          <p class="kicker">Structural breaks · Step B2</p>
           <h2>Testing each break four ways</h2>
           <p class="aim"><b>Aim:</b> check that each of the four changes in growth rate is real and does not depend on one
             set of assumptions. The question for each turning point is the same: is <var>δ<sub>k</sub></var> different from
             zero?</p>
+          <p class="intro">Step B1 found four turning points and estimated their dates. A turning point found by a search can still be
+            noise, so this step tests each of the four bends on its own, in four ways that make different assumptions about
+            the errors and the scale of the data. A bend that is significant in all four does not depend on one set of
+            assumptions.</p>
 
-          <h3>4.1 Ordinary (OLS) <var>t</var>-test</h3>
+          <h3>B2.1 Ordinary (OLS) <var>t</var>-test</h3>
           <p>Divide the estimated bend by its standard error. A large ratio means the bend is unlikely to be zero. This
             standard version assumes the errors are independent and equally noisy in every year.</p>
-          <h3>4.2 Newey–West (HAC) <var>t</var>-test</h3>
+          <h3>B2.2 Newey–West (HAC) <var>t</var>-test</h3>
           <p>In a time series, neighbouring years tend to be alike (autocorrelation) and some periods are noisier than others
             (heteroskedasticity). Both make ordinary standard errors too small. <strong>HAC</strong>
             (heteroskedasticity- and autocorrelation-consistent) standard errors, due to Newey and West, correct for this.
             The estimate stays the same; only its uncertainty changes:</p>
           <div class="eq"><math display="block" displaystyle="true"><mrow><mi>t</mi><mo>=</mo><mfrac><msub><mover><mi>δ</mi><mo>^</mo></mover><mi>k</mi></msub><mrow><mi>SE</mi><mrow><mo stretchy="false">(</mo><msub><mover><mi>δ</mi><mo>^</mo></mover><mi>k</mi></msub><mo stretchy="false">)</mo></mrow></mrow></mfrac><mspace width="2em"></mspace><msub><mi>t</mi><mi>HAC</mi></msub><mo>=</mo><mfrac><msub><mover><mi>δ</mi><mo>^</mo></mover><mi>k</mi></msub><mrow><msub><mi>SE</mi><mi>HAC</mi></msub><mrow><mo stretchy="false">(</mo><msub><mover><mi>δ</mi><mo>^</mo></mover><mi>k</mi></msub><mo stretchy="false">)</mo></mrow></mrow></mfrac></mrow></math><span class="eq-no">(14)</span></div>
 
-          <h3>4.3 Negative-binomial likelihood-ratio test</h3>
-          <p>This is where Approach B comes in. The same trend, with the turning points from Step 3, is refitted as an NB GLM
+          <h3>B2.3 Negative-binomial likelihood-ratio test</h3>
+          <p>This is where Approach B comes in. The same trend, with the turning points from Step B1, is refitted as an NB GLM
             on the <em>raw counts</em>. For each turning point two models are compared: the <em>full</em> model with all four
             bends, and a <em>reduced</em> model without the bend being tested. If dropping it makes the fit much worse, the
             bend is real. The likelihood-ratio (LR) statistic measures "how much worse":</p>
@@ -665,7 +762,7 @@ print(summary(seg4)); print(sl)</code></pre></details>
             This test checks that the breaks survive when the count nature and overdispersion of the data are modelled
             directly.</p>
 
-          <h3>4.4 Drop-the-break F test</h3>
+          <h3>B2.4 Drop-the-break F test</h3>
           <p>The tests above treat the dates as if they were known, but the dates came from a search, which flatters the
             fit. This test removes one turning point, lets the remaining three <em>move</em> to their best new positions, and
             compares the residual sums of squares (RSS) of the 3- and 4-turning-point models:</p>
@@ -730,13 +827,45 @@ Lmat &lt;- rbind(c(0,1,0,0,0,0,0,0,0), c(0,1,1,0,0,0,0,0,0), c(0,1,1,1,0,0,0,0,0
 nb_sl  &lt;- drop(Lmat %*% coef(nb_seg)); nb_sse &lt;- sqrt(diag(Lmat %*% vcov(nb_seg) %*% t(Lmat)))</code></pre></details>
         </section>
 
-        <!-- Step 5 -->
+        <!-- Step B3 -->
         <section id="step5">
-          <p class="kicker">Step 5</p>
+          <p class="kicker">Structural breaks · Step B3</p>
           <h2>Robustness: other ways of finding breaks</h2>
           <p class="aim"><b>Aim:</b> check that the phases are a feature of the data, not of joinpoint regression's own
             assumptions.</p>
-          <h3>5.1 Bai–Perron multiple-break regression</h3>
+          <p class="intro">Steps B1 and B2 found four turning points and showed that each one is significant. But B1 and B2 both rely on one assumption of joinpoint regression: the trend must stay <em>continuous</em> at
+            each turning point, so the line can bend but cannot jump. This step tests whether the findings depend on that
+            assumption. It uses methods that allow the line to jump at a break (Bai–Perron) or that look for any kind of
+            instability in a single trend (stability tests). If they point to similar break periods, the phases are a
+            feature of the data, not of the model's assumption.</p>
+          <div class="types two">
+            <figure>
+              <svg viewBox="0 0 200 118" role="img" aria-label="Joinpoint regression: a line made of three straight pieces that changes slope at two turning points but stays joined at each one">
+                <line class="ax" x1="10" y1="100" x2="195" y2="100"/><line class="ax" x1="10" y1="100" x2="10" y2="8"/>
+                <line class="mk" x1="75" y1="100" x2="75" y2="10"/><line class="mk" x1="140" y1="100" x2="140" y2="10"/>
+                <polyline class="tr" points="12,88 75,74 140,30 190,30"/>
+                <circle class="dot" cx="75" cy="74" r="3.5"/><circle class="dot" cx="140" cy="30" r="3.5"/>
+                <text class="axl" x="102" y="112" text-anchor="middle">Time</text>
+              </svg>
+              <figcaption><b>Joinpoint regression (B1 and B2): continuous</b> The growth rate can change at a turning point,
+                but the line stays joined: it bends, it does not jump.</figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 200 118" role="img" aria-label="Bai–Perron: a line made of three straight pieces, with a jump in level at each of the two breaks">
+                <line class="ax" x1="10" y1="100" x2="195" y2="100"/><line class="ax" x1="10" y1="100" x2="10" y2="8"/>
+                <line class="mk" x1="75" y1="100" x2="75" y2="10"/><line class="mk" x1="140" y1="100" x2="140" y2="10"/>
+                <line class="tr" x1="12" y1="90" x2="75" y2="78"/><line class="tr" x1="75" y1="56" x2="140" y2="36"/>
+                <line class="tr" x1="140" y1="52" x2="190" y2="52"/>
+                <line class="jump" x1="75" y1="78" x2="75" y2="56"/><line class="jump" x1="140" y1="36" x2="140" y2="52"/>
+                <text class="lbl" x="80" y="71">jump</text>
+                <text class="axl" x="102" y="112" text-anchor="middle">Time</text>
+              </svg>
+              <figcaption><b>Bai–Perron (B3): jumps allowed</b> Each phase gets its own level and growth rate, so the line can
+                also jump at a break. If the break periods still agree, they do not depend on the continuity assumption.</figcaption>
+            </figure>
+          </div>
+
+          <h3>B3.1 Bai–Perron multiple-break regression</h3>
           <p>Joinpoint regression forces the trend to stay joined at every turning point. <strong>Bai–Perron</strong> drops
             that restriction: each phase <var>j</var> gets its own level <var>α<sub>j</sub></var> <em>and</em> slope
             <var>β<sub>j</sub></var>, so the line may jump between phases. The break years <var>T<sub>j</sub></var> are
@@ -752,9 +881,9 @@ nb_sl  &lt;- drop(Lmat %*% coef(nb_seg)); nb_sse &lt;- sqrt(diag(Lmat %*% vcov(n
               break towards itself and absorbs the mid-1960s change.</li>
             <li><strong>With 1957 and 2020–21 replaced by interpolation:</strong> three breaks, in <strong>1953, 1966 and
               2001</strong>, close to the joinpoint turning points of 1952, 1964 and 2007. This is direct evidence that
-              setting those years aside (Step 3.3) matters.</li>
+              setting those years aside (Step B1.3) matters.</li>
           </ul>
-          <h3>5.2 Stability tests</h3>
+          <h3>B3.2 Stability tests</h3>
           <p>These tests share one null hypothesis: <em>a single straight trend with constant coefficients describes the
             whole period</em>. Each looks for evidence against it in a different way.</p>
           <div class="table-scroll">
@@ -770,7 +899,7 @@ nb_sl  &lt;- drop(Lmat %*% coef(nb_seg)); nb_sse &lt;- sqrt(diag(Lmat %*% vcov(n
             </tbody>
           </table>
           </div>
-          <p>Every test rejects a single steady trend, and the break periods agree broadly with Step 3.</p>
+          <p>Every test rejects a single steady trend, and the break periods agree broadly with Step B1.</p>
           <details class="code"><summary><span class="code-t">R code: Bai–Perron, sup-F / ave-F / exp-F, the sensitivity run without 1957 and 2020–21, CUSUM / MOSUM, Chow</span><span class="code-src">analysis.R, lines 180–195; analysis.R, lines 231–263</span></summary><pre><code># -----------------------------------------------------------------------------
 # 5. Bai-Perron multiple structural change (broken intercept AND slope)
 # -----------------------------------------------------------------------------
@@ -825,39 +954,47 @@ chow &lt;- sapply(c(1957, 1987, 2000, 2006, 2020), function(yy) {
 R$chow &lt;- as.data.frame(t(chow))</code></pre></details>
         </section>
 
-        <!-- Step 6 -->
+        <!-- Step C1 -->
+        <div class="part-head" id="part-c">
+          <p class="part-no">Part C</p>
+          <h2>Shocks</h2>
+          <p>Which years departed from the trend, and did the departures last? Every year is searched for shocks (C1), a different family of models cross-checks them (C2), and the two events with known dates are tested directly (C3).</p>
+        </div>
         <section id="step6">
-          <p class="kicker">Step 6</p>
+          <p class="kicker">Shocks · Step C1</p>
           <h2>Searching every year for shocks</h2>
           <p class="aim"><b>Aim:</b> find out, without naming any year in advance, which years depart from the trend: as a
-            one-off shock (type B in Step 1) or a lasting jump (type C). From here on the NB count model (Approach B) is the
+            one-off shock (type B in Step A1) or a lasting jump (type C). From here on the NB count model (Approach B) is the
             main model.</p>
+          <p class="intro">Part B described the long-run trend and its turning points. Part C turns to the second question: which single
+            years departed from that trend, and did the departures last? This step starts from the five-phase trend of Part B
+            and searches every year from 1946 to 2025 for a shock, without naming any year in advance.</p>
 
-          <h3>6.1 The baseline: the trend with no shocks</h3>
-          <p>The search starts from the five-phase trend of Step 3, refitted as an NB GLM on the counts, with the turning
+          <h3>C1.1 The baseline: the trend with no shocks</h3>
+          <p>The search starts from the five-phase trend of Step B1, refitted as an NB GLM on the counts, with the turning
             points fixed and <strong>no dummies at all</strong>. The search therefore has to rediscover 1957 and 2020–21 on
-            its own, which is a check on the choice made in Step 3.3.</p>
+            its own, which is a check on the choice made in Step B1.3.</p>
           <div class="eq"><math display="block" displaystyle="true"><mrow><mi>log</mi><mspace width="0.2em"></mspace><msub><mi>μ</mi><mi>t</mi></msub><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><mi>t</mi><mo>+</mo><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>4</mn></munderover><msub><mi>δ</mi><mi>k</mi></msub><mspace width="0.15em"></mspace><msub><mrow><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><msub><mi>ψ</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow></mrow><mo>+</mo></msub></mrow></mrow></math><span class="eq-no">(18)</span></div>
 
-          <h3>6.2 Three shapes of shock</h3>
+          <h3>C1.2 Three shapes of shock</h3>
           <p>For a candidate year <var>s</var>, a shock is a variable <var>Z<sub>t</sub></var><sup>(<var>s</var>)</sup> added
             to the model. Three shapes are tried:</p>
           <div class="eq"><math display="block" displaystyle="true"><mtable columnalign="left" rowspacing="0.7em" displaystyle="true"><mtr><mtd><mrow><mtext>one-year pulse:&#160;&#160;</mtext><msubsup><mi>Z</mi><mi>t</mi><mrow><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><mn>1</mn><mtext>&#160;if&#160;</mtext><mi>t</mi><mo>=</mo><mi>s</mi><mtext>, else 0</mtext></mrow></mtd></mtr><mtr><mtd><mrow><mtext>two-year pulse:&#160;&#160;</mtext><msubsup><mi>Z</mi><mi>t</mi><mrow><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><mn>1</mn><mtext>&#160;if&#160;</mtext><mi>t</mi><mo>∈</mo><mo>{</mo><mi>s</mi><mo>,</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo>}</mo><mtext>, else 0</mtext></mrow></mtd></mtr><mtr><mtd><mrow><mtext>level shift:&#160;&#160;</mtext><msubsup><mi>Z</mi><mi>t</mi><mrow><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><mn>1</mn><mtext>&#160;if&#160;</mtext><mi>t</mi><mo>≥</mo><mi>s</mi><mtext>, else 0</mtext></mrow></mtd></mtr></mtable></math><span class="eq-no">(19)</span></div>
           <p>The model with a shock at year <var>s</var> is the baseline plus that term, with coefficient <var>λ</var>
             (lambda):</p>
           <div class="eq"><math display="block" displaystyle="true"><mrow><mi>log</mi><mspace width="0.2em"></mspace><msub><mi>μ</mi><mi>t</mi></msub><mo>=</mo><msub><mtext>trend</mtext><mi>t</mi></msub><mo>+</mo><mi>λ</mi><mspace width="0.15em"></mspace><msubsup><mi>Z</mi><mi>t</mi><mrow><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></msubsup></mrow></math><span class="eq-no">(20)</span></div>
-          <p>Because of the log link (Step 2.3), <var>λ</var> converts to a percentage effect on the expected count:</p>
+          <p>Because of the log link (Step A2.3), <var>λ</var> converts to a percentage effect on the expected count:</p>
           <div class="eq"><math display="block" displaystyle="true"><mrow><mtext>effect</mtext><mo>=</mo><mn>100</mn><mo>×</mo><mrow><mo stretchy="false">(</mo><msup><mi>e</mi><mi>λ</mi></msup><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mo>%</mo></mrow></math><span class="eq-no">(21)</span></div>
           <p class="small">Example: <var>λ</var> = −0.69 means 100 × (e<sup>−0.69</sup> − 1) ≈ −50%, half the licences the
             trend predicts.</p>
 
-          <h3>6.3 Score every year, take the largest</h3>
-          <p>For each candidate year, the likelihood-ratio statistic (as in Step 4.3) measures how much the shock improves
+          <h3>C1.3 Score every year, take the largest</h3>
+          <p>For each candidate year, the likelihood-ratio statistic (as in Step B2.3) measures how much the shock improves
             the fit. The year with the strongest evidence is the one with the largest statistic, the
             <strong>sup-LR</strong> ("supremum", the maximum over years):</p>
           <div class="eq"><math display="block" displaystyle="true"><mrow><msub><mi>LR</mi><mi>s</mi></msub><mo>=</mo><mn>2</mn><mrow><mo stretchy="false">[</mo><mi>ℓ</mi><mrow><mo stretchy="false">(</mo><mover><mi>λ</mi><mo>^</mo></mover><mo stretchy="false">)</mo></mrow><mo>−</mo><mi>ℓ</mi><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><mo stretchy="false">]</mo></mrow><mo>,</mo><mspace width="1.5em"></mspace><msub><mi>LR</mi><mi>max</mi></msub><mo>=</mo><msub><mrow><mi>max</mi></mrow><mi>s</mi></msub><mspace width="0.15em"></mspace><msub><mi>LR</mi><mi>s</mi></msub></mrow></math><span class="eq-no">(22)</span></div>
 
-          <h3>6.4 Allowing for 80 tries: the parametric bootstrap</h3>
+          <h3>C1.4 Allowing for 80 tries: the parametric bootstrap</h3>
           <p>Searching 80 years and reporting the best one is like buying 80 lottery tickets: something will look like a win.
             If each year were tested at the usual 5% level,</p>
           <div class="eq"><math display="block" displaystyle="true"><mrow><mn>80</mn><mtext>&#160;tests</mtext><mo>×</mo><mn>0.05</mn><mo>=</mo><mn>4</mn><mtext>&#160;false alarms expected</mtext></mrow></math><span class="eq-no">(23)</span></div>
@@ -876,7 +1013,7 @@ R$chow &lt;- as.data.frame(t(chow))</code></pre></details>
             simulation <var>b</var>. The "1 +" in the formula counts the real data as one of the possibilities, the standard
             way to avoid reporting <var>p</var> = 0.</p>
 
-          <h3>6.5 Forward selection</h3>
+          <h3>C1.5 Forward selection</h3>
           <p>If the best year clears the bar, its term is added to the baseline and the search runs again for the next one,
             until no year clears the bar. Level shifts are searched only after the one-year shocks are in the model, so a
             single spike cannot be mistaken for "a step up followed by a step down".</p>
@@ -897,7 +1034,7 @@ R$chow &lt;- as.data.frame(t(chow))</code></pre></details>
           </table>
           </div>
           <ul>
-            <li><strong>The search confirms Step 3.3.</strong> With no years named in advance, 1957 is the strongest one-year
+            <li><strong>The search confirms Step B1.3.</strong> With no years named in advance, 1957 is the strongest one-year
               shock and 2020–21 the strongest two-year shock, both <var>p</var> = 0.003.</li>
             <li><strong>2020 alone barely registers</strong> (LR 2.5) because the drop lasted two years; it stands out only as
               a two-year shock, which is why that shape is part of the search.</li>
@@ -975,11 +1112,15 @@ sh_pulse2 &lt;- forward(&quot;pulse2&quot;, setdiff(df$year[-c(1, n)], c(sh_puls
 R$shock_scan &lt;- list(B = B, pulse = sh_pulse, step = sh_step, pulse2 = sh_pulse2)</code></pre></details>
         </section>
 
-        <!-- Step 7 -->
+        <!-- Step C2 -->
         <section id="step7">
-          <p class="kicker">Step 7</p>
+          <p class="kicker">Shocks · Step C2</p>
           <h2>Cross-checking shocks with Chen–Liu outlier detection</h2>
           <p class="aim"><b>Aim:</b> see whether a completely different family of models picks out the same shock years.</p>
+          <p class="intro">Step C1 found the shock years with one model: the negative-binomial count model with the five-phase trend. A
+            result that comes from one model could depend on that model. This step repeats the search with a completely
+            different approach, a time-series (ARIMA) outlier search that does not use the trend from Part B, and checks
+            whether it flags the same years.</p>
           <p>The <strong>Chen–Liu</strong> procedure (R package <code>tsoutliers</code>) fits an ARIMA time-series model to
             log(1 + <var>y<sub>t</sub></var>) and then searches for years whose residuals are too large. ARIMA(<var>p</var>,
             <var>d</var>, <var>q</var>) describes a series by its own past: <var>p</var> autoregressive terms, <var>d</var>
@@ -996,14 +1137,14 @@ R$shock_scan &lt;- list(B = B, pulse = sh_pulse, step = sh_step, pulse2 = sh_pul
           <p>A year is flagged when its <var>t</var>-statistic exceeds a threshold: 3.5 (strict) and 3.0 (looser).</p>
           <ul>
             <li><strong>Threshold 3.5:</strong> AO in <strong>1957</strong> (<var>t</var> = 11.1) and <strong>1948</strong>
-              (8.9), and TCs in 1947, 1950 and 1952. The two one-year shocks are exactly those found in Step 6.</li>
+              (C3.9), and TCs in 1947, 1950 and 1952. The two one-year shocks are exactly those found in Step C1.</li>
             <li><strong>Threshold 3.0:</strong> adds AOs in 1961, 1966 and 1969 (all years with many 1 January dates), a TC in
               1959 and an LS in 2020.</li>
           </ul>
           <p>Where the two methods agree (1957, 1948, late 1960s), the evidence is strong. Where they differ, it is because
             a random walk has no growth phases: it explains the steep 1950s growth with a run of shocks, and the 2020 drop
             and later recovery with its random steps. That is why the 2020 shift appears only at the looser threshold. The
-            NB tests in Step 8, which model the trend, reject a lasting 2020 shift. Chen–Liu is a cross-check, not a
+            NB tests in Step C3, which model the trend, reject a lasting 2020 shift. Chen–Liu is a cross-check, not a
             replacement for the count model.</p>
           <details class="code"><summary><span class="code-t">R code: Chen–Liu outlier detection (tsoutliers)</span><span class="code-src">analysis.R, lines 346–367</span></summary><pre><code># 8. Automatic outlier/intervention detection (Chen-Liu, tsoutliers)
 #    AO = one-year pulse, LS = permanent level shift, TC = decaying shock
@@ -1029,19 +1170,23 @@ if (!is.null(tso_hi)) R$tso$outliers_cval3 &lt;- data.frame(
   coef = tso_hi$outliers$coefhat, tstat = tso_hi$outliers$tstat)</code></pre></details>
         </section>
 
-        <!-- Step 8 -->
+        <!-- Step C3 -->
         <section id="step8">
-          <p class="kicker">Step 8</p>
+          <p class="kicker">Shocks · Step C3</p>
           <h2>Testing the known events: 1957 and COVID-19</h2>
           <p class="aim"><b>Aim:</b> for the two events with a known date, decide whether each was a temporary shock, a
             lasting jump, or a change in growth.</p>
-          <p>Unlike Step 6, the dates are fixed in advance, so no search correction is needed and standard tests apply. This
+          <p class="intro">Steps C1 and C2 searched for shocks without naming any year in advance. Two events, however, have known dates:
+            the 1957 spike and COVID-19 from 2020. For these, this step goes one level further than a search. It compares
+            competing explanations of what happened (a temporary shock, a lasting jump or a change in growth) and picks the
+            one the data support best.</p>
+          <p>Unlike Step C1, the dates are fixed in advance, so no search correction is needed and standard tests apply. This
             is the <strong>interrupted time series</strong> design used to evaluate policies and public-health events:
             compare competing models of what happened after a known date. Models are compared by the <strong>Akaike
             Information Criterion</strong>, AIC = −2 log <var>L̂</var> + 2 × (number of parameters), which works like the BIC
-            in Step 3.5 with a lighter penalty (lower is better), and by likelihood-ratio tests between nested models.</p>
+            in Step B1.6 with a lighter penalty (lower is better), and by likelihood-ratio tests between nested models.</p>
 
-          <h3>8.1 1957: spike or step?</h3>
+          <h3>C3.1 1957: spike or step?</h3>
           <table class="phase-table">
             <thead><tr><th>Model</th><th>Added to the NB trend</th><th>AIC</th></tr></thead>
             <tbody>
@@ -1056,16 +1201,16 @@ if (!is.null(tso_hi)) R$tso$outliers_cval3 &lt;- data.frame(
             is 2.57, so 1957 is <var>e</var><sup>2.57</sup> ≈ <strong>13 times</strong> the trend level: consistent with a
             records batch, not a lasting change.</p>
 
-          <h3>8.2 COVID-19: six competing explanations</h3>
+          <h3>C3.2 COVID-19: six competing explanations</h3>
           <p>Each explanation adds different terms to the NB trend. The richest model contains all of them:</p>
           <div class="eq eq-long"><math display="block" displaystyle="true"><mrow><mi>log</mi><mspace width="0.2em"></mspace><msub><mi>μ</mi><mi>t</mi></msub><mo>=</mo><msub><mtext>trend</mtext><mi>t</mi></msub><mo>+</mo><mrow><msub><mi>γ</mi><mn>2</mn></msub><msub><mi>D</mi><mn>2020</mn></msub></mrow><mo>+</mo><mrow><msub><mi>γ</mi><mn>3</mn></msub><msub><mi>D</mi><mn>2021</mn></msub></mrow><mo>+</mo><mi>λ</mi><msub><mi>S</mi><mn>2022</mn></msub><mo>+</mo><mi>κ</mi><mspace width="0.15em"></mspace><msub><mrow><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>2021</mn><mo stretchy="false">)</mo></mrow></mrow><mo>+</mo></msub></mrow></math><span class="eq-no">(25)</span></div>
           <table class="phase-table legend">
             <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
             <tbody>
-              <tr><td>trend<sub><var>t</var></sub></td><td>The five-phase trend from Step 3, plus the 1957 and 1948 shocks from Step 6.</td></tr>
+              <tr><td>trend<sub><var>t</var></sub></td><td>The five-phase trend from Step B1, plus the 1957 and 1948 shocks from Step C1.</td></tr>
               <tr><td><var>γ</var><sub>2</sub><var>D</var><sub>2020</sub>, <var>γ</var><sub>3</sub><var>D</var><sub>2021</sub></td><td>Temporary effects in 2020 and 2021.</td></tr>
               <tr><td><var>λS</var><sub>2022</sub></td><td>A lasting change in level from 2022 (<var>S</var> is 1 from 2022 on).</td></tr>
-              <tr><td><var>κ</var>(<var>t</var> − 2021)<sub>+</sub></td><td>A lasting change in growth rate from 2022 (a hinge, as in Step 3.2).</td></tr>
+              <tr><td><var>κ</var>(<var>t</var> − 2021)<sub>+</sub></td><td>A lasting change in growth rate from 2022 (a hinge, as in Step B1.2).</td></tr>
             </tbody>
           </table>
           <div class="table-scroll">
@@ -1086,7 +1231,7 @@ if (!is.null(tso_hi)) R$tso$outliers_cval3 &lt;- data.frame(
               <var>p</var> &lt; 0.001).</li>
             <li>A lasting level shift is not supported (<var>p</var> = 0.10), and nothing changed for good after 2022: adding a
               level change gives <var>p</var> ≈ 1.00.</li>
-            <li>Size of the dip, using the effect formula of Step 6.2: <var>γ̂</var><sub>2</sub> = −0.68 gives
+            <li>Size of the dip, using the effect formula of Step C1.2: <var>γ̂</var><sub>2</sub> = −0.68 gives
               <strong>−49.2%</strong> in 2020, and <var>γ̂</var><sub>3</sub> = −0.53 gives <strong>−41.4%</strong> in 2021,
               relative to the trend.</li>
           </ul>
@@ -1144,19 +1289,27 @@ R$h1957 &lt;- h1957; R$covid &lt;- covid
 print(h1957); print(covid[c(&quot;aic&quot;, &quot;temp_vs_none&quot;, &quot;level_vs_none&quot;, &quot;persist_level_after_2022&quot;, &quot;persist_leveltr_after_2022&quot;, &quot;temp_pct&quot;, &quot;y2026_annualised&quot;, &quot;y2026_predicted&quot;)])</code></pre></details>
         </section>
 
-        <!-- Step 9 -->
+        <!-- Step D1 -->
+        <div class="part-head" id="part-d">
+          <p class="part-no">Part D</p>
+          <h2>Checks for both</h2>
+          <p>Checks that apply to both analyses: the model assumptions (D1), the same analysis by business category (D2), and a test against the 2026 data (D3).</p>
+        </div>
         <section id="step9">
-          <p class="kicker">Step 9</p>
+          <p class="kicker">Checks for both · Step D1</p>
           <h2>Checking the assumptions</h2>
           <p class="aim"><b>Aim:</b> check whether the assumptions behind the models and tests hold well enough to trust the
             results.</p>
-          <h3>9.1 Overdispersion</h3>
-          <p>The Pearson dispersion of Step 2.1 falls from <strong>124.6</strong> under Poisson to <strong>1.26</strong> in the
+          <p class="intro">Parts B and C rest on models, and every model makes assumptions: about how variable the counts are, whether the
+            series follows a trend, and whether neighbouring years are independent. This step checks those assumptions for
+            both analyses and notes where a result should be read with care.</p>
+          <h3>D1.1 Overdispersion</h3>
+          <p>The Pearson dispersion of Step A2.1 falls from <strong>124.6</strong> under Poisson to <strong>1.26</strong> in the
             final NB model, close to the ideal of 1. The NB model handles the extra variation.</p>
-          <h3>9.2 Unit roots: trend or random walk?</h3>
+          <h3>D1.2 Unit roots: trend or random walk?</h3>
           <p>A series can rise because it follows a trend (with breaks) or because it is a random walk that happens to drift
             upwards. These tests check which description fits. Breaks that are left out of a test make a trending series
-            look like a random walk, so the results are read together with Steps 3–5.</p>
+            look like a random walk, so the results are read together with Steps B1–B3.</p>
           <div class="table-scroll">
           <table class="phase-table">
             <thead><tr><th>Test</th><th>Null hypothesis</th><th>Statistic (5% bar)</th><th>Reading</th></tr></thead>
@@ -1169,8 +1322,8 @@ print(h1957); print(covid[c(&quot;aic&quot;, &quot;temp_vs_none&quot;, &quot;lev
           </table>
           </div>
           <p>None of these tests allows more than one break. Their mixed results are what one expects from a trend with
-            several breaks, which is what Steps 3–5 found.</p>
-          <h3>9.3 Year-to-year dependence</h3>
+            several breaks, which is what Steps B1–B3 found.</p>
+          <h3>D1.3 Year-to-year dependence</h3>
           <div class="table-scroll">
           <table class="phase-table">
             <thead><tr><th>Test</th><th>Applied to</th><th>Result</th></tr></thead>
@@ -1183,9 +1336,9 @@ print(h1957); print(covid[c(&quot;aic&quot;, &quot;temp_vs_none&quot;, &quot;lev
           </table>
           </div>
           <p>Neighbouring years are not correlated (Breusch–Godfrey, Durbin–Watson). There is some weaker correlation at
-            longer lags (Ljung–Box), which is why the HAC test of Step 4.2 is used. This matters because the bootstrap in
-            Step 6.4 assumes years are independent given the trend.</p>
-          <h3>9.4 OLS residual assumptions</h3>
+            longer lags (Ljung–Box), which is why the HAC test of Step B2.2 is used. This matters because the bootstrap in
+            Step C1.4 assumes years are independent given the trend.</p>
+          <h3>D1.4 OLS residual assumptions</h3>
           <div class="table-scroll">
           <table class="phase-table">
             <thead><tr><th>Test</th><th>Null hypothesis</th><th>Result</th></tr></thead>
@@ -1244,11 +1397,14 @@ R$unit_root &lt;- list(
 print(R$unit_root)</code></pre></details>
         </section>
 
-        <!-- Step 10 -->
+        <!-- Step D2 -->
         <section id="step10">
-          <p class="kicker">Step 10</p>
+          <p class="kicker">Checks for both · Step D2</p>
           <h2>Repeating the analysis by business category</h2>
           <p class="aim"><b>Aim:</b> find out whether the citywide pattern is shared across sectors or driven by a few.</p>
+          <p class="intro">So far every step has used the citywide total, and a total can hide very different stories. This step repeats
+            both analyses, the growth phases and turning points of Part B and the shock search of Part C, for seven business
+            categories, to see whether the citywide pattern is shared across sectors or driven by a few.</p>
           <p>The 91 licence categories were grouped by keyword into seven groups (first match wins): Food &amp; drink, Personal
             care, Trades &amp; contractors, Vehicles &amp; transport, Entertainment, Permits &amp; signs, and Shops &amp;
             services. The keyword rules are on the <a href="toronto_business_licences_data.html#groups">Data &amp; code</a>
@@ -1258,11 +1414,11 @@ print(R$unit_root)</code></pre></details>
           <table class="phase-table">
             <thead><tr><th>Analysis</th><th>Method for each group</th></tr></thead>
             <tbody>
-              <tr><td>Growth phases</td><td>Joinpoint regression on log(1 + count), Step 3</td></tr>
+              <tr><td>Growth phases</td><td>Joinpoint regression on log(1 + count), Step B1</td></tr>
               <tr><td>Number of turning points</td><td>BIC over 0–4, every phase at least 6 years long</td></tr>
-              <tr><td>Testing the breaks</td><td>OLS, HAC and NB likelihood-ratio tests, Step 4</td></tr>
-              <tr><td>Shocks and level shifts</td><td>NB sup-LR search with bootstrap (199 simulations), Step 6</td></tr>
-              <tr><td>COVID-19</td><td>The six competing models, Step 8</td></tr>
+              <tr><td>Testing the breaks</td><td>OLS, HAC and NB likelihood-ratio tests, Step B2</td></tr>
+              <tr><td>Shocks and level shifts</td><td>NB sup-LR search with bootstrap (199 simulations), Step C1</td></tr>
+              <tr><td>COVID-19</td><td>The six competing models, Step C3</td></tr>
             </tbody>
           </table>
           <p>Bai–Perron, the stability tests, Chen–Liu and the unit-root tests were run on the total series only. Results by
@@ -1399,11 +1555,13 @@ analyse_group &lt;- function(g) {
   sh_step &lt;- forward(&quot;step&quot;, setdiff(cand_trim, sh_pulse$selected), X_sh)</code></pre></details>
         </section>
 
-        <!-- Step 11 -->
+        <!-- Step D3 -->
         <section id="step11">
-          <p class="kicker">Step 11</p>
+          <p class="kicker">Checks for both · Step D3</p>
           <h2>Out-of-sample check against 2026</h2>
           <p class="aim"><b>Aim:</b> see whether the fitted trend still describes the newest data, which the model never saw.</p>
+          <p class="intro">Every model so far was fitted on 1946–2025. The last check uses data the models never saw: the part-year 2026
+            counts. This step compares the model's projection for 2026 with the number of licences actually issued so far.</p>
           <p>The preferred COVID-19 model (temporary dip) was fitted on 1946–2025 and extended one year to give an expected
             count for 2026, <var>μ̂</var><sub>2026</sub>. The 2026 data cover 1 January to 14 November, 87.12% of the
             year, so the year-to-date count is scaled up:</p>
@@ -1411,7 +1569,7 @@ analyse_group &lt;- function(g) {
           <p>The projection is about <strong>6,521</strong>; the annualised count is about <strong>6,320</strong>, 3% lower.
             The plateau continues and there is no sign of a new phase. This is only a rough check: licences are not issued
             evenly through the year, so scaling a part-year can be off by a few percent. The code is the last lines of the
-            Step 8 block.</p>
+            Step C3 block.</p>
         </section>
 
         <!-- Summary -->
@@ -1422,20 +1580,20 @@ analyse_group &lt;- function(g) {
           <table class="phase-table">
             <thead><tr><th>Method</th><th>Outcome variable</th><th>Purpose</th><th>Step</th></tr></thead>
             <tbody>
-              <tr><td>Poisson GLM, Pearson dispersion</td><td>Counts</td><td>Test for overdispersion</td><td>2</td></tr>
-              <tr><td>Joinpoint regression</td><td>log(1 + count)</td><td>Find the growth phases</td><td>3</td></tr>
-              <tr><td>BIC</td><td>log(1 + count)</td><td>Choose the number of turning points</td><td>3</td></tr>
-              <tr><td>Davies test</td><td>log(1 + count)</td><td>Is there any turning point?</td><td>3</td></tr>
-              <tr><td>OLS and Newey–West <var>t</var>-tests</td><td>log(1 + count)</td><td>Test each change in growth</td><td>4</td></tr>
-              <tr><td>NB likelihood-ratio test</td><td>Counts</td><td>Test each change on the count scale</td><td>4</td></tr>
-              <tr><td>Drop-the-break F test</td><td>log(1 + count)</td><td>Allow for searched dates</td><td>4</td></tr>
-              <tr><td>Bai–Perron</td><td>log(1 + count)</td><td>Breaks without the continuity restriction</td><td>5</td></tr>
-              <tr><td>sup-F, CUSUM, MOSUM, Chow</td><td>log(1 + count)</td><td>Reject one stable trend</td><td>5</td></tr>
-              <tr><td>NB GLM with sup-LR search</td><td>Counts</td><td>Find shocks at unknown dates</td><td>6</td></tr>
-              <tr><td>Parametric bootstrap</td><td>Simulated NB counts</td><td>Allow for searching 80 years</td><td>6</td></tr>
-              <tr><td>Chen–Liu (ARIMA)</td><td>log(1 + count)</td><td>Independent shock check</td><td>7</td></tr>
-              <tr><td>Interrupted time series, AIC, BIC</td><td>Counts</td><td>Known-date events: 1957, COVID-19</td><td>8</td></tr>
-              <tr><td>Unit-root and residual tests</td><td>Both</td><td>Check assumptions</td><td>9</td></tr>
+              <tr><td>Poisson GLM, Pearson dispersion</td><td>Counts</td><td>Test for overdispersion</td><td>A2</td></tr>
+              <tr><td>Joinpoint regression</td><td>log(1 + count)</td><td>Find the growth phases</td><td>B1</td></tr>
+              <tr><td>Davies test</td><td>log(1 + count)</td><td>Is there any turning point?</td><td>B1</td></tr>
+              <tr><td>BIC</td><td>log(1 + count)</td><td>Choose the number of turning points</td><td>B1</td></tr>
+              <tr><td>OLS and Newey–West <var>t</var>-tests</td><td>log(1 + count)</td><td>Test each change in growth</td><td>B2</td></tr>
+              <tr><td>NB likelihood-ratio test</td><td>Counts</td><td>Test each change on the count scale</td><td>B2</td></tr>
+              <tr><td>Drop-the-break F test</td><td>log(1 + count)</td><td>Allow for searched dates</td><td>B2</td></tr>
+              <tr><td>Bai–Perron</td><td>log(1 + count)</td><td>Breaks without the continuity restriction</td><td>B3</td></tr>
+              <tr><td>sup-F, CUSUM, MOSUM, Chow</td><td>log(1 + count)</td><td>Reject one stable trend</td><td>B3</td></tr>
+              <tr><td>NB GLM with sup-LR search</td><td>Counts</td><td>Find shocks at unknown dates</td><td>C1</td></tr>
+              <tr><td>Parametric bootstrap</td><td>Simulated NB counts</td><td>Allow for searching 80 years</td><td>C1</td></tr>
+              <tr><td>Chen–Liu (ARIMA)</td><td>log(1 + count)</td><td>Independent shock check</td><td>C2</td></tr>
+              <tr><td>Interrupted time series, AIC, BIC</td><td>Counts</td><td>Known-date events: 1957, COVID-19</td><td>C3</td></tr>
+              <tr><td>Unit-root and residual tests</td><td>Both</td><td>Check assumptions</td><td>D1</td></tr>
             </tbody>
           </table>
           </div>
@@ -1446,18 +1604,18 @@ analyse_group &lt;- function(g) {
           <p class="kicker">Honest caveats</p>
           <h2>Limitations of the method</h2>
           <ul>
-            <li><strong>Turning points depend on Step 3.3.</strong> They were estimated with the 1957 and 2020–21 dummies in
-              place. Bai–Perron shows this choice matters and the Step 6 search supports it, but the joinpoint model was not
+            <li><strong>Turning points depend on Step B1.3.</strong> They were estimated with the 1957 and 2020–21 dummies in
+              place. Bai–Perron shows this choice matters and the Step C1 search supports it, but the joinpoint model was not
               refitted without the dummies for comparison. 1957 was first noticed in the data, and only then explained by
               its 1 January dates, so it is not a fully independent prior choice.</li>
-            <li><strong>One pass, not a loop.</strong> The extra shocks found in Step 6 (1948 and 1968–69) are in the final
+            <li><strong>One pass, not a loop.</strong> The extra shocks found in Step C1 (1948 and 1968–69) are in the final
               count model, but the turning points were not re-estimated with them. Both are years with few records, so the
               effect is likely small.</li>
             <li><strong>Inference after a search.</strong> Break dates were chosen by the data and then tested on the same
               data. The drop-the-break F test allows for part of this; bootstrapping the whole break search would allow for
               all of it.</li>
             <li><strong>Independence in the bootstrap.</strong> The simulations treat years as independent given the trend.
-              Step 9.3 finds little dependence, but not none.</li>
+              Step D1.3 finds little dependence, but not none.</li>
             <li><strong>Many tests across sectors.</strong> The seven groups add more tests; their <var>p</var>-values are not
               adjusted across groups.</li>
             <li><strong>When, not why.</strong> The method dates changes; it does not identify their causes. Events shown
@@ -1520,6 +1678,18 @@ Rscript structural_break_analysis/category_analysis.R   # seven groups  -&gt; ca
       const open = !all.every(d => d.open);
       all.forEach(d => d.open = open);
       btn.textContent = open ? 'Collapse all code' : 'Expand all code';
+    });
+    // Clickable terms open their explanation pop-up
+    document.querySelectorAll('.term[data-explain]').forEach(b => {
+      const d = document.getElementById(b.dataset.explain);
+      b.addEventListener('click', () => d.showModal());
+    });
+    document.querySelectorAll('dialog.explain').forEach(d => {
+      d.querySelector('.close').addEventListener('click', () => d.close());
+      d.addEventListener('click', e => {
+        const r = d.getBoundingClientRect();
+        if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close();
+      });
     });
   </script>
 
