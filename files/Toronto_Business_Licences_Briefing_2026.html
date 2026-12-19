@@ -164,6 +164,30 @@ padding: 0; overflow: hidden; background: var(--navy); color: #fff; display: fle
 .small { font-size: 13px; color: var(--muted); }
 .page.back .small { color: #9cc6f7; }
 
+.page table.dtable { font-size: 12px; margin: 2px 0 8px; }
+.page table.dtable td, .page table.dtable th { padding: 3px 6px; }
+.dtable tr.yes td { background: #e8f1fc; }
+.dtable td:nth-child(3) { white-space: nowrap; }
+.dummies p, .dummies li { font-size: 13.5px; line-height: 1.45; }
+.dummies p { margin-bottom: 6px; }
+.dummies h2 { font-size: 18px; margin: 12px 0 5px; }
+.dummies .lede { font-size: 15px; margin-bottom: 10px; max-width: none; }
+.dummies h1 { margin-bottom: 10px; }
+.dummies i { font-family: Cambria, "Times New Roman", serif; font-style: italic; }
+/* Appendix A formulas page */
+.formulas .lede { font-size: 15px; line-height: 1.55; margin-bottom: 14px; max-width: none; }
+.formulas h1 { margin-bottom: 10px; }
+.formulas h2 { font-size: 18px; margin: 16px 0 6px; }
+.formulas p { font-size: 14px; line-height: 1.5; margin-bottom: 6px; }
+.formulas .cols { gap: 36px; }
+.eq { display: flex; align-items: center; gap: 12px; margin: 6px 0 12px; padding: 8px 14px; background: var(--panel); border-left: 3px solid var(--accent); }
+.eq math { flex: 1; min-width: max-content; font-size: 15px; font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; }
+.eq .eq-no { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.formulas i { font-family: Cambria, "Times New Roman", serif; font-style: italic; }
+.nowrap { white-space: nowrap; }
+.page table.eqtable { font-size: 12px; margin: 2px 0 6px; }
+.page table.eqtable td, .page table.eqtable th { padding: 2px 6px; }
+.eqtable tr.best td { background: #e8f1fc; font-weight: 600; }
 @page { size: letter landscape; margin: 0; }
 @media print {
 html { zoom: .94; } 
@@ -287,11 +311,19 @@ by sector</a>
 Methodology</a>
 </li>
 <li>
-<span class="n">18</span><a href="#appendix-b">Appendix B: Detailed
+<span class="n">14</span><a href="#set-aside-years">Appendix A: Setting aside
+one-off years</a>
+</li>
+<li>
+<span class="n">19</span><a href="#appendix-a-formulas">Appendix A: The models
+in formulas</a>
+</li>
+<li>
+<span class="n">21</span><a href="#appendix-b">Appendix B: Detailed
 results</a>
 </li>
 <li>
-<span class="n">22</span><a href="#appendix-c">Appendix C:
+<span class="n">25</span><a href="#appendix-c">Appendix C:
 Bibliography</a>
 </li>
 </ul>
@@ -304,7 +336,7 @@ whether licence issuance has grown steadily or in distinct phases, which
 years stand out as shocks, and whether any event permanently changed the
 level of issuance. The same questions are then asked for seven groups of
 licence categories. The methods are explained in plain language in
-Appendix A; detailed statistical results are in Appendix B.</p>
+Appendix A, with every model written out as a formula on pages 19–20; detailed statistical results are in Appendix B.</p>
 </div>
 </div>
 <div id="key-findings" class="section level1 page findings">
@@ -843,6 +875,67 @@ cent.</p>
 </div>
 </div>
 </div>
+<div id="set-aside-years" class="section level2 page dummies">
+<p><span class="appendix-kicker">Appendix A, continued</span></p>
+<h1>Setting aside known one-off years</h1>
+<p class="lede">Before the growth phases are estimated, three years get their own one-off terms in the model:
+<i>γ</i><sub>1</sub><i>D</i><sub>1957</sub> + <i>γ</i><sub>2</sub><i>D</i><sub>2020</sub> + <i>γ</i><sub>3</sub><i>D</i><sub>2021</sub>.
+This page explains why this is needed, why these years and no others, and how the choice was checked.</p>
+<div class="cols">
+<div>
+<h2>Why: a line that can bend but cannot jump</h2>
+<p>The joinpoint trend is one continuous line fitted close to every year. An extreme year pulls it; unable to jump,
+the line bends instead, moving or adding a turning point, so a “phase” could be just one unusual year. To spot a shock
+you need a trend, but unhandled shocks distort the trend. So: set aside years known to be exceptions <em>for reasons
+outside the model</em>, estimate the trend, then search formally for anything else (Step 5).</p>
+<h2>What a dummy does</h2>
+<p><i>D</i><sub>1957</sub> is 1 in 1957 and 0 in every other year. It gives 1957 its own level, so the model fits that
+year exactly and it has <strong>no pull on the trend</strong>: slopes and turning points are estimated as if 1957
+were left out. The year is not deleted: <i>γ</i><sub>1</sub> measures how far 1957 sits from the trend and can be
+tested.</p>
+<h2>The rule for choosing a year in advance</h2>
+<p>Dummies for every odd-looking year would explain everything as an exception, and picking years from the chart
+would bias the tests. A year was set aside only if it met all three criteria:</p>
+<ol>
+<li><strong>Documented cause</strong>, known independently of the model (a dated records event or external event).</li>
+<li><strong>Short and temporary:</strong> a large departure for one or two years, then a return to the path.</li>
+<li><strong>Not part of the long-run pattern:</strong> the cause would distort the trend rather than belong to it.</li>
+</ol>
+<p><strong>Why two COVID-19 dummies?</strong> Both years fell by different amounts (about −49% and −41%) and
+issuance returned in 2022; a permanent step was tested in Step 6 and rejected.</p>
+</div>
+<div>
+<p><span class="table-num">Table A2</span></p>
+<table class="dtable">
+<caption>Candidate years and the decision</caption>
+<thead><tr><th>Year</th><th>What the data show</th><th>Criteria</th><th>Decision</th></tr></thead>
+<tbody>
+<tr class="yes"><td>1957</td><td>108 licences (7 in 1956); 103 dated 1 Jan.</td><td>1 ✓ 2 ✓ 3 ✓</td><td>Dummy</td></tr>
+<tr class="yes"><td>2020</td><td>3,244 vs 6,500 in 2019; lockdowns</td><td>1 ✓ 2 ✓ 3 ✓</td><td>Dummy</td></tr>
+<tr class="yes"><td>2021</td><td>3,753; back to 6,106 in 2022</td><td>1 ✓ 2 ✓ 3 ✓</td><td>Dummy</td></tr>
+<tr><td>1961–72</td><td>1 Jan. dates spread over 12 years</td><td>1 ✓ 2 ✗</td><td>No (pace)</td></tr>
+<tr><td>2004</td><td>Some 1 Jan. dates; no spike</td><td>1 ✓ 2 ✗</td><td>No</td></tr>
+<tr><td>1998</td><td>Amalgamation; smooth counts</td><td>1 ✓ 2 ✗</td><td>No (lasting)</td></tr>
+<tr><td>2008</td><td>Financial crisis; smooth counts</td><td>1 ✓ 2 ✗</td><td>No</td></tr>
+</tbody>
+</table>
+<h2>How the choice was checked</h2>
+<p>The Step 5 search started from the trend with <em>no</em> dummies and no years named in advance:</p>
+<table class="dtable">
+<thead><tr><th>Shock shape</th><th>Strongest year</th><th>Statistic</th><th>Bar (95%)</th><th><i>p</i></th></tr></thead>
+<tbody>
+<tr class="yes"><td>One year</td><td>1957</td><td>64.6</td><td>12.2</td><td>0.003</td></tr>
+<tr class="yes"><td>Two years</td><td>2020–21</td><td>15.0</td><td>10.9</td><td>0.003</td></tr>
+<tr><td>Level shift</td><td>1982</td><td>4.7</td><td>11.7</td><td>0.707</td></tr>
+</tbody>
+</table>
+<p>The search found the same years, plus two small early shocks (1948, 1968–69) added to the final count model;
+1998 and 2008 scored near zero. Bai–Perron shows the choice matters: with 1957 and 2020–21 left in, it found breaks in
+1956 and 2001; with them smoothed out, in 1953, 1966 and 2001, close to the joinpoint dates.</p>
+<p class="chart-note">Caveat: turning points were not re-estimated after 1948 and 1968–69 were found (both have very few records).</p>
+</div>
+</div>
+</div>
 <div class="page">
 <div class="cols">
 <div>
@@ -855,11 +948,12 @@ can bend. The computer tries every possible location for the joints and
 chooses the locations that bring the ruler closest to the data. Each
 straight section is a growth phase; each joint is a turning point, or
 <strong>structural break</strong>.</p>
+<p>Every step below is written out as an equation on pages 19–20, “The models in formulas”.</p>
 <p>Two choices keep this honest:</p>
 <ul>
 <li><strong>The years 1957, 2020, and 2021 get their own one-off
 adjustments</strong>, so that one spike and the pandemic dip cannot bend
-the long-run line.</li>
+the long-run line. Page 14 explains why these years, and only these, were chosen.</li>
 <li><strong>The computer, not the analyst, chooses where the joints
 go.</strong> The method also reports a confidence range for each turning
 point.</li>
@@ -1276,6 +1370,77 @@ bar that allows for the search.
 changed and how many phases there are, tests each change after allowing
 for the search, respects the count nature of the data, and separates
 changes in pace from temporary shocks and permanent shifts.</p>
+</div>
+<div id="appendix-a-formulas" class="section level2 page formulas">
+<p><span class="appendix-kicker">Appendix A, continued</span></p>
+<h1>The models in formulas</h1>
+<p class="lede">The main method is <strong>joinpoint (segmented) regression</strong> on the log of the annual count,
+confirmed in a <strong>negative-binomial count model</strong> and with <strong>Bai–Perron</strong> break tests. Shocks are
+found by a <strong>likelihood-ratio search</strong> over every year, calibrated by a <strong>parametric bootstrap</strong>.
+Notation: <i>y<sub>t</sub></i> = licences issued in year <i>t</i> (<i>t</i> = 1 in 1946, <i>n</i> = 80);
+(<i>t</i> − <i>ψ</i>)<sub>+</sub> = max(<i>t</i> − <i>ψ</i>, 0); <i>D<sub>t</sub></i><sup>(s)</sup> = 1 in year <i>s</i> only;
+<i>S<sub>t</sub></i><sup>(s)</sup> = 1 from year <i>s</i> on.</p>
+<h2>Steps 1–2: Growth phases and their number</h2>
+<p>Joinpoint trend with four turning points <i>ψ<sub>k</sub></i>, estimated by the <code>segmented</code> package, plus
+one-off dummies for 1957, 2020 and 2021:</p>
+<div class="eq"><math display="block" displaystyle="true"><mi>log</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>y</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><mi>t</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msub><mi>δ</mi><mi>k</mi></msub><mspace width="0.15em"></mspace><msub><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><msub><mi>ψ</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mo>+</mo></msub><mo>+</mo><msub><mi>γ</mi><mn>1</mn></msub><msub><mi>D</mi><mn>1957</mn></msub><mo>+</mo><msub><mi>γ</mi><mn>2</mn></msub><msub><mi>D</mi><mn>2020</mn></msub><mo>+</mo><msub><mi>γ</mi><mn>3</mn></msub><msub><mi>D</mi><mn>2021</mn></msub><mo>+</mo><msub><mi>ε</mi><mi>t</mi></msub></math><span class="eq-no">(1)</span></div>
+<div class="cols">
+<div>
+
+<p style="margin-top:0">Here <i>K</i> = 4 (Step 2); <i>D</i><sub>1957</sub>, <i>D</i><sub>2020</sub>, <i>D</i><sub>2021</sub> equal 1 in that year only. Slope of phase <i>j</i> and its annual growth rate (e.g. <i>β</i><sub>4</sub> = 0.159 gives 17.3% a year):</p>
+<div class="eq"><math display="block" displaystyle="true"><mtable columnalign="left" rowspacing="0.6em" displaystyle="true"><mtr><mtd><msub><mi>β</mi><mi>j</mi></msub><mo>=</mo><mi>β</mi><mo>+</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><msub><mi>δ</mi><mi>k</mi></msub></mtd></mtr><mtr><mtd><msub><mtext>growth</mtext><mi>j</mi></msub><mo>=</mo><mn>100</mn><mo>×</mo><mo stretchy="false">(</mo><msup><mi>e</mi><msub><mi>β</mi><mi>j</mi></msub></msup><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mtext>&#160;% per year</mtext></mtd></mtr></mtable></math><span class="eq-no">(2)</span></div>
+<p>The number of turning points <i>K</i> = 0,…,6 minimises the BIC, where <i>p<sub>K</sub></i> is the number of
+coefficients and each turning point counts as one more parameter:</p>
+<div class="eq"><math display="block" displaystyle="true"><mi>BIC</mi><mo stretchy="false">(</mo><mi>K</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>2</mn><mspace width="0.15em"></mspace><mi>ln</mi><msub><mover><mi>L</mi><mo>^</mo></mover><mi>K</mi></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>p</mi><mi>K</mi></msub><mo>+</mo><mi>K</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mspace width="0.15em"></mspace><mi>ln</mi><mi>n</mi><mo>,</mo><mspace width="1em"></mspace><mi>n</mi><mo>=</mo><mn>80</mn></math><span class="eq-no">(3)</span></div>
+</div>
+<div>
+<h2>Count model</h2>
+<p>The same trend on the original counts, allowing the variance to exceed the mean:</p>
+<div class="eq"><math display="block" displaystyle="true"><mtable columnalign="left" rowspacing="0.7em" displaystyle="true"><mtr><mtd><msub><mi>y</mi><mi>t</mi></msub><mo>∼</mo><mi>NegBin</mi><mo stretchy="false">(</mo><msub><mi>μ</mi><mi>t</mi></msub><mo>,</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1em"></mspace><mi>Var</mi><mo stretchy="false">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>=</mo><msub><mi>μ</mi><mi>t</mi></msub><mo>+</mo><mfrac><msubsup><mi>μ</mi><mi>t</mi><mn>2</mn></msubsup><mi>θ</mi></mfrac></mtd></mtr><mtr><mtd><mi>ln</mi><msub><mi>μ</mi><mi>t</mi></msub><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><mi>t</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>4</mn></munderover><msub><mi>δ</mi><mi>k</mi></msub><msub><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><msub><mi>ψ</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mo>+</mo></msub><mo>+</mo><munder><mo>∑</mo><mi>s</mi></munder><msub><mi>γ</mi><mi>s</mi></msub><msubsup><mi>D</mi><mi>t</mi><mrow><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></msubsup></mtd></mtr></mtable></math><span class="eq-no">(4)</span></div>
+<h2>Step 3: Testing each change in pace</h2>
+<p><i>H</i><sub>0</sub>: <i>δ<sub>k</sub></i> = 0, by <i>t</i>-test (OLS and Newey–West errors), by a likelihood-ratio
+test in (4), and by removing the joint and re-fitting the other three:</p>
+<div class="eq"><math display="block" displaystyle="true"><mi>F</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>RSS</mi><mn>3</mn></msub><mo>−</mo><msub><mi>RSS</mi><mn>4</mn></msub><mo stretchy="false">)</mo><mo>/</mo><mn>2</mn></mrow><mrow><msub><mi>RSS</mi><mn>4</mn></msub><mo>/</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>p</mi><mo>−</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></mfrac></math><span class="eq-no">(5)</span></div>
+</div>
+</div>
+</div>
+<div class="section level2 page formulas">
+<p><span class="appendix-kicker">Appendix A, continued</span></p>
+<h1>The models in formulas (continued)</h1>
+<div class="cols">
+<div>
+<h2>Step 4: Bai–Perron regression</h2>
+<p>Each phase has its own intercept and slope; break dates <i>T<sub>j</sub></i> minimise total squared error, with every
+phase at least 8 years long:</p>
+<div class="eq"><math display="block" displaystyle="true"><mi>ln</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>y</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>=</mo><msub><mi>α</mi><mi>j</mi></msub><mo>+</mo><msub><mi>β</mi><mi>j</mi></msub><mi>t</mi><mo>+</mo><msub><mi>u</mi><mi>t</mi></msub><mo>,</mo><mspace width="1em"></mspace><msub><mi>T</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>&lt;</mo><mi>t</mi><mo>≤</mo><msub><mi>T</mi><mi>j</mi></msub></math><span class="eq-no">(6)</span></div>
+<h2>Step 5: Searching every year for shocks</h2>
+<p>For each candidate year <i>s</i>, add one term to (4): a one-year pulse <i>D<sub>t</sub></i><sup>(s)</sup>, a two-year
+pulse, or a permanent step <i>S<sub>t</sub></i><sup>(s)</sup>, and compute</p>
+<div class="eq"><math display="block" displaystyle="true"><mi>ln</mi><msub><mi>μ</mi><mi>t</mi></msub><mo>=</mo><mtext>trend</mtext><msub><mrow></mrow><mi>t</mi></msub><mo>+</mo><mi>λ</mi><msubsup><mi>Z</mi><mi>t</mi><mrow><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>,</mo><mspace width="1.5em"></mspace><msub><mi>LR</mi><mi>s</mi></msub><mo>=</mo><mn>2</mn><mo>[</mo><mi>ℓ</mi><mo stretchy="false">(</mo><mover><mi>λ</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo>−</mo><mi>ℓ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>]</mo></math><span class="eq-no">(7)</span></div>
+<p>The largest <i>LR<sub>s</sub></i> is judged against 299 series simulated from the model with no shock:</p>
+<div class="eq"><math display="block" displaystyle="true"><msub><mi>p</mi><mi>boot</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>#</mi><mo>{</mo><mi>b</mi><mo>:</mo><msubsup><mi>LR</mi><mrow><mi>max</mi></mrow><mrow><mo>*</mo><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>≥</mo><msub><mi>LR</mi><mi>max</mi></msub><mo>}</mo></mrow><mrow><mi>B</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>B</mi><mo>=</mo><mn>299</mn></math><span class="eq-no">(8)</span></div>
+</div>
+<div>
+<h2>Step 6: COVID-19 (interrupted time series)</h2>
+<table class="eqtable">
+<thead><tr><th>Model</th><th>Terms added to ln <i>μ<sub>t</sub></i></th><th>AIC</th></tr></thead>
+<tbody>
+<tr><td>No effect</td><td>none</td><td>929.1</td></tr>
+<tr class="best"><td>Temporary dip</td><td><i>γ</i><sub>20</sub><i>D<sub>t</sub></i><sup>(2020)</sup> + <i>γ</i><sub>21</sub><i>D<sub>t</sub></i><sup>(2021)</sup></td><td>914.8</td></tr>
+<tr><td>Level shift</td><td><i>λS<sub>t</sub></i><sup>(2020)</sup></td><td>928.4</td></tr>
+<tr><td>Level and growth</td><td><i>λS<sub>t</sub></i><sup>(2020)</sup> + <i>κ</i>(<i>t</i> − 2019)<sub>+</sub></td><td>920.4</td></tr>
+<tr><td>Dip, then level</td><td>dip + <i>λS<sub>t</sub></i><sup>(2022)</sup></td><td>916.8</td></tr>
+<tr><td>Dip, then level and growth</td><td>dip + <i>λS<sub>t</sub></i><sup>(2022)</sup> + <i>κ</i>(<i>t</i> − 2021)<sub>+</sub></td><td>918.8</td></tr>
+</tbody></table>
+<p>Coefficients convert to percentages: <i>γ̂</i><sub>20</sub> gives −49.2% and <i>γ̂</i><sub>21</sub> gives −41.4%.</p>
+<div class="eq"><math display="block" displaystyle="true"><mtext>effect</mtext><mo>=</mo><mn>100</mn><mo>×</mo><mo stretchy="false">(</mo><msup><mi>e</mi><mi>γ</mi></msup><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>%</mo></math><span class="eq-no">(9)</span></div>
+<h2>Steps 7–8: Diagnostics and category groups</h2>
+<p>The final model (4) has Pearson dispersion
+<span class="nowrap">∑ (<i>y<sub>t</sub></i> − <i>μ̂<sub>t</sub></i>)<sup>2</sup> / <i>μ̂<sub>t</sub></i> ÷ (<i>n</i> − <i>p</i>) = 1.26</span>
+(ideal 1; a Poisson model gives about 125). For each of the seven category groups, (1)–(9) were re-run with
+<i>K</i> = 0,…,4 turning points, phases of at least 6 years, and <i>B</i> = 199 bootstrap replicates.</p>
+</div>
+</div>
 </div>
 <div class="page">
 <p><span class="appendix-kicker">Appendix B</span></p>

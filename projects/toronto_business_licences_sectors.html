@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sectors: Toronto's Business Licences, 1946–2025</title>
+  <meta name="description" content="How the plateau and the COVID-19 shock played out across seven groups of Toronto business licences.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/report.css">
+  <style>
+    /* interactive trend chart (Chart 3) */
+    .sw { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
+    .chart-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 14px; color: var(--ink-2); margin: 0 0 12px; }
+    .chart-controls span, .chart-controls label { display: inline-flex; align-items: center; gap: 8px; }
+    .chart-controls label { font-weight: 600; color: var(--ink); cursor: pointer; }
+    .chart-controls input { width: 16px; height: 16px; accent-color: #1c6aa6; }
+    .trend-chart { width: 100%; overflow-x: auto; border: 1px solid #e3e9ee; border-radius: 8px; background: #fff; }
+    .trend-chart svg { width: 100%; min-width: 560px; height: auto; display: block; touch-action: pan-y; }
+    .trend-chart .grid { stroke: #d9e0e4; stroke-width: 1; }
+    .trend-chart .axis { stroke: #5a6872; stroke-width: 1; }
+    .trend-chart .tick { fill: #5a6872; font: 11px ui-monospace, Consolas, monospace; }
+    .trend-chart .axlabel { fill: #5a6872; font: 11.5px Inter, sans-serif; }
+    .trend-chart .vlab { fill: #1c6aa6; font: 10.5px ui-monospace, Consolas, monospace; }
+    .trend-chart .plab { fill: #c4461a; font: 600 11px ui-monospace, Consolas, monospace; }
+    .trend-chart .obs { stroke: #17222b; stroke-width: 1.3; opacity: .75; }
+    .trend-chart .obs.dot { fill: #17222b; stroke: none; opacity: .8; }
+    .trend-chart .trend { stroke: #1c6aa6; stroke-width: 3; }
+    .trend-chart .bkline { stroke: #1c6aa6; stroke-width: 1.2; stroke-dasharray: 2 3; }
+    .trend-chart .ciband { fill: rgba(28,106,166,.10); }
+    .trend-chart .covidband { fill: rgba(196,70,26,.10); }
+    .trend-chart .shockpt { fill: none; stroke: #c4461a; stroke-width: 2.5; }
+    .trend-chart .hoverline { stroke: #5a6872; stroke-width: 1; }
+    .trend-chart .tipbg { fill: #fff; stroke: #d9e0e4; }
+    .trend-chart .tiptext { fill: #17222b; font: 12px ui-monospace, Consolas, monospace; }
+    .trend-chart .tiphead { font-weight: 600; }
+
+    /* page-specific pieces */
+    .phase-table td:first-child { color: var(--brand-dark); }
+    .phase-table tr.now td { background: var(--brand-tint); }
+    .phase-table tr.now td:first-child { color: var(--amber); }
+    .type-reg { color: #0f8a8a; font-weight: 600; }
+    .type-gov { color: var(--ink); font-weight: 600; }
+    .type-eco { color: #b5452a; font-weight: 600; }
+    details.events { border: 1px solid #dbe6ef; border-radius: 8px; padding: 14px 18px; margin: 8px 0 16px; }
+    details.events summary { cursor: pointer; font-weight: 600; color: var(--brand-dark); font-size: 16px; }
+    details.events table { font-size: 14px; margin-top: 12px; }
+    details.events td:first-child { white-space: nowrap; }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .audiences div.warn { border-top-color: var(--amber); }
+    .audiences div.ok { border-top-color: #2f855a; }
+    .audiences div.grey { border-top-color: var(--ink-3); }
+    .audiences div.sky { border-top-color: #3695f5; }
+    .step-no.wide { font-size: 22px; padding-top: 8px; }
+    .stat b.amber, .mini-stats b.amber { color: var(--amber); }
+    @media (max-width: 760px) {
+      .three { grid-template-columns: 1fr !important; }
+      .step-no.wide { font-size: 15px; padding-top: 4px; }
+    }
+    .table-scroll { overflow-x: auto; }
+    .table-scroll table td:first-child { white-space: nowrap; }
+  </style>
+</head>
+
+<body class="has-tabs">
+
+  <!-- Utility bar -->
+  <div class="utility" id="top">
+    <a href="../index.html">Home</a><span>|</span><a href="../projects.html">Projects</a><span>|</span><a href="../index.html#content-contact">Contact</a>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="wrap">
+      <a class="back" href="../projects.html" aria-label="Back to Portfolio">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+        Back to Portfolio
+      </a>
+      <a class="wordmark" href="../index.html"><b>Mojgan Samandar</b><small>Research</small></a>
+      <div class="right"><a href="../projects.html">All projects</a></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Title band: cover + headline + metadata -->
+    <section class="title-band compact">
+      <div class="wrap">
+        <img class="cover" src="../images/toronto-licences/trend-cover.webp"
+          alt="Licences issued per year 1946–2025 on a log scale with the five-segment joinpoint trend, break years and significant shocks">
+        <div>
+          <h1>From Growth to Plateau: Toronto's Business Licences, 1946–2025</h1>
+
+          <p class="meta-row">
+            <a href="../projects.html">Urban Economics</a>
+            <span>November 2026</span>
+          </p>
+          <p class="meta-row" style="margin-bottom:8px">
+            <span>
+              <span class="chip">Policy Data Briefing</span><span class="chip">Toronto Open Data</span><span class="chip">Joinpoint Regression</span><span class="chip">Negative-Binomial Models</span>
+            </span>
+          </p>
+          <p class="meta-row">
+            <span><span class="meta-label">Data:</span> City of Toronto, Business Licences and Permits (Toronto Open Data), extract dated 2026-11-14. Author's analysis.</span>
+          </p>
+          <p class="meta-row">
+            <span><span class="meta-label">Pages:</span> 26</span>
+            <span><span class="meta-label">Author:</span> Mojgan Samandar</span>
+          </p>
+
+          <p class="lede">
+            Trends, structural breaks and shocks in eight decades of licence issuance. An analysis of
+            <strong>160,248 licence records</strong> from the City of Toronto's Municipal Licensing &amp; Standards
+            division, testing whether growth was steady or moved in phases, which years were shocks, and how
+            <strong>seven sectors</strong> differ.
+          </p>
+
+          <div class="actions">
+            <a class="btn" href="../files/Toronto_Business_Licences_Briefing_2026.pdf" download>Download full briefing (PDF, 1 MB)</a>
+            <a class="btn ghost" href="../files/Toronto_Business_Licences_Briefing_2026.html" target="_blank" rel="noopener">Read full report online</a>
+            <div class="share" aria-label="Share">
+              Share
+              <a data-share="linkedin" href="#" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg></a>
+              <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></a>
+              <a data-share="email" href="#" aria-label="Share by email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.85l-8 5-8-5V17h16z"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Project tabs -->
+    <nav class="tabbar" aria-label="Project sections">
+      <div class="wrap">
+        <a href="toronto_business_licences.html">Findings</a>
+        <a href="toronto_business_licences_sectors.html" aria-current="page">Sectors</a>
+        <a href="toronto_business_licences_methodology.html">Methodology</a>
+        <a href="toronto_business_licences_data.html">Data &amp; code</a>
+      </div>
+    </nav>
+
+    <div class="wrap report">
+
+      <nav class="toc" aria-label="On this tab">
+        <h2><a href="#top" title="Back to the top of the page">On this tab <span aria-hidden="true">&uarr;</span></a></h2>
+        <ol>
+          <li><a href="#groups">Seven groups</a></li>
+          <li><a href="#trends">A shared plateau</a></li>
+          <li><a href="#growth">Turning points by group</a></li>
+          <li><a href="#recovery">Recovery after COVID-19</a></li>
+          <li><a href="#reading">Reading the results</a></li>
+        </ol>
+        <a class="pdf" href="../files/Toronto_Business_Licences_Briefing_2026.pdf" download>Download the briefing (PDF) &rarr;</a>
+      </nav>
+
+      <article>
+
+        <section id="groups">
+          <p class="kicker">Sectors</p>
+          <h2>Seven groups of licences</h2>
+          <p class="lede" style="margin-top:0">The overall plateau is shared across sectors, but the pandemic's legacy is not.</p>
+          <p>The citywide total mixes very different businesses, so the full analysis (turning points, shock search and
+            COVID-19 tests) was repeated for seven groups. Each of the 91 licence categories was assigned to one group by
+            keyword; the rules are on the <a href="toronto_business_licences_data.html#groups">Data &amp; code</a> tab.</p>
+          <div class="table-scroll">
+          <table class="phase-table">
+            <thead><tr><th>Group</th><th>Categories</th><th>Licences</th><th>Largest categories</th></tr></thead>
+            <tbody>
+              <tr><td>Food &amp; drink</td><td>9</td><td>70,082</td><td>Eating or drinking establishment; take-out or retail food; sidewalk café</td></tr>
+              <tr><td>Vehicles &amp; transport</td><td>19</td><td>36,494</td><td>Public garage; taxicab owner; tow truck owner</td></tr>
+              <tr><td>Trades &amp; contractors</td><td>12</td><td>18,421</td><td>Building renovator; master plumber; plumbing contractor</td></tr>
+              <tr><td>Personal care</td><td>4</td><td>13,392</td><td>Personal services settings; holistic centre; body rub parlour</td></tr>
+              <tr><td>Permits &amp; signs</td><td>12</td><td>12,236</td><td>Noise exemption; temporary mobile sign; clothing drop box</td></tr>
+              <tr><td>Shops &amp; services</td><td>24</td><td>8,125</td><td>Laundry premises; second-hand shop; vapour product retailer</td></tr>
+              <tr><td>Entertainment</td><td>11</td><td>1,471</td><td>Place of assembly; amusement establishment; billiard hall</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="small">Licences counted across all years, 1946–2026.</p>
+        </section>
+
+        <section id="trends">
+          <p class="kicker">Trends</p>
+          <h2>A shared plateau since the mid-2000s</h2>
+          <figure>
+            <img src="../images/toronto-licences/chart6-categories.png"
+              alt="Small-multiple charts of licences issued per year for seven category groups with fitted trends, log scale"
+              loading="lazy">
+            <figcaption><b>Chart 8. Most groups grew fastest in the 1990s and 2000s and levelled off after 2006.</b>
+              Licences issued per year by category group, with fitted trend (log scale). Dotted lines = estimated turning
+              points. Orange band = 2020–21.</figcaption>
+          </figure>
+
+          <div class="audiences three">
+            <div>
+              <h3>A shared plateau</h3>
+              <p>Food and drink, personal care, vehicles and transport, entertainment, and shops and services all show a
+                turning point between about 2004 and 2010. The plateau is city-wide.</p>
+            </div>
+            <div>
+              <h3>Hidden level shifts</h3>
+              <p>Food and drink shifted up in 1976 and 2000; personal care up in 2014 (likely a licensing-scope change);
+                permits and signs down in 2017.</p>
+            </div>
+            <div class="warn">
+              <h3>One sector in decline</h3>
+              <p>Trades and contractors is the only group with a clear downward trend, falling about <strong>9% a year
+                since 2014</strong>.</p>
+            </div>
+          </div>
+
+        </section>
+
+        <section id="growth">
+          <p class="kicker">Growth phases</p>
+          <h2>Turning points and growth by group</h2>
+          <p>Each group's number of turning points (0 to 4) was chosen by BIC, with every phase at least 6 years long.
+            Most groups turned between 2004 and 2010; trades and contractors turned down in 2014.</p>
+          <figure>
+            <img src="../images/toronto-licences/chart7-sector-growth.png"
+              alt="Average annual growth in the most recent phase by category group" loading="lazy">
+            <figcaption><b>Chart 9. Only trades and contractors is in clear decline.</b> Average annual growth in the most
+              recent phase, by category group (% per year).</figcaption>
+          </figure>
+          <div class="table-scroll">
+          <table class="phase-table">
+            <thead><tr><th>Group</th><th>Series starts</th><th>Turning points</th><th>Latest phase</th><th>Growth a year</th></tr></thead>
+            <tbody>
+              <tr><td>Food &amp; drink</td><td>1955</td><td>1964, 1985, 2006</td><td>2006–2025</td><td>−0.3% (flat)</td></tr>
+              <tr><td>Personal care</td><td>1960</td><td>1991, 2006</td><td>2007–2025</td><td>+2.8%</td></tr>
+              <tr class="now"><td>Trades &amp; contractors</td><td>1956</td><td>1975, 2014</td><td>2014–2025</td><td><b>−9.3%</b></td></tr>
+              <tr><td>Vehicles &amp; transport</td><td>1955</td><td>1964, 1997, 2004</td><td>2004–2025</td><td>−0.6% (flat)</td></tr>
+              <tr><td>Entertainment</td><td>1965</td><td>1989, 2006</td><td>2007–2025</td><td>−1.8% (flat)</td></tr>
+              <tr><td>Permits &amp; signs</td><td>1998</td><td>none</td><td>1998–2025</td><td>+18.7%</td></tr>
+              <tr><td>Shops &amp; services</td><td>1964</td><td>1993, 2010</td><td>2010–2025</td><td>−2.9% (flat)</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="small">A group's series starts in the first year with enough licences to avoid long runs of zeros.
+            Permits and signs has a single, noisy trend since 1998 with no significant turning point. "Flat" = growth not
+            statistically different from zero.</p>
+        </section>
+
+        <section id="recovery">
+          <p class="kicker">COVID-19</p>
+          <h2>Recovery after COVID-19</h2>
+          <p>For each group, the same six explanations as for the total were compared, from "no effect" to "a dip, then
+            a lasting change". The table shows the best explanation by AIC, the drop in 2020, and the estimated lasting
+            change from 2022 relative to the pre-pandemic trend.</p>
+          <figure>
+            <img src="../images/toronto-licences/chart8-sector-recovery.png"
+              alt="Effect in 2020 and lasting change from 2022 onward relative to each group's pre-pandemic trend"
+              loading="lazy">
+            <figcaption><b>Chart 10. Some sectors recovered fully from COVID-19; others did not.</b> Effect in 2020, and
+              lasting change from 2022 onward, relative to each group's pre-pandemic trend (%). Pale bars = not
+              statistically significant.</figcaption>
+          </figure>
+
+          <div class="table-scroll">
+          <table class="phase-table">
+            <thead><tr><th>Group</th><th>Best explanation</th><th>Drop in 2020</th><th>Lasting change from 2022</th></tr></thead>
+            <tbody>
+              <tr><td>Food &amp; drink</td><td>Temporary dip</td><td>−47%</td><td>+9% (not significant, p = 0.34)</td></tr>
+              <tr><td>Shops &amp; services</td><td>Temporary dip</td><td>−71%</td><td>+19% (not significant, p = 0.43)</td></tr>
+              <tr class="now"><td>Personal care</td><td>Dip, then lasting change</td><td>−41%</td><td>−24% (p = 0.016)</td></tr>
+              <tr class="now"><td>Trades &amp; contractors</td><td>Change in level and growth</td><td>−49%</td><td>−27% (p = 0.026)</td></tr>
+              <tr><td>Vehicles &amp; transport</td><td>Dip, then lasting change</td><td>−40%</td><td>−19% (p = 0.067)</td></tr>
+              <tr><td>Permits &amp; signs</td><td>Dip, then lasting change</td><td>−60%</td><td>−47% (p = 0.027)</td></tr>
+              <tr><td>Entertainment</td><td>Change in level and growth</td><td>−72%</td><td>+39% (p = 0.046, small counts)</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <h3>In short</h3>
+          <div class="audiences">
+            <div class="ok">
+              <h3>Full recovery</h3>
+              <p>Food and drink; shops and services.</p>
+            </div>
+            <div class="warn">
+              <h3>Incomplete</h3>
+              <p>Personal care (~24% below path); trades and contractors (~27% below, on a falling trend).</p>
+            </div>
+            <div class="grey">
+              <h3>Possible lasting effect</h3>
+              <p>Vehicles and transport, still below its 2016–19 level (p = 0.067).</p>
+            </div>
+            <div class="sky">
+              <h3>Above trend</h3>
+              <p>Entertainment, with a sharp rise in 2025 (small counts).</p>
+            </div>
+          </div>
+          <p class="small" style="margin-top:18px">In the total, these movements largely cancel out, which is why the
+            overall series looks fully recovered.</p>
+        </section>
+
+        <section id="reading">
+          <p class="kicker">Read with care</p>
+          <h2>Reading the sector results</h2>
+          <ul>
+            <li><strong>Small groups are less certain.</strong> Entertainment (1,471 licences in total) and permits and signs
+              are noisy, so their turning points and COVID-19 effects carry wide margins.</li>
+            <li><strong>Grouping matters.</strong> Results depend on which categories fall into which group. A change in
+              licensing scope (for example personal care in 2014) can look like a change in business activity.</li>
+            <li><strong>Same method as the total.</strong> Details are on the <a href="toronto_business_licences_methodology.html#step10">Methodology</a> tab, stage 7.</li>
+          </ul>
+        </section>
+        <nav class="next-tab" aria-label="Previous and next tab"><a href="toronto_business_licences.html">&larr; Findings</a><a href="toronto_business_licences_methodology.html">Methodology &rarr;</a></nav>
+
+      </article>
+    </div>
+
+    <!-- Related research -->
+    <section class="related">
+      <div class="wrap">
+        <div class="related-head">
+          <h2>Related Research</h2>
+          <a href="../projects.html">See All Projects</a>
+        </div>
+        <div class="cards">
+          <a class="card" href="labor_market.html">
+            <img src="../images/canadaLaborMarket1.png" alt="In-demand skills for economics graduates">
+            <span class="cat">Labour Markets</span>
+            <h3>Labour Market Landscape for Economics Graduates in Canada</h3>
+            <span class="info">Web-Scraping, NLP, Network Analysis</span>
+          </a>
+          <a class="card" href="regional_innovation.html">
+            <img src="../images/regional innovation.jpg" alt="Regional innovation">
+            <span class="cat">Innovation Policy</span>
+            <h3>Regional Innovative Behaviour: Evidence from Iran</h3>
+            <span class="info">Regional innovation analysis</span>
+          </a>
+          <a class="card" href="nis_efficiency_project.html">
+            <img src="../images/national innovation system.jpg" alt="National innovation system">
+            <span class="cat">Innovation Policy</span>
+            <h3>Enhancing Efficiency of National Innovation System</h3>
+            <span class="info">Principal Component Analysis (PCA)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions band -->
+    <section class="ask">
+      <div class="wrap">
+        <div>
+          <h2>Questions?</h2>
+          <p>Interested in this briefing, the licence data, or a similar time-series study? Get in touch.</p>
+        </div>
+        <a class="btn ghost" href="../index.html#content-contact">Contact</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <div>&copy; 2026 Mojgan Samandar. All rights reserved.</div>
+        <div class="cite">Data: City of Toronto, Business Licences and Permits (Toronto Open Data). Author's analysis.</div>
+      </div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../index.html#content-contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Highlight the current section in the contents rail
+    const links = [...document.querySelectorAll('.toc ol a[href^="#"]')];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    links.forEach(l => { const s = document.querySelector(l.getAttribute('href')); if (s) spy.observe(s); });
+
+    // Share links use this page's own address
+    const pageUrl = encodeURIComponent(location.href.split('#')[0]);
+    const pageTitle = encodeURIComponent(document.title);
+    const shareTo = {
+      linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + pageUrl,
+      x: 'https://twitter.com/intent/tweet?url=' + pageUrl + '&text=' + pageTitle,
+      email: 'mailto:?subject=' + pageTitle + '&body=' + pageUrl
+    };
+    document.querySelectorAll('[data-share]').forEach(a => { a.href = shareTo[a.dataset.share]; });
+  </script>
+
+
+
+</body>
+
+</html>

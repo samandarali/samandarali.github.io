@@ -1,0 +1,430 @@
+group,year,licences_issued
+Food & drink,1955,3
+Food & drink,1956,0
+Food & drink,1957,21
+Food & drink,1958,8
+Food & drink,1959,4
+Food & drink,1960,7
+Food & drink,1961,8
+Food & drink,1962,10
+Food & drink,1963,18
+Food & drink,1964,22
+Food & drink,1965,40
+Food & drink,1966,40
+Food & drink,1967,24
+Food & drink,1968,23
+Food & drink,1969,11
+Food & drink,1970,17
+Food & drink,1971,13
+Food & drink,1972,19
+Food & drink,1973,23
+Food & drink,1974,32
+Food & drink,1975,23
+Food & drink,1976,46
+Food & drink,1977,43
+Food & drink,1978,52
+Food & drink,1979,76
+Food & drink,1980,56
+Food & drink,1981,60
+Food & drink,1982,17
+Food & drink,1983,52
+Food & drink,1984,39
+Food & drink,1985,66
+Food & drink,1986,43
+Food & drink,1987,79
+Food & drink,1988,100
+Food & drink,1989,188
+Food & drink,1990,135
+Food & drink,1991,172
+Food & drink,1992,190
+Food & drink,1993,197
+Food & drink,1994,255
+Food & drink,1995,283
+Food & drink,1996,345
+Food & drink,1997,452
+Food & drink,1998,522
+Food & drink,1999,527
+Food & drink,2000,938
+Food & drink,2001,1067
+Food & drink,2002,1358
+Food & drink,2003,1722
+Food & drink,2004,2423
+Food & drink,2005,2519
+Food & drink,2006,3381
+Food & drink,2007,2636
+Food & drink,2008,2873
+Food & drink,2009,2826
+Food & drink,2010,2760
+Food & drink,2011,2826
+Food & drink,2012,2722
+Food & drink,2013,2758
+Food & drink,2014,2702
+Food & drink,2015,2658
+Food & drink,2016,2516
+Food & drink,2017,2697
+Food & drink,2018,2679
+Food & drink,2019,2751
+Food & drink,2020,1439
+Food & drink,2021,1654
+Food & drink,2022,2606
+Food & drink,2023,2866
+Food & drink,2024,2798
+Food & drink,2025,2749
+Personal care,1960,3
+Personal care,1961,3
+Personal care,1962,6
+Personal care,1963,7
+Personal care,1964,4
+Personal care,1965,15
+Personal care,1966,13
+Personal care,1967,8
+Personal care,1968,10
+Personal care,1969,8
+Personal care,1970,9
+Personal care,1971,6
+Personal care,1972,11
+Personal care,1973,12
+Personal care,1974,11
+Personal care,1975,7
+Personal care,1976,12
+Personal care,1977,17
+Personal care,1978,27
+Personal care,1979,34
+Personal care,1980,13
+Personal care,1981,16
+Personal care,1982,21
+Personal care,1983,16
+Personal care,1984,15
+Personal care,1985,14
+Personal care,1986,13
+Personal care,1987,17
+Personal care,1988,24
+Personal care,1989,31
+Personal care,1990,32
+Personal care,1991,27
+Personal care,1992,39
+Personal care,1993,42
+Personal care,1994,55
+Personal care,1995,64
+Personal care,1996,68
+Personal care,1997,77
+Personal care,1998,79
+Personal care,1999,123
+Personal care,2000,112
+Personal care,2001,132
+Personal care,2002,222
+Personal care,2003,274
+Personal care,2004,317
+Personal care,2005,344
+Personal care,2006,416
+Personal care,2007,351
+Personal care,2008,360
+Personal care,2009,482
+Personal care,2010,416
+Personal care,2011,447
+Personal care,2012,394
+Personal care,2013,411
+Personal care,2014,558
+Personal care,2015,946
+Personal care,2016,639
+Personal care,2017,667
+Personal care,2018,639
+Personal care,2019,681
+Personal care,2020,341
+Personal care,2021,315
+Personal care,2022,616
+Personal care,2023,529
+Personal care,2024,568
+Personal care,2025,579
+Trades & contractors,1956,6
+Trades & contractors,1957,6
+Trades & contractors,1958,1
+Trades & contractors,1959,1
+Trades & contractors,1960,3
+Trades & contractors,1961,30
+Trades & contractors,1962,2
+Trades & contractors,1963,2
+Trades & contractors,1964,4
+Trades & contractors,1965,6
+Trades & contractors,1966,44
+Trades & contractors,1967,17
+Trades & contractors,1968,13
+Trades & contractors,1969,13
+Trades & contractors,1970,19
+Trades & contractors,1971,28
+Trades & contractors,1972,25
+Trades & contractors,1973,34
+Trades & contractors,1974,45
+Trades & contractors,1975,43
+Trades & contractors,1976,85
+Trades & contractors,1977,55
+Trades & contractors,1978,59
+Trades & contractors,1979,72
+Trades & contractors,1980,67
+Trades & contractors,1981,97
+Trades & contractors,1982,67
+Trades & contractors,1983,99
+Trades & contractors,1984,74
+Trades & contractors,1985,63
+Trades & contractors,1986,75
+Trades & contractors,1987,117
+Trades & contractors,1988,153
+Trades & contractors,1989,139
+Trades & contractors,1990,158
+Trades & contractors,1991,160
+Trades & contractors,1992,172
+Trades & contractors,1993,191
+Trades & contractors,1994,178
+Trades & contractors,1995,217
+Trades & contractors,1996,217
+Trades & contractors,1997,229
+Trades & contractors,1998,206
+Trades & contractors,1999,151
+Trades & contractors,2000,183
+Trades & contractors,2001,304
+Trades & contractors,2002,368
+Trades & contractors,2003,403
+Trades & contractors,2004,394
+Trades & contractors,2005,428
+Trades & contractors,2006,495
+Trades & contractors,2007,618
+Trades & contractors,2008,764
+Trades & contractors,2009,1033
+Trades & contractors,2010,1054
+Trades & contractors,2011,903
+Trades & contractors,2012,797
+Trades & contractors,2013,805
+Trades & contractors,2014,795
+Trades & contractors,2015,854
+Trades & contractors,2016,654
+Trades & contractors,2017,686
+Trades & contractors,2018,644
+Trades & contractors,2019,623
+Trades & contractors,2020,247
+Trades & contractors,2021,298
+Trades & contractors,2022,323
+Trades & contractors,2023,322
+Trades & contractors,2024,340
+Trades & contractors,2025,334
+Vehicles & transport,1955,1
+Vehicles & transport,1956,0
+Vehicles & transport,1957,67
+Vehicles & transport,1958,8
+Vehicles & transport,1959,3
+Vehicles & transport,1960,4
+Vehicles & transport,1961,7
+Vehicles & transport,1962,8
+Vehicles & transport,1963,28
+Vehicles & transport,1964,32
+Vehicles & transport,1965,25
+Vehicles & transport,1966,36
+Vehicles & transport,1967,29
+Vehicles & transport,1968,20
+Vehicles & transport,1969,16
+Vehicles & transport,1970,34
+Vehicles & transport,1971,52
+Vehicles & transport,1972,63
+Vehicles & transport,1973,87
+Vehicles & transport,1974,59
+Vehicles & transport,1975,57
+Vehicles & transport,1976,86
+Vehicles & transport,1977,78
+Vehicles & transport,1978,60
+Vehicles & transport,1979,114
+Vehicles & transport,1980,71
+Vehicles & transport,1981,99
+Vehicles & transport,1982,81
+Vehicles & transport,1983,98
+Vehicles & transport,1984,89
+Vehicles & transport,1985,103
+Vehicles & transport,1986,126
+Vehicles & transport,1987,165
+Vehicles & transport,1988,156
+Vehicles & transport,1989,203
+Vehicles & transport,1990,185
+Vehicles & transport,1991,188
+Vehicles & transport,1992,219
+Vehicles & transport,1993,198
+Vehicles & transport,1994,271
+Vehicles & transport,1995,292
+Vehicles & transport,1996,345
+Vehicles & transport,1997,278
+Vehicles & transport,1998,369
+Vehicles & transport,1999,491
+Vehicles & transport,2000,662
+Vehicles & transport,2001,795
+Vehicles & transport,2002,1040
+Vehicles & transport,2003,850
+Vehicles & transport,2004,1558
+Vehicles & transport,2005,1403
+Vehicles & transport,2006,1556
+Vehicles & transport,2007,1264
+Vehicles & transport,2008,1316
+Vehicles & transport,2009,1016
+Vehicles & transport,2010,1134
+Vehicles & transport,2011,1028
+Vehicles & transport,2012,1001
+Vehicles & transport,2013,1152
+Vehicles & transport,2014,1307
+Vehicles & transport,2015,1405
+Vehicles & transport,2016,1405
+Vehicles & transport,2017,1500
+Vehicles & transport,2018,1565
+Vehicles & transport,2019,1535
+Vehicles & transport,2020,735
+Vehicles & transport,2021,957
+Vehicles & transport,2022,1266
+Vehicles & transport,2023,1054
+Vehicles & transport,2024,996
+Vehicles & transport,2025,1089
+Entertainment,1965,2
+Entertainment,1966,6
+Entertainment,1967,4
+Entertainment,1968,2
+Entertainment,1969,2
+Entertainment,1970,1
+Entertainment,1971,0
+Entertainment,1972,1
+Entertainment,1973,0
+Entertainment,1974,1
+Entertainment,1975,2
+Entertainment,1976,1
+Entertainment,1977,9
+Entertainment,1978,10
+Entertainment,1979,3
+Entertainment,1980,4
+Entertainment,1981,6
+Entertainment,1982,6
+Entertainment,1983,2
+Entertainment,1984,5
+Entertainment,1985,0
+Entertainment,1986,2
+Entertainment,1987,2
+Entertainment,1988,2
+Entertainment,1989,4
+Entertainment,1990,3
+Entertainment,1991,6
+Entertainment,1992,8
+Entertainment,1993,10
+Entertainment,1994,4
+Entertainment,1995,4
+Entertainment,1996,12
+Entertainment,1997,10
+Entertainment,1998,20
+Entertainment,1999,16
+Entertainment,2000,16
+Entertainment,2001,15
+Entertainment,2002,33
+Entertainment,2003,43
+Entertainment,2004,47
+Entertainment,2005,56
+Entertainment,2006,68
+Entertainment,2007,69
+Entertainment,2008,81
+Entertainment,2009,65
+Entertainment,2010,59
+Entertainment,2011,52
+Entertainment,2012,43
+Entertainment,2013,35
+Entertainment,2014,40
+Entertainment,2015,31
+Entertainment,2016,29
+Entertainment,2017,41
+Entertainment,2018,42
+Entertainment,2019,39
+Entertainment,2020,10
+Entertainment,2021,23
+Entertainment,2022,30
+Entertainment,2023,34
+Entertainment,2024,44
+Entertainment,2025,105
+Permits & signs,1998,16
+Permits & signs,1999,18
+Permits & signs,2000,194
+Permits & signs,2001,5
+Permits & signs,2002,22
+Permits & signs,2003,32
+Permits & signs,2004,43
+Permits & signs,2005,46
+Permits & signs,2006,57
+Permits & signs,2007,90
+Permits & signs,2008,140
+Permits & signs,2009,340
+Permits & signs,2010,490
+Permits & signs,2011,212
+Permits & signs,2012,282
+Permits & signs,2013,181
+Permits & signs,2014,646
+Permits & signs,2015,713
+Permits & signs,2016,698
+Permits & signs,2017,337
+Permits & signs,2018,457
+Permits & signs,2019,598
+Permits & signs,2020,381
+Permits & signs,2021,360
+Permits & signs,2022,1019
+Permits & signs,2023,1535
+Permits & signs,2024,1904
+Permits & signs,2025,988
+Shops & services,1964,3
+Shops & services,1965,1
+Shops & services,1966,6
+Shops & services,1967,3
+Shops & services,1968,3
+Shops & services,1969,1
+Shops & services,1970,2
+Shops & services,1971,6
+Shops & services,1972,9
+Shops & services,1973,10
+Shops & services,1974,11
+Shops & services,1975,4
+Shops & services,1976,8
+Shops & services,1977,7
+Shops & services,1978,16
+Shops & services,1979,16
+Shops & services,1980,16
+Shops & services,1981,11
+Shops & services,1982,9
+Shops & services,1983,12
+Shops & services,1984,8
+Shops & services,1985,9
+Shops & services,1986,20
+Shops & services,1987,21
+Shops & services,1988,17
+Shops & services,1989,17
+Shops & services,1990,22
+Shops & services,1991,42
+Shops & services,1992,29
+Shops & services,1993,32
+Shops & services,1994,29
+Shops & services,1995,42
+Shops & services,1996,31
+Shops & services,1997,63
+Shops & services,1998,84
+Shops & services,1999,171
+Shops & services,2000,64
+Shops & services,2001,106
+Shops & services,2002,130
+Shops & services,2003,196
+Shops & services,2004,220
+Shops & services,2005,198
+Shops & services,2006,234
+Shops & services,2007,198
+Shops & services,2008,259
+Shops & services,2009,363
+Shops & services,2010,568
+Shops & services,2011,406
+Shops & services,2012,414
+Shops & services,2013,346
+Shops & services,2014,308
+Shops & services,2015,281
+Shops & services,2016,306
+Shops & services,2017,313
+Shops & services,2018,417
+Shops & services,2019,273
+Shops & services,2020,91
+Shops & services,2021,146
+Shops & services,2022,246
+Shops & services,2023,339
+Shops & services,2024,321
+Shops & services,2025,256

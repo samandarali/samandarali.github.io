@@ -61,7 +61,7 @@
   </style>
 </head>
 
-<body>
+<body class="has-tabs">
 
   <!-- Utility bar -->
   <div class="utility" id="top">
@@ -83,7 +83,7 @@
   <main>
 
     <!-- Title band: cover + headline + metadata -->
-    <section class="title-band">
+    <section class="title-band compact">
       <div class="wrap">
         <img class="cover" src="../images/toronto-licences/trend-cover.webp"
           alt="Licences issued per year 1946–2025 on a log scale with the five-segment joinpoint trend, break years and significant shocks">
@@ -103,7 +103,7 @@
             <span><span class="meta-label">Data:</span> City of Toronto, Business Licences and Permits (Toronto Open Data), extract dated 2026-11-14. Author's analysis.</span>
           </p>
           <p class="meta-row">
-            <span><span class="meta-label">Pages:</span> 23</span>
+            <span><span class="meta-label">Pages:</span> 26</span>
             <span><span class="meta-label">Author:</span> Mojgan Samandar</span>
           </p>
 
@@ -127,6 +127,17 @@
         </div>
       </div>
     </section>
+
+
+    <!-- Project tabs -->
+    <nav class="tabbar" aria-label="Project sections">
+      <div class="wrap">
+        <a href="toronto_business_licences.html" aria-current="page">Findings</a>
+        <a href="toronto_business_licences_sectors.html">Sectors</a>
+        <a href="toronto_business_licences_methodology.html">Methodology</a>
+        <a href="toronto_business_licences_data.html">Data &amp; code</a>
+      </div>
+    </nav>
 
     <!-- At a glance -->
     <section class="stats" aria-label="At a glance">
@@ -153,9 +164,8 @@
           <li><a href="#plateau">The 2007 Plateau</a></li>
           <li><a href="#covid">COVID-19</a></li>
           <li><a href="#shocks">Changes in Pace</a></li>
-          <li><a href="#sectors">Sectors</a></li>
-          <li><a href="#methodology">Methodology</a></li>
           <li><a href="#implications">What the Findings Mean</a></li>
+          <li><a href="#more">Sectors, methods &amp; data</a></li>
         </ol>
         <a class="pdf" href="../files/Toronto_Business_Licences_Briefing_2026.pdf" download>Download the briefing (PDF) &rarr;</a>
       </nav>
@@ -446,158 +456,8 @@
         </section>
 
         <!-- Sectors -->
-        <section id="sectors">
-          <p class="kicker">Sectors</p>
-          <h2>Sectors Tell Different Stories</h2>
-          <p class="lede" style="margin-top:0">The overall plateau is shared across sectors, but the pandemic's legacy is not.</p>
-          <figure>
-            <img src="../images/toronto-licences/chart6-categories.png"
-              alt="Small-multiple charts of licences issued per year for seven category groups with fitted trends, log scale"
-              loading="lazy">
-            <figcaption><b>Chart 8. Most groups grew fastest in the 1990s and 2000s and levelled off after 2006.</b>
-              Licences issued per year by category group, with fitted trend (log scale). Dotted lines = estimated turning
-              points. Orange band = 2020–21.</figcaption>
-          </figure>
-
-          <div class="audiences three">
-            <div>
-              <h3>A shared plateau</h3>
-              <p>Food and drink, personal care, vehicles and transport, entertainment, and shops and services all show a
-                turning point between about 2004 and 2010. The plateau is city-wide.</p>
-            </div>
-            <div>
-              <h3>Hidden level shifts</h3>
-              <p>Food and drink shifted up in 1976 and 2000; personal care up in 2014 (likely a licensing-scope change);
-                permits and signs down in 2017.</p>
-            </div>
-            <div class="warn">
-              <h3>One sector in decline</h3>
-              <p>Trades and contractors is the only group with a clear downward trend, falling about <strong>9% a year
-                since 2014</strong>.</p>
-            </div>
-          </div>
-
-          <figure>
-            <img src="../images/toronto-licences/chart7-sector-growth.png"
-              alt="Average annual growth in the most recent phase by category group" loading="lazy">
-            <figcaption><b>Chart 9. Only trades and contractors is in clear decline.</b> Average annual growth in the most
-              recent phase, by category group (% per year).</figcaption>
-          </figure>
-          <figure>
-            <img src="../images/toronto-licences/chart8-sector-recovery.png"
-              alt="Effect in 2020 and lasting change from 2022 onward relative to each group's pre-pandemic trend"
-              loading="lazy">
-            <figcaption><b>Chart 10. Some sectors recovered fully from COVID-19; others did not.</b> Effect in 2020, and
-              lasting change from 2022 onward, relative to each group's pre-pandemic trend (%). Pale bars = not
-              statistically significant.</figcaption>
-          </figure>
-
-          <h3>Recovery after COVID-19</h3>
-          <div class="audiences">
-            <div class="ok">
-              <h3>Full recovery</h3>
-              <p>Food and drink; shops and services.</p>
-            </div>
-            <div class="warn">
-              <h3>Incomplete</h3>
-              <p>Personal care (~24% below path); trades and contractors (~27% below, on a falling trend).</p>
-            </div>
-            <div class="grey">
-              <h3>Possible lasting effect</h3>
-              <p>Vehicles and transport, still below its 2016–19 level (p = 0.067).</p>
-            </div>
-            <div class="sky">
-              <h3>Above trend</h3>
-              <p>Entertainment, with a sharp rise in 2025 (small counts).</p>
-            </div>
-          </div>
-          <p class="small" style="margin-top:18px">In the total, these movements largely cancel out, which is why the
-            overall series looks fully recovered.</p>
-        </section>
 
         <!-- Methodology -->
-        <section id="methodology">
-          <p class="kicker">How it was done</p>
-          <h2>Methodology</h2>
-
-          <div class="callout">
-            <h3 style="margin-top:0">Why a log scale and a negative-binomial model?</h3>
-            <p style="margin:0">Counts range from zero to almost 7,000. On a log scale a constant percentage growth rate is
-              a straight line, so a "phase" is a straight stretch and a "structural break" is where the line bends. Annual
-              counts are also <strong>overdispersed</strong> (variance ~125× what a Poisson model assumes), so a
-              negative-binomial count model is used; without it, almost every year would wrongly look like a shock.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-no">1</div>
-            <div>
-              <h3>Finding the growth phases</h3>
-              <p>Joinpoint (segmented) regression on the log of the count. The computer tries every location for the
-                joints; 1957, 2020 and 2021 get one-off adjustments so they cannot bend the long-run line.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-no">2</div>
-            <div>
-              <h3>Choosing the number of phases</h3>
-              <p>The Bayesian Information Criterion (BIC) rewards fit but penalises extra joints. It was lowest with four
-                turning points (five phases).</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-no">3</div>
-            <div>
-              <h3>Testing each change in pace</h3>
-              <p>Four tests per break: a standard slope-change test, Newey–West robust errors, a negative-binomial count
-                test, and a remove-the-joint refit. All passed at the 0.1% level.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-no">4</div>
-            <div>
-              <h3>Cross-checking the turning points</h3>
-              <p>Bai–Perron multiple-break regression; sup-F, ave-F and exp-F tests; CUSUM and MOSUM; Chow tests. Every
-                test rejected a single steady trend.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-no wide">5–6</div>
-            <div>
-              <h3>Searching for shocks</h3>
-              <p>A forward search over every year for one-off shocks and permanent level shifts, with simulation-based
-                critical values (299 replications); then direct tests of known dates such as 1998 and 2020.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-no wide">7–8</div>
-            <div>
-              <h3>Diagnostics and category groups</h3>
-              <p>Residual and assumption checks, then the full analysis repeated for seven groups built from 91 licence
-                categories.</p>
-            </div>
-          </div>
-
-          <figure>
-            <img src="../images/toronto-licences/chartA1-bic.png"
-              alt="Bayesian Information Criterion by number of turning points" loading="lazy">
-            <figcaption><b>Chart A1. Four turning points give the best balance of fit and simplicity.</b> BIC by number of
-              turning points (lower is better).</figcaption>
-          </figure>
-
-          <h3>Tools &amp; Techniques</h3>
-          <p>
-            <span class="chip">R</span><span class="chip">R Markdown</span><span class="chip">Python</span><span class="chip">Joinpoint regression</span><span class="chip">Bai–Perron</span><span class="chip">Negative-binomial GLM</span><span class="chip">CUSUM / MOSUM</span><span class="chip">Interrupted time series</span><span class="chip">Monte Carlo critical values</span>
-          </p>
-
-          <h3>Data caveats</h3>
-          <ul>
-            <li><strong>Surviving records:</strong> years before about 1990 most likely contain only licences still on
-              file.</li>
-            <li><strong>Placeholder dates:</strong> many records from 1957, 1961–1972 and some from 2004 are dated January
-              1, creating artificial spikes.</li>
-            <li><strong>Small groups</strong> (entertainment, permits and signs) give less certain results.</li>
-          </ul>
-        </section>
 
         <!-- Implications -->
         <section id="implications">
@@ -634,10 +494,23 @@
           </div>
         </section>
 
+        <section id="more">
+          <p class="kicker">Go deeper</p>
+          <h2>Sectors, methods and data</h2>
+          <div class="audiences three">
+            <div><h3><a href="toronto_business_licences_sectors.html">Sectors &rarr;</a></h3><p>How the plateau and the
+              COVID-19 shock played out across seven groups of licences, from food and drink to trades.</p></div>
+            <div><h3><a href="toronto_business_licences_methodology.html">Methodology &rarr;</a></h3><p>Every stage in plain
+              language, with formulas, results and the R code, including why 1957 and 2020–21 were set aside.</p></div>
+            <div><h3><a href="toronto_business_licences_data.html">Data &amp; code &rarr;</a></h3><p>The source, how licences
+              were counted, data caveats, the category groups, and downloads to reproduce the analysis.</p></div>
+          </div>
+        </section>
+
         <div class="read-full">
           <div>
             <h2>Read the full data briefing</h2>
-            <p>Read it online or download the PDF: 23 pages including all nine charts, the full methodology (Appendix A),
+            <p>Read it online or download the PDF: 26 pages including all nine charts, the full methodology with every model written as a formula (Appendix A),
               detailed statistical results (Appendix B) and bibliography.</p>
           </div>
           <div class="links">
@@ -646,6 +519,7 @@
           </div>
         </div>
 
+        <nav class="next-tab" aria-label="Previous and next tab"><span></span><a href="toronto_business_licences_sectors.html">Sectors &rarr;</a></nav>
       </article>
     </div>
 
