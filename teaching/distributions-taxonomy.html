@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxonomy of Probability Distributions</title>
+<link rel="stylesheet" href="../styles/home-btn.css" />
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1d2433; --muted:#5b6475; --line:#e3e6ec;
+    --accent:#2f5bd3; --accent-soft:#e8eefc;
+    --disc:#c2560c; --disc-soft:#fdeee2; --cont:#1f6fb2; --cont-soft:#e3eff9;
+    --samp:#7b3fc4; --samp-soft:#f0e8fb; --multi:#0f8a6a; --multi-soft:#e0f4ee;
+    --code:#f1f3f7; --hl:#fff4c2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#14171d; --card:#1c2028; --ink:#e6e9ef; --muted:#9aa3b2; --line:#2c323d;
+      --accent:#7b9cff; --accent-soft:#232c44;
+      --disc:#f0a061; --disc-soft:#3a2617; --cont:#6fb3ec; --cont-soft:#17293a;
+      --samp:#c19cf2; --samp-soft:#2d2340; --multi:#5fd0b0; --multi-soft:#173329;
+      --code:#262b35; --hl:#3d3618;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header,main{max-width:1150px;margin:0 auto;padding:0 24px}
+  header{padding-top:28px}
+  h1{margin:0 0 4px;font-size:1.7rem}
+  .sub{color:var(--muted);margin:0 0 10px}
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+  nav.toc a{font-size:.88rem;text-decoration:none;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
+  h2{font-size:1.3rem;margin:36px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  h3{font-size:1.05rem;margin:22px 0 8px}
+  p.why{color:var(--muted);margin:6px 0 14px}
+  .f{font-family:"Cambria Math","Cambria",Georgia,serif;background:var(--code);padding:1px 6px;border-radius:5px}
+  code{font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:.86em;background:var(--code);padding:1px 5px;border-radius:4px}
+
+  /* ---- tree ---- */
+  .treewrap{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:820px){.treewrap{grid-template-columns:1fr}}
+  .treebox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+  .tree,.tree ul{list-style:none;margin:0;padding:0}
+  .tree ul{margin-left:14px;padding-left:16px;border-left:2px solid var(--line)}
+  .tree li{position:relative;margin:5px 0}
+  .tree ul>li::before{content:"";position:absolute;left:-16px;top:.85em;width:12px;border-top:2px solid var(--line)}
+  .node{font-weight:700}
+  .node small{font-weight:400;color:var(--muted)}
+  .leaf{display:inline-block;font-size:.9rem;padding:1px 10px;border-radius:999px;cursor:pointer;text-decoration:none;border:1px solid transparent}
+  .leaf.discrete{background:var(--disc-soft);color:var(--disc)}
+  .leaf.continuous{background:var(--cont-soft);color:var(--cont)}
+  .leaf.sampling{background:var(--samp-soft);color:var(--samp)}
+  .leaf.multivariate{background:var(--multi-soft);color:var(--multi)}
+  .leaf:hover{border-color:currentColor}
+  .rootlabel{font-size:1.05rem;font-weight:800}
+
+  /* ---- decision guide ---- */
+  .guide{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 0}
+  .step{display:grid;grid-template-columns:280px 1fr;gap:14px;padding:10px 18px;border-top:1px solid var(--line)}
+  .step:first-child{border-top:0}
+  .step .qq{font-weight:600}
+  .step .aa a{margin:2px 4px 2px 0}
+  @media (max-width:720px){.step{grid-template-columns:1fr}}
+
+  /* ---- decision trees ---- */
+  .dtwrap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0 6px;overflow-x:auto;scroll-margin-top:16px}
+  .dtwrap svg{display:block;width:100%;min-width:760px;height:auto}
+  .dtlegend{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px;font-size:.85rem;align-items:center;color:var(--muted)}
+  .dt .qb{fill:var(--card);stroke:var(--ink);stroke-width:1.3}
+  .dt .qt{fill:var(--ink);font-size:12.5px;font-weight:600}
+  .dt .edge{fill:none;stroke:var(--muted);stroke-width:1.4}
+  .dt .arrowhead{fill:var(--muted)}
+  .dt .elab{fill:var(--muted);font-size:11.5px;font-weight:600}
+  .dt .lf{cursor:pointer}
+  .dt .lf rect{stroke-width:1.6}
+  .dt .lf text{font-size:13px;font-weight:700}
+  .dt .lf:hover rect{stroke-width:2.8}
+  .dt .lf.discrete rect{fill:var(--disc-soft);stroke:var(--disc)}   .dt .lf.discrete text{fill:var(--disc)}
+  .dt .lf.continuous rect{fill:var(--cont-soft);stroke:var(--cont)} .dt .lf.continuous text{fill:var(--cont)}
+  .dt .lf.sampling rect{fill:var(--samp-soft);stroke:var(--samp)}   .dt .lf.sampling text{fill:var(--samp)}
+  .dt .lf.multivariate rect{fill:var(--multi-soft);stroke:var(--multi)} .dt .lf.multivariate text{fill:var(--multi)}
+  .dt .lf.ptr rect{fill:var(--accent-soft);stroke:var(--accent);stroke-dasharray:5 3} .dt .lf.ptr text{fill:var(--accent)}
+
+  /* ---- filter bar ---- */
+  .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:1px solid var(--line)}
+  .bar input,.bar select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+  .bar input{flex:1 1 240px}
+  .count{color:var(--muted);font-size:.9rem}
+
+  /* ---- cards ---- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px;margin-top:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;transition:background .6s}
+  .card.flash{background:var(--hl)}
+  .card h4{margin:0;font-size:1.1rem;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .badge{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .badge.discrete{background:var(--disc-soft);color:var(--disc)}
+  .badge.continuous{background:var(--cont-soft);color:var(--cont)}
+  .badge.sampling{background:var(--samp-soft);color:var(--samp)}
+  .badge.multivariate{background:var(--multi-soft);color:var(--multi)}
+  .story{color:var(--muted);font-size:.92rem;margin:4px 0 6px}
+  svg.plot{width:100%;height:auto;display:block;margin:4px 0 6px}
+  .plotcap{font-size:.75rem;color:var(--muted);margin:-4px 0 6px}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:4px 0 8px;font-size:.9rem}
+  dt{color:var(--muted)}
+  dd{margin:0}
+  .uses{font-size:.9rem;margin:4px 0}
+  .uses b{color:var(--muted);font-weight:600}
+  .rel{font-size:.88rem;margin:4px 0}
+  .rel a{color:var(--accent)}
+  .codes{font-size:.82rem;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);color:var(--muted)}
+
+  /* ---- tables ---- */
+  table.t{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--card);border-radius:12px;overflow:hidden}
+  table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  table.t th{background:var(--accent-soft);font-weight:700}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  footer{color:var(--muted);font-size:.85rem;padding:30px 0 50px}
+  .home-row{margin:0 0 16px}
+  /* header with photo on the right, as on the Causal Inference page */
+  .header-content{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+  .header-text{flex:1;min-width:0}
+  .course-hero-visual{flex:0 0 170px}
+  .hero-photo{display:block;width:170px;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid rgba(255,255,255,.8);box-shadow:0 10px 28px rgba(35,40,69,.22)}
+  @media (max-width:700px){
+    .header-content{flex-direction:column-reverse;align-items:flex-start}
+    .course-hero-visual{flex-basis:auto}
+    .hero-photo{width:115px}
+  }
+  @media (prefers-color-scheme: dark){ a.home-btn.home-btn{border-color:var(--accent);color:var(--accent)} a.home-btn.home-btn:hover{background:var(--accent);color:var(--bg)} }
+  .learn{display:inline-block;margin-left:8px;font-size:.78rem;font-weight:700;text-decoration:none;color:var(--accent);background:var(--accent-soft);padding:1px 9px;border-radius:999px;white-space:nowrap}
+  .learn:hover{background:var(--accent);color:var(--card)}
+  @media print{.bar,nav.toc{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+ <div class="header-content">
+ <div class="header-text">
+  <div class="home-row"><a href="../index.html#teaching" class="home-btn" aria-label="Back to Knowledge Sharing on the home page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10" /></svg>
+    <span>Home</span></a></div>
+  <h1>Taxonomy of Probability Distributions</h1>
+  <p class="sub">A map of the probability distributions used most in statistics, econometrics and data science: how they are classified, how they relate to each other, and when to use each. Click any distribution name to jump to its card, or "Learn more" for a page that compares a whole group.</p>
+  <nav class="toc">
+    <a href="#tree">1. Taxonomy tree</a>
+    <a href="#guide">2. Which distribution?</a>
+    <a href="#cards">3. Distribution cards</a>
+    <a href="#relations">4. Relationships</a>
+    <a href="#summary">5. Summary table</a>
+    <a href="#tips">6. Tips for finding the distribution</a>
+  </nav>
+ </div>
+ <div class="course-hero-visual">
+  <img src="../images/mojgan.png" alt="Mojgan Samandar" class="hero-photo">
+ </div>
+ </div>
+</header>
+
+<main>
+  <h2 id="tree">1. Taxonomy tree</h2>
+  <p class="why">The first split is <b>discrete</b> (countable values, described by a probability mass function) vs <b>continuous</b> (any value in an interval, described by a density). The next split is the <b>support</b>: what values the variable can take. Sampling distributions and multivariate distributions are shown separately.</p>
+  <div class="treewrap" id="treewrap"></div>
+
+  <h2 id="guide">2. Which distribution? A decision guide</h2>
+  <p class="why">Start from what one observation <i>is</i>, then answer one question at a time from left to right. Start with the overview tree; it sends you to the discrete or continuous tree when needed. Click any coloured box to jump to that distribution's card. All 25 distributions on this page appear in the trees.</p>
+  <div class="dtlegend">Box colour = family:
+    <span class="badge discrete">Discrete</span><span class="badge continuous">Continuous</span><span class="badge sampling">Sampling</span><span class="badge multivariate">Multivariate</span>
+    <span class="badge" style="background:var(--accent-soft);color:var(--accent);border:1px dashed var(--accent)">Go to another tree</span></div>
+
+  <h3>2a. Overview: what kind of data is it?</h3>
+  <div class="dtwrap" id="dt-overview"><svg class="dt" id="dtOverview" role="img" aria-label="Overview decision tree: whole numbers go to the discrete tree, continuous values to the continuous tree, test statistics to normal, t, chi-square or F, and several variables to multinomial, Dirichlet or multivariate normal"></svg></div>
+
+  <h3>2b. Discrete: whole-number outcomes</h3>
+  <div class="dtwrap" id="dt-discrete"><svg class="dt" id="dtDiscrete" role="img" aria-label="Decision tree for discrete distributions: Bernoulli, discrete uniform, binomial, hypergeometric, geometric, zero-inflated Poisson, Poisson and negative binomial"></svg></div>
+
+  <h3>2c. Continuous: values on a scale</h3>
+  <div class="dtwrap" id="dt-continuous"><svg class="dt" id="dtContinuous" role="img" aria-label="Decision tree for continuous distributions: uniform, beta, exponential, Weibull, gamma, log-normal, Pareto, normal, logistic, Laplace, Student's t and Cauchy"></svg></div>
+
+  <h3>Quick question list</h3>
+  <p class="why">The same guide as a checklist. Read each row as a question about your data; the answer points to the candidate distributions.</p>
+  <div class="guide" id="guidebox"></div>
+
+  <h2 id="cards">3. Distribution cards</h2>
+  <p class="why">Each card shows the shape (with example parameters), formulas, mean and variance, typical uses in economics and health data, how it connects to other distributions, and the R and Python function names.</p>
+  <div class="bar">
+    <input type="search" id="search" placeholder="Search: e.g. counts, waiting time, overdispersion, income…">
+    <select id="family">
+      <option value="">All families</option>
+      <option value="discrete">Discrete</option>
+      <option value="continuous">Continuous</option>
+      <option value="sampling">Sampling distributions</option>
+      <option value="multivariate">Multivariate</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <h2 id="relations">4. How distributions relate to each other</h2>
+  <p class="why">These links show where distributions come from, not just their formulas: many are special cases, limits or transformations of one another.</p>
+  <div class="tablewrap"><table class="t" id="reltable">
+    <thead><tr><th>From</th><th>Relationship</th><th>To</th></tr></thead><tbody></tbody></table></div>
+
+  <h2 id="summary">5. Summary table</h2>
+  <div class="tablewrap"><table class="t" id="sumtable">
+    <thead><tr><th>Distribution</th><th>Type</th><th>Support</th><th>Parameters</th><th>Mean</th><th>Variance</th></tr></thead><tbody></tbody></table></div>
+
+  <h2 id="tips">6. Tips for finding the right distribution</h2>
+  <p class="why">Rules of thumb for matching your data to a distribution, and for checking the choice once you have made it.</p>
+  <div class="treebox">
+    <ul>
+      <li><b>Mean vs variance is the quickest diagnostic for counts.</b> Poisson needs mean = variance. If the variance is much larger (common with hospital visits or claims), the data are overdispersed and the negative binomial is the usual next step.</li>
+      <li><b>Positive, right-skewed money variables</b> (income, healthcare costs, firm size) → log-normal or gamma; very heavy upper tail (top incomes, city sizes) → Pareto. In practice, model log(y) or use a GLM with a log link.</li>
+      <li><b>Proportions and rates between 0 and 1</b> → beta (also the Bayesian prior for a probability). For counts out of n → binomial.</li>
+      <li><b>Time to an event</b> → exponential if the hazard is constant (memoryless), Weibull if it rises or falls with time. Always account for censoring (people whose event has not happened yet).</li>
+      <li><b>t, χ² and F come from the normal.</b> They are the distributions of test statistics: t for coefficients and means, χ² for variances and goodness-of-fit, F for joint tests and ANOVA.</li>
+      <li><b>The CLT is why the normal is everywhere:</b> averages and sums are approximately normal even when the data aren't.</li>
+      <li><b>Fat tails matter in finance and risk:</b> the normal underestimates extreme events; use t or other heavy-tailed distributions.</li>
+      <li><b>Privacy and disclosure control:</b> Laplace noise is the basic differential privacy mechanism; hypergeometric and binomial logic sits behind sampling-fraction and re-identification calculations.</li>
+      <li><b>To check a fit:</b> histogram with the fitted density, Q–Q plot, goodness-of-fit tests (Kolmogorov–Smirnov, Anderson–Darling, χ²), and compare candidates with AIC/BIC.</li>
+    </ul>
+  </div>
+  <footer>Plots use example parameters shown under each chart. Dashed curve = standard normal for comparison.</footer>
+</main>
+
+<script>
+/* ===== math helpers ===== */
+function lgamma(z){
+  if (z < 0.5) return Math.log(Math.PI / Math.abs(Math.sin(Math.PI*z))) - lgamma(1-z);
+  const g = 7, c = [0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,
+    -176.61503916999185,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  z -= 1; let x = c[0];
+  for (let i = 1; i < g+2; i++) x += c[i]/(z+i);
+  const t = z + g + 0.5;
+  return 0.5*Math.log(2*Math.PI) + (z+0.5)*Math.log(t) - t + Math.log(x);
+}
+const G = z => Math.exp(lgamma(z));
+const lchoose = (n,k) => lgamma(n+1) - lgamma(k+1) - lgamma(n-k+1);
+const lfact = k => lgamma(k+1);
+const lbeta = (a,b) => lgamma(a) + lgamma(b) - lgamma(a+b);
+const normpdf = x => Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+const range = (a,b) => { const r=[]; for(let i=a;i<=b;i++) r.push(i); return r; };
+
+/* ===== data ===== */
+/* fam: discrete | continuous | sampling | multivariate ; grp = tree group */
+const D = [
+{id:"bernoulli",name:"Bernoulli",fam:"discrete",grp:"Finite support",
+ story:"One yes/no trial with success probability p.",
+ support:"{0, 1}",params:"p ∈ [0,1]",pdf:"P(X=1) = p, P(X=0) = 1 − p",mean:"p",vari:"p(1 − p)",
+ uses:"Readmitted or not, default or not, employed or not. The outcome in logistic/probit regression.",
+ rel:[["binomial","Sum of n independent Bernoulli(p) = Binomial(n, p)"]],
+ r:"dbinom(x, 1, p)",py:"scipy.stats.bernoulli",
+ plot:{k:"d",xs:[0,1],f:x=>x?0.3:0.7,cap:"p = 0.3"}},
+{id:"binomial",name:"Binomial",fam:"discrete",grp:"Finite support",
+ story:"Number of successes in n independent trials, each with probability p.",
+ support:"{0, 1, …, n}",params:"n, p",pdf:"C(n,k) p<sup>k</sup>(1−p)<sup>n−k</sup>",mean:"np",vari:"np(1 − p)",
+ uses:"Number of survey respondents who agree; patients responding to treatment out of n; defaults in a loan pool (if independent).",
+ rel:[["normal","For large n (np and n(1−p) ≥ 10): ≈ Normal(np, np(1−p))"],["poisson","n large, p small, np = λ: ≈ Poisson(λ)"],["hypergeometric","Sampling with replacement version of the hypergeometric"]],
+ r:"dbinom, pbinom, rbinom",py:"scipy.stats.binom",
+ plot:{k:"d",xs:range(0,10),f:x=>Math.exp(lchoose(10,x)+x*Math.log(.3)+(10-x)*Math.log(.7)),cap:"n = 10, p = 0.3"}},
+{id:"dunif",name:"Discrete uniform",fam:"discrete",grp:"Finite support",
+ story:"Each of a finite set of values is equally likely.",
+ support:"{a, …, b}",params:"a, b",pdf:"1 / (b − a + 1)",mean:"(a + b)/2",vari:"((b − a + 1)² − 1)/12",
+ uses:"Fair die, random assignment to one of k groups, random ID selection.",
+ rel:[["uniform","Discrete counterpart of the continuous uniform"]],
+ r:"sample(a:b, …)",py:"scipy.stats.randint",
+ plot:{k:"d",xs:range(1,6),f:x=>1/6,cap:"a = 1, b = 6 (a die)"}},
+{id:"hypergeometric",name:"Hypergeometric",fam:"discrete",grp:"Finite support",
+ story:"Successes in n draws <b>without replacement</b> from a population of N containing K successes.",
+ support:"max(0, n+K−N) … min(n, K)",params:"N, K, n",pdf:"C(K,k) C(N−K, n−k) / C(N, n)",mean:"nK/N",vari:"n(K/N)(1 − K/N)(N − n)/(N − 1)",
+ uses:"Audit sampling, quality control, Fisher's exact test, how many people with a rare trait end up in a sample (relevant to sampling-fraction arguments in re-identification risk).",
+ rel:[["binomial","If N is large relative to n: ≈ Binomial(n, K/N). (N − n)/(N − 1) is the finite population correction."]],
+ r:"dhyper",py:"scipy.stats.hypergeom",
+ plot:{k:"d",xs:range(0,8),f:x=>Math.exp(lchoose(10,x)+lchoose(40,10-x)-lchoose(50,10)),cap:"N = 50, K = 10, n = 10"}},
+{id:"poisson",name:"Poisson",fam:"discrete",grp:"Counts (0, 1, 2, …)",
+ story:"Number of events in a fixed interval when events occur independently at a constant rate λ.",
+ support:"{0, 1, 2, …}",params:"λ > 0",pdf:"e<sup>−λ</sup> λ<sup>k</sup> / k!",mean:"λ",vari:"λ (mean = variance)",
+ uses:"Doctor visits, hospital admissions per day, insurance claims, patents per firm, accidents. Poisson regression with a log link and exposure offset.",
+ rel:[["exponential","Times between Poisson events are Exponential(λ)"],["normal","Large λ: ≈ Normal(λ, λ)"],["negbin","Poisson with gamma-distributed λ = negative binomial"],["zip","Add excess zeros → zero-inflated Poisson"]],
+ r:"dpois, glm(family = poisson)",py:"scipy.stats.poisson; statsmodels Poisson",
+ plot:{k:"d",xs:range(0,12),f:x=>Math.exp(-3+x*Math.log(3)-lfact(x)),cap:"λ = 3"}},
+{id:"negbin",name:"Negative binomial",fam:"discrete",grp:"Counts (0, 1, 2, …)",
+ story:"Overdispersed counts. Also: number of failures before the r-th success.",
+ support:"{0, 1, 2, …}",params:"mean μ, dispersion r (or r, p)",pdf:"Γ(k+r)/(k! Γ(r)) · (r/(r+μ))<sup>r</sup> (μ/(r+μ))<sup>k</sup>",mean:"μ",vari:"μ + μ²/r  (> mean)",
+ uses:"The default count model when variance > mean: healthcare utilisation, prescriptions, number of days absent.",
+ rel:[["poisson","Poisson-gamma mixture; as r → ∞ it becomes Poisson"],["geometric","With r = 1 (counting failures) it is geometric"]],
+ r:"dnbinom; MASS::glm.nb",py:"scipy.stats.nbinom; statsmodels NegativeBinomial",
+ plot:{k:"d",xs:range(0,14),f:x=>{const r=1.5,m=3;return Math.exp(lgamma(x+r)-lfact(x)-lgamma(r)+r*Math.log(r/(r+m))+x*Math.log(m/(r+m)));},cap:"μ = 3, r = 1.5 (variance 9 vs Poisson's 3)"}},
+{id:"geometric",name:"Geometric",fam:"discrete",grp:"Counts (0, 1, 2, …)",
+ story:"Number of trials until the first success. The only <b>memoryless</b> discrete distribution.",
+ support:"{1, 2, 3, …}",params:"p",pdf:"(1 − p)<sup>k−1</sup> p",mean:"1/p",vari:"(1 − p)/p²",
+ uses:"Number of calls until a survey response, number of months until a customer churns (in discrete time).",
+ rel:[["negbin","Special case of the negative binomial (r = 1)"],["exponential","Discrete analogue of the exponential"]],
+ r:"dgeom (counts failures, starts at 0)",py:"scipy.stats.geom (starts at 1)",
+ plot:{k:"d",xs:range(1,12),f:x=>Math.pow(.7,x-1)*.3,cap:"p = 0.3"}},
+{id:"zip",name:"Zero-inflated Poisson",fam:"discrete",grp:"Counts (0, 1, 2, …)",
+ story:"A mixture: with probability π the count is a structural zero; otherwise it is Poisson(λ).",
+ support:"{0, 1, 2, …}",params:"π, λ",pdf:"P(0) = π + (1−π)e<sup>−λ</sup>; P(k) = (1−π) e<sup>−λ</sup>λ<sup>k</sup>/k!",mean:"(1 − π)λ",vari:"(1 − π)λ(1 + πλ)",
+ uses:"Many people never visit a specialist (structural zeros) while users visit several times. Alternatives: zero-inflated negative binomial, hurdle models.",
+ rel:[["poisson","π = 0 gives the Poisson"]],
+ r:"pscl::zeroinfl",py:"statsmodels ZeroInflatedPoisson",
+ plot:{k:"d",xs:range(0,12),f:x=>(x===0?.3:0)+.7*Math.exp(-4+x*Math.log(4)-lfact(x)),cap:"π = 0.3, λ = 4"}},
+
+{id:"uniform",name:"Uniform",fam:"continuous",grp:"Bounded interval",
+ story:"Every value in [a, b] is equally likely.",
+ support:"[a, b]",params:"a < b",pdf:"1/(b − a)",mean:"(a + b)/2",vari:"(b − a)²/12",
+ uses:"Random number generation (any distribution can be simulated from it via the inverse CDF), uninformative priors, p-values under H₀ are Uniform(0,1).",
+ rel:[["beta","Uniform(0,1) = Beta(1,1)"],["exponential","−ln(U)/λ is Exponential(λ) (inverse transform)"]],
+ r:"dunif, runif",py:"scipy.stats.uniform",
+ plot:{k:"c",a:-0.25,b:1.25,f:x=>(x>=0&&x<=1)?1:0,cap:"a = 0, b = 1"}},
+{id:"beta",name:"Beta",fam:"continuous",grp:"Bounded interval",
+ story:"A flexible distribution for a <b>proportion or probability</b> between 0 and 1.",
+ support:"(0, 1)",params:"α > 0, β > 0",pdf:"x<sup>α−1</sup>(1 − x)<sup>β−1</sup> / B(α, β)",mean:"α/(α + β)",vari:"αβ / [(α+β)²(α+β+1)]",
+ uses:"Bayesian prior for a rate (conjugate to the binomial), modelling proportions (share of budget, coverage rate), beta regression.",
+ rel:[["binomial","Conjugate prior: Beta(α,β) + k successes in n → Beta(α+k, β+n−k)"],["uniform","Beta(1,1) = Uniform(0,1)"],["dirichlet","Multivariate generalisation is the Dirichlet"]],
+ r:"dbeta; betareg",py:"scipy.stats.beta",
+ plot:{k:"c",a:0.001,b:0.999,f:x=>Math.exp((2-1)*Math.log(x)+(5-1)*Math.log(1-x)-lbeta(2,5)),cap:"α = 2, β = 5"}},
+
+{id:"exponential",name:"Exponential",fam:"continuous",grp:"Positive (0, ∞)",
+ story:"Waiting time until the next event when events happen at a constant rate. <b>Memoryless</b>, constant hazard.",
+ support:"[0, ∞)",params:"rate λ > 0",pdf:"λ e<sup>−λx</sup>",mean:"1/λ",vari:"1/λ²",
+ uses:"Time between arrivals at an emergency department, time between claims, simple survival models.",
+ rel:[["poisson","Gaps between Poisson events"],["gamma","Sum of k independent Exponential(λ) = Gamma(k, 1/λ)"],["weibull","Weibull with shape k = 1"],["geometric","Continuous analogue of the geometric"]],
+ r:"dexp",py:"scipy.stats.expon (scale = 1/λ)",
+ plot:{k:"c",a:0,b:5,f:x=>Math.exp(-x),cap:"λ = 1"}},
+{id:"gamma",name:"Gamma",fam:"continuous",grp:"Positive (0, ∞)",
+ story:"Waiting time for k events; a flexible right-skewed distribution for positive values.",
+ support:"(0, ∞)",params:"shape k, scale θ",pdf:"x<sup>k−1</sup> e<sup>−x/θ</sup> / (Γ(k) θ<sup>k</sup>)",mean:"kθ",vari:"kθ²",
+ uses:"Healthcare costs and claim amounts (gamma GLM with log link), rainfall, prior for a Poisson rate.",
+ rel:[["exponential","k = 1 gives the exponential"],["chisq","χ²(ν) = Gamma(ν/2, scale 2)"],["negbin","Mixing a Poisson rate over a gamma gives the negative binomial"]],
+ r:"dgamma; glm(family = Gamma(link = 'log'))",py:"scipy.stats.gamma",
+ plot:{k:"c",a:0.001,b:12,f:x=>Math.exp((2-1)*Math.log(x)-x/1.5-lgamma(2)-2*Math.log(1.5)),cap:"k = 2, θ = 1.5"}},
+{id:"weibull",name:"Weibull",fam:"continuous",grp:"Positive (0, ∞)",
+ story:"Time to failure or event with a hazard that can <b>increase</b> (k > 1), stay constant (k = 1) or <b>decrease</b> (k < 1) over time.",
+ support:"[0, ∞)",params:"shape k, scale λ",pdf:"(k/λ)(x/λ)<sup>k−1</sup> e<sup>−(x/λ)<sup>k</sup></sup>",mean:"λ Γ(1 + 1/k)",vari:"λ²[Γ(1+2/k) − Γ(1+1/k)²]",
+ uses:"Parametric survival analysis (time to relapse, drug discontinuation), equipment reliability, wind speed.",
+ rel:[["exponential","k = 1 gives Exponential(1/λ)"]],
+ r:"dweibull; survival::survreg(dist = 'weibull')",py:"scipy.stats.weibull_min; lifelines WeibullFitter",
+ plot:{k:"c",a:0.001,b:6,f:x=>{const k=1.5,l=2;return (k/l)*Math.pow(x/l,k-1)*Math.exp(-Math.pow(x/l,k));},cap:"k = 1.5, λ = 2 (rising hazard)"}},
+{id:"lognormal",name:"Log-normal",fam:"continuous",grp:"Positive (0, ∞)",
+ story:"X is log-normal when ln(X) is normal. Arises from <b>multiplying</b> many small independent effects.",
+ support:"(0, ∞)",params:"μ, σ (of ln X)",pdf:"1/(xσ√(2π)) · exp(−(ln x − μ)²/(2σ²))",mean:"e<sup>μ + σ²/2</sup>",vari:"(e<sup>σ²</sup> − 1) e<sup>2μ + σ²</sup>",
+ uses:"Income and wages, house prices, firm size, length of hospital stay, healthcare costs. Why economists regress ln(wage). Median = e<sup>μ</sup> < mean.",
+ rel:[["normal","ln(X) ~ Normal(μ, σ²)"]],
+ r:"dlnorm",py:"scipy.stats.lognorm (s = σ, scale = e^μ)",
+ plot:{k:"c",a:0.001,b:5,f:x=>Math.exp(-Math.pow(Math.log(x),2)/(2*.36))/(x*.6*Math.sqrt(2*Math.PI)),cap:"μ = 0, σ = 0.6"}},
+{id:"pareto",name:"Pareto",fam:"continuous",grp:"Positive (0, ∞)",
+ story:"A <b>power-law</b>, heavy-tailed distribution above a minimum x<sub>m</sub> (the \"80/20 rule\").",
+ support:"[x<sub>m</sub>, ∞)",params:"x<sub>m</sub> > 0, α > 0",pdf:"α x<sub>m</sub><sup>α</sup> / x<sup>α+1</sup>",mean:"α x<sub>m</sub>/(α − 1) if α > 1 (else infinite)",vari:"x<sub>m</sub>² α / [(α−1)²(α−2)] if α > 2",
+ uses:"Top incomes and wealth, city sizes, insurance large losses, a few patients driving most healthcare costs.",
+ rel:[["exponential","ln(X/x<sub>m</sub>) is Exponential(α)"]],
+ r:"actuar::dpareto",py:"scipy.stats.pareto",
+ plot:{k:"c",a:0.5,b:5,f:x=>x<1?0:2/Math.pow(x,3),cap:"x_m = 1, α = 2"}},
+
+{id:"normal",name:"Normal (Gaussian)",fam:"continuous",grp:"Whole real line",
+ story:"The bell curve. By the <b>Central Limit Theorem</b>, sums and averages of many independent variables are approximately normal.",
+ support:"(−∞, ∞)",params:"μ, σ²",pdf:"1/(σ√(2π)) · exp(−(x − μ)²/(2σ²))",mean:"μ",vari:"σ²",
+ uses:"Measurement error, regression errors, sampling distribution of means and coefficients, heights, test scores. 68–95–99.7 rule: within 1, 2, 3 SD.",
+ rel:[["chisq","Sum of k squared standard normals = χ²(k)"],["t","Z / √(χ²(ν)/ν) = t(ν)"],["lognormal","exp(Normal) = log-normal"],["mvn","Multivariate generalisation: multivariate normal"]],
+ r:"dnorm, pnorm, qnorm",py:"scipy.stats.norm",
+ plot:{k:"c",a:-4,b:4,f:normpdf,cap:"μ = 0, σ = 1"}},
+{id:"logistic",name:"Logistic",fam:"continuous",grp:"Whole real line",
+ story:"Bell-shaped like the normal but with slightly heavier tails. Its CDF is the S-shaped logistic function.",
+ support:"(−∞, ∞)",params:"μ, scale s",pdf:"e<sup>−(x−μ)/s</sup> / [s(1 + e<sup>−(x−μ)/s</sup>)²]",mean:"μ",vari:"s²π²/3",
+ uses:"Error term of the latent-variable model behind <b>logistic regression</b> (logit); growth curves (technology adoption).",
+ rel:[["normal","Probit uses the normal CDF instead; similar shape"]],
+ r:"dlogis; glm(family = binomial)",py:"scipy.stats.logistic",
+ plot:{k:"c",a:-6,b:6,f:x=>Math.exp(-x)/Math.pow(1+Math.exp(-x),2),ref:true,cap:"μ = 0, s = 1"}},
+{id:"laplace",name:"Laplace (double exponential)",fam:"continuous",grp:"Whole real line",
+ story:"Sharp peak at μ with exponential tails on both sides.",
+ support:"(−∞, ∞)",params:"μ, scale b",pdf:"(1/(2b)) e<sup>−|x − μ|/b</sup>",mean:"μ",vari:"2b²",
+ uses:"<b>Differential privacy</b> (Laplace mechanism adds noise with b = sensitivity/ε); errors in median (least absolute deviation) regression; Bayesian prior behind the Lasso.",
+ rel:[["exponential","Difference of two independent Exponential(1/b) variables"]],
+ r:"extraDistr::dlaplace",py:"scipy.stats.laplace",
+ plot:{k:"c",a:-6,b:6,f:x=>.5*Math.exp(-Math.abs(x)),ref:true,cap:"μ = 0, b = 1"}},
+{id:"cauchy",name:"Cauchy",fam:"continuous",grp:"Whole real line",
+ story:"Extremely heavy tails: <b>no mean and no variance</b>. Averaging does not help; the CLT does not apply.",
+ support:"(−∞, ∞)",params:"location x₀, scale γ",pdf:"1 / [πγ(1 + ((x − x₀)/γ)²)]",mean:"undefined",vari:"undefined",
+ uses:"Classic counter-example showing why the CLT needs finite variance; ratio of two independent standard normals.",
+ rel:[["t","t-distribution with 1 degree of freedom"],["normal","Ratio of two independent standard normals"]],
+ r:"dcauchy",py:"scipy.stats.cauchy",
+ plot:{k:"c",a:-6,b:6,f:x=>1/(Math.PI*(1+x*x)),ref:true,cap:"x₀ = 0, γ = 1"}},
+
+{id:"chisq",name:"Chi-square (χ²)",fam:"sampling",grp:"Built from normals",
+ story:"Sum of k squared independent standard normals.",
+ support:"[0, ∞)",params:"degrees of freedom k",pdf:"x<sup>k/2−1</sup> e<sup>−x/2</sup> / (2<sup>k/2</sup> Γ(k/2))",mean:"k",vari:"2k",
+ uses:"Chi-square test of independence and goodness-of-fit, confidence interval for a variance, likelihood-ratio and Wald tests, Hausman test, Ljung–Box test.",
+ rel:[["normal","Σ Zᵢ² of k standard normals"],["gamma","Gamma(k/2, scale 2)"],["f","Ratio of two scaled χ² gives F"],["t","Appears in the denominator of t"]],
+ r:"dchisq, qchisq",py:"scipy.stats.chi2",
+ plot:{k:"c",a:0.001,b:15,f:x=>Math.exp((4/2-1)*Math.log(x)-x/2-(4/2)*Math.log(2)-lgamma(2)),cap:"k = 4"}},
+{id:"t",name:"Student's t",fam:"sampling",grp:"Built from normals",
+ story:"Like the normal but with fatter tails, reflecting the extra uncertainty of estimating σ from the sample.",
+ support:"(−∞, ∞)",params:"degrees of freedom ν",pdf:"Γ((ν+1)/2) / (√(νπ) Γ(ν/2)) · (1 + x²/ν)<sup>−(ν+1)/2</sup>",mean:"0 (ν > 1)",vari:"ν/(ν − 2) (ν > 2)",
+ uses:"t-tests, confidence intervals for means, regression coefficient tests (df = n − k − 1), robust modelling of fat-tailed financial returns.",
+ rel:[["normal","Z / √(χ²(ν)/ν); as ν → ∞ it becomes the normal"],["cauchy","ν = 1 is the Cauchy"],["f","t(ν)² = F(1, ν)"]],
+ r:"dt, qt",py:"scipy.stats.t",
+ plot:{k:"c",a:-5,b:5,f:x=>Math.exp(lgamma(2)-lgamma(1.5)-.5*Math.log(3*Math.PI)-2*Math.log(1+x*x/3)),ref:true,cap:"ν = 3"}},
+{id:"f",name:"F (Fisher–Snedecor)",fam:"sampling",grp:"Built from normals",
+ story:"Ratio of two independent chi-squares, each divided by its degrees of freedom.",
+ support:"[0, ∞)",params:"d₁, d₂",pdf:"(χ²(d₁)/d₁) / (χ²(d₂)/d₂)",mean:"d₂/(d₂ − 2) (d₂ > 2)",vari:"2d₂²(d₁+d₂−2) / [d₁(d₂−2)²(d₂−4)] (d₂ > 4)",
+ uses:"ANOVA, overall regression F-test, joint significance of several coefficients, Chow test for structural breaks, comparing two variances, first-stage F for weak instruments.",
+ rel:[["chisq","Ratio of scaled χ² variables"],["t","F(1, ν) = t(ν)²"]],
+ r:"df, qf",py:"scipy.stats.f",
+ plot:{k:"c",a:0.001,b:5,f:x=>{const a=5,b=10;return Math.exp(.5*(a*Math.log(a*x)+b*Math.log(b)-(a+b)*Math.log(a*x+b))-Math.log(x)-lbeta(a/2,b/2));},cap:"d₁ = 5, d₂ = 10"}},
+
+{id:"multinomial",name:"Multinomial",fam:"multivariate",grp:"Multivariate",
+ story:"Counts across k categories in n trials: the multi-category version of the binomial.",
+ support:"x₁ + … + x<sub>k</sub> = n",params:"n, p₁…p<sub>k</sub>",pdf:"n!/(x₁!…x<sub>k</sub>!) · Π p<sub>i</sub><sup>x<sub>i</sub></sup>",mean:"E[Xᵢ] = npᵢ",vari:"Var = npᵢ(1−pᵢ); Cov = −npᵢpⱼ",
+ uses:"Survey answers across categories, vote shares, choice of insurance plan; the basis of multinomial logit and chi-square goodness-of-fit.",
+ rel:[["binomial","k = 2 is the binomial"],["dirichlet","Dirichlet is its conjugate prior"]],
+ r:"dmultinom; nnet::multinom",py:"scipy.stats.multinomial",plot:null},
+{id:"mvn",name:"Multivariate normal",fam:"multivariate",grp:"Multivariate",
+ story:"A vector of jointly normal variables described by a mean vector and a covariance matrix.",
+ support:"ℝ<sup>p</sup>",params:"mean vector μ, covariance Σ",pdf:"(2π)<sup>−p/2</sup>|Σ|<sup>−1/2</sup> exp(−½(x−μ)ᵀΣ⁻¹(x−μ))",mean:"μ",vari:"Σ",
+ uses:"Joint distribution of OLS coefficients (β̂ ~ N(β, σ²(X'X)⁻¹)), VAR errors, portfolio returns, PCA, simulation of correlated scenarios. Uncorrelated jointly normal variables are independent.",
+ rel:[["normal","Every marginal and every linear combination is normal"]],
+ r:"MASS::mvrnorm; mvtnorm::dmvnorm",py:"scipy.stats.multivariate_normal",plot:null},
+{id:"dirichlet",name:"Dirichlet",fam:"multivariate",grp:"Multivariate",
+ story:"A distribution over probability vectors (shares that sum to 1).",
+ support:"pᵢ ≥ 0, Σ pᵢ = 1",params:"α₁…α<sub>k</sub> > 0",pdf:"Π pᵢ<sup>αᵢ−1</sup> / B(α)",mean:"αᵢ / Σα",vari:"see formula sheet",
+ uses:"Bayesian prior for category shares (market shares, budget shares), topic models (LDA).",
+ rel:[["beta","k = 2 is the beta"],["multinomial","Conjugate prior for the multinomial"]],
+ r:"gtools::rdirichlet",py:"scipy.stats.dirichlet",plot:null}
+];
+const byId = Object.fromEntries(D.map(d => [d.id, d]));
+const FAMNAME = {discrete:"Discrete", continuous:"Continuous", sampling:"Sampling", multivariate:"Multivariate"};
+const link = id => `<a class="leaf ${byId[id].fam}" href="#d-${id}" data-go="${id}">${byId[id].name}</a>`;
+
+/* ===== tree ===== */
+function groupList(fam){
+  const groups = {};
+  D.filter(d => d.fam === fam).forEach(d => (groups[d.grp] = groups[d.grp] || []).push(d.id));
+  return groups;
+}
+const GROUPNOTE = {
+  "Finite support":"a fixed maximum",
+  "Counts (0, 1, 2, …)":"no upper limit",
+  "Bounded interval":"between two limits",
+  "Positive (0, ∞)":"right-skewed, positive",
+  "Whole real line":"symmetric, can be negative",
+  "Built from normals":"distributions of test statistics",
+  "Multivariate":"several variables jointly"
+};
+/* groups that have their own comparison page */
+const GROUPPAGE = {
+  "Counts (0, 1, 2, …)": "data_science/count_distributions.html"
+};
+function treeHTML(title, note, fams){
+  let h = `<div class="treebox"><ul class="tree"><li><span class="rootlabel">${title}</span> <small style="color:var(--muted)">${note}</small><ul>`;
+  fams.forEach(([fam, label]) => {
+    if (label) h += `<li><span class="node">${label}</span><ul>`;
+    Object.entries(groupList(fam)).forEach(([g, ids]) => {
+      const more = GROUPPAGE[g] ? `<a class="learn" href="${GROUPPAGE[g]}" title="Compare the ${g.split(" (")[0].toLowerCase()} distributions side by side">Learn more →</a>` : "";
+      h += `<li><span class="node">${g} <small>· ${GROUPNOTE[g] || ""}</small></span>${more}<ul>` +
+        ids.map(id => `<li>${link(id)}</li>`).join("") + `</ul></li>`;
+    });
+    if (label) h += `</ul></li>`;
+  });
+  return h + `</ul></li></ul></div>`;
+}
+document.getElementById("treewrap").innerHTML =
+  treeHTML("Discrete distributions", "countable values · probability mass function", [["discrete", ""]]) +
+  treeHTML("Continuous distributions", "values on an interval · density function", [["continuous", ""]]) +
+  treeHTML("Sampling distributions", "derived from the normal · used for inference", [["sampling", ""]]) +
+  treeHTML("Multivariate distributions", "random vectors", [["multivariate", ""]]);
+
+/* ===== decision guide ===== */
+const GUIDE = [
+  ["Is the outcome yes / no for one unit?", ["bernoulli"]],
+  ["Number of successes out of a known number of trials?", ["binomial","hypergeometric"], "Use hypergeometric when sampling without replacement from a small population."],
+  ["Counts with no fixed maximum (visits, claims, events)?", ["poisson","negbin","zip"], "Check variance vs mean: equal → Poisson, larger → negative binomial, many extra zeros → zero-inflated."],
+  ["Number of trials until the first success?", ["geometric"]],
+  ["Counts across several categories?", ["multinomial"]],
+  ["A proportion, rate or probability between 0 and 1?", ["beta","uniform"]],
+  ["Time until an event (survival, waiting time)?", ["exponential","weibull","gamma","lognormal"], "Constant hazard → exponential; changing hazard → Weibull. Remember censoring."],
+  ["Positive and right-skewed money values (income, costs, prices)?", ["lognormal","gamma","pareto"], "Pareto when the top tail is extremely heavy."],
+  ["Symmetric, can be negative, averages or measurement errors?", ["normal","t","logistic"], "Use t when tails are fatter than normal."],
+  ["Very heavy tails or many extreme values?", ["t","cauchy","pareto","laplace"]],
+  ["The distribution of a test statistic?", ["t","chisq","f","normal"], "z/t for means and coefficients, χ² for variances, categorical tests and LR tests, F for joint tests and ANOVA."],
+  ["Several correlated continuous variables together?", ["mvn"]],
+  ["A prior for shares that add up to 1?", ["dirichlet"]]
+];
+document.getElementById("guidebox").innerHTML = GUIDE.map(([q, ids, note]) =>
+  `<div class="step"><div class="qq">${q}</div><div class="aa">${ids.map(link).join(" ")}${note ? `<div class="story" style="margin-top:4px">${note}</div>` : ""}</div></div>`).join("");
+
+/* ===== decision trees (laid out left to right) =====
+   question node: {q:"line 1\nline 2", kids:[[answer label, node], ...]}
+   leaf: {d:"distribution id"}  or  pointer: {go:"#anchor", t:"text"}        */
+const SHORT = {normal:"Normal", laplace:"Laplace", f:"F distribution", t:"Student's t", chisq:"Chi-square (χ²)"};
+function drawTree(svgId, root){
+  const colW = 262, qW = 214, lW = 184, rowH = 62, top = 8, left = 4;
+  let row = 0, maxX = 0;
+  const qH = n => n.q.split("\n").length * 15 + 14;
+  (function lay(n, depth, label){
+    n.label = label; n.x = left + depth * colW;
+    if (n.kids){
+      n.kids.forEach(([lab, c]) => lay(c, depth + 1, lab));
+      n.y = (n.kids[0][1].y + n.kids[n.kids.length - 1][1].y) / 2;
+      n.h = qH(n);
+    } else {
+      n.y = top + row * rowH + 34; n.h = 32; row++;
+    }
+    maxX = Math.max(maxX, n.x + (n.kids ? qW : lW), n.x + 4 + (label || "").length * 6.4);
+  })(root, 0, null);
+  const H = top + row * rowH + 8, W = maxX + 12;
+  let edges = "", boxes = "";
+  (function draw(n){
+    if (n.kids){
+      const lines = n.q.split("\n"), y0 = n.y - (lines.length - 1) * 7.5 + 4.5;
+      boxes += `<rect class="qb" x="${n.x}" y="${n.y - n.h / 2}" width="${qW}" height="${n.h}" rx="9"/>` +
+        lines.map((t, i) => `<text class="qt" x="${n.x + qW / 2}" y="${y0 + i * 15}" text-anchor="middle">${t}</text>`).join("");
+      const px = n.x + qW, mx = px + (colW - qW) / 2;
+      n.kids.forEach(([lab, c]) => {
+        edges += `<path class="edge" d="M${px},${n.y} H${mx} V${c.y} H${c.x - 2}" marker-end="url(#ah-${svgId})"/>`;
+        boxes += `<text class="elab" x="${c.x + 2}" y="${c.y - c.h / 2 - 5}">${lab}</text>`;
+        draw(c);
+      });
+    } else if (n.go){
+      boxes += `<a class="lf ptr" href="${n.go}"><rect x="${n.x}" y="${n.y - 16}" width="${lW}" height="32" rx="9"/>` +
+        `<text x="${n.x + lW / 2}" y="${n.y + 4.5}" text-anchor="middle">${n.t}</text></a>`;
+    } else {
+      const d = byId[n.d];
+      boxes += `<a class="lf ${d.fam}" href="#d-${d.id}" data-go="${d.id}"><title>${d.story.replace(/<[^>]+>/g, "")}</title><rect x="${n.x}" y="${n.y - 16}" width="${lW}" height="32" rx="9"/>` +
+        `<text x="${n.x + lW / 2}" y="${n.y + 4.5}" text-anchor="middle">${SHORT[d.id] || d.name}</text></a>`;
+    }
+  })(root);
+  const svg = document.getElementById(svgId);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = `<defs><marker id="ah-${svgId}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>` + edges + boxes;
+}
+const L = id => ({d:id});
+drawTree("dtOverview", {q:"What does one\nobservation look like?", kids:[
+  ["A whole number: 0, 1, 2, …", {go:"#dt-discrete", t:"Discrete tree ↓"}],
+  ["A value on a continuous scale", {go:"#dt-continuous", t:"Continuous tree ↓"}],
+  ["A test statistic from a sample", {q:"What is being tested?", kids:[
+    ["Mean or coefficient, σ known / large n", L("normal")],
+    ["Mean or coefficient, σ estimated", L("t")],
+    ["Variance, fit, independence, LR test", L("chisq")],
+    ["Joint test, ANOVA, ratio of variances", L("f")]]}],
+  ["Several variables together", {q:"What kind of vector?", kids:[
+    ["Counts across k categories", L("multinomial")],
+    ["Shares that add up to 1", L("dirichlet")],
+    ["Correlated continuous values", L("mvn")]]}]
+]});
+drawTree("dtDiscrete", {q:"Is there a fixed\nmaximum value?", kids:[
+  ["Yes", {q:"What is being counted?", kids:[
+    ["One yes / no trial", L("bernoulli")],
+    ["Each value equally likely", L("dunif")],
+    ["Successes in n trials", {q:"Drawn without replacement\nfrom a small population?", kids:[
+      ["No: independent trials", L("binomial")],
+      ["Yes", L("hypergeometric")]]}]]}],
+  ["No: 0, 1, 2, … with no limit", {q:"Counting failures before\nthe first success?", kids:[
+    ["Yes", L("geometric")],
+    ["No: events in a window", {q:"Extra zeros from a group\nthat never has the event?", kids:[
+      ["Yes", L("zip")],
+      ["No", {q:"How does the variance\ncompare with the mean?", kids:[
+        ["About equal", L("poisson")],
+        ["Larger (overdispersion)", L("negbin")]]}]]}]]}]
+]});
+drawTree("dtContinuous", {q:"What values can\nit take?", kids:[
+  ["Between two limits (e.g. 0 to 1)", {q:"Is every value\nequally likely?", kids:[
+    ["Yes", L("uniform")],
+    ["No: a proportion or probability", L("beta")]]}],
+  ["Positive only: (0, ∞)", {q:"Is it a time until\nan event?", kids:[
+    ["Yes", {q:"How does the hazard\nbehave over time?", kids:[
+      ["Constant (memoryless)", L("exponential")],
+      ["Rises or falls", L("weibull")],
+      ["Time for k events", L("gamma")]]}],
+    ["No: a size or money amount", {q:"How heavy is the\nright tail?", kids:[
+      ["Moderate; log(x) looks normal", L("lognormal")],
+      ["Moderate; variance grows with mean", L("gamma")],
+      ["Extreme; power law above a minimum", L("pareto")]]}]]}],
+  ["Any real number, can be negative", {q:"How heavy are the tails?", kids:[
+    ["Normal tails", L("normal")],
+    ["Slightly heavier; S-shaped CDF", L("logistic")],
+    ["Sharp peak, exponential tails", L("laplace")],
+    ["Fat tails, finite variance", L("t")],
+    ["So heavy there is no mean", L("cauchy")]]}]
+]});
+
+/* ===== plots ===== */
+function plotSVG(p){
+  if (!p) return `<div class="story" style="padding:18px 0;text-align:center;border:1px dashed var(--line);border-radius:8px">Multivariate: no single curve to plot</div>`;
+  const W = 300, H = 110, pad = 6, base = H - 16;
+  if (p.k === "d"){
+    const ys = p.xs.map(p.f), mx = Math.max(...ys);
+    const bw = (W - 2*pad) / p.xs.length;
+    let bars = "", labels = "";
+    p.xs.forEach((x, i) => {
+      const h = (ys[i]/mx) * (base - 6);
+      const xx = pad + i*bw + bw*0.15;
+      bars += `<rect x="${xx.toFixed(1)}" y="${(base-h).toFixed(1)}" width="${(bw*0.7).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="var(--disc)" opacity=".85"><title>P(X=${x}) = ${ys[i].toFixed(3)}</title></rect>`;
+      if (p.xs.length <= 15) labels += `<text x="${(pad + i*bw + bw/2).toFixed(1)}" y="${H-3}" font-size="9" text-anchor="middle" fill="var(--muted)">${x}</text>`;
+    });
+    return `<svg class="plot" viewBox="0 0 ${W} ${H}"><line x1="${pad}" x2="${W-pad}" y1="${base}" y2="${base}" stroke="var(--line)"/>${bars}${labels}</svg><div class="plotcap">${p.cap}</div>`;
+  }
+  const N = 220, xs = [], ys = [];
+  for (let i = 0; i <= N; i++){ const x = p.a + (p.b - p.a)*i/N; xs.push(x); ys.push(p.f(x)); }
+  const refY = p.ref ? xs.map(normpdf) : [];
+  let mx = Math.max(...ys.filter(isFinite), ...refY);
+  const sx = x => pad + (x - p.a)/(p.b - p.a)*(W - 2*pad);
+  const sy = y => base - Math.min(y/mx, 1.05)*(base - 6);
+  const path = arr => arr.map((y, i) => `${i ? "L" : "M"}${sx(xs[i]).toFixed(1)},${sy(isFinite(y) ? y : mx).toFixed(1)}`).join("");
+  const color = p.fill || "var(--cont)";
+  const area = path(ys) + `L${sx(p.b).toFixed(1)},${base}L${sx(p.a).toFixed(1)},${base}Z`;
+  const fmt = v => Math.abs(v) >= 10 ? v.toFixed(0) : (+v.toFixed(2)).toString();
+  return `<svg class="plot" viewBox="0 0 ${W} ${H}">
+    <line x1="${pad}" x2="${W-pad}" y1="${base}" y2="${base}" stroke="var(--line)"/>
+    <path d="${area}" fill="${color}" opacity=".15"/>
+    <path d="${path(ys)}" fill="none" stroke="${color}" stroke-width="2"/>
+    ${p.ref ? `<path d="${path(refY)}" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3"/>` : ""}
+    <text x="${pad}" y="${H-3}" font-size="9" fill="var(--muted)">${fmt(p.a)}</text>
+    <text x="${W-pad}" y="${H-3}" font-size="9" text-anchor="end" fill="var(--muted)">${fmt(p.b)}</text>
+  </svg><div class="plotcap">${p.cap}${p.ref ? " · dashed = standard normal" : ""}</div>`;
+}
+
+/* ===== cards ===== */
+function cardHTML(d){
+  const plot = d.plot ? Object.assign({}, d.plot, d.fam === "sampling" ? {fill:"var(--samp)"} : {}) : null;
+  return `<article class="card" id="d-${d.id}" data-fam="${d.fam}">
+    <h4>${d.name}<span class="badge ${d.fam}">${FAMNAME[d.fam]}</span></h4>
+    <div class="story">${d.story}</div>
+    ${plotSVG(plot)}
+    <dl>
+      <dt>Support</dt><dd>${d.support}</dd>
+      <dt>Parameters</dt><dd>${d.params}</dd>
+      <dt>${d.fam === "discrete" ? "PMF" : (d.id === "f" ? "Definition" : "PDF")}</dt><dd><span class="f">${d.pdf}</span></dd>
+      <dt>Mean</dt><dd>${d.mean}</dd>
+      <dt>Variance</dt><dd>${d.vari}</dd>
+    </dl>
+    <div class="uses"><b>Used for:</b> ${d.uses}</div>
+    <div class="rel"><b style="color:var(--muted);font-weight:600">Related:</b> ${d.rel.map(([id, txt]) => `<a href="#d-${id}" data-go="${id}">${byId[id].name}</a>: ${txt}`).join("; ")}</div>
+    <div class="codes">R: <code>${d.r}</code><br>Python: <code>${d.py}</code></div>
+  </article>`;
+}
+const strip = h => { const e = document.createElement("div"); e.innerHTML = h; return e.textContent.toLowerCase(); };
+const TEXT = Object.fromEntries(D.map(d => [d.id, strip([d.name,d.story,d.support,d.params,d.uses,d.grp,d.rel.map(r=>r[1]).join(" ")].join(" "))]));
+function renderCards(){
+  const term = document.getElementById("search").value.trim().toLowerCase();
+  const fam = document.getElementById("family").value;
+  const list = D.filter(d => (!fam || d.fam === fam) && (!term || TEXT[d.id].includes(term)));
+  document.getElementById("grid").innerHTML = list.map(cardHTML).join("") || `<p class="why">No distribution matches.</p>`;
+  document.getElementById("count").textContent = `${list.length} of ${D.length} distributions`;
+}
+["search","family"].forEach(id => document.getElementById(id).addEventListener("input", renderCards));
+renderCards();
+
+/* jump + highlight; clear filters if the target is hidden */
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-go]"); if (!a) return;
+  e.preventDefault();
+  let el = document.getElementById("d-" + a.dataset.go);
+  if (!el){ document.getElementById("search").value = ""; document.getElementById("family").value = ""; renderCards(); el = document.getElementById("d-" + a.dataset.go); }
+  el.scrollIntoView({behavior:"smooth", block:"center"});
+  el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1400);
+});
+
+/* ===== relationships table ===== */
+const seen = new Set(); let rows = "";
+D.forEach(d => d.rel.forEach(([id, txt]) => {
+  const key = d.id + ">" + id; if (seen.has(key)) return; seen.add(key);
+  rows += `<tr><td>${link(d.id)}</td><td>${txt}</td><td>${link(id)}</td></tr>`;
+}));
+document.querySelector("#reltable tbody").innerHTML = rows;
+
+/* ===== summary table ===== */
+document.querySelector("#sumtable tbody").innerHTML = D.map(d =>
+  `<tr><td>${link(d.id)}</td><td>${FAMNAME[d.fam]}</td><td>${d.support}</td><td>${d.params}</td><td>${d.mean}</td><td>${d.vari}</td></tr>`).join("");
+</script>
+</body>
+</html>

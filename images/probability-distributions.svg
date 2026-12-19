@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Bars of a discrete distribution next to bell-shaped and skewed continuous curves">
+  <rect width="640" height="360" fill="#f1f7fb"/>
+  <g stroke="#bfdaed" stroke-width="1">
+    <line x1="40" y1="300" x2="600" y2="300"/>
+    <line x1="40" y1="240" x2="600" y2="240" stroke-dasharray="4 6"/>
+    <line x1="40" y1="180" x2="600" y2="180" stroke-dasharray="4 6"/>
+    <line x1="40" y1="120" x2="600" y2="120" stroke-dasharray="4 6"/>
+  </g>
+  <!-- discrete bars (Poisson-like) -->
+  <g fill="#c2560c" fill-opacity=".85">
+    <rect x="60"  y="252" width="22" height="48" rx="3"/>
+    <rect x="90"  y="170" width="22" height="130" rx="3"/>
+    <rect x="120" y="128" width="22" height="172" rx="3"/>
+    <rect x="150" y="128" width="22" height="172" rx="3"/>
+    <rect x="180" y="172" width="22" height="128" rx="3"/>
+    <rect x="210" y="223" width="22" height="77" rx="3"/>
+    <rect x="240" y="262" width="22" height="38" rx="3"/>
+    <rect x="270" y="284" width="22" height="16" rx="3"/>
+  </g>
+  <!-- normal curve -->
+  <path d="M300,298 C360,296 380,90 440,90 C500,90 520,296 580,298" fill="#1f6fb2" fill-opacity=".15" stroke="#1f6fb2" stroke-width="4" stroke-linecap="round"/>
+  <!-- right-skewed curve -->
+  <path d="M320,300 C340,140 360,70 390,110 C430,170 470,250 600,292" fill="none" stroke="#7b3fc4" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 0"/>
+  <g font-family="Georgia, serif" font-size="30" font-weight="700" fill="#151a3d">
+    <text x="40" y="62">P(X = k)</text>
+  </g>
+  <g font-family="Georgia, serif" font-size="26" font-style="italic" fill="#095489">
+    <text x="470" y="62">f(x)</text>
+  </g>
+</svg>
