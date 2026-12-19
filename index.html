@@ -1969,12 +1969,12 @@
             </div>
             <!-- FILTER PILLS -->
             <div class="flex gap-2 flex-wrap mb-7" id="cat-filters">
-                <button type="button" class="filter-pill active" data-cat="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-pill" data-cat="all" aria-pressed="false">All</button>
                 <button type="button" class="filter-pill" data-cat="finance" aria-pressed="false">Finance &amp; Credit Risk</button>
                 <button type="button" class="filter-pill" data-cat="data" aria-pressed="false">Data &amp; Analytics</button>
                 <button type="button" class="filter-pill" data-cat="research" aria-pressed="false">Research Methods</button>
                 <button type="button" class="filter-pill" data-cat="math" aria-pressed="false">Math for Kids</button>
-                <button type="button" class="filter-pill filter-pill-available" data-cat="available" aria-pressed="false">Available now</button>
+                <button type="button" class="filter-pill filter-pill-available active" data-cat="available" aria-pressed="true">Available now</button>
             </div>
 
             <!-- CARDS GRID -->
@@ -2114,6 +2114,47 @@
                     </div>
                 </div>
 
+                <!-- Probability Distributions Taxonomy -->
+                <div class="card-item" data-cat="data research" data-panel="distributions-panel">
+                    <div class="teach-card">
+                        <div class="card-thumb" style="background:#f1f7fb;">
+                            <img src="images/probability-distributions.svg"
+                                alt="Bars of a discrete distribution next to bell-shaped and skewed curves" />
+                        </div>
+
+                        <div class="card-body">
+                            <div class="card-tag" style="color:#095489;">Statistics</div>
+
+                            <div class="card-title">Probability Distributions</div>
+
+                            <div class="card-desc">
+                                A map of 25 probability distributions: how they are classified, decision trees for
+                                choosing the right one, how they relate to each other, and interactive comparisons
+                                such as the four distributions for count data.
+                            </div>
+
+                            <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:2px;">
+                                <span
+                                    style="background:#dfedf7; color:#095489; font-size:11px; padding:2px 9px; border-radius:9999px; font-weight:500;">
+                                    Statistics
+                                </span>
+
+                                <span
+                                    style="background:#f4f4f4; color:#63698b; font-size:11px; padding:2px 9px; border-radius:9999px; font-weight:500;">
+                                    Decision trees
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer" id="distributions-footer" style="color:#095489;">
+                            <a href="teaching/distributions-taxonomy.html"
+                                class="inline-block bg-brand-600 text-white font-medium py-2 px-4 rounded-lg shadow-md hover:bg-[#2a74ab] transition">
+                                Explore distributions &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- SQL card -->
                 <div class="card-item" data-cat="data" data-panel="sql-panel">
                     <div class="teach-card">
@@ -2178,6 +2219,43 @@
                     </div>
                 </div>
 
+                <!-- Math card  -->
+                <div class="card-item " data-cat="math" data-panel="math-panel">
+                    <div class="teach-card">
+                        <div class="card-thumb" style="background:#ecfdf5;">
+                            <img src="images/math.png" alt="math course" />
+                        </div>
+                        <div class="card-body">
+                            <div class="card-tag" style="color:#095489;">Math for Kids</div>
+                            <div class="card-title">Math Activities — Grades 1 & 2</div>
+                            <div class="card-desc">Playful, visual activities to build number sense, counting, addition,
+                                subtraction, and patterns for young learners.</div>
+                            <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:2px;">
+                                <span
+                                    style="background:#dfedf7; color:#095489; font-size:11px; padding:2px 9px; border-radius:9999px; font-weight:500;">Grade
+                                    1–2</span>
+                                <span
+                                    style="background:#f4f4f4; color:#9c9c9c; font-size:11px; padding:2px 9px; border-radius:9999px; font-weight:500;">Interactive
+                                    games</span>
+                                <span
+                                    style="background:#f4f4f4; color:#9c9c9c; font-size:11px; padding:2px 9px; border-radius:9999px; font-weight:500;">Coming
+                                    soon</span>
+                            </div>
+                            <div class="card-footer" id="math-footer" style="color:#4a5072;">
+                                <a href="teaching/math_kids.html"
+                                    class="inline-block bg-brand-600 text-white font-medium py-2 px-4 rounded-lg shadow-md hover:bg-[#2a74ab] transition">
+                                    View resource &rarr;
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
                 <!-- Excel card (coming soon) -->
                 <div class="card-item coming-soon" data-cat="data" data-panel="excel-panel">
                     <div class="teach-card">
@@ -2233,43 +2311,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Math card  -->
-                <div class="card-item " data-cat="math" data-panel="math-panel">
-                    <div class="teach-card">
-                        <div class="card-thumb" style="background:#ecfdf5;">
-                            <img src="images/math.png" alt="math course" />
-                        </div>
-                        <div class="card-body">
-                            <div class="card-tag" style="color:#095489;">Math for Kids</div>
-                            <div class="card-title">Math Activities — Grades 1 & 2</div>
-                            <div class="card-desc">Playful, visual activities to build number sense, counting, addition,
-                                subtraction, and patterns for young learners.</div>
-                            <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:2px;">
-                                <span
-                                    style="background:#dfedf7; color:#095489; font-size:11px; padding:2px 9px; border-radius:9999px; font-weight:500;">Grade
-                                    1–2</span>
-                                <span
-                                    style="background:#f4f4f4; color:#9c9c9c; font-size:11px; padding:2px 9px; border-radius:9999px; font-weight:500;">Interactive
-                                    games</span>
-                                <span
-                                    style="background:#f4f4f4; color:#9c9c9c; font-size:11px; padding:2px 9px; border-radius:9999px; font-weight:500;">Coming
-                                    soon</span>
-                            </div>
-                            <div class="card-footer" id="math-footer" style="color:#4a5072;">
-                                <a href="teaching/math_kids.html"
-                                    class="inline-block bg-brand-600 text-white font-medium py-2 px-4 rounded-lg shadow-md hover:bg-[#2a74ab] transition">
-                                    View resource &rarr;
-                                </a>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-
-
-
 
                 <!-- Economics & Finance card -->
                 <div class="card-item coming-soon " data-cat="finance" data-panel="econ-panel">
@@ -2432,6 +2473,7 @@
             }
 
             pills.forEach(p => p.addEventListener('click', () => applyFilter(p.dataset.cat)));
+            applyFilter('available');   // default view: only resources that are ready
 
             // clicking anywhere on an available card opens its resource (same as its button)
             grid.addEventListener('click', e => {
