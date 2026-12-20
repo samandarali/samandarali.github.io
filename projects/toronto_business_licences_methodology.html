@@ -38,6 +38,13 @@
 
     /* page-specific pieces */
     .phase-table td:first-child { color: var(--brand-dark); }
+    /* compact results tables (B1.7, B2), sized to fit like the R report */
+    .phase-table.compact { font-size: 13px; line-height: 1.4; margin-top: 4px; }
+    .phase-table.compact th { font-size: 12px; letter-spacing: .02em; text-transform: none; padding: 6px 10px 6px 0; vertical-align: bottom; }
+    .phase-table.compact td { padding: 6px 10px 6px 0; }
+    .phase-table.compact td:first-child { padding-right: 12px; }
+    .phase-table.compact.tests td:first-child { white-space: normal; min-width: 9.5em; }
+    .phase-table.compact th .small { font-size: 11px; }
     .phase-table tr.now td { background: var(--brand-tint); }
     .phase-table tr.now td:first-child { color: var(--amber); }
     .type-reg { color: #0f8a8a; font-weight: 600; }
@@ -143,7 +150,7 @@
     /* joinpoint explorer (B1.6): chart and side panel share one height */
     .jp-lab { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 18px; align-items: stretch; margin: 10px 0 8px; }
     @media (max-width: 860px) { .jp-lab { grid-template-columns: minmax(0, 1fr); } #jp-chart { height: 380px; } }
-    #jp-chart { width: 100%; height: 480px; display: block; background: #fff; border: 1px solid #e3e9ee; border-radius: 10px; }
+    #jp-chart { width: 100%; height: 400px; display: block; background: #fff; border: 1px solid #e3e9ee; border-radius: 10px; }
     .jp-panel { background: #fff; border: 1px solid #e3e9ee; border-radius: 10px; padding: 12px 14px; }
     .jp-panel .lbl { font-size: 12.5px; line-height: 1.3; color: var(--ink-2); }
     .jp-ks { display: flex; gap: 5px; flex-wrap: wrap; margin: 5px 0 9px; }
@@ -156,11 +163,36 @@
     .jp-segs li { display: flex; justify-content: space-between; gap: 8px; margin: 0; padding: 3px 0; border-top: 1px solid var(--rule);
       font-size: 13px; line-height: 1.35; }
     .jp-segs b { font-variant-numeric: tabular-nums; }
-    .jp-bars { display: grid; gap: 3px; margin-top: 5px; }
+    .jp-bars { display: grid; gap: 2px; margin: 4px 0 0; }
     .jp-bars .bar { display: grid; grid-template-columns: 3em minmax(0, 1fr) 3.2em; gap: 6px; align-items: center; font-size: 12.5px;
       line-height: 1.3; font-variant-numeric: tabular-nums; }
     .jp-bars .bar i { display: block; height: 10px; border-radius: 3px; background: #d9dde1; }
     .jp-bars .bar.best i { background: var(--brand); }
+    .jp-bars .bar { padding: 1px 0; border: 0; }
+    .jp-bars .bar span:last-child { text-align: right; }
+    /* dense layout for the whole methodology article: smaller type, tighter spacing, compact figures, equations and tables */
+    .dense { font-size: 15.5px; line-height: 1.55; }
+    .dense p, .dense ul, .dense ol { margin: 0 0 10px; }
+    .dense li { margin-bottom: 3px; }
+    .dense h3 { font-size: 18px; margin: 22px 0 6px; }
+    .dense h4 { font-size: 16px; margin: 16px 0 4px; }
+    .dense .aim, .dense .intro { margin-bottom: 10px; }
+    .dense .aim { padding: 7px 12px; }
+    .dense .eq { margin: 4px 0 10px; padding: 7px 14px; gap: 10px; }
+    .dense .eq math { font-size: 1.02em; }
+    .dense .eq.eq-long math { font-size: .82em; }
+    .dense .eq .eq-no { font-size: 12.5px; }
+    .dense table { font-size: 13.5px; line-height: 1.4; margin: 4px 0 12px; }
+    .dense th { font-size: 11.5px; letter-spacing: .04em; padding: 5px 10px 5px 0; }
+    .dense td { padding: 5px 10px 5px 0; }
+    .dense td:first-child { padding-right: 14px; }
+    .dense figure { margin: 12px auto 16px; max-width: 600px; }
+    .dense figcaption { font-size: 13.5px; margin-top: 6px; padding-top: 6px; }
+    .dense .callout { padding: 10px 14px; margin: 12px 0; font-size: 14.5px; }
+    .dense details.code { margin: 6px 0 12px; }
+    .dense details.code summary { padding: 7px 12px; font-size: 14px; }
+    .dense .small { font-size: 13.5px; }
+    .dense .jp-lab { margin: 6px 0 6px; }
   </style>
 </head>
 
@@ -269,7 +301,7 @@
         <a class="pdf" href="../files/Toronto_Business_Licences_Briefing_2026.pdf" download>Download the briefing (PDF) &rarr;</a>
       </nav>
 
-      <article id="methodology">
+      <article id="methodology" class="dense">
         <!-- Overview -->
         <section id="overview">
           <p style="float:right;margin:0 0 8px 12px"><button class="code-toggle" type="button" id="toggle-code">Expand all code</button></p>
@@ -720,16 +752,21 @@ base_lm &lt;- lm(ly ~ t + p1957 + p2020 + p2021, data = df)</code></pre></detail
           <p class="small">Example: in 1992–2006 <var>β</var><sub>4</sub> = 0.159, so growth = 100 × (e<sup>0.159</sup> − 1) =
             17.3% a year. Since 2007 <var>β</var><sub>5</sub> = 0.004, or +0.4% a year, which is not different from zero.</p>
           <div class="table-scroll">
-          <table class="phase-table">
-            <thead><tr><th>Phase</th><th>Years</th><th>Growth a year</th><th>Turning point (95% range)</th></tr></thead>
+          <table class="phase-table compact">
+            <thead><tr><th>Phase</th><th>Years</th><th>Growth a year<br><span class="small">(log-linear)</span></th><th>95% range</th><th>Growth a year<br><span class="small">(count model)</span></th><th>Different from zero?</th></tr></thead>
             <tbody>
-              <tr><td>1</td><td>1946–1951</td><td>−5.2%</td><td>1952 (1950–1954)</td></tr>
-              <tr><td>2</td><td>1952–1963</td><td>+36.9%</td><td>1964 (1962–1965)</td></tr>
-              <tr><td>3</td><td>1964–1991</td><td>+7.6%</td><td>1991 (1986–1996)</td></tr>
-              <tr><td>4</td><td>1992–2006</td><td>+17.3%</td><td>2007 (2004–2010)</td></tr>
-              <tr class="now"><td>5</td><td>2007–2025</td><td>+0.4%</td><td>–</td></tr>
+              <tr><td>1</td><td>1946–1951</td><td>−5.2%</td><td>−18.9% to +10.7%</td><td>−7.9%</td><td>No (flat)</td></tr>
+              <tr><td>2</td><td>1952–1963</td><td>+36.9%</td><td>+29.6% to +44.5%</td><td>+38.4%</td><td>Yes</td></tr>
+              <tr><td>3</td><td>1964–1991</td><td>+7.6%</td><td>+6.0% to +9.2%</td><td>+7.5%</td><td>Yes</td></tr>
+              <tr><td>4</td><td>1992–2006</td><td>+17.3%</td><td>+12.8% to +21.9%</td><td>+17.2%</td><td>Yes</td></tr>
+              <tr class="now"><td>5</td><td>2007–2025</td><td>+0.4%</td><td>−2.4% to +3.3%</td><td>+0.4%</td><td>No (flat)</td></tr>
             </tbody>
           </table>
+          </div>
+          <p class="small">"Log-linear" is the joinpoint model of equation (11); "count model" is the same trend refitted as a
+            negative-binomial model on the counts (Approach B). The two agree closely. "Different from zero?" asks whether the
+            95% range excludes zero: it does not for the first and last phases, so those are flat. The turning-point dates and
+            their ranges are in the B2 results table.</p>
           <figure>
             <img src="../images/toronto-licences/chart3-growth-by-phase.png"
               alt="Average annual growth in licences issued by phase with 95% confidence ranges" loading="lazy">
@@ -737,7 +774,6 @@ base_lm &lt;- lm(ly ~ t + p1957 + p2020 + p2021, data = df)</code></pre></detail
               annual growth by phase (% per year, with 95% confidence range). "Flat" = growth not statistically different
               from zero.</figcaption>
           </figure>
-          </div>
           <details class="code"><summary><span class="code-t">R code: joinpoint fits for K = 0–6, BIC choice, and the 4-turning-point model</span><span class="code-src">analysis.R, lines 82–122</span></summary><pre><code># -----------------------------------------------------------------------------
 # 4. Joinpoint (continuous piecewise-linear) trend: the &quot;5 slopes&quot;
 #    log(1+y) = a + b*t + sum_k d_k (t - psi_k)+  + pulses for known artefacts
@@ -822,17 +858,22 @@ print(summary(seg4)); print(sl)</code></pre></details>
           <p>Two parameters are removed (the bend and its date), hence the 2 in the numerator.</p>
 
           <h3>Results</h3>
+          <p class="small" style="margin-bottom:6px"><strong>Tests of each change in slope</strong> (H<sub>0</sub>: no change in
+            slope at this turning point)</p>
           <div class="table-scroll">
-          <table class="phase-table">
-            <thead><tr><th>Turning point</th><th>Bend <var>δ̂</var></th><th>OLS <var>p</var></th><th>HAC <var>p</var></th><th>NB LR (<var>p</var>)</th><th>Drop F (<var>p</var>)</th></tr></thead>
+          <table class="phase-table compact tests">
+            <thead><tr><th>Turning point</th><th>Year ± SE</th><th>95% range</th><th>Change in slope <var>δ̂</var></th><th>OLS <var>p</var></th><th>HAC <var>p</var></th><th>NB LR (<var>p</var>)</th><th>Drop-the-break F (<var>p</var>)</th></tr></thead>
             <tbody>
-              <tr><td>1952</td><td>+0.368</td><td>&lt; 0.001</td><td>&lt; 0.001</td><td>13.6 (&lt; 0.001)</td><td>15.3 (&lt; 0.001)</td></tr>
-              <tr><td>1964</td><td>−0.241</td><td>&lt; 0.001</td><td>&lt; 0.001</td><td>110.3 (&lt; 0.001)</td><td>15.4 (&lt; 0.001)</td></tr>
-              <tr><td>1991</td><td>+0.086</td><td>&lt; 0.001</td><td>&lt; 0.001</td><td>68.5 (&lt; 0.001)</td><td>11.8 (&lt; 0.001)</td></tr>
-              <tr><td>2007</td><td>−0.156</td><td>&lt; 0.001</td><td>&lt; 0.001</td><td>97.2 (&lt; 0.001)</td><td>11.8 (&lt; 0.001)</td></tr>
+              <tr><td>1: 1946–1951 → 1952–1963</td><td>1952.0 ± 1.0</td><td>1950.1–1953.9</td><td>+0.368 (+36.8 pts)</td><td>&lt; 0.0001</td><td>&lt; 0.0001</td><td>13.6 (0.0002)</td><td>15.3 (&lt; 0.0001)</td></tr>
+              <tr><td>2: 1952–1963 → 1964–1991</td><td>1963.5 ± 0.9</td><td>1961.7–1965.4</td><td>−0.241 (−24.1 pts)</td><td>&lt; 0.0001</td><td>&lt; 0.0001</td><td>110.3 (&lt; 0.0001)</td><td>15.4 (&lt; 0.0001)</td></tr>
+              <tr><td>3: 1964–1991 → 1992–2006</td><td>1991.3 ± 2.4</td><td>1986.5–1996.2</td><td>+0.086 (+8.6 pts)</td><td>&lt; 0.0001</td><td>&lt; 0.0001</td><td>68.5 (&lt; 0.0001)</td><td>11.8 (&lt; 0.0001)</td></tr>
+              <tr><td>4: 1992–2006 → 2007–2025</td><td>2006.7 ± 1.5</td><td>2003.8–2009.6</td><td>−0.156 (−15.6 pts)</td><td>&lt; 0.0001</td><td>&lt; 0.0001</td><td>97.2 (&lt; 0.0001)</td><td>11.8 (&lt; 0.0001)</td></tr>
             </tbody>
           </table>
           </div>
+          <p class="small">Year ± SE is the estimated turning point and its standard error; the 95% range is its confidence
+            interval. The change in slope is in log points per year (roughly percentage points of growth). For the two
+            likelihood-based tests, the test statistic is shown with its <var>p</var>-value in brackets.</p>
           <p>A turning point is kept only if it passes all four tests. All four pass all four.</p>
           <table class="phase-table">
             <thead><tr><th>Test</th><th>Model</th><th>What it guards against</th></tr></thead>
