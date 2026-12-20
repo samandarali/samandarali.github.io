@@ -140,25 +140,26 @@
     dialog.explain .close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%;
       border: 1px solid var(--rule); background: #fff; font-size: 20px; line-height: 1; cursor: pointer; color: var(--ink-2); }
     dialog.explain .close:hover { background: var(--brand-tint); color: var(--brand-dark); }
-    /* joinpoint explorer (B1.6) */
-    .jp-lab { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 20px; align-items: start; margin: 10px 0 8px; }
-    @media (max-width: 860px) { .jp-lab { grid-template-columns: minmax(0, 1fr); } }
-    #jp-chart { width: 100%; height: 400px; display: block; background: #fff; border: 1px solid #e3e9ee; border-radius: 10px; }
-    .jp-panel { background: #fff; border: 1px solid #e3e9ee; border-radius: 10px; padding: 16px; }
-    .jp-panel .lbl { font-size: 13.5px; color: var(--ink-2); }
-    .jp-ks { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 14px; }
-    .jp-ks button { min-width: 44px; min-height: 44px; font: 600 16px Inter, sans-serif; border: 1px solid #c9d6e2; background: #fff;
-      color: var(--ink); border-radius: 8px; cursor: pointer; }
+    /* joinpoint explorer (B1.6): chart and side panel share one height */
+    .jp-lab { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 18px; align-items: stretch; margin: 10px 0 8px; }
+    @media (max-width: 860px) { .jp-lab { grid-template-columns: minmax(0, 1fr); } #jp-chart { height: 380px; } }
+    #jp-chart { width: 100%; height: 480px; display: block; background: #fff; border: 1px solid #e3e9ee; border-radius: 10px; }
+    .jp-panel { background: #fff; border: 1px solid #e3e9ee; border-radius: 10px; padding: 12px 14px; }
+    .jp-panel .lbl { font-size: 12.5px; line-height: 1.3; color: var(--ink-2); }
+    .jp-ks { display: flex; gap: 5px; flex-wrap: wrap; margin: 5px 0 9px; }
+    .jp-ks button { min-width: 36px; min-height: 34px; font: 600 14px Inter, sans-serif; border: 1px solid #c9d6e2; background: #fff;
+      color: var(--ink); border-radius: 7px; cursor: pointer; }
     .jp-ks button[aria-pressed=true] { background: var(--brand); border-color: var(--brand); color: #fff; }
     .jp-ks button:focus-visible { outline: 3px solid #c4461a; outline-offset: 2px; }
-    .jp-big { font-size: 28px; font-weight: 800; line-height: 1.1; color: var(--brand-dark); }
-    .jp-segs { list-style: none; padding: 0; margin: 10px 0 0; }
-    .jp-segs li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+    .jp-big { font-size: 20px; font-weight: 800; line-height: 1.2; color: var(--brand-dark); margin-top: 1px; }
+    .jp-segs { list-style: none; padding: 0; margin: 6px 0 0; }
+    .jp-segs li { display: flex; justify-content: space-between; gap: 8px; margin: 0; padding: 3px 0; border-top: 1px solid var(--rule);
+      font-size: 13px; line-height: 1.35; }
     .jp-segs b { font-variant-numeric: tabular-nums; }
-    .jp-bars { display: grid; gap: 6px; margin-top: 8px; }
-    .jp-bars .bar { display: grid; grid-template-columns: 3.2em minmax(0, 1fr) 4em; gap: 8px; align-items: center; font-size: 14px;
-      font-variant-numeric: tabular-nums; }
-    .jp-bars .bar i { display: block; height: 14px; border-radius: 3px; background: #d9dde1; }
+    .jp-bars { display: grid; gap: 3px; margin-top: 5px; }
+    .jp-bars .bar { display: grid; grid-template-columns: 3em minmax(0, 1fr) 3.2em; gap: 6px; align-items: center; font-size: 12.5px;
+      line-height: 1.3; font-variant-numeric: tabular-nums; }
+    .jp-bars .bar i { display: block; height: 10px; border-radius: 3px; background: #d9dde1; }
     .jp-bars .bar.best i { background: var(--brand); }
   </style>
 </head>
@@ -210,7 +211,7 @@
           </p>
 
           <p class="lede">
-            Trends, structural breaks and shocks in eight decades of licence issuance. An analysis of
+            Trends, turning points and shocks in eight decades of licence issuance. An analysis of
             <strong>160,248 licence records</strong> from the City of Toronto's Municipal Licensing &amp; Standards
             division, testing whether growth was steady or moved in phases, which years were shocks, and how
             <strong>seven sectors</strong> differ.
@@ -701,7 +702,7 @@ base_lm &lt;- lm(ly ~ t + p1957 + p2020 + p2021, data = df)</code></pre></detail
               <div class="lbl">BIC for this fit</div>
               <div class="jp-big" id="jp-bic">–</div>
               <ul class="jp-segs" id="jp-segs"></ul>
-              <div class="lbl" style="margin-top:14px">BIC by number of joinpoints</div>
+              <div class="lbl" style="margin-top:9px">BIC by number of joinpoints</div>
               <div class="jp-bars" id="jp-bars"></div>
             </div>
           </div>

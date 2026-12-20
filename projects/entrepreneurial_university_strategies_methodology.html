@@ -102,6 +102,21 @@
     .uni-table td:first-child { font-weight: 600; }
     .key-mark { font-weight: 700; color: var(--brand); }
     .dropped li { margin-bottom: 6px; }
+    /* click-to-enlarge image viewer */
+    .zoomable { cursor: zoom-in; }
+    dialog.lightbox { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+      background: rgba(6, 22, 36, .92); }
+    dialog.lightbox::backdrop { background: rgba(6, 22, 36, .6); }
+    .lightbox .stage { position: absolute; inset: 56px 16px 16px; overflow: auto; display: grid; place-items: center; }
+    .lightbox img { display: block; max-width: 100%; max-height: 100%; background: #fff; border-radius: 6px; cursor: zoom-in; }
+    .lightbox.full img { max-width: none; max-height: none; cursor: zoom-out; }
+    .lightbox.full .stage { place-items: start; }
+    .lightbox .bar { position: absolute; top: 10px; left: 16px; right: 16px; display: flex; justify-content: flex-end; gap: 8px; }
+    .lightbox .bar button { height: 38px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.08); color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer; }
+    .lightbox .bar button:hover, .lightbox .bar button:focus-visible { background: rgba(255,255,255,.2); }
+    .zoom-hint { font-size: 13.5px; color: var(--ink-3); }
+    .num-note { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-2); }
   </style>
 </head>
 
@@ -129,7 +144,7 @@
     <!-- Title band -->
     <section class="title-band compact">
       <div class="wrap">
-        <img class="cover" src="../images/entrepreneurial-strategies/cover.jpg" alt="Entrepreneurial university">
+        <img class="cover" src="../images/entrepreneurial-strategies/ISM.png" alt="Interpretive structural model (ISM) of the educational strategies for entrepreneurial universities, in four levels" style="background:#fff">
         <div>
           <h1>Educational Strategies for Entrepreneurial Universities</h1>
 
@@ -150,10 +165,10 @@
           </p>
 
           <p class="lede">
-            How the research behind the national policy documents was done: from <strong>the international models and 253 Iranian theses and
-            articles</strong> to <strong>23 candidate strategies</strong>, <strong>15 validated strategies</strong>, a
-            four-level model of how they drive one another, and a check of what <strong>five universities</strong> were
-            actually doing.
+            Which strategies help universities change the way they teach, and where should change start? From
+            the international models of the entrepreneurial university, <strong>253 Iranian theses and articles</strong> and three expert panels: <strong>15 strategies</strong> for
+            students, faculty and the university, a four-level map of how they drive one another, and a check of what
+            <strong>five universities</strong> were actually doing.
           </p>
         </div>
       </div>
@@ -306,6 +321,12 @@
             <li>"society-oriented university"</li>
             <li>"value-creating university"</li>
           </ul>
+          <div class="query">
+            <span class="label">Search query · English translation (the search was run in Persian)</span>
+            <pre><span class="t">"entrepreneurial university"</span> OR <span class="t">"third-generation university"</span> OR <span class="t">"entrepreneurial education"</span> OR <span class="t">"society-oriented university"</span> OR <span class="t">"value-creating university"</span></pre>
+            <pre>Fields: title, abstract, keywords · No limit on publication year or research field</pre>
+            <span class="src">A document was kept if any one of the five terms appeared in its title, abstract or keywords. Run in the databases listed below, August 2019 – February 2020.</span>
+          </div>
           <p class="small">Close variants such as "innovative university" and "the university becoming entrepreneurial"
             were also included in the search plan.</p>
           <h3>Databases</h3>
@@ -394,9 +415,9 @@
           <p>The result is the conceptual framework of entrepreneurial-university strategies for the education mission:</p>
           <figure id="fig-framework">
             <a href="../images/entrepreneurial-strategies/EUS_framework.png" target="_blank" rel="noopener" title="Open full size">
-              <img src="../images/entrepreneurial-strategies/EUS_framework.png" alt="Conceptual framework for entrepreneurial university strategies"></a>
+              <img class="zoomable" src="../images/entrepreneurial-strategies/EUS_framework.png" alt="Conceptual framework for entrepreneurial university strategies"></a>
             <figcaption><b>Conceptual Framework for Entrepreneurial University Strategies.</b> The result of the framework analysis:
-              dimensions, categories, sub-categories and the matching strategies, as published in the peer-reviewed article.
+              dimensions, categories, sub-categories and the matching strategies, as published in the peer-reviewed article. <span class="zoom-hint">Click the image to enlarge it.</span>
               Click to open full size.</figcaption>
           </figure>
         </section>
@@ -734,6 +755,14 @@
             <li><strong>ISM model.</strong> The nodes are replaced with short strategy names, giving the final model.</li>
             <li><strong>Consistency check.</strong> The model is reviewed for conceptual inconsistencies and corrected where needed.</li>
           </ol>
+          <figure id="fig-ism-method">
+            <img class="zoomable" src="../images/entrepreneurial-strategies/ISM.png" alt="Interpretive structural model of the strategies in four levels, with arrows showing which strategies drive which">
+            <figcaption><b>The ISM model.</b> The final model in four levels. Arrows show which strategies drive which:
+              the Level IV strategies at the bottom drive the levels above them. <span class="zoom-hint">Click the image to enlarge it.</span>
+              <span class="num-note"><b>Note on numbering.</b> The strategy numbers in the figure follow the published
+                article; this page uses the S-numbers of the report. Figure → page: 1 = S14, 2 = S4, 3 = S2, 4 = S3, 5 = S5,
+                6 = S6, 7 = S1, 8 = S11, 9 = S7, 10 = S10, 11 = S8, 12 = S13, 13 = S9, 14 = S12, 15 = S15.</span></figcaption>
+          </figure>
           <h3>Reading the model</h3>
           <ul class="findings">
             <li><strong>Level 4 (S8, S12, S15)</strong>, a specialised unit, clear goals and plans, and a monitoring
@@ -870,6 +899,36 @@
     links.forEach(l => { const s = document.querySelector(l.getAttribute('href')); if (s) spy.observe(s); });
   </script>
 
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+    <div class="bar">
+      <button type="button" id="lb-zoom">Actual size</button>
+      <button type="button" id="lb-close" aria-label="Close">Close ×</button>
+    </div>
+    <div class="stage"><img id="lb-img" alt=""></div>
+  </dialog>
+  <script>
+    // Click any image marked .zoomable to see it enlarged; click again or "Actual size" for full resolution
+    (function () {
+      const dlg = document.getElementById('lightbox'), img = document.getElementById('lb-img');
+      const zoomBtn = document.getElementById('lb-zoom');
+      const setFull = (on) => { dlg.classList.toggle('full', on); zoomBtn.textContent = on ? 'Fit to screen' : 'Actual size'; };
+      document.querySelectorAll('img.zoomable').forEach((el) => {
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        const open = (e) => {
+          e.preventDefault();
+          img.src = el.currentSrc || el.src; img.alt = el.alt;
+          setFull(false); dlg.showModal();
+        };
+        el.addEventListener('click', open);
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
+      });
+      img.addEventListener('click', () => setFull(!dlg.classList.contains('full')));
+      zoomBtn.addEventListener('click', () => setFull(!dlg.classList.contains('full')));
+      document.getElementById('lb-close').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.classList.contains('stage')) dlg.close(); });
+    })();
+  </script>
 </body>
 
 </html>
