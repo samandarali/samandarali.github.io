@@ -227,15 +227,6 @@
                 growth. The line bends.</p>
             </li>
             <li>
-              <svg viewBox="0 0 200 106" role="img" aria-label="A steady line with one year far above it, after which the line returns to its usual path">
-                <line class="ax" x1="10" y1="98" x2="195" y2="98"/><line class="ax" x1="10" y1="98" x2="10" y2="6"/>
-                <polyline class="base" points="12,80 190,44"/><polyline class="act" points="12,80 88,64.6 100,22 112,59.8 190,44"/>
-              </svg>
-              <h4>Were there short-lived shocks?</h4>
-              <p>A <strong>temporary shock</strong>: the number leaves its usual path for one or two years in a row, then
-                returns.</p>
-            </li>
-            <li>
               <svg viewBox="0 0 200 106" role="img" aria-label="A line that drops to a lower level at one year and then continues at the same slope; a dashed line shows the path without the drop">
                 <line class="ax" x1="10" y1="98" x2="195" y2="98"/><line class="ax" x1="10" y1="98" x2="10" y2="6"/>
                 <line class="mk" x1="100" y1="98" x2="100" y2="8"/>
@@ -244,6 +235,15 @@
               <h4>Was there a lasting jump?</h4>
               <p>A <strong>lasting jump</strong>: the number jumps up or down and stays there, while the growth rate
                 continues as before.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 200 106" role="img" aria-label="A steady line with one year far above it, after which the line returns to its usual path">
+                <line class="ax" x1="10" y1="98" x2="195" y2="98"/><line class="ax" x1="10" y1="98" x2="10" y2="6"/>
+                <polyline class="base" points="12,80 190,44"/><polyline class="act" points="12,80 88,64.6 100,22 112,59.8 190,44"/>
+              </svg>
+              <h4>Were there short-lived shocks?</h4>
+              <p>A <strong>temporary shock</strong>: the number leaves its usual path for one or two years in a row, then
+                returns.</p>
             </li>
           </ul>
           <p class="patterns-note"><b>Chart 1.</b> Illustrative patterns, not real data. Solid line = what happens; dashed
@@ -300,9 +300,9 @@
           <p>Over 80 years, the number of licences Toronto issued did not grow at one steady pace. It went through
             <strong>five phases</strong>, each with its own speed, and the speed changed around <strong>1952, 1964, 1991
             and 2007</strong>. These turning years came out of the data; they were not picked by eye.</p>
-          <p>Because there were so few licences before 1990, the first phases are squeezed into the bottom of a chart of
-            actual numbers and are hard to see. Chart 2 therefore opens on a <strong>log scale</strong>. Choose
-            "Actual numbers" above the chart to switch.</p>
+          <p>Chart 2 opens on the <strong>actual numbers</strong> of licences issued each year. Because there were so few
+            licences before 1990, the first phases are squeezed into the bottom of this view and are hard to see. Choose
+            <strong>"Log scale"</strong> above the chart to see the growth phases more clearly.</p>
           <p><strong>How to read a log scale.</strong> On a log scale, the same distance up the chart means the same
             <em>percentage</em> change, not the same number of licences. Going from 100 to 200 licences looks exactly as
             tall as going from 1,000 to 2,000, because both are a doubling (+100%). So the steepness of the line shows the
@@ -312,8 +312,8 @@
           <figure id="fig-trend">
             <div class="chart-controls">
               <div class="scale-switch" role="radiogroup" aria-label="Chart scale">
-                <label><input type="radio" name="f1-scale" value="log" checked><span>Log scale</span></label>
-                <label><input type="radio" name="f1-scale" value="actual"><span>Actual numbers</span></label>
+                <label><input type="radio" name="f1-scale" value="actual" checked><span>Actual numbers</span></label>
+                <label><input type="radio" name="f1-scale" value="log"><span>Log scale</span></label>
               </div>
               <label><input type="checkbox" id="f1-ev" checked> Show historical events</label>
               <span><i class="sw" style="background:#17222b"></i>licences issued</span>
@@ -325,7 +325,7 @@
             <figcaption><b>Chart 2 · interactive. Five phases, each growing at its own speed.</b> Licences issued each year
               (black line and dots) and the trend (blue line). Dashed lines = the four turning years. Red circles = years that
               stood out as short-lived shocks. Hover over (or tap) a year to see its numbers, including how many of its records
-              are dated 1 January, a sign of a placeholder date. Choose "Log scale" or "Actual numbers" above the chart. Numbered markers = the events listed in the next section
+              are dated 1 January, a sign of a placeholder date. Choose "Actual numbers" or "Log scale" above the chart. Numbered markers = the events listed in the next section
               (dark = government, teal = regulation, red = economic); hover over a marker to read it, or untick "Show historical
               events" to hide them.</figcaption>
           </figure>
