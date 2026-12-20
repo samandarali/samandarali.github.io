@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Educational Strategies for Entrepreneurial Universities</title>
+  <meta name="description" content="Which strategies help Iranian universities fulfil the education mission of an entrepreneurial university, and where should change start? Findings from a systematic review, expert panels and interpretive structural modelling.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/report.css">
+  <style>
+    /* methodology page (same parts as the Toronto methodology tab) */
+    .flow { list-style: none; padding: 0; margin: 20px 0 28px; display: grid; gap: 10px; }
+    .flow li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; align-items: start; padding: 12px 16px;
+      border: 1px solid #dbe6ef; border-radius: 8px; background: #fff; }
+    .flow b.n { width: 32px; height: 32px; border-radius: 50%; background: var(--brand); color: #fff; display: grid;
+      place-items: center; font-size: 14px; }
+    .flow .what { display: block; font-weight: 600; color: var(--brand-dark); }
+    .flow .why { display: block; color: var(--ink-2); font-size: 15px; }
+    .flow li.flow-part { display: block; padding: 14px 0 0; border: 0; background: none; font-size: 13px; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
+    .toc li.part { padding: 18px 0 4px 16px; font-size: 12px; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--brand); }
+    .toc li.part:first-of-type { padding-top: 4px; }
+    .toc li.part a { padding: 0; margin: 0; border: 0; color: inherit; }
+    .toc li.part a:hover { color: var(--brand-dark); text-decoration: underline; text-underline-offset: 3px; }
+    .part-head { margin: 24px 0 36px; padding: 28px 0 0; border-top: 2px solid var(--brand-dark); scroll-margin-top: 72px; }
+    .part-head .part-no { margin: 0 0 6px; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--brand); }
+    .part-head h2 { margin: 0 0 14px; font-size: 38px; }
+    .part-head p:last-child { margin: 0; }
+    @media (max-width: 760px) { .part-head h2 { font-size: 32px; } }
+    .aim { background: var(--brand-tint); border-left: 3px solid var(--brand); padding: 10px 14px; border-radius: 0 6px 6px 0; }
+    .table-scroll { overflow-x: auto; }
+    .audiences > div { min-width: 0; }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    @media (max-width: 760px) { .three { grid-template-columns: 1fr !important; } }
+
+    /* formula */
+    .eq { display: flex; align-items: center; gap: 16px; margin: 6px 0 16px; padding: 14px 18px; background: #f6f9fb;
+      border: 1px solid #e3e9ee; border-radius: 8px; overflow-x: auto; }
+    .eq math { flex: 1; min-width: max-content; font-size: 1.2em; margin: 0; font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; }
+    .eq .eq-no { color: var(--ink-3); font-size: 14px; white-space: nowrap; }
+    #methodology var { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-style: italic; }
+
+    /* screening funnel */
+    .screen { list-style: none; padding: 0; margin: 16px 0 24px; display: grid; gap: 8px; }
+    .screen li { display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 14px; align-items: center;
+      padding: 12px 16px; border: 1px solid #dbe6ef; border-radius: 8px; background: #fff; }
+    .screen .stage { font-weight: 600; color: var(--brand-dark); font-size: 15px; }
+    .screen .rule { color: var(--ink-2); font-size: 15px; }
+    .screen .count { text-align: right; font-weight: 700; color: var(--brand); font-size: 15px; }
+    .screen .count small { display: block; font-weight: 400; color: var(--ink-3); font-size: 12.5px; }
+    @media (max-width: 760px) { .screen li { grid-template-columns: 1fr; gap: 4px; } .screen .count { text-align: left; } }
+
+    /* coding ladder */
+    .ladder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 16px 0 24px; }
+    .ladder div { border: 1px solid #dbe6ef; border-top: 3px solid var(--brand); border-radius: 8px; padding: 12px 14px; background: #fff; }
+    .ladder b { display: block; font-size: 26px; color: var(--brand); line-height: 1.1; }
+    .ladder span { display: block; font-weight: 600; color: var(--brand-dark); font-size: 15px; }
+    .ladder p { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
+    @media (max-width: 760px) { .ladder { grid-template-columns: 1fr 1fr; } }
+
+    /* VAXO key and reachability matrix */
+    .vaxo td:first-child { font-weight: 700; color: var(--brand-dark); text-align: center; width: 56px; }
+    table.matrix { font-size: 13px; width: auto; min-width: 100%; }
+    table.matrix th, table.matrix td { text-align: center; padding: 6px 7px; white-space: nowrap; }
+    table.matrix td.one { background: var(--brand-tint); color: var(--brand-dark); font-weight: 600; }
+    table.matrix td.zero { color: var(--ink-3); }
+    table.matrix .tot { font-weight: 700; color: var(--ink); background: #f3f6f8; }
+    table.matrix tr.dep th { background: #f3f6f8; }
+
+    /* ISM levels */
+    .levels { display: grid; gap: 10px; margin: 16px 0 24px; }
+    .levels .lvl { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: center; }
+    .levels .lvl > b { font-size: 14px; color: var(--brand-dark); }
+    .levels .lvl > b small { display: block; font-weight: 400; color: var(--ink-3); font-size: 12.5px; }
+    .levels .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .levels .s { border: 1px solid #c8d8e4; border-radius: 8px; padding: 7px 11px; font-size: 14px; background: #fff; }
+    .levels .s b { color: var(--brand); margin-right: 4px; }
+    .levels .lvl.top .s { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+    .levels .lvl.top .s b { color: #fff; }
+    .levels .lvl.l3 .s { background: var(--brand-tint); }
+    @media (max-width: 760px) { .levels .lvl { grid-template-columns: 1fr; gap: 6px; } }
+
+    /* MICMAC chart */
+    .micmac { border: 1px solid #e3e9ee; border-radius: 8px; background: #fff; padding: 8px; overflow-x: auto; }
+    .micmac svg { width: 100%; max-width: 640px; min-width: 420px; height: auto; display: block; margin: 0 auto; }
+    .micmac .grid { stroke: #e3e9ee; stroke-width: 1; }
+    .micmac .cut { stroke: #5a6872; stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .micmac .tick { fill: #5a6872; font: 11px ui-monospace, Consolas, monospace; }
+    .micmac .axlabel { fill: #5a6872; font: 11.5px Inter, sans-serif; }
+    .micmac .qlab { fill: #5a6872; font: 600 11px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+    .micmac .q-link { fill: rgba(28, 106, 166, .06); }
+    .micmac .q-drive { fill: rgba(196, 70, 26, .07); }
+    .micmac .pt { fill: #1c6aa6; }
+    .micmac .pt.drv { fill: #c4461a; }
+    .micmac .plab { fill: #17222b; font: 600 11.5px Inter, sans-serif; }
+
+    #methodology td:first-child { white-space: normal; min-width: 64px; }
+    .uni-table td:first-child { font-weight: 600; }
+    .key-mark { font-weight: 700; color: var(--brand); }
+    .dropped li { margin-bottom: 6px; }
+    .levels { display: grid; gap: 10px; margin: 16px 0 24px; }
+    .levels .lvl { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 14px; align-items: center; }
+    .levels .lvl > b { font-size: 14px; color: var(--brand-dark); }
+    .levels .lvl > b small { display: block; font-weight: 400; color: var(--ink-3); font-size: 12.5px; }
+    .levels .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .levels .s { border: 1px solid #c8d8e4; border-radius: 8px; padding: 7px 11px; font-size: 14px; background: #fff; }
+    .levels .lvl.top .s { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+    .levels .lvl.l3 .s { background: var(--brand-tint); }
+    @media (max-width: 760px) { .levels .lvl { grid-template-columns: 1fr; gap: 6px; } }
+  </style>
+</head>
+
+<body class="has-tabs">
+
+  <!-- Utility bar -->
+  <div class="utility" id="top">
+    <a href="../index.html">Home</a><span>|</span><a href="../projects.html">Projects</a><span>|</span><a href="../index.html#content-contact">Contact</a>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="wrap">
+      <a class="back" href="../projects.html" aria-label="Back to Portfolio">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+        Back to Portfolio
+      </a>
+      <a class="wordmark" href="../index.html"><b>Mojgan Samandar</b><small>Research</small></a>
+      <div class="right"><a href="../projects.html">All projects</a></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Title band -->
+    <section class="title-band compact">
+      <div class="wrap">
+        <img class="cover" src="../images/entrepreneurial-strategies/cover.jpg" alt="Entrepreneurial university">
+        <div>
+          <h1>Educational Strategies for Entrepreneurial Universities</h1>
+
+          <p class="meta-row">
+            <a href="../projects.html">Higher Education Policy</a>
+            <span>2020–2021</span>
+          </p>
+          <p class="meta-row" style="margin-bottom:8px">
+            <span>
+              <span class="chip">Systematic Review</span><span class="chip">Grounded Theory</span><span class="chip">Focus Group</span><span class="chip">Content Validity (CVR)</span><span class="chip">Interpretive Structural Modelling (ISM)</span><span class="chip">MICMAC</span><span class="chip">Case Study</span>
+            </span>
+          </p>
+          <p class="meta-row">
+            <span><span class="meta-label">Source:</span> Research report "Education in the Entrepreneurial University" and policy brief "Strategies for Fulfilling the Education Mission on the Path to Society-Orientation and Entrepreneurship in Universities", National Research Institute for Science Policy (NRISP), Winter 2021.</span>
+          </p>
+          <p class="meta-row">
+            <span><span class="meta-label">Project lead:</span> Mojgan Samandar</span>
+          </p>
+
+          <p class="lede">
+            Which strategies help universities change the way they teach, and where should change start? From
+            the international models of the entrepreneurial university, <strong>253 Iranian theses and articles</strong> and three expert panels: <strong>15 strategies</strong> for
+            students, faculty and the university, a four-level map of how they drive one another, and a check of what
+            <strong>five universities</strong> were actually doing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project tabs -->
+    <nav class="tabbar" aria-label="Project sections">
+      <div class="wrap">
+        <a href="entrepreneurial_university_strategies.html" aria-current="page">Findings</a>
+        <a href="entrepreneurial_university_strategies_methodology.html">Methodology</a>
+        <a href="entrepreneurial_university_strategies_references.html">Sources &amp; references</a>
+      </div>
+    </nav>
+
+    <!-- At a glance -->
+    <section class="stats" aria-label="At a glance">
+      <div class="wrap">
+        <div class="stat"><b>253</b><span>Iranian theses and articles screened</span></div>
+        <div class="stat"><b>23</b><span>Candidate strategies</span></div>
+        <div class="stat"><b>15</b><span>Strategies validated by experts</span></div>
+        <div class="stat"><b>5</b><span>Universities checked in practice</span></div>
+      </div>
+    </section>
+
+    <div class="wrap report">
+      <nav class="toc" aria-label="In this project">
+        <h2><a href="#top" title="Back to the top of the page">In this project <span aria-hidden="true">&uarr;</span></a></h2>
+        <ol>
+          <li><a href="#about">About this research</a></li>
+          <li><a href="#key-findings">Key Findings</a></li>
+          <li><a href="#strategies">The 15 strategies</a></li>
+          <li><a href="#foundations">Where change should start</a></li>
+          <li><a href="#practice">What universities were doing</a></li>
+          <li><a href="#implications">What the Findings Mean</a></li>
+          <li><a href="#research">Research Articles</a></li>
+          <li><a href="#more">Methods and sources</a></li>
+        </ol>
+        <a class="pdf" href="entrepreneurial_university_project.html">Policy project &rarr;</a>
+      </nav>
+
+      <article>
+        <section id="about">
+          <p class="kicker">Summary</p>
+          <h2>About this research</h2>
+          <p>Education is the university's oldest mission. When universities take on an entrepreneurial, society-oriented
+            mission, the way they teach has to change too. This research, carried out at the National Research Institute
+            for Science Policy (NRISP), asked <strong>which strategies help Iranian universities make that change, how the
+            strategies depend on each other, and what universities were already doing</strong>.</p>
+          <div class="callout">
+            <strong>Companion policy project.</strong> The research ran in parallel with the Ministry-commissioned national
+            policy project. Its findings went into the <strong>two national policy documents</strong> and the
+            <strong>series of workshops and seminars</strong> with university leaders that the project ran.
+            <a href="entrepreneurial_university_project.html">Society-Oriented &amp; Entrepreneurial Universities: National Policy Project &rarr;</a>
+          </div>
+        </section>
+
+        <!-- Key findings -->
+        <section id="key-findings">
+          <p class="kicker">At a glance</p>
+          <h2>Key Findings</h2>
+          <p>The research behind the policy documents asked a practical question: <strong>for universities to become
+            society-oriented and entrepreneurial, what has to change in the way they teach, and where should change
+            start?</strong></p>
+          <ul class="findings">
+            <li><strong>15 strategies matter most.</strong> A review of the international models and of 253 Iranian theses and articles, and three expert
+              panels produced 23 possible strategies; experts agreed that 15 of them are essential.</li>
+            <li><strong>They work as one system.</strong> Almost every strategy both shapes and depends on the others.
+              Acting on a few in isolation will not change how universities teach.</li>
+            <li><strong>Three strategies come first.</strong> A dedicated unit to manage entrepreneurship education, clear
+              goals and plans for it, and a system to monitor progress sit at the base: they influence all the rest.</li>
+            <li><strong>Teaching has been left behind.</strong> Five leading universities had acted on research and
+              start-ups, but few had taken systematic action to change teaching.</li>
+            <li><strong>Universities cannot do it alone.</strong> Admission rules, faculty hiring and promotion, and pay are
+              set nationally, so the Ministry must change them too.</li>
+          </ul>
+        </section>
+
+        <!-- The strategies -->
+        <section id="strategies">
+          <p class="kicker">Findings</p>
+          <h2>The 15 strategies, in three groups</h2>
+          <div class="audiences three">
+            <div><h3>Students</h3><ul class="small">
+              <li>Admit students for their innovative and entrepreneurial potential</li>
+              <li>Build course content around society's needs</li>
+              <li>Run extracurricular activities that build entrepreneurial skills</li></ul></div>
+            <div><h3>Faculty</h3><ul class="small">
+              <li>Use new teaching methods suited to a knowledge-based economy</li>
+              <li>Hire faculty on entrepreneurial and society-oriented criteria</li>
+              <li>Train faculty in entrepreneurship and innovation</li>
+              <li>Give faculty freedom in methods, resources and partners</li>
+              <li>Upgrade teaching facilities and technology</li>
+              <li>Reward entrepreneurial teaching in promotion</li></ul></div>
+            <div><h3>The university</h3><ul class="small">
+              <li>Set up a unit to manage entrepreneurship education</li>
+              <li>Partner with other institutions on training</li>
+              <li>Set goals, mission and plans for entrepreneurial education</li>
+              <li>Make sure everyone understands and prioritises these goals</li>
+              <li>Fund and pay staff for entrepreneurial work</li>
+              <li>Monitor and evaluate progress</li></ul></div>
+          </div>
+        </section>
+
+        <!-- Foundations -->
+        <section id="foundations">
+          <p class="kicker">Findings</p>
+          <h2>Where change should start</h2>
+          <p>Experts judged, for every pair of strategies, whether one helps bring about the other. Sorting those links
+            gives four layers. The bottom layer is where change should start; it carries the layers above it.</p>
+          <div class="levels" aria-label="Layers of strategies">
+            <div class="lvl top"><b>Start here<small>foundations</small></b><div class="chips"><span class="s">Unit for entrepreneurship education</span><span class="s">Goals, mission and plans</span><span class="s">Monitoring and evaluation</span></div></div>
+            <div class="lvl l3"><b>Then</b><div class="chips"><span class="s">Facilities and technology</span><span class="s">Promotion criteria for faculty</span></div></div>
+            <div class="lvl"><b>Then</b><div class="chips"><span class="s">Student admission</span><span class="s">Teaching freedom</span></div></div>
+            <div class="lvl"><b>Results<small>follow from the rest</small></b><div class="chips"><span class="s">Course content</span><span class="s">Extracurricular activities</span><span class="s">Teaching methods</span><span class="s">Faculty hiring</span><span class="s">Faculty training</span><span class="s">Partner institutions</span><span class="s">Shared understanding</span><span class="s">Funding and pay</span></div></div>
+          </div>
+          <figure id="fig-ism">
+            <a href="../images/entrepreneurial-strategies/ISM.png" target="_blank" rel="noopener" title="Open full size">
+              <img src="../images/entrepreneurial-strategies/ISM.png" alt="Interpretive structural model of the strategies"></a>
+            <figcaption><b>Figure 1. Framework / ISM Model.</b> Click to open full size.</figcaption>
+          </figure>
+          <p>Two strategies act most clearly as <strong>levers</strong>: the dedicated unit, and better facilities and
+            technology. Changing them sets off change elsewhere while depending little on the rest.</p>
+          <p class="small">How this was worked out: <a href="entrepreneurial_university_strategies_methodology.html#part-d">Methodology, Part D</a>.</p>
+        </section>
+
+        <!-- Practice -->
+        <section id="practice">
+          <p class="kicker">Findings</p>
+          <h2>What universities were doing</h2>
+          <p>Representatives of five universities (Kashan, Shahid Beheshti, Amirkabir, Sharif and Allameh Tabataba'i) were
+            interviewed, and their strategy documents read, to see whether each strategy was in place.</p>
+          <ul class="findings">
+            <li><strong>No unit for teaching.</strong> Each university had a body coordinating entrepreneurship, but none of
+              them dealt with how entrepreneurship is taught.</li>
+            <li><strong>Goals were vague.</strong> Strategic plans did not clearly set out the place of entrepreneurship in
+              education.</li>
+            <li><strong>Little measurement.</strong> Only one university tracked progress with clear key indicators;
+              entrepreneurship courses ran everywhere, but nobody knew how well they worked.</li>
+            <li><strong>Budget on paper only.</strong> A budget line for entrepreneurial activity existed but was not spent
+              in practice.</li>
+          </ul>
+        </section>
+
+        <!-- Implications -->
+        <section id="implications">
+          <p class="kicker">Implications</p>
+          <h2>What the Findings Mean</h2>
+          <div class="audiences three">
+            <div><h3>Think in systems</h3><p>Move the strategies together rather than one at a time: they reinforce each other.</p></div>
+            <div><h3>Build the base first</h3><p>A unit for entrepreneurship education, clear goals and a monitoring system unlock the rest.</p></div>
+            <div><h3>Govern at two levels</h3><p>Universities act on teaching; the Ministry and national councils must change the rules on admission, hiring, promotion and pay.</p></div>
+          </div>
+        </section>
+
+        <!-- Research articles -->
+        <section id="research">
+          <p class="kicker">Publications</p>
+          <h2>Research Articles</h2>
+          <ul class="link-list">
+            <li>
+              <div>
+                <span class="label">Article 1</span>
+                <b>Strategies to Fulfill the Mission of Education in the Entrepreneurial University: A Framework Synthesis and Focus Group Study</b>
+                <span class="desc">Systematic review + framework synthesis + focus group (strategy identification)</span>
+              </div>
+              <a class="more" href="https://journal.irphe.ac.ir/article_703054.html?lang=en" target="_blank" rel="noopener">Link to the article &rarr;</a>
+            </li>
+            <li>
+              <div>
+                <span class="label">Article 2</span>
+                <b>Structural-Interpretive Modeling of Strategies for Achieving the Education Mission</b>
+                <span class="desc">Interpretive Structural Modeling (ISM) (strategy prioritization &amp; dependencies)</span>
+              </div>
+              <a class="more" href="https://sspp.iranjournals.ir/article_697072.html" target="_blank" rel="noopener">Link to the article &rarr;</a>
+            </li>
+          </ul>
+          <h3>How the articles fit the project</h3>
+          <p>
+            These publications are research outputs linked to the broader national policy project. They provide analytical
+            structure (strategy frameworks and dependency modeling) to support implementation planning.
+          </p>
+        </section>
+
+        <section id="more">
+          <p class="kicker">Go deeper</p>
+          <h2>Methods and sources</h2>
+          <div class="audiences">
+            <div><h3><a href="entrepreneurial_university_strategies_methodology.html">Methodology &rarr;</a></h3><p>Every stage in plain
+              language: systematic review, grounded-theory coding, expert panels, content validity, interpretive structural
+              modelling and the five-university case study.</p></div>
+            <div><h3><a href="entrepreneurial_university_strategies_references.html">Sources &amp; references &rarr;</a></h3><p>All 23
+              strategies, the expert panels, questionnaires and case-study data, and the references.</p></div>
+          </div>
+        </section>
+
+        <nav class="next-tab" aria-label="Previous and next tab"><span></span><a href="entrepreneurial_university_strategies_methodology.html">Methodology &rarr;</a></nav>
+      </article>
+    </div>
+
+    <!-- Related research -->
+    <section class="related">
+      <div class="wrap">
+        <div class="related-head">
+          <h2>Related Research</h2>
+          <a href="../projects.html">See All Projects</a>
+        </div>
+        <div class="cards">
+          <a class="card" href="entrepreneurial_university_project.html">
+            <img src="../images/entrepreneurial-university.jpg" alt="Society-oriented and entrepreneurial universities">
+            <span class="cat">Higher Education Policy</span>
+            <h3>Society-Oriented &amp; Entrepreneurial Universities: National Policy Project</h3>
+            <span class="info">Policy design, Stakeholder engagement, Workshops</span>
+          </a>
+          <a class="card" href="labor_market.html">
+            <img src="../images/canadaLaborMarket1.png" alt="Labour market for economics graduates">
+            <span class="cat">Labour Markets</span>
+            <h3>Labour Market Landscape for Economics Graduates in Canada</h3>
+            <span class="info">Dictionary Construction, Network Analysis</span>
+          </a>
+          <a class="card" href="nis_efficiency_project.html">
+            <img src="../images/national innovation system.jpg" alt="National innovation system">
+            <span class="cat">Innovation Policy</span>
+            <h3>Enhancing Efficiency of National Innovation System</h3>
+            <span class="info">Principal Component Analysis (PCA)</span>
+          </a>
+          <a class="card" href="regional_innovation.html">
+            <img src="../images/regional innovation.jpg" alt="Regional innovation">
+            <span class="cat">Innovation Policy</span>
+            <h3>Regional Innovative Behaviour: Evidence from Iran</h3>
+            <span class="info">Regional innovation analysis</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions band -->
+    <section class="ask">
+      <div class="wrap">
+        <div>
+          <h2>Questions?</h2>
+          <p>Interested in this research, the strategies, or similar higher education policy work? Get in touch.</p>
+        </div>
+        <a class="btn ghost" href="../index.html#content-contact">Contact</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <div>&copy; 2025 Mojgan Samandar. All rights reserved.</div>
+        <div class="cite">Educational Strategies for Entrepreneurial Universities • Research report, NRISP, 2021</div>
+      </div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../index.html#content-contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Highlight the current section in the contents rail
+    const links = [...document.querySelectorAll('.toc ol a[href^="#"]')];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    links.forEach(l => { const s = document.querySelector(l.getAttribute('href')); if (s) spy.observe(s); });
+  </script>
+
+</body>
+
+</html>

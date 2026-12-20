@@ -140,6 +140,26 @@
     dialog.explain .close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%;
       border: 1px solid var(--rule); background: #fff; font-size: 20px; line-height: 1; cursor: pointer; color: var(--ink-2); }
     dialog.explain .close:hover { background: var(--brand-tint); color: var(--brand-dark); }
+    /* joinpoint explorer (B1.6) */
+    .jp-lab { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 20px; align-items: start; margin: 10px 0 8px; }
+    @media (max-width: 860px) { .jp-lab { grid-template-columns: minmax(0, 1fr); } }
+    #jp-chart { width: 100%; height: 400px; display: block; background: #fff; border: 1px solid #e3e9ee; border-radius: 10px; }
+    .jp-panel { background: #fff; border: 1px solid #e3e9ee; border-radius: 10px; padding: 16px; }
+    .jp-panel .lbl { font-size: 13.5px; color: var(--ink-2); }
+    .jp-ks { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 14px; }
+    .jp-ks button { min-width: 44px; min-height: 44px; font: 600 16px Inter, sans-serif; border: 1px solid #c9d6e2; background: #fff;
+      color: var(--ink); border-radius: 8px; cursor: pointer; }
+    .jp-ks button[aria-pressed=true] { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .jp-ks button:focus-visible { outline: 3px solid #c4461a; outline-offset: 2px; }
+    .jp-big { font-size: 28px; font-weight: 800; line-height: 1.1; color: var(--brand-dark); }
+    .jp-segs { list-style: none; padding: 0; margin: 10px 0 0; }
+    .jp-segs li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+    .jp-segs b { font-variant-numeric: tabular-nums; }
+    .jp-bars { display: grid; gap: 6px; margin-top: 8px; }
+    .jp-bars .bar { display: grid; grid-template-columns: 3.2em minmax(0, 1fr) 4em; gap: 8px; align-items: center; font-size: 14px;
+      font-variant-numeric: tabular-nums; }
+    .jp-bars .bar i { display: block; height: 14px; border-radius: 3px; background: #d9dde1; }
+    .jp-bars .bar.best i { background: var(--brand); }
   </style>
 </head>
 
@@ -218,6 +238,7 @@
         <a href="toronto_business_licences_sectors.html">Sectors</a>
         <a href="toronto_business_licences_methodology.html" aria-current="page">Methodology</a>
         <a href="toronto_business_licences_data.html">Data &amp; code</a>
+        <a href="toronto_business_licences_references.html">References</a>
       </div>
     </nav>
 
@@ -667,6 +688,29 @@ base_lm &lt;- lm(ly ~ t + p1957 + p2020 + p2021, data = df)</code></pre></detail
             <figcaption><b>Four turning points give the best balance of fit and simplicity.</b> BIC by number of turning
               points (lower is better).</figcaption>
           </figure>
+
+          <h4 id="jp-try">Try it: choose the number of joinpoints and watch the trend bend</h4>
+          <p>The dots are the licences issued each year, 1946–2025, on a log scale. Pick how many joinpoints (turning
+            points) to allow. The page fits the best continuous broken line and shows each segment's annual percent change and
+            the BIC (lower is better). Try 0 to see why a single straight line fails, and 4 to see the chosen model.</p>
+          <div class="jp-lab">
+            <svg id="jp-chart" role="img" aria-label="Licences issued per year on a log scale, with the fitted joinpoint trend for the chosen number of joinpoints"></svg>
+            <div class="jp-panel">
+              <div class="lbl">Number of joinpoints</div>
+              <div class="jp-ks" id="jp-ks"></div>
+              <div class="lbl">BIC for this fit</div>
+              <div class="jp-big" id="jp-bic">–</div>
+              <ul class="jp-segs" id="jp-segs"></ul>
+              <div class="lbl" style="margin-top:14px">BIC by number of joinpoints</div>
+              <div class="jp-bars" id="jp-bars"></div>
+            </div>
+          </div>
+          <p class="small">Orange rings (1957, 2020, 2021) are the one-off years set aside from the trend (B1.3). This
+            in-page fit searches whole years only, with up to four joinpoints; the figures above come from R's
+            <code>segmented</code> package, which also estimates fractional break dates, so the dates and growth rates can
+            differ slightly. Its BIC also leaves out terms that are the same for every model, so its values are on a different
+            scale from the BIC figures above: compare the bars with each other, not with those numbers. Both pick four
+            joinpoints.</p>
 
           <h3>B1.7 From slopes to annual growth rates</h3>
           <p>The slope of phase <var>j</var> is the starting slope plus every bend before it. A log-scale slope converts to a
@@ -1700,6 +1744,82 @@ Rscript structural_break_analysis/category_analysis.R   # seven groups  -&gt; ca
     });
   </script>
 
+  <script>
+    // Interactive joinpoint explorer (from structural_break_analysis/joinpoint_regression.html)
+{
+const years=[];for(let y=1946;y<=2025;y++)years.push(y);
+const counts=[1,0,9,2,0,2,0,1,3,4,7,108,19,11,19,50,30,56,65,89,145,85,71,51,82,105,128,166,159,136,238,209,224,315,227,289,201,280,230,255,279,401,452,582,535,595,657,670,793,902,1018,1109,1296,1497,2169,2424,3173,3520,5002,4994,6207,5226,5793,6125,6481,5874,5653,5688,6356,6888,6247,6241,6443,6500,3244,3753,6106,6679,6971,6100];
+const ly=counts.map(c=>Math.log1p(c));
+const shock=new Set([1957,2020,2021]);
+const fitIdx=years.map((y,i)=>i).filter(i=>!shock.has(years[i]));
+const N=years.length,MINSEG=5;
+
+
+const pc=b=>(100*(Math.exp(b)-1)).toFixed(1);
+const sgn=v=>(v>0?"+":"")+v;
+// least squares with hinge basis
+function solve(A,b){const n=b.length;for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];const d=A[c][c]||1e-12;for(let r=c+1;r<n;r++){const f=A[r][c]/d;for(let k=c;k<n;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}}const x=Array(n).fill(0);for(let r=n-1;r>=0;r--){let s=b[r];for(let k=r+1;k<n;k++)s-=A[r][k]*x[k];x[r]=s/(A[r][r]||1e-12)}return x}
+function row(y,psi){return [1,y-1946,...psi.map(p=>Math.max(0,y-p))]}
+function fit(psi){const p=psi.length+2,A=Array.from({length:p},()=>Array(p).fill(0)),b=Array(p).fill(0);for(const i of fitIdx){const x=row(years[i],psi);for(let r=0;r<p;r++){b[r]+=x[r]*ly[i];for(let c=0;c<p;c++)A[r][c]+=x[r]*x[c]}}const coef=solve(A,b);let rss=0;for(const i of fitIdx){const x=row(years[i],psi);let f=0;for(let k=0;k<p;k++)f+=x[k]*coef[k];rss+=(ly[i]-f)**2}return{coef,rss,psi}}
+function ok(psi){const s=[1946,...psi,2025];for(let i=1;i<s.length;i++)if(s[i]-s[i-1]<MINSEG)return false;return true}
+function best(K){
+ if(!K)return fit([]);
+ let bestF=null;
+ const starts=[Array.from({length:K},(_,i)=>Math.round(1946+(i+1)*79/(K+1)))];
+ if(K>=2)starts.push([1952,1964,1991,2007].slice(0,K));
+ if(K>=1)starts.push([2007,1964,1952,1991].slice(0,K).sort((a,b)=>a-b));
+ for(let psi of starts){
+  psi=psi.map(v=>v+0.5);let cur=fit(psi),moved=true,guard=0;
+  while(moved&&guard++<30){moved=false;for(let k=0;k<K;k++){for(let y=1946.5;y<2025;y+=1){if(y===psi[k])continue;const t=psi.slice();t[k]=y;t.sort((a,b)=>a-b);if(!ok(t))continue;const f=fit(t);if(f.rss<cur.rss-1e-9){cur=f;psi=t;moved=true}}}}
+  if(ok(psi)&&(!bestF||cur.rss<bestF.rss))bestF=cur}
+ return bestF}
+const n=fitIdx.length;
+const bicOf=f=>n*Math.log(f.rss/n)+(2+2*f.psi.length+1)*Math.log(n);
+const fits=[0,1,2,3,4].map(best);
+const bics=fits.map(bicOf);
+const kBest=bics.indexOf(Math.min(...bics));
+let K=kBest;
+
+const svg=document.getElementById("jp-chart");
+const ks=document.getElementById("jp-ks");
+ks.innerHTML=[0,1,2,3,4].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===K}">${k}</button>`).join("");
+ks.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;K=+b.dataset.k;for(const x of ks.children)x.setAttribute("aria-pressed",x===b);update()});
+
+function slopes(f){const s=[];let cur=f.coef[1];s.push(cur);for(let k=0;k<f.psi.length;k++){cur+=f.coef[2+k];s.push(cur)}return s}
+function predict(f,y){const x=row(y,f.psi);return x.reduce((a,v,k)=>a+v*f.coef[k],0)}
+
+function update(){
+ const f=fits[K];
+ document.getElementById("jp-bic").textContent=bics[K].toFixed(1)+(K===kBest?"  · lowest":"");
+ const s=slopes(f),edges=[1946,...f.psi.map(p=>Math.ceil(p)),2026];
+ document.getElementById("jp-segs").innerHTML=s.map((b,i)=>`<li><span>${edges[i]}–${edges[i+1]-1}</span><b>${sgn(pc(b))}% / yr</b></li>`).join("");
+ const mx=Math.max(...bics),mn=Math.min(...bics);
+ document.getElementById("jp-bars").innerHTML=bics.map((b,k)=>`<div class="bar${k===kBest?" best":""}"><span>K = ${k}</span><i style="width:${(15+85*(b-mn)/(mx-mn||1)).toFixed(0)}%"></i><span>${b.toFixed(0)}</span></div>`).join("");
+ draw()}
+
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+ const m={l:52,r:14,t:16,b:34},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const X=y=>m.l+(y-1946)/(2025-1946)*iw,Y=v=>m.t+ih-(v/9.2)*ih;
+ const cs=getComputedStyle(document.documentElement);
+ const col=v=>cs.getPropertyValue(v).trim();
+ const f=fits[K];let g="";
+ for(const c of [1,10,100,1000,10000]){const v=Math.log1p(c);if(v>9.2)continue;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#d9dde1"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#5b6168">${c.toLocaleString()}</text>`}
+ const step=W<520?20:10;for(let y=1950;y<=2020;y+=step)g+=`<text x="${X(y)}" y="${H-12}" text-anchor="middle" font-size="12" fill="#5b6168">${y}</text>`;
+ for(const p of f.psi)g+=`<line x1="${X(p)}" x2="${X(p)}" y1="${m.t}" y2="${m.t+ih}" stroke="#1c6aa6" stroke-dasharray="4 4"/>`;
+ years.forEach((y,i)=>{g+=shock.has(y)?`<circle cx="${X(y)}" cy="${Y(ly[i])}" r="4.5" fill="none" stroke="#c4461a" stroke-width="2"/>`:`<circle cx="${X(y)}" cy="${Y(ly[i])}" r="3" fill="#5b6168" opacity=".75"/>`});
+ const pts=[1946,...f.psi,2025].map(y=>`${X(y).toFixed(1)},${Y(predict(f,y)).toFixed(1)}`).join(" ");
+ g+=`<polyline points="${pts}" fill="none" stroke="#063556" stroke-width="3" stroke-linejoin="round"/>`;
+ const s=slopes(f),edges=[1946,...f.psi,2025];
+ if(W>=480)s.forEach((b,i)=>{const mid=(edges[i]+edges[i+1])/2;if(edges[i+1]-edges[i]<6)return;const v=predict(f,mid);g+=`<text x="${X(mid)}" y="${Y(v)-12}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#063556" paint-order="stroke" stroke="#fff" stroke-width="4">${sgn(pc(b))}%/yr</text>`});
+ g+=`<text x="${m.l+4}" y="${m.t+12}" font-size="12" fill="#5b6168">Licences issued (log scale)</text>`;
+ svg.innerHTML=g}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+update();
+
+}
+
+  </script>
 </body>
 
 </html>

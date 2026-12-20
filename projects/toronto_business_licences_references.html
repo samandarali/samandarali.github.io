@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>References: Toronto's Business Licences, 1946–2025</title>
+  <meta name="description" content="Data source and methodological references for the Toronto business licences briefing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/report.css">
+  <style>
+
+    /* page-specific pieces */
+    .phase-table td:first-child { color: var(--brand-dark); }
+    .phase-table tr.now td { background: var(--brand-tint); }
+    .phase-table tr.now td:first-child { color: var(--amber); }
+    .type-reg { color: #0f8a8a; font-weight: 600; }
+    .type-gov { color: var(--ink); font-weight: 600; }
+    .type-eco { color: #b5452a; font-weight: 600; }
+    details.events { border: 1px solid #dbe6ef; border-radius: 8px; padding: 14px 18px; margin: 8px 0 16px; }
+    details.events summary { cursor: pointer; font-weight: 600; color: var(--brand-dark); font-size: 16px; }
+    details.events table { font-size: 14px; margin-top: 12px; }
+    details.events td:first-child { white-space: nowrap; }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .audiences div.warn { border-top-color: var(--amber); }
+    .audiences div.ok { border-top-color: #2f855a; }
+    .audiences div.grey { border-top-color: var(--ink-3); }
+    .audiences div.sky { border-top-color: #3695f5; }
+    .step-no.wide { font-size: 22px; padding-top: 8px; }
+    .stat b.amber, .mini-stats b.amber { color: var(--amber); }
+    @media (max-width: 760px) {
+      .three { grid-template-columns: 1fr !important; }
+      .step-no.wide { font-size: 15px; padding-top: 4px; }
+    }
+    .table-scroll { overflow-x: auto; }
+    .table-scroll table td:first-child { white-space: nowrap; }
+    pre.cmd { margin: 8px 0 14px; padding: 14px 16px; overflow-x: auto; background: #f3f6f8; border: 1px solid #e3e9ee;
+      border-radius: 8px; font: 12.5px/1.5 ui-monospace, Consolas, "Courier New", monospace; color: #17222b; }
+
+    .refs { padding-left: 22px; margin: 0; }
+    .refs li { margin: 0 0 16px; line-height: 1.55; }
+    .refs .used { display: block; font-size: 14px; color: var(--ink-2); margin-top: 2px; }
+  </style>
+</head>
+
+<body class="has-tabs">
+
+  <!-- Utility bar -->
+  <div class="utility" id="top">
+    <a href="../index.html">Home</a><span>|</span><a href="../projects.html">Projects</a><span>|</span><a href="../index.html#content-contact">Contact</a>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="wrap">
+      <a class="back" href="../projects.html" aria-label="Back to Portfolio">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+        Back to Portfolio
+      </a>
+      <a class="wordmark" href="../index.html"><b>Mojgan Samandar</b><small>Research</small></a>
+      <div class="right"><a href="../projects.html">All projects</a></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Title band: cover + headline + metadata -->
+    <section class="title-band compact">
+      <div class="wrap">
+        <img class="cover" src="../images/toronto-licences/trend-cover.webp"
+          alt="Licences issued per year 1946–2025 on a log scale with the five-segment joinpoint trend, break years and significant shocks">
+        <div>
+          <h1>From Growth to Plateau: Toronto's Business Licences, 1946–2025</h1>
+
+          <p class="meta-row">
+            <a href="../projects.html">Urban Economics</a>
+            <span>November 2026</span>
+          </p>
+          <p class="meta-row" style="margin-bottom:8px">
+            <span>
+              <span class="chip">Policy Data Briefing</span><span class="chip">Toronto Open Data</span><span class="chip">Joinpoint Regression</span><span class="chip">Negative-Binomial Models</span>
+            </span>
+          </p>
+          <p class="meta-row">
+            <span><span class="meta-label">Data:</span> City of Toronto, Business Licences and Permits (Toronto Open Data), extract dated 2026-11-14. Author's analysis.</span>
+          </p>
+          <p class="meta-row">
+            <span><span class="meta-label">Pages:</span> 26</span>
+            <span><span class="meta-label">Author:</span> Mojgan Samandar</span>
+          </p>
+
+          <p class="lede">
+            Trends, structural breaks and shocks in eight decades of licence issuance. An analysis of
+            <strong>160,248 licence records</strong> from the City of Toronto's Municipal Licensing &amp; Standards
+            division, testing whether growth was steady or moved in phases, which years were shocks, and how
+            <strong>seven sectors</strong> differ.
+          </p>
+
+          <div class="actions">
+            <a class="btn" href="../files/Toronto_Business_Licences_Briefing_2026.pdf" download>Download full briefing (PDF, 1 MB)</a>
+            <a class="btn ghost" href="../files/Toronto_Business_Licences_Briefing_2026.html" target="_blank" rel="noopener">Read full report online</a>
+            <div class="share" aria-label="Share">
+              Share
+              <a data-share="linkedin" href="#" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg></a>
+              <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></a>
+              <a data-share="email" href="#" aria-label="Share by email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.85l-8 5-8-5V17h16z"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Project tabs -->
+    <nav class="tabbar" aria-label="Project sections">
+      <div class="wrap">
+        <a href="toronto_business_licences.html">Findings</a>
+        <a href="toronto_business_licences_sectors.html">Sectors</a>
+        <a href="toronto_business_licences_methodology.html">Methodology</a>
+        <a href="toronto_business_licences_data.html">Data &amp; code</a>
+        <a href="toronto_business_licences_references.html" aria-current="page">References</a>
+      </div>
+    </nav>
+
+    <div class="wrap report">
+
+      <nav class="toc" aria-label="On this tab">
+        <h2><a href="#top" title="Back to the top of the page">On this tab <span aria-hidden="true">&uarr;</span></a></h2>
+        <ol>
+          <li><a href="#data-source">Data source</a></li>
+          <li><a href="#joinpoint">Joinpoint regression</a></li>
+          <li><a href="#breaks">Testing and checking the breaks</a></li>
+          <li><a href="#unit-roots">Unit roots with breaks</a></li>
+          <li><a href="#shocks">Shocks and interventions</a></li>
+        </ol>
+        <a class="pdf" href="../files/Toronto_Business_Licences_Briefing_2026.pdf" download>Download the briefing (PDF) &rarr;</a>
+      </nav>
+
+      <article>
+
+        <section id="data-source">
+          <p class="kicker">References</p>
+          <h2>Data source</h2>
+          <ol class="refs">
+            <li>City of Toronto, Municipal Licensing &amp; Standards. <em>Business Licences and Permits</em> [dataset]. Toronto Open Data. Extract dated 2026-11-14. Contains information licensed under the Open Government Licence – Toronto.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step1">Methodology A1</a> and the <a href="toronto_business_licences_data.html">Data &amp; code</a> tab</span></li>
+          </ol>
+        </section>
+
+        <section id="joinpoint">
+          <p class="kicker">Finding the growth phases</p>
+          <h2>Joinpoint regression</h2>
+          <ol class="refs">
+            <li>Muggeo, V. M. R. (2003). Estimating regression models with unknown break-points. <em>Statistics in Medicine</em>, 22(19), 3055–3071.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step3">Methodology B1.2</a> (how the turning-point dates are found)</span></li>
+            <li>Muggeo, V. M. R. (2008). segmented: An R package to fit regression models with broken-line relationships. <em>R News</em>, 8(1), 20–25.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step3">Methodology B1</a> (the R package used)</span></li>
+            <li>Davies, R. B. (1987). Hypothesis testing when a nuisance parameter is present only under the alternative. <em>Biometrika</em>, 74(1), 33–43.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step3">Methodology B1.5</a> (is there any turning point at all?)</span></li>
+            <li>Kim, H.-J., Fay, M. P., Feuer, E. J., &amp; Midthune, D. N. (2000). Permutation tests for joinpoint regression with applications to cancer rates. <em>Statistics in Medicine</em>, 19(3), 335–351.<span class="used">Used in: background on joinpoint regression</span></li>
+            <li>National Cancer Institute. <em>Joinpoint Trend Analysis Software</em>. <a href="https://surveillance.cancer.gov/joinpoint/">surveillance.cancer.gov/joinpoint</a><span class="used">Used in: background on joinpoint regression</span></li>
+          </ol>
+        </section>
+
+        <section id="breaks">
+          <p class="kicker">Checking the breaks</p>
+          <h2>Testing and checking the breaks</h2>
+          <ol class="refs">
+            <li>Andrews, D. W. K. (1993). Tests for parameter instability and structural change with unknown change point. <em>Econometrica</em>, 61(4), 821–856.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step5">Methodology B3.2</a> (sup-F test)</span></li>
+            <li>Andrews, D. W. K., &amp; Ploberger, W. (1994). Optimal tests when a nuisance parameter is present only under the alternative. <em>Econometrica</em>, 62(6), 1383–1414.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step5">Methodology B3.2</a> (ave-F and exp-F tests)</span></li>
+            <li>Bai, J., &amp; Perron, P. (1998). Estimating and testing linear models with multiple structural changes. <em>Econometrica</em>, 66(1), 47–78.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step5">Methodology B3.1</a></span></li>
+            <li>Bai, J., &amp; Perron, P. (2003). Computation and analysis of multiple structural change models. <em>Journal of Applied Econometrics</em>, 18(1), 1–22.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step5">Methodology B3.1</a></span></li>
+            <li>Newey, W. K., &amp; West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. <em>Econometrica</em>, 55(3), 703–708.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step4">Methodology B2.2</a> (Newey–West t-test)</span></li>
+            <li>Chow, G. C. (1960). Tests of equality between sets of coefficients in two linear regressions. <em>Econometrica</em>, 28(3), 591–605.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step5">Methodology B3.2</a> (Chow test)</span></li>
+            <li>Brown, R. L., Durbin, J., &amp; Evans, J. M. (1975). Techniques for testing the constancy of regression relationships over time. <em>Journal of the Royal Statistical Society, Series B</em>, 37(2), 149–192.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step5">Methodology B3.2</a> (recursive CUSUM)</span></li>
+            <li>Ploberger, W., &amp; Krämer, W. (1992). The CUSUM test with OLS residuals. <em>Econometrica</em>, 60(2), 271–285.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step5">Methodology B3.2</a> (OLS-CUSUM)</span></li>
+            <li>Chu, C.-S. J., Hornik, K., &amp; Kuan, C.-M. (1995). MOSUM tests for parameter constancy. <em>Biometrika</em>, 82(3), 603–617.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step5">Methodology B3.2</a> (OLS-MOSUM)</span></li>
+            <li>Zeileis, A., Leisch, F., Hornik, K., &amp; Kleiber, C. (2002). strucchange: An R package for testing for structural change in linear regression models. <em>Journal of Statistical Software</em>, 7(2), 1–38.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step5">Methodology B3</a> (the R package used for Bai–Perron and the stability tests)</span></li>
+          </ol>
+        </section>
+
+        <section id="unit-roots">
+          <p class="kicker">Checking the assumptions</p>
+          <h2>Unit roots with breaks</h2>
+          <ol class="refs">
+            <li>Perron, P. (1989). The great crash, the oil price shock, and the unit root hypothesis. <em>Econometrica</em>, 57(6), 1361–1401.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step9">Methodology D1.2</a></span></li>
+            <li>Zivot, E., &amp; Andrews, D. W. K. (1992). Further evidence on the great crash, the oil-price shock, and the unit-root hypothesis. <em>Journal of Business &amp; Economic Statistics</em>, 10(3), 251–270.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step9">Methodology D1.2</a> (Zivot–Andrews test)</span></li>
+          </ol>
+        </section>
+
+        <section id="shocks">
+          <p class="kicker">Shocks and known events</p>
+          <h2>Shocks and interventions</h2>
+          <ol class="refs">
+            <li>Chen, C., &amp; Liu, L.-M. (1993). Joint estimation of model parameters and outlier effects in time series. <em>Journal of the American Statistical Association</em>, 88(421), 284–297.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step7">Methodology C2</a> (Chen–Liu outlier search)</span></li>
+            <li>López-de-Lacalle, J. <em>tsoutliers: Detection of outliers in time series</em> [R package]. CRAN. <a href="https://CRAN.R-project.org/package=tsoutliers">CRAN.R-project.org/package=tsoutliers</a><span class="used">Used in: <a href="toronto_business_licences_methodology.html#step7">Methodology C2</a> (the R package used for the Chen–Liu search)</span></li>
+            <li>Bernal, J. L., Cummins, S., &amp; Gasparrini, A. (2017). Interrupted time series regression for the evaluation of public health interventions: A tutorial. <em>International Journal of Epidemiology</em>, 46(1), 348–355.<span class="used">Used in: <a href="toronto_business_licences_methodology.html#step8">Methodology C3</a> (testing 1957 and COVID-19)</span></li>
+          </ol>
+        </section>
+        <nav class="next-tab" aria-label="Previous and next tab"><a href="toronto_business_licences_data.html">&larr; Data &amp; code</a><span></span></nav>
+
+      </article>
+    </div>
+
+    <!-- Related research -->
+    <section class="related">
+      <div class="wrap">
+        <div class="related-head">
+          <h2>Related Research</h2>
+          <a href="../projects.html">See All Projects</a>
+        </div>
+        <div class="cards">
+          <a class="card" href="labor_market.html">
+            <img src="../images/canadaLaborMarket1.png" alt="In-demand skills for economics graduates">
+            <span class="cat">Labour Markets</span>
+            <h3>Labour Market Landscape for Economics Graduates in Canada</h3>
+            <span class="info">Web-Scraping, NLP, Network Analysis</span>
+          </a>
+          <a class="card" href="regional_innovation.html">
+            <img src="../images/regional innovation.jpg" alt="Regional innovation">
+            <span class="cat">Innovation Policy</span>
+            <h3>Regional Innovative Behaviour: Evidence from Iran</h3>
+            <span class="info">Regional innovation analysis</span>
+          </a>
+          <a class="card" href="nis_efficiency_project.html">
+            <img src="../images/national innovation system.jpg" alt="National innovation system">
+            <span class="cat">Innovation Policy</span>
+            <h3>Enhancing Efficiency of National Innovation System</h3>
+            <span class="info">Principal Component Analysis (PCA)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions band -->
+    <section class="ask">
+      <div class="wrap">
+        <div>
+          <h2>Questions?</h2>
+          <p>Interested in this briefing, the licence data, or a similar time-series study? Get in touch.</p>
+        </div>
+        <a class="btn ghost" href="../index.html#content-contact">Contact</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <div>&copy; 2026 Mojgan Samandar. All rights reserved.</div>
+        <div class="cite">Data: City of Toronto, Business Licences and Permits (Toronto Open Data). Author's analysis.</div>
+      </div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../index.html#content-contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Highlight the current section in the contents rail
+    const links = [...document.querySelectorAll('.toc ol a[href^="#"]')];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    links.forEach(l => { const s = document.querySelector(l.getAttribute('href')); if (s) spy.observe(s); });
+
+    // Share links use this page's own address
+    const pageUrl = encodeURIComponent(location.href.split('#')[0]);
+    const pageTitle = encodeURIComponent(document.title);
+    const shareTo = {
+      linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + pageUrl,
+      x: 'https://twitter.com/intent/tweet?url=' + pageUrl + '&text=' + pageTitle,
+      email: 'mailto:?subject=' + pageTitle + '&body=' + pageUrl
+    };
+    document.querySelectorAll('[data-share]').forEach(a => { a.href = shareTo[a.dataset.share]; });
+  </script>
+
+
+
+</body>
+
+</html>
