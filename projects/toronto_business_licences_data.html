@@ -10,31 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles/report.css">
   <style>
-    /* interactive trend chart (Chart 3) */
-    .sw { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
-    .chart-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 14px; color: var(--ink-2); margin: 0 0 12px; }
-    .chart-controls span, .chart-controls label { display: inline-flex; align-items: center; gap: 8px; }
-    .chart-controls label { font-weight: 600; color: var(--ink); cursor: pointer; }
-    .chart-controls input { width: 16px; height: 16px; accent-color: #1c6aa6; }
-    .trend-chart { width: 100%; overflow-x: auto; border: 1px solid #e3e9ee; border-radius: 8px; background: #fff; }
-    .trend-chart svg { width: 100%; min-width: 560px; height: auto; display: block; touch-action: pan-y; }
-    .trend-chart .grid { stroke: #d9e0e4; stroke-width: 1; }
-    .trend-chart .axis { stroke: #5a6872; stroke-width: 1; }
-    .trend-chart .tick { fill: #5a6872; font: 11px ui-monospace, Consolas, monospace; }
-    .trend-chart .axlabel { fill: #5a6872; font: 11.5px Inter, sans-serif; }
-    .trend-chart .vlab { fill: #1c6aa6; font: 10.5px ui-monospace, Consolas, monospace; }
-    .trend-chart .plab { fill: #c4461a; font: 600 11px ui-monospace, Consolas, monospace; }
-    .trend-chart .obs { stroke: #17222b; stroke-width: 1.3; opacity: .75; }
-    .trend-chart .obs.dot { fill: #17222b; stroke: none; opacity: .8; }
-    .trend-chart .trend { stroke: #1c6aa6; stroke-width: 3; }
-    .trend-chart .bkline { stroke: #1c6aa6; stroke-width: 1.2; stroke-dasharray: 2 3; }
-    .trend-chart .ciband { fill: rgba(28,106,166,.10); }
-    .trend-chart .covidband { fill: rgba(196,70,26,.10); }
-    .trend-chart .shockpt { fill: none; stroke: #c4461a; stroke-width: 2.5; }
-    .trend-chart .hoverline { stroke: #5a6872; stroke-width: 1; }
-    .trend-chart .tipbg { fill: #fff; stroke: #d9e0e4; }
-    .trend-chart .tiptext { fill: #17222b; font: 12px ui-monospace, Consolas, monospace; }
-    .trend-chart .tiphead { font-weight: 600; }
 
     /* page-specific pieces */
     .phase-table td:first-child { color: var(--brand-dark); }
@@ -62,6 +37,7 @@
     .table-scroll table td:first-child { white-space: nowrap; }
     pre.cmd { margin: 8px 0 14px; padding: 14px 16px; overflow-x: auto; background: #f3f6f8; border: 1px solid #e3e9ee;
       border-radius: 8px; font: 12.5px/1.5 ui-monospace, Consolas, "Courier New", monospace; color: #17222b; }
+
   </style>
 </head>
 

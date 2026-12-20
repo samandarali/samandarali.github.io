@@ -10,7 +10,43 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles/report.css">
   <style>
-    /* interactive trend chart (Chart 3) */
+    /* page-specific pieces */
+    .phase-table td:first-child { color: var(--brand-dark); }
+    .phase-table tr.now td { background: var(--brand-tint); }
+    .phase-table tr.now td:first-child { color: var(--amber); }
+    .type-reg { color: #0f8a8a; font-weight: 600; }
+    .type-gov { color: var(--ink); font-weight: 600; }
+    .type-eco { color: #b5452a; font-weight: 600; }
+    details.events { border: 1px solid #dbe6ef; border-radius: 8px; padding: 14px 18px; margin: 8px 0 16px; }
+    details.events summary { cursor: pointer; font-weight: 600; color: var(--brand-dark); font-size: 16px; }
+    details.events table { font-size: 14px; margin-top: 12px; }
+    details.events td:first-child { white-space: nowrap; }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .audiences div.warn { border-top-color: var(--amber); }
+    .audiences div.ok { border-top-color: #2f855a; }
+    .audiences div.grey { border-top-color: var(--ink-3); }
+    .audiences div.sky { border-top-color: #3695f5; }
+    .step-no.wide { font-size: 22px; padding-top: 8px; }
+    .stat b.amber, .mini-stats b.amber { color: var(--amber); }
+    @media (max-width: 760px) {
+      .three { grid-template-columns: 1fr !important; }
+      .step-no.wide { font-size: 15px; padding-top: 4px; }
+    }
+    /* Three patterns: small cards with a diagram each */
+    .patterns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 14px 0 6px; padding: 0; list-style: none; }
+    .patterns li { border: 1px solid #dbe6ef; border-radius: 10px; padding: 14px 16px 16px; background: #fff; }
+    .patterns svg { width: 100%; height: auto; display: block; margin-bottom: 10px; }
+    .patterns .ax { stroke: #9aa7b0; stroke-width: 1; }
+    .patterns .act { fill: none; stroke: #1c6aa6; stroke-width: 3; stroke-linejoin: round; }
+    .patterns .base { fill: none; stroke: #9aa7b0; stroke-width: 2; stroke-dasharray: 5 4; }
+    .patterns .mk { stroke: #c4461a; stroke-width: 1; stroke-dasharray: 2 3; }
+    .patterns h4 { margin: 0 0 4px; font-size: 17px; color: var(--brand-dark); }
+    .patterns h4 span { font-weight: 400; color: var(--ink-3); font-size: 14px; }
+    .patterns p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+    .patterns p.found { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); color: var(--ink); }
+    .patterns-note { font-size: 14px; color: var(--ink-3); margin: 6px 0 0; }
+    @media (max-width: 760px) { .patterns { grid-template-columns: 1fr; } }
+    /* interactive trend chart (Chart 2) */
     .sw { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
     .chart-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 14px; color: var(--ink-2); margin: 0 0 12px; }
     .chart-controls span, .chart-controls label { display: inline-flex; align-items: center; gap: 8px; }
@@ -35,29 +71,19 @@
     .trend-chart .tipbg { fill: #fff; stroke: #d9e0e4; }
     .trend-chart .tiptext { fill: #17222b; font: 12px ui-monospace, Consolas, monospace; }
     .trend-chart .tiphead { font-weight: 600; }
-
-    /* page-specific pieces */
-    .phase-table td:first-child { color: var(--brand-dark); }
-    .phase-table tr.now td { background: var(--brand-tint); }
-    .phase-table tr.now td:first-child { color: var(--amber); }
-    .type-reg { color: #0f8a8a; font-weight: 600; }
-    .type-gov { color: var(--ink); font-weight: 600; }
-    .type-eco { color: #b5452a; font-weight: 600; }
-    details.events { border: 1px solid #dbe6ef; border-radius: 8px; padding: 14px 18px; margin: 8px 0 16px; }
-    details.events summary { cursor: pointer; font-weight: 600; color: var(--brand-dark); font-size: 16px; }
-    details.events table { font-size: 14px; margin-top: 12px; }
-    details.events td:first-child { white-space: nowrap; }
-    .three { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-    .audiences div.warn { border-top-color: var(--amber); }
-    .audiences div.ok { border-top-color: #2f855a; }
-    .audiences div.grey { border-top-color: var(--ink-3); }
-    .audiences div.sky { border-top-color: #3695f5; }
-    .step-no.wide { font-size: 22px; padding-top: 8px; }
-    .stat b.amber, .mini-stats b.amber { color: var(--amber); }
-    @media (max-width: 760px) {
-      .three { grid-template-columns: 1fr !important; }
-      .step-no.wide { font-size: 15px; padding-top: 4px; }
-    }
+    .trend-chart .phaseband { fill: #eef4fb; }
+    .trend-chart .phname { fill: #17222b; font: 700 12px Inter, sans-serif; }
+    .trend-chart .phrate { fill: #5a6872; font: 11.5px Inter, sans-serif; }
+    .trend-chart .vlab { font-weight: 700; }
+    .trend-chart .evnum { fill: #fff; font: 700 9px Inter, sans-serif; pointer-events: none; }
+    .trend-chart .evmark { cursor: help; }
+    .scale-switch { display: inline-flex; border: 1px solid #c9d6e2; border-radius: 8px; overflow: hidden; }
+    .scale-switch label { gap: 0 !important; margin: 0; cursor: pointer; }
+    .scale-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .scale-switch span { display: block; padding: 6px 14px; font-weight: 600; color: var(--brand-dark); background: #fff; }
+    .scale-switch label + label span { border-left: 1px solid #c9d6e2; }
+    .scale-switch input:checked + span { background: var(--brand); color: #fff; }
+    .scale-switch input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: -3px; }
   </style>
 </head>
 
@@ -108,7 +134,7 @@
           </p>
 
           <p class="lede">
-            Trends, structural breaks and shocks in eight decades of licence issuance. An analysis of
+            Trends, turning points and shocks in eight decades of licence issuance. An analysis of
             <strong>160,248 licence records</strong> from the City of Toronto's Municipal Licensing &amp; Standards
             division, testing whether growth was steady or moved in phases, which years were shocks, and how
             <strong>seven sectors</strong> differ.
@@ -142,7 +168,7 @@
     <!-- At a glance -->
     <section class="stats" aria-label="At a glance">
       <div class="wrap">
-        <div class="stat"><b>160,248</b><span>Licence records</span></div>
+        <div class="stat"><b>160,248</b><span>Licence records (154,715 in the years analysed)</span></div>
         <div class="stat"><b>5</b><span>Growth phases since 1946</span></div>
         <div class="stat"><b class="amber">−49%</b><span>COVID-19 drop vs. trend (2020)</span></div>
         <div class="stat"><b>~6,200</b><span>Licences a year since 2007</span></div>
@@ -155,15 +181,13 @@
       <nav class="toc" aria-label="In this project">
         <h2><a href="#top" title="Back to the top of the page">In this project <span aria-hidden="true">&uarr;</span></a></h2>
         <ol>
-          <li><a href="#overview">Project Overview</a></li>
+          <li><a href="#overview">Overview</a></li>
           <li><a href="#data">Data at a Glance</a></li>
           <li><a href="#key-findings">Key Findings</a></li>
           <li><a href="#phases">Five Growth Phases</a></li>
-          <li><a href="#trend">Interactive Trend</a></li>
-          <li><a href="#events">Phases &amp; Events</a></li>
+          <li><a href="#events">What Was Happening</a></li>
           <li><a href="#plateau">The 2007 Plateau</a></li>
           <li><a href="#covid">COVID-19</a></li>
-          <li><a href="#shocks">Changes in Pace</a></li>
           <li><a href="#implications">What the Findings Mean</a></li>
           <li><a href="#more">Sectors, methods &amp; data</a></li>
         </ol>
@@ -184,37 +208,48 @@
             record-keeping, and the <strong>COVID-19 pandemic</strong>.
           </p>
           <p>
-            A chart of the raw counts suggests several growth phases and a sharp dip in 2020–21. But a bend in a line
-            can be random noise, and a dip can be part of a longer trend. This briefing tests these patterns formally.
+            A simple chart of the yearly numbers suggests several phases of growth and a sharp dip in 2020–21. But a
+            bend in a line can be chance, and a dip can be part of a longer trend. This project checks which of these
+            patterns are real.
           </p>
 
-          <div class="callout">
-            <h3 style="margin-top:0">Research Questions</h3>
-            <ol style="margin:0;padding-left:22px">
-              <li>Did licence issuance grow at one steady pace, or move through <strong>distinct phases</strong>? If so,
-                when did the pace change?</li>
-              <li>Which years show <strong>temporary shocks</strong> that quickly faded?</li>
-              <li>Did any event cause a <strong>permanent shift</strong> in the level of issuance?</li>
-              <li>Do these patterns differ across <strong>seven groups</strong> of licence categories?</li>
-            </ol>
-          </div>
 
-          <h3>Four patterns, in plain words</h3>
-          <ul class="findings">
-            <li><strong>Structural break:</strong> the growth rate itself changes, for example from fast growth to no
-              growth.</li>
-            <li><strong>Temporary shock:</strong> issuance departs from its usual path for a single year, then returns.</li>
-            <li><strong>Temporary dip lasting two years:</strong> issuance falls below its usual path for two years in a
-              row, then returns.</li>
-            <li><strong>Permanent level shift:</strong> issuance jumps up or down and stays there, while the growth rate
-              continues as before.</li>
+          <h3>Three questions the project asks</h3>
+          <ul class="patterns">
+            <li>
+              <svg viewBox="0 0 200 106" role="img" aria-label="A line that bends upward at a turning point; a dashed line shows the slower path it would have followed">
+                <line class="ax" x1="10" y1="98" x2="195" y2="98"/><line class="ax" x1="10" y1="98" x2="10" y2="6"/>
+                <line class="mk" x1="100" y1="98" x2="100" y2="8"/>
+                <polyline class="base" points="100,70 190,52"/><polyline class="act" points="12,88 100,70 190,20"/>
+              </svg>
+              <h4>Did the speed of growth change?</h4>
+              <p>A <strong>change in pace</strong>: the growth rate itself changes, for example from fast growth to no
+                growth. The line bends.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 200 106" role="img" aria-label="A steady line with one year far above it, after which the line returns to its usual path">
+                <line class="ax" x1="10" y1="98" x2="195" y2="98"/><line class="ax" x1="10" y1="98" x2="10" y2="6"/>
+                <polyline class="base" points="12,80 190,44"/><polyline class="act" points="12,80 88,64.6 100,22 112,59.8 190,44"/>
+              </svg>
+              <h4>Were there short-lived shocks?</h4>
+              <p>A <strong>temporary shock</strong>: the number leaves its usual path for one or two years in a row, then
+                returns.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 200 106" role="img" aria-label="A line that drops to a lower level at one year and then continues at the same slope; a dashed line shows the path without the drop">
+                <line class="ax" x1="10" y1="98" x2="195" y2="98"/><line class="ax" x1="10" y1="98" x2="10" y2="6"/>
+                <line class="mk" x1="100" y1="98" x2="100" y2="8"/>
+                <polyline class="base" points="100,54 190,36"/><polyline class="act" points="12,72 100,54"/><polyline class="act" points="100,78 190,60"/>
+              </svg>
+              <h4>Was there a lasting jump?</h4>
+              <p>A <strong>lasting jump</strong>: the number jumps up or down and stays there, while the growth rate
+                continues as before.</p>
+            </li>
           </ul>
-          <figure class="narrow">
-            <img src="../images/toronto-licences/chart1-patterns.png"
-              alt="Illustrative diagrams of a structural break, a one-year temporary shock, a two-year temporary dip and a permanent level shift"
-              loading="lazy">
-            <figcaption><b>Chart 1.</b> Illustrative patterns, not real data. Dashed line = the path without the event.</figcaption>
-          </figure>
+          <p class="patterns-note"><b>Chart 1.</b> Illustrative patterns, not real data. Solid line = what happens; dashed
+            line = the path without the event.</p>
+          <p>A fourth question, whether these patterns differ between <strong>seven groups</strong> of licences, is
+            answered on the <a href="toronto_business_licences_sectors.html">Sectors</a> tab.</p>
         </section>
 
         <!-- Data -->
@@ -244,16 +279,17 @@
           <p class="kicker">At a glance</p>
           <h2>Key Findings</h2>
           <ul class="findings">
-            <li><strong>Five distinct growth phases since 1946.</strong> The changes in pace are confirmed by every
-              statistical test applied, not visual impressions.</li>
-            <li><strong>Growth has stalled since about 2007.</strong> Excluding the pandemic, the City has issued between
-              5,226 and 6,971 licences a year, with no significant trend.</li>
-            <li><strong>COVID-19 was the largest modern shock, but temporary.</strong> Issuance fell about 49% below the
-              expected level in 2020 and 41% in 2021, then returned to the plateau in 2022.</li>
-            <li><strong>No permanent jump or drop in any year.</strong> The big changes are changes in the <em>pace</em>
-              of growth, not one-time shifts.</li>
-            <li><strong>The 1957 spike is a data artefact:</strong> 103 of its 108 records carry a placeholder date of
-              January 1, 1957.</li>
+            <li><strong>Five growth phases since 1946.</strong> The speed of growth changed four times, around 1952, 1964,
+              1991 and 2007. Each change held up under every check the study ran.</li>
+            <li><strong>Growth has stopped since about 2007.</strong> Leaving out the pandemic years, the City has issued
+              between 5,226 and 6,971 licences a year, with no clear upward or downward trend.</li>
+            <li><strong>COVID-19 was the largest recent shock, but it was temporary.</strong> The number of licences fell
+              about 49% below normal in 2020 and 41% in 2021, then returned to its usual level in 2022.</li>
+            <li><strong>No lasting jump or drop was found.</strong> The big changes were changes in the <em>speed</em> of
+              growth, not sudden one-time shifts. Apart from COVID-19, only two small blips stood out, in 1948 and 1968–69,
+              both years with very few records.</li>
+            <li><strong>The 1957 spike is most likely a record-keeping quirk, not real activity:</strong> 103 of its 108 records carry the
+              same placeholder date, 1 January 1957.</li>
           </ul>
         </section>
 
@@ -261,101 +297,102 @@
         <section id="phases">
           <p class="kicker">Findings</p>
           <h2>Eight decades, five growth phases</h2>
-          <p>
-            The model that best fits the data divides the period into five phases, separated by turning points around
-            <strong>1952, 1964, 1991 and 2007</strong>. The turning points were found by the data, not chosen by eye.
-          </p>
-          <figure>
-            <img src="../images/toronto-licences/chart2-phases.png"
-              alt="Bar chart of licences issued per year in Toronto 1946–2025 with a fitted five-phase trend line"
-              loading="lazy">
-            <figcaption><b>Chart 2. Licence issuance moved through five growth phases.</b> Licences issued per year,
-              1946–2025. Orange bars = 2020–21 (COVID-19). Orange line = fitted joinpoint trend. Shaded bands = the five
-              phases.</figcaption>
+          <p>Over 80 years, the number of licences Toronto issued did not grow at one steady pace. It went through
+            <strong>five phases</strong>, each with its own speed, and the speed changed around <strong>1952, 1964, 1991
+            and 2007</strong>. These turning years came out of the data; they were not picked by eye.</p>
+          <p>Because there were so few licences before 1990, the first phases are squeezed into the bottom of a chart of
+            actual numbers and are hard to see. Chart 2 therefore opens on a <strong>log scale</strong>. Choose
+            "Actual numbers" above the chart to switch.</p>
+          <p><strong>How to read a log scale.</strong> On a log scale, the same distance up the chart means the same
+            <em>percentage</em> change, not the same number of licences. Going from 100 to 200 licences looks exactly as
+            tall as going from 1,000 to 2,000, because both are a doubling (+100%). So the steepness of the line shows the
+            growth rate in percent: a steep line means fast growth, a gentle slope means slow growth, and a flat line means
+            no growth. That is why steady growth looks like a straight line, and every change in speed shows up as a
+            bend.</p>
+          <figure id="fig-trend">
+            <div class="chart-controls">
+              <div class="scale-switch" role="radiogroup" aria-label="Chart scale">
+                <label><input type="radio" name="f1-scale" value="log" checked><span>Log scale</span></label>
+                <label><input type="radio" name="f1-scale" value="actual"><span>Actual numbers</span></label>
+              </div>
+              <label><input type="checkbox" id="f1-ev" checked> Show historical events</label>
+              <span><i class="sw" style="background:#17222b"></i>licences issued</span>
+              <span><i class="sw" style="background:#1c6aa6;height:4px"></i>trend</span>
+              <span><i class="sw" style="background:rgba(196,70,26,.12);height:12px"></i>COVID-19, 2020–21</span>
+              <span><i class="sw" style="border:2px solid #c4461a;height:12px;width:12px;border-radius:50%;background:none"></i>year that stood out</span>
+            </div>
+            <div id="fig1" class="trend-chart"></div>
+            <figcaption><b>Chart 2 · interactive. Five phases, each growing at its own speed.</b> Licences issued each year
+              (black line and dots) and the trend (blue line). Dashed lines = the four turning years. Red circles = years that
+              stood out as short-lived shocks. Hover over (or tap) a year to see its numbers, including how many of its records
+              are dated 1 January, a sign of a placeholder date. Choose "Log scale" or "Actual numbers" above the chart. Numbered markers = the events listed in the next section
+              (dark = government, teal = regulation, red = economic); hover over a marker to read it, or untick "Show historical
+              events" to hide them.</figcaption>
           </figure>
           <table class="phase-table">
             <thead><tr><th>Phase</th><th>What happened</th></tr></thead>
             <tbody>
-              <tr><td>1946–1951</td><td>A handful of licences a year (0 to 9), most likely old licences still on file.</td></tr>
-              <tr><td>1952–1963</td><td>Very rapid growth (~37% a year) from a tiny base.</td></tr>
-              <tr><td>1964–1991</td><td>Long, steady growth of about 7.6% a year, the most stable phase.</td></tr>
-              <tr><td>1992–2006</td><td>Growth more than doubled to ~17.3% a year, spanning the 1998 amalgamation.</td></tr>
-              <tr class="now"><td>2007–2025</td><td>A plateau, with no significant growth.</td></tr>
+              <tr><td><b>Early records</b><br>1946–1951</td><td>Only a handful of licences a year (0 to 9). These are most likely
+                old licences still on file, not everything issued at the time.</td></tr>
+              <tr><td><b>Rapid start</b><br>1952–1963</td><td>From almost none to about 60 a year. Very fast growth (about 37% a
+                year), but from a tiny base.</td></tr>
+              <tr><td><b>Steady growth</b><br>1964–1991</td><td>From about 70 to about 500 a year, growing about 7.6% a year. The
+                longest and steadiest phase.</td></tr>
+              <tr><td><b>Boom</b><br>1992–2006</td><td>From about 600 to about 5,500 a year. Growth more than doubled, to about
+                17% a year, in a period that includes the 1998 amalgamation.</td></tr>
+              <tr class="now"><td><b>Plateau</b><br>2007–2025</td><td>Steady at about 6,000 to 6,500 a year, with no clear
+                growth.</td></tr>
             </tbody>
           </table>
+          <div class="callout">
+            <p style="margin:0"><strong>A note on the early years.</strong> Before about 1990 the data hold mainly licences
+              that were still on file, not every licence issued at the time. So the 1952 and 1964 turning points likely reflect
+              which records survived and when they were moved between systems, as much as real events. The later phases rest
+              on much more complete records.</p>
+          </div>
+          <p class="small">How this was found and tested: <a href="toronto_business_licences_methodology.html#part-b">Methodology,
+            Part B</a>.</p>
         </section>
 
-        <!-- Interactive trend -->
-        <section id="trend">
-          <p class="kicker">Interactive</p>
-          <h2>Each phase is a straight line on a log scale</h2>
-          <p>On a <strong>logarithmic scale</strong>, equal vertical distances mean equal percentage changes, so steady
-            growth shows as a straight line whatever the size of the count. The five phases become five straight segments
-            (their steepness is the annual growth rate), the bends are the four structural breaks, and the one-off shocks
-            stand out as points far from the line. Untick "log scale" to compare with the raw counts.</p>
-          <figure id="fig-trend">
-            <div class="chart-controls">
-              <label><input type="checkbox" id="f1-log" checked> log scale</label>
-              <span><i class="sw" style="background:#17222b"></i>licences issued</span>
-              <span><i class="sw" style="background:#1c6aa6;height:4px"></i>5-slope joinpoint trend</span>
-              <span><i class="sw" style="background:rgba(28,106,166,.14);height:12px"></i>95% CI of break year</span>
-              <span><i class="sw" style="background:rgba(196,70,26,.12);height:12px"></i>COVID 2020–21</span>
-              <span><i class="sw" style="border:2px solid #c4461a;height:12px;width:12px;border-radius:50%;background:none"></i>significant shock</span>
-            </div>
-            <div id="fig1" class="trend-chart"></div>
-            <figcaption><b>Chart 3 · interactive.</b> Trend line = joinpoint model on log(1 + count), drawn without the
-              pulse terms so you can see how far each shock departs from the trend. Hover (or tap) for values. The
-              “Jan-1 dated” count shows how many records in that year are stamped 1 January, which marks a likely
-              placeholder date.</figcaption>
-          </figure>
-        </section>
 
         <!-- Phases and events -->
         <section id="events">
           <p class="kicker">Historical context</p>
-          <h2>The five phases and what was happening at the time</h2>
-          <p>The chart below shows each year's count as a dot, coloured by phase, with that phase's fitted trend line and
-            growth rate. The numbered markers along the top are political, regulatory and economic events around each
-            turning point. They are <strong>historical context, not tested causes</strong>: the model finds
-            <em>when</em> the pace changed, not <em>why</em>.</p>
-          <figure>
-            <img src="../images/toronto-licences/chart-phases-events.png"
-              alt="Licences issued per year 1946–2025 on a log scale, dots coloured by five growth phases with each phase's trend line, turning points at 1952, 1964, 1991 and 2007, and 23 numbered historical events"
-              loading="lazy">
-            <figcaption><b>Chart 4. Five growth phases, with the events around them.</b> Licences issued per year (log
-              scale), coloured by growth phase. Numbered markers = events listed below; marker colour: dark = government /
-              administration, teal = regulation, red = economic. Pink band = COVID-19, 2020–21.</figcaption>
-          </figure>
+          <h2>What was happening at each turning point</h2>
+          <p>These are the political, regulatory and economic events that happened around each turning year. They appear as numbered
+            markers on the timeline in <a href="#fig-trend">Chart 2</a>. They are
+            <strong>background, not proven causes</strong>: the analysis shows <em>when</em> the speed of growth changed,
+            not <em>why</em>.</p>
 
           <div class="insight-grid">
             <div>
-              <h4>Before 1952 <span class="small">· phase 1 → 2</span></h4>
+              <h4>Before 1952 <span class="small">· Early records → Rapid start</span></h4>
               <p>The post-war boom, Ontario's 1946–47 liquor reform that created licensed lounges, and the build-up to
                 the Metro federation (1953–54). The likeliest <em>data</em> reason is that this is where surviving
                 records begin; the 1 January 1957 batch fits the creation of a central Metro licensing body.</p>
             </div>
             <div>
-              <h4>Before 1964 <span class="small">· phase 2 → 3</span></h4>
+              <h4>Before 1964 <span class="small">· Rapid start → Steady growth</span></h4>
               <p>Recovery from the 1960–61 recession and the 1962 immigration reform, which brought many future
                 small-business owners. The many 1 January dates in 1961–1972 point to a records conversion, which may
                 explain the change in pace as much as any real event.</p>
             </div>
             <div>
-              <h4>Before 1991–92 <span class="small">· phase 3 → 4</span></h4>
+              <h4>Before 1991–92 <span class="small">· Steady growth → Boom</span></h4>
               <p>The deep 1990–92 recession pushed laid-off workers into self-employment, the GST (1991) required formal
                 registration, and Sunday shopping was legalised (1992). The 1998 amalgamation then brought seven licensing
                 systems into one. More complete record-keeping from about 1990 also steepens the line.</p>
             </div>
             <div>
-              <h4>Before 2007 <span class="small">· phase 4 → 5</span></h4>
+              <h4>Before 2007 <span class="small">· Boom → Plateau</span></h4>
               <p>The Municipal Act, 2001 (in force 2003) and the City of Toronto Act, 2006 (in force 1 January 2007, the
-                year of the break) changed Toronto's licensing powers; the 2008–09 financial crisis followed. Almost every
+                year of the turning point) changed Toronto's licensing powers; the 2008–09 financial crisis followed. Almost every
                 sector levelled off at the same time, which points to a city-wide cause.</p>
             </div>
           </div>
 
           <details class="events">
-            <summary>Show the 23 events in Chart 4</summary>
+            <summary>Show all 23 events</summary>
             <table>
               <thead><tr><th>#</th><th>When</th><th>Event</th><th>Type</th><th>Phase</th></tr></thead>
               <tbody>
@@ -385,9 +422,7 @@
               </tbody>
             </table>
           </details>
-          <p class="small">Before about 1990 the data hold mainly licences still on file, so the 1952 and 1964 turning
-            points likely reflect which records survived and when they were moved between systems, as much as real
-            events. Dates marked "c." are approximate.</p>
+          <p class="small">Dates marked "c." are approximate.</p>
         </section>
 
         <!-- Plateau -->
@@ -396,64 +431,42 @@
           <h2>Growth has stalled since 2007</h2>
           <div class="mini-stats">
             <div><b>+17.3%</b><span>average growth per year, 1992–2006</span></div>
-            <div><b class="amber">+0.4%</b><span>per year since 2007 (not significantly different from zero)</span></div>
+            <div><b class="amber">+0.4%</b><span>per year since 2007, so small it is effectively zero</span></div>
             <div><b>6,198</b><span>licences in an average year since 2007, excl. 2020–21</span></div>
           </div>
-          <p>Around 2007 (95% confidence range: 2003.8 to 2009.6), the fast growth of the previous 15 years stopped. This
-            is the most precisely dated of the four turning points, and it is not driven by a single sector: almost every
+          <p>Around 2007 (most likely between 2004 and 2010), the fast growth of the previous 15 years stopped. Of the
+            four turning points, this is the most precisely dated, and it is not driven by a single sector: almost every
             group of licences levelled off at about the same time.</p>
           <p>A plateau in licences issued does not necessarily mean Toronto's economy stopped growing. It means the number
             of new and renewed licences <em>recorded in this dataset</em> stopped growing. Changes in which businesses
             need licences, renewal practices and record-keeping can all influence the count.</p>
-          <figure>
-            <img src="../images/toronto-licences/chart3-growth-by-phase.png"
-              alt="Average annual growth in licences issued by phase with 95% confidence ranges" loading="lazy">
-            <figcaption><b>Chart 5. Growth was fastest in the 1950s and 1990s, and has stopped since 2007.</b> Average
-              annual growth by phase (% per year, with 95% confidence range). "Flat" = growth not statistically different
-              from zero.</figcaption>
-          </figure>
         </section>
 
         <!-- COVID -->
         <section id="covid">
           <p class="kicker">Findings</p>
           <h2>COVID-19: a deep but temporary drop</h2>
-          <p>In 2020 the City issued <strong>3,244</strong> licences, about 49% below the level expected from the
-            pre-pandemic plateau; in 2021, <strong>3,753</strong> (about 41% below). In 2022 issuance returned to 6,106,
-            and 2023–2025 sit on the pre-2020 plateau.</p>
-          <p>Of six candidate explanations, from "no effect" to "a permanent change in level and growth", the
-            best-supported by far is a <strong>temporary two-year dip</strong>. A permanent level shift from 2020 is not
-            supported (p = 0.101), and there is no evidence of lasting change after 2022 (p ≈ 1.00).</p>
-          <p>Partial 2026 data agree: 5,506 licences by mid-November, about 6,320 on a full-year basis, close to the
-            model's projection of about 6,521.</p>
+          <p>In 2020 the City issued <strong>3,244</strong> licences, about 49% fewer than it would have issued if the
+            pre-pandemic level had continued. In 2021 it issued <strong>3,753</strong>, about 41% fewer. In 2022 the number
+            was back to 6,106, and 2023–2025 are at the same level as before 2020.</p>
+          <p>Six possible explanations were compared, from "the pandemic had no effect" to "the pandemic changed both the
+            number of licences and their growth for good". The one that fits the data best, by a wide margin, is a
+            <strong>temporary two-year dip</strong> followed by a return to the pre-pandemic level. There is no sign that the pandemic
+            lowered the number of licences for good, or that it changed anything after 2022.</p>
+          <p>The first months of 2026 agree: 5,506 licences by mid-November, which works out to about 6,320 for the
+            whole year, close to the 6,521 the analysis predicted.</p>
+          <p class="small">How this was tested: <a href="toronto_business_licences_methodology.html#step8">Methodology,
+            Step C3</a>.</p>
           <figure>
             <img src="../images/toronto-licences/chart4-covid.png"
               alt="Licences issued 2010–2025 compared with the expected trend level, showing the 2020–21 dip"
               loading="lazy">
-            <figcaption><b>Chart 6. Issuance fell by almost half in 2020, then returned to the plateau.</b> Licences
-              issued vs. expected level from the trend, 2010–2025. Percentages from a negative-binomial count
-              model.</figcaption>
+            <figcaption><b>Chart 3. Licences fell by almost half in 2020, then returned to the plateau.</b> Licences
+              issued each year, 2010–2025, compared with the number expected if the pre-pandemic level had
+              continued.</figcaption>
           </figure>
         </section>
 
-        <!-- Shock search -->
-        <section id="shocks">
-          <p class="kicker">Findings</p>
-          <h2>Changes in pace, not one-time jumps</h2>
-          <p>Every year from 1947 to 2025 was tested for a one-off shock and for a permanent level shift. Testing 80 years
-            at once means a few will look unusual by chance, so the significance bar was set by simulating
-            <strong>299 artificial histories</strong> with no shocks. A real shock had to beat 95% of them.</p>
-          <p>Only a few years cleared the bar: <strong>COVID-19 (2020–21)</strong>, the 1957 artefact, and small
-            departures in 1948 and 1968–69 (years with very few records). <strong>No year showed a permanent shift in
-            level.</strong></p>
-          <figure>
-            <img src="../images/toronto-licences/chart5-shock-search.png"
-              alt="Likelihood-ratio statistics by year for one-year shocks and permanent level shifts, 1947–2025"
-              loading="lazy">
-            <figcaption><b>Chart 7. Only a handful of years stand out once chance is accounted for.</b> Strength of
-              evidence for a one-year shock and a permanent level shift, by year (likelihood-ratio statistic).</figcaption>
-          </figure>
-        </section>
 
         <!-- Sectors -->
 
@@ -463,14 +476,14 @@
         <section id="implications">
           <p class="kicker">Implications</p>
           <h2>What the Findings Mean</h2>
-          <p>Toronto's licence history is best described as a sequence of growth phases separated by statistically
-            confirmed changes in pace, not a smooth curve or a series of one-off jumps. For anyone using these data to
+          <p>Toronto's licence history is best described as a series of growth phases separated by clear changes in the
+            speed of growth, not a smooth curve or a series of one-off jumps. For anyone using these data to
             plan, forecast or evaluate policy, three implications stand out.</p>
           <ol class="questions">
             <li><b>Use the plateau as the baseline</b><span>Projecting the long-run average or the 1990s pace forward would
-              greatly overstate issuance. Since 2007 the best description is a stable ~6,200 licences a year.</span></li>
-            <li><b>Treat 2020–21 as temporary</b><span>Model the pandemic years as a one-off dip. Treating them as ordinary
-              years would bend estimated trends downward.</span></li>
+              greatly overstate the number of licences. Since 2007 the best description is a stable ~6,200 licences a year.</span></li>
+            <li><b>Treat 2020–21 as temporary</b><span>Anyone analysing these numbers should treat the pandemic years as a
+              one-off dip. Treating them as ordinary years would drag estimated trends downward.</span></li>
             <li><b>Look beneath the total</b><span>Personal care, and especially trades and contractors, warrant closer
               monitoring. The trades decline began before the pandemic, pointing to longer-term causes.</span></li>
           </ol>
@@ -623,11 +636,30 @@
 
       function draw() {
         const host = document.getElementById("fig1");
-        const log = document.getElementById("f1-log").checked;
+        const log = document.querySelector('input[name="f1-scale"]:checked').value === "log";
         host.innerHTML = "";
-        const W = 900, H = 380, m = { l: 62, r: 18, t: 18, b: 36 };
+        const W = 900, m = { l: 62, r: 18, t: 62, b: 36 };
+        let H = 420;
+        // historical events (read from the table in the next section), stacked in rows above the plot
+        const showEv = document.getElementById("f1-ev").checked;
+        const evColor = { Government: "#17222b", Regulation: "#0f8a8a", Economic: "#b5452a" };
+        const evs = showEv ? [...document.querySelectorAll("details.events tbody tr")].map((tr) => {
+          const c = tr.children;
+          return { n: c[0].textContent.trim(), when: c[1].textContent.trim(), what: c[2].textContent.trim(),
+            type: c[3].textContent.trim(), year: +(c[1].textContent.match(/\d{4}/) || [0])[0] };
+        }) : [];
+        const pxYear = (W - m.l - m.r) / (yrs[yrs.length - 1] - yrs[0]);
+        const rowEnd = [];
+        evs.forEach((e) => {
+          const x = m.l + (e.year - yrs[0]) * pxYear;
+          let r = rowEnd.findIndex((end) => x - end >= 18);
+          if (r < 0) { r = rowEnd.length; rowEnd.push(0); }
+          rowEnd[r] = x; e.row = r;
+        });
+        const evBand = rowEnd.length ? rowEnd.length * 19 + 8 : 0;
+        m.t += evBand; H += evBand;
         const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img",
-          "aria-label": "Annual licences issued 1946–2025 with the five-segment joinpoint trend" }, host);
+          "aria-label": "Licences issued each year 1946–2025 with the trend line, five growth phases, the four turning years and the unusual years" }, host);
         const x0 = yrs[0], x1 = yrs[yrs.length - 1];
         const all = y.concat(trend);
         const tr = log ? (v) => Math.log10(Math.max(v, 0.8)) : (v) => v;
@@ -636,12 +668,28 @@
         const X = (v) => m.l + ((v - x0) / (x1 - x0)) * (W - m.l - m.r);
         const Y = (v) => H - m.b - ((tr(v) - tr(lo)) / (tr(hi) - tr(lo))) * (H - m.t - m.b);
 
-        // bands: break-year CIs + COVID
-        D.ci_lo.forEach((a, k) => el("rect", { x: X(a), y: m.t, width: X(D.ci_hi[k]) - X(a), height: H - m.t - m.b, class: "ciband" }, svg));
+        // phases: alternate shading, with a plain name and speed above each one
+        const edges = [x0 - 0.5].concat(D.psi, [x1 + 0.5]);
+        const names = [["Early", "records"], ["Rapid", "start"], ["Steady growth"], ["Boom"], ["Plateau"]];
+        const speed = ["", "+37%", "+7.6% a year", "+17.3% a year", "no clear growth"];
+        edges.slice(0, -1).forEach((a, k) => {
+          const b = edges[k + 1], xa = Math.max(X(a), m.l), xb = Math.min(X(b), W - m.r), mid = (xa + xb) / 2;
+          if (k % 2 === 1) el("rect", { x: xa, y: m.t, width: xb - xa, height: H - m.t - m.b, class: "phaseband" }, svg);
+          names[k].forEach((s, r) => { el("text", { x: mid, y: 14 + r * 13, class: "phname", "text-anchor": "middle" }, svg).textContent = s; });
+          if (speed[k]) el("text", { x: mid, y: 48, class: "phrate", "text-anchor": "middle" }, svg).textContent = speed[k];
+        });
+        evs.forEach((e) => {
+          const g = el("g", { class: "evmark" }, svg);
+          const cy = 62 + 12 + e.row * 19;
+          el("line", { x1: X(e.year), x2: X(e.year), y1: cy, y2: m.t, stroke: evColor[e.type] || "#17222b", "stroke-opacity": 0.35, "stroke-dasharray": "2 2" }, g);
+          el("circle", { cx: X(e.year), cy, r: 8, fill: evColor[e.type] || "#17222b" }, g);
+          el("text", { x: X(e.year), y: cy + 3.5, class: "evnum", "text-anchor": "middle" }, g).textContent = e.n;
+          el("title", {}, g).textContent = e.n + ". " + e.when + ": " + e.what + " (" + e.type + ")";
+        });
         el("rect", { x: X(2019.5), y: m.t, width: X(2021.5) - X(2019.5), height: H - m.t - m.b, class: "covidband" }, svg);
 
         // y grid and ticks
-        const ticks = log ? [1, 10, 100, 1000] : [0, 1000, 2000, 3000, 4000, 5000, 6000, 7000];
+        const ticks = log ? [1, 10, 100, 1000, 10000] : [0, 1000, 2000, 3000, 4000, 5000, 6000, 7000];
         ticks.filter((t) => t >= lo && t <= hi).forEach((t) => {
           el("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: "grid" }, svg);
           el("text", { x: m.l - 8, y: Y(t) + 4, class: "tick", "text-anchor": "end" }, svg).textContent = num(t);
@@ -658,7 +706,7 @@
         // break lines
         D.psi.forEach((p, k) => {
           el("line", { x1: X(p), x2: X(p), y1: m.t, y2: H - m.b, class: "bkline" }, svg);
-          el("text", { x: X(p) + 4, y: m.t + 12 + (k % 2) * 14, class: "vlab" }, svg).textContent = `break ${k + 1} · ${p.toFixed(1)}`;
+          el("text", { x: X(p) + 4, y: m.t + 13, class: "vlab" }, svg).textContent = String(Math.round(p));
         });
 
         // series
@@ -675,13 +723,13 @@
         D.pulse.forEach((p) => {
           const v = y[yrs.indexOf(p)];
           el("circle", { cx: X(p), cy: Y(v), r: 5.5, class: "shockpt" }, svg);
-          el("text", { x: X(p) + 8, y: Y(v) - 8, class: "plab" }, svg).textContent = p + " pulse";
+          el("text", { x: X(p) + 8, y: Y(v) - 8, class: "plab" }, svg).textContent = String(p);
         });
         D.pulse2.forEach((p) => {
           const i = yrs.indexOf(p), v = Math.sqrt(Math.max(y[i], 1) * Math.max(y[i + 1], 1));
           el("circle", { cx: X(p + 0.5), cy: Y(v), r: 9, class: "shockpt" }, svg);
-          el("text", { x: X(p + 0.5) - 6, y: Y(v) + 24, class: "plab", "text-anchor": "end" }, svg)
-            .textContent = p + "–" + (p + 1) + " shock";
+          el("text", { x: X(p + 0.5) - 6, y: Y(v) + 24 > H - m.b - 4 ? Y(v) - 14 : Y(v) + 24, class: "plab", "text-anchor": "end" }, svg)
+            .textContent = p + "–" + String(p + 1).slice(2) + (p === 2020 ? " COVID-19" : "");
         });
 
         // hover / tap readout
@@ -698,7 +746,7 @@
           tip.setAttribute("visibility", "visible");
           ln.setAttribute("x1", X(yr)); ln.setAttribute("x2", X(yr));
           txt.innerHTML = "";
-          const lines = [String(yr), "Issued: " + num(y[i]), "5-slope trend: " + num(trend[i]), "Jan-1 dated: " + num(D.jan1[i])];
+          const lines = [String(yr), "Issued: " + num(y[i]), "Trend: " + num(trend[i]), "Dated 1 January: " + num(D.jan1[i])];
           lines.forEach((s, k) => {
             const ts = el("tspan", { x: 0, dy: k ? 16 : 0 }, txt);
             ts.textContent = s; if (!k) ts.setAttribute("class", "tiphead");
@@ -713,7 +761,8 @@
         ov.addEventListener("pointerleave", () => tip.setAttribute("visibility", "hidden"));
       }
 
-      document.getElementById("f1-log").addEventListener("change", draw);
+      document.querySelectorAll('input[name="f1-scale"]').forEach((r) => r.addEventListener("change", draw));
+      document.getElementById("f1-ev").addEventListener("change", draw);
       draw();
     })();
   </script>
