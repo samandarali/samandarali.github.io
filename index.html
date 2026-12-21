@@ -1917,6 +1917,24 @@
             </div>
         </section>
 
+        <!-- My Articles -->
+        <section id="content-articles" class="tab-content hidden">
+            <h2 class="text-3xl font-bold text-ink-800 mb-6">My Articles</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-card pc-blue p-6 shadow-xl rounded-xl border-t-4 hover:shadow-2xl">
+                    <h3 class="text-xl font-semibold mb-3 text-brand-800">Publications on Google Scholar</h3>
+                    <p class="text-ink-600 mb-4">
+                        All my published articles, with citations, are listed on my Google Scholar profile.
+                    </p>
+                    <a href="https://scholar.google.com/citations?user=fYvemsMAAAAJ&amp;hl=en" target="_blank" rel="noopener"
+                        class="inline-block bg-brand-600 text-white font-medium py-2 px-4 rounded-lg shadow-md hover:bg-brand-700 transition">
+                        View on Google Scholar &rarr;
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <!-- Teaching -->
         <!-- HERO -->
         <section id="content-teaching" class="tab-content hidden">
@@ -2588,7 +2606,7 @@
             const dotsBox = document.getElementById('svc-dots');
             const live = document.getElementById('svc-live');
             const n = cards.length;
-            let idx = 0; // start on "Websites", the middle card
+            let idx = 1; // start on "Data Analysis & Dashboards" in the middle
 
             const dots = cards.map((c, i) => {
                 const b = document.createElement('button');
