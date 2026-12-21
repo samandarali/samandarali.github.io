@@ -112,7 +112,7 @@
         'Wrote proposals and secured funding for four research projects, then led them from scoping to final report.',
         'Built a 17-country dataset (World Bank, UNESCO, WIPO, ILOSTAT) and used efficiency analysis and regression to assess national innovation systems.',
         'Analyzed 100,000+ retail transactions for an industry partner, pointing to a projected 10–15% cut in spoilage.',
-        'Facilitated 5+ national workshops and focus groups with university leaders, ministries and industry.',
+        'Facilitated 6 national workshops and focus groups with university leaders, ministries and industry.',
         'Co-translated The Economics of Innovation: An Introduction (G. M. P. Swann) into Persian, with Hossein Raghfar and Mehdi Goodarzi.'
       ],
       tags: ['Econometrics', 'R', 'Python', 'SQL', 'Policy research']
