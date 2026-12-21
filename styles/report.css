@@ -60,10 +60,27 @@ img { max-width: 100%; display: block; }
 .title-band { background: linear-gradient(180deg, var(--band) 0%, #f8fbfd 100%); padding: 56px 0 64px; border-bottom: 1px solid #dbe6ef; }
 .title-band .wrap {
   display: grid;
-  grid-template-columns: 340px 1fr;
+  grid-template-columns: minmax(0, 1fr) 340px;
   gap: 48px;
   align-items: start;
 }
+.title-band .cover { order: 2; }
+/* Hero with a picture as the background of the whole title band */
+.hero-network { background: url(../images/laborMarket/hero-skills-network.png) no-repeat right max(32px, calc((100% - 1200px) / 2 + 32px)) center / auto 92%,
+  linear-gradient(180deg, var(--band) 0%, #f8fbfd 100%); }
+.hero-network .wrap > div { max-width: 640px; }
+@media (max-width: 900px) {
+  .hero-network { background: url(../images/laborMarket/hero-skills-network.png) no-repeat center 24px / min(92%, 520px) auto,
+    linear-gradient(180deg, var(--band) 0%, #f8fbfd 100%); padding-top: calc(min(92vw, 520px) * 0.94 + 40px); }
+}
+/* Cover with a title on top of the picture */
+.cover-text { position: relative; overflow: hidden; background: #fff; }
+.cover-text img { display: block; width: 100%; height: auto; }
+.cover-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 56px 18px 16px;
+  background: linear-gradient(180deg, rgba(6, 53, 86, 0) 0%, rgba(6, 53, 86, .78) 38%, rgba(6, 53, 86, .94) 100%); }
+.cover-caption p { margin: 0; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
+.cover-caption .cover-title { font-size: 21px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.cover-caption .cover-sub { font-size: 14px; margin-top: 6px; opacity: .92; }
 .cover {
   width: 100%;
   height: auto;
@@ -264,6 +281,7 @@ footer .cite { color: #a9c3d8; font-size: 14px; margin-top: 6px; }
   body { font-size: 17px; }
   .wrap { padding: 0 20px; }
   .title-band .wrap { grid-template-columns: 1fr; gap: 28px; }
+  .title-band .cover { order: 0; }
   h1 { font-size: 34px; }
   .stats .wrap { grid-template-columns: 1fr 1fr; }
   .stat:nth-child(3) { border-left: 0; padding-left: 0; }
@@ -307,6 +325,12 @@ footer .cite { color: #a9c3d8; font-size: 14px; margin-top: 6px; }
 .cite-box .label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); margin-bottom: 6px; }
 .cite-box p { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
 .cite-box pre { margin: 0; font-size: 13px; line-height: 1.5; overflow-x: auto; white-space: pre; }
+.query { border: 1px solid #dbe6ef; border-left: 4px solid var(--brand); border-radius: 8px; background: var(--band); padding: 12px 16px; margin: 10px 0 18px; }
+.query .label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); margin-bottom: 6px; }
+.query pre { margin: 0; font-family: Consolas, "Courier New", monospace; font-size: 14px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.query pre[lang="fa"] { font-family: Tahoma, "Segoe UI", Arial, sans-serif; font-size: 15px; line-height: 1.8; margin-bottom: 4px; }
+.query pre .t { white-space: nowrap; }
+.query .src { display: block; margin-top: 8px; font-size: 13px; color: #5a6474; }
 .cite-box button { position: absolute; top: 14px; right: 14px; font: inherit; font-size: 14px; background: var(--paper); border: 1px solid var(--brand); color: var(--brand); border-radius: 6px; padding: 4px 12px; cursor: pointer; }
 .cite-box button:hover { background: var(--brand); color: #fff; }
 @media (max-width: 760px) { .cite-box { padding-right: 18px; padding-top: 48px; } }

@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Methodology: Educational Strategies for Entrepreneurial Universities</title>
+  <meta name="description" content="Step-by-step methodology of the research behind the society-oriented and entrepreneurial universities project: systematic review of Iranian studies, grounded-theory coding, expert focus group, content validity (CVR), interpretive structural modelling (ISM), MICMAC analysis and a five-university case study.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/report.css">
+  <style>
+    /* methodology page (same parts as the Toronto methodology tab) */
+    .flow { list-style: none; padding: 0; margin: 20px 0 28px; display: grid; gap: 10px; }
+    .flow li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; align-items: start; padding: 12px 16px;
+      border: 1px solid #dbe6ef; border-radius: 8px; background: #fff; }
+    .flow b.n { width: 32px; height: 32px; border-radius: 50%; background: var(--brand); color: #fff; display: grid;
+      place-items: center; font-size: 14px; }
+    .flow .what { display: block; font-weight: 600; color: var(--brand-dark); }
+    .flow .why { display: block; color: var(--ink-2); font-size: 15px; }
+    .flow li.flow-part { display: block; padding: 14px 0 0; border: 0; background: none; font-size: 13px; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
+    .toc li.part { padding: 18px 0 4px 16px; font-size: 12px; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--brand); }
+    .toc li.part:first-of-type { padding-top: 4px; }
+    .toc li.part a { padding: 0; margin: 0; border: 0; color: inherit; }
+    .toc li.part a:hover { color: var(--brand-dark); text-decoration: underline; text-underline-offset: 3px; }
+    .part-head { margin: 24px 0 36px; padding: 28px 0 0; border-top: 2px solid var(--brand-dark); scroll-margin-top: 72px; }
+    .part-head .part-no { margin: 0 0 6px; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--brand); }
+    .part-head h2 { margin: 0 0 14px; font-size: 38px; }
+    .part-head p:last-child { margin: 0; }
+    @media (max-width: 760px) { .part-head h2 { font-size: 32px; } }
+    .aim { background: var(--brand-tint); border-left: 3px solid var(--brand); padding: 10px 14px; border-radius: 0 6px 6px 0; }
+    .table-scroll { overflow-x: auto; }
+    .audiences > div { min-width: 0; }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    @media (max-width: 760px) { .three { grid-template-columns: 1fr !important; } }
+
+    /* formula */
+    .eq { display: flex; align-items: center; gap: 16px; margin: 6px 0 16px; padding: 14px 18px; background: #f6f9fb;
+      border: 1px solid #e3e9ee; border-radius: 8px; overflow-x: auto; }
+    .eq math { flex: 1; min-width: max-content; font-size: 1.2em; margin: 0; font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; }
+    .eq .eq-no { color: var(--ink-3); font-size: 14px; white-space: nowrap; }
+    #methodology var { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-style: italic; }
+
+    /* screening funnel */
+    .screen { list-style: none; padding: 0; margin: 16px 0 24px; display: grid; gap: 8px; }
+    .screen li { display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 14px; align-items: center;
+      padding: 12px 16px; border: 1px solid #dbe6ef; border-radius: 8px; background: #fff; }
+    .screen .stage { font-weight: 600; color: var(--brand-dark); font-size: 15px; }
+    .screen .rule { color: var(--ink-2); font-size: 15px; }
+    .screen .count { text-align: right; font-weight: 700; color: var(--brand); font-size: 15px; }
+    .screen .count small { display: block; font-weight: 400; color: var(--ink-3); font-size: 12.5px; }
+    @media (max-width: 760px) { .screen li { grid-template-columns: 1fr; gap: 4px; } .screen .count { text-align: left; } }
+
+    /* coding ladder */
+    .ladder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 16px 0 24px; }
+    .ladder div { border: 1px solid #dbe6ef; border-top: 3px solid var(--brand); border-radius: 8px; padding: 12px 14px; background: #fff; }
+    .ladder b { display: block; font-size: 26px; color: var(--brand); line-height: 1.1; }
+    .ladder span { display: block; font-weight: 600; color: var(--brand-dark); font-size: 15px; }
+    .ladder p { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
+    @media (max-width: 760px) { .ladder { grid-template-columns: 1fr 1fr; } }
+
+    /* VAXO key and reachability matrix */
+    .vaxo td:first-child { font-weight: 700; color: var(--brand-dark); text-align: center; width: 56px; }
+    table.matrix { font-size: 13px; width: auto; min-width: 100%; }
+    table.matrix th, table.matrix td { text-align: center; padding: 6px 7px; white-space: nowrap; }
+    table.matrix td.one { background: var(--brand-tint); color: var(--brand-dark); font-weight: 600; }
+    table.matrix td.zero { color: var(--ink-3); }
+    table.matrix .tot { font-weight: 700; color: var(--ink); background: #f3f6f8; }
+    table.matrix tr.dep th { background: #f3f6f8; }
+
+    /* ISM levels */
+    .levels { display: grid; gap: 10px; margin: 16px 0 24px; }
+    .levels .lvl { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: center; }
+    .levels .lvl > b { font-size: 14px; color: var(--brand-dark); }
+    .levels .lvl > b small { display: block; font-weight: 400; color: var(--ink-3); font-size: 12.5px; }
+    .levels .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .levels .s { border: 1px solid #c8d8e4; border-radius: 8px; padding: 7px 11px; font-size: 14px; background: #fff; }
+    .levels .s b { color: var(--brand); margin-right: 4px; }
+    .levels .lvl.top .s { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+    .levels .lvl.top .s b { color: #fff; }
+    .levels .lvl.l3 .s { background: var(--brand-tint); }
+    @media (max-width: 760px) { .levels .lvl { grid-template-columns: 1fr; gap: 6px; } }
+
+    /* MICMAC chart */
+    .micmac { border: 1px solid #e3e9ee; border-radius: 8px; background: #fff; padding: 8px; overflow-x: auto; }
+    .micmac svg { width: 100%; max-width: 640px; min-width: 420px; height: auto; display: block; margin: 0 auto; }
+    .micmac .grid { stroke: #e3e9ee; stroke-width: 1; }
+    .micmac .cut { stroke: #5a6872; stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .micmac .tick { fill: #5a6872; font: 11px ui-monospace, Consolas, monospace; }
+    .micmac .axlabel { fill: #5a6872; font: 11.5px Inter, sans-serif; }
+    .micmac .qlab { fill: #5a6872; font: 600 11px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+    .micmac .q-link { fill: rgba(28, 106, 166, .06); }
+    .micmac .q-drive { fill: rgba(196, 70, 26, .07); }
+    .micmac .pt { fill: #1c6aa6; }
+    .micmac .pt.drv { fill: #c4461a; }
+    .micmac .plab { fill: #17222b; font: 600 11.5px Inter, sans-serif; }
+
+    #methodology td:first-child { white-space: normal; min-width: 64px; }
+    .uni-table td:first-child { font-weight: 600; }
+    .key-mark { font-weight: 700; color: var(--brand); }
+    .dropped li { margin-bottom: 6px; }
+    /* click-to-enlarge image viewer */
+    .zoomable { cursor: zoom-in; }
+    dialog.lightbox { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+      background: rgba(6, 22, 36, .92); }
+    dialog.lightbox::backdrop { background: rgba(6, 22, 36, .6); }
+    .lightbox .stage { position: absolute; inset: 56px 16px 16px; overflow: auto; display: grid; place-items: center; }
+    .lightbox img { display: block; max-width: 100%; max-height: 100%; background: #fff; border-radius: 6px; cursor: zoom-in; }
+    .lightbox.full img { max-width: none; max-height: none; cursor: zoom-out; }
+    .lightbox.full .stage { place-items: start; }
+    .lightbox .bar { position: absolute; top: 10px; left: 16px; right: 16px; display: flex; justify-content: flex-end; gap: 8px; }
+    .lightbox .bar button { height: 38px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.08); color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer; }
+    .lightbox .bar button:hover, .lightbox .bar button:focus-visible { background: rgba(255,255,255,.2); }
+    .zoom-hint { font-size: 13.5px; color: var(--ink-3); }
+    .num-note { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+  </style>
+</head>
+
+<body class="has-tabs">
+
+  <!-- Utility bar -->
+  <div class="utility" id="top">
+    <a href="../index.html">Home</a><span>|</span><a href="../projects.html">Projects</a><span>|</span><a href="../index.html#content-contact">Contact</a>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="wrap">
+      <a class="back" href="../projects.html" aria-label="Back to Portfolio">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+        Back to Portfolio
+      </a>
+      <a class="wordmark" href="../index.html"><b>Mojgan Samandar</b><small>Research</small></a>
+      <div class="right"><a href="../projects.html">All projects</a></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Title band -->
+    <section class="title-band compact">
+      <div class="wrap">
+        <img class="cover" src="../images/entrepreneurial-strategies/ISM.png" alt="Interpretive structural model (ISM) of the educational strategies for entrepreneurial universities, in four levels" style="background:#fff">
+        <div>
+          <h1>Educational Strategies for Entrepreneurial Universities</h1>
+
+          <p class="meta-row">
+            <a href="../projects.html">Higher Education Policy</a>
+            <span>2020–2021</span>
+          </p>
+          <p class="meta-row" style="margin-bottom:8px">
+            <span>
+              <span class="chip">Systematic Review</span><span class="chip">Grounded Theory</span><span class="chip">Focus Group</span><span class="chip">Content Validity (CVR)</span><span class="chip">Interpretive Structural Modelling (ISM)</span><span class="chip">MICMAC</span><span class="chip">Case Study</span>
+            </span>
+          </p>
+          <p class="meta-row">
+            <span><span class="meta-label">Source:</span> Research report "Education in the Entrepreneurial University" and policy brief "Strategies for Fulfilling the Education Mission on the Path to Society-Orientation and Entrepreneurship in Universities", National Research Institute for Science Policy (NRISP), Winter 2021.</span>
+          </p>
+          <p class="meta-row">
+            <span><span class="meta-label">Project lead:</span> Mojgan Samandar</span>
+          </p>
+
+          <p class="lede">
+            Which strategies help universities change the way they teach, and where should change start? From
+            the international models of the entrepreneurial university, <strong>253 Iranian theses and articles</strong> and three expert panels: <strong>15 strategies</strong> for
+            students, faculty and the university, a four-level map of how they drive one another, and a check of what
+            <strong>five universities</strong> were actually doing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project tabs -->
+    <nav class="tabbar" aria-label="Project sections">
+      <div class="wrap">
+        <a href="entrepreneurial_university_strategies.html">Findings</a>
+        <a href="entrepreneurial_university_strategies_methodology.html" aria-current="page">Methodology</a>
+        <a href="entrepreneurial_university_strategies_references.html">Sources &amp; references</a>
+      </div>
+    </nav>
+
+    <div class="wrap report">
+      <nav class="toc" aria-label="On this page">
+        <h2><a href="#top" title="Back to the top of the page">On this page <span aria-hidden="true">&uarr;</span></a></h2>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li class="part"><a href="#part-a">A · Research design</a></li>
+          <li><a href="#step-a1">A1 · Aims and questions</a></li>
+          <li><a href="#step-a2">A2 · A mixed-method design</a></li>
+          <li class="part"><a href="#part-b">B · Systematic review</a></li>
+          <li><a href="#step-b1">B1 · Planning the search</a></li>
+          <li><a href="#step-b2">B2 · Searching and screening</a></li>
+          <li><a href="#step-b3">B3 · What the literature looks like</a></li>
+          <li><a href="#step-b4">B4 · Framework analysis</a></li>
+          <li class="part"><a href="#part-c">C · From texts to strategies</a></li>
+          <li><a href="#step-c1">C1 · Grounded-theory coding</a></li>
+          <li><a href="#step-c2">C2 · Expert focus group</a></li>
+          <li class="part"><a href="#part-d">D · Validation and modelling</a></li>
+          <li><a href="#step-d1">D1 · Content validity (CVR)</a></li>
+          <li><a href="#step-d2">D2 · Expert pairwise judgements</a></li>
+          <li><a href="#step-d3">D3 · Reachability matrix</a></li>
+          <li><a href="#step-d4">D4 · Level partitioning</a></li>
+          <li><a href="#step-d5">D5 · MICMAC analysis</a></li>
+          <li><a href="#step-d6">D6 · The ISM model</a></li>
+          <li class="part"><a href="#part-e">E · Reality check</a></li>
+          <li><a href="#step-e1">E1 · Five-university case study</a></li>
+          <li><a href="#step-e2">E2 · From findings to policy</a></li>
+          <li><a href="#summary">All methods in one table</a></li>
+        </ol>
+        <a class="pdf" href="https://nrisp.ac.ir/society-oriented-and-entrepreneurship-in-universities/" target="_blank" rel="noopener">NRISP Page &rarr;</a>
+      </nav>
+
+      <article id="methodology">
+
+        <!-- Overview -->
+        <section id="overview">
+          <p class="kicker">Start here</p>
+          <h2>Overview of the methodology</h2>
+          <p>The research asked one practical question for the national programme: <strong>if Iranian universities are to
+            become society-oriented and entrepreneurial, what has to change in the way they teach, and where should change
+            start?</strong> Education is the university's oldest mission. Adding an entrepreneurial mission changes it, and
+            policy makers needed a list of strategies they could act on, plus a sense of which ones unlock the others.</p>
+          <p>No single method answers that, so the study used a sequence of methods, each feeding the next. It is a
+            <strong>mixed-method</strong> design: qualitative steps to find and name the strategies, and quantitative steps
+            to validate them and map how they depend on each other.</p>
+          <ol class="flow">
+            <li class="flow-part">Part A · Research design</li>
+            <li><b class="n">A</b><div><span class="what">Aims, questions and design</span><span class="why">Three aims, two research questions, and a mixed-method design laid out with the "research onion".</span></div></li>
+            <li class="flow-part">Part B · Systematic review</li>
+            <li><b class="n">B</b><div><span class="what">Systematic review of international and Iranian research</span><span class="why">Keywords and five national databases; 85 theses and 168 articles screened through three filters down to 70 documents for review and 51 for coding.</span></div></li>
+            <li class="flow-part">Part C · From texts to strategies</li>
+            <li><b class="n">C</b><div><span class="what">Grounded-theory coding and an expert focus group</span><span class="why">Open, axial and selective coding grouped the actions into sub-categories, 7 main categories and 3 dimensions; five experts turned them into 23 strategies.</span></div></li>
+            <li class="flow-part">Part D · Validation and modelling</li>
+            <li><b class="n">D</b><div><span class="what">Content validity, then interpretive structural modelling</span><span class="why">Eight experts rated the 23 strategies (Lawshe's CVR, cut-off 0.75): 15 kept. Five experts judged every pair of the 15; ISM and MICMAC turned those judgements into a four-level model of drivers and outcomes.</span></div></li>
+            <li class="flow-part">Part E · Reality check</li>
+            <li><b class="n">E</b><div><span class="what">Five-university case study and policy translation</span><span class="why">Semi-structured interviews and strategy documents (OECD framework) showed whether universities had systematic actions for each strategy; the results became a policy brief.</span></div></li>
+          </ol>
+          <p>Each step below says what it is for, how it was done, what came out, and how it fed the next step.</p>
+        </section>
+
+        <!-- Part A -->
+        <div class="part-head" id="part-a">
+          <p class="part-no">Part A</p>
+          <h2>Research design</h2>
+          <p>What the study set out to find, and how the methods fit together.</p>
+        </div>
+
+        <section id="step-a1">
+          <p class="kicker">Research design · Step A1</p>
+          <h2>Aims and research questions</h2>
+          <p class="aim"><b>Aim:</b> pin down exactly what the national programme needed from the research.</p>
+          <p>The study focused on the <strong>education mission</strong> of the entrepreneurial university: how teaching,
+            learning and the organisation around them must change so that universities build entrepreneurial mindsets and
+            skills. It treats the university's education structure as a complex system, and so belongs to the field of
+            <strong>instructional design</strong>; the report reviews instructional-design models (systemic and
+            constructivist approaches) as its theoretical base.</p>
+          <h3>Three aims</h3>
+          <ol>
+            <li>Identify the strategies that help universities fulfil the education mission of an entrepreneurial university.</li>
+            <li>Identify the relationships between those strategies: which ones drive the others.</li>
+            <li>Identify what Iranian universities have already done for each strategy.</li>
+          </ol>
+          <h3>Two research questions</h3>
+          <ol class="questions" style="grid-template-columns:1fr">
+            <li><b>Which strategies must Iranian universities consider to fulfil the education mission of an entrepreneurial university?</b></li>
+            <li><b>Have Iranian universities taken systematic action on each of these strategies?</b></li>
+          </ol>
+        </section>
+
+        <section id="step-a2">
+          <p class="kicker">Research design · Step A2</p>
+          <h2>A mixed-method design</h2>
+          <p class="aim"><b>Aim:</b> choose a method for each sub-question, and make each step's output the next step's input.</p>
+          <p>The study combines qualitative and quantitative methods. Its design was set out with the <strong>research
+            onion</strong> model (Danaeefard, Azar &amp; Alvani), which works from the research philosophy and approach
+            inwards to the strategy, time horizon and data-collection techniques.</p>
+          <table>
+            <thead><tr><th>Stage</th><th>Method</th><th>Type</th><th>Output</th></tr></thead>
+            <tbody>
+              <tr><td>1. Find what is known</td><td>Systematic review of international and domestic research</td><td>Qualitative</td><td>51 core documents</td></tr>
+              <tr><td>2. Name the strategies</td><td>Grounded-theory coding + expert focus group</td><td>Qualitative</td><td>23 strategies in 3 dimensions</td></tr>
+              <tr><td>3. Validate them</td><td>Expert survey, content validity ratio (CVR)</td><td>Quantitative</td><td>15 strategies</td></tr>
+              <tr><td>4. Map how they interact</td><td>Interpretive structural modelling (ISM) + MICMAC</td><td>Mixed (expert judgement, matrix algebra)</td><td>Four-level model; drivers vs. linkage strategies</td></tr>
+              <tr><td>5. Check practice</td><td>Survey-type case study of five universities</td><td>Qualitative, comparative</td><td>Gaps for each strategy</td></tr>
+            </tbody>
+          </table>
+          <h3>International and domestic research</h3>
+          <p>The review covered both. The international models were reviewed first, and the search then focused on Iranian
+            research: a deliberate choice, and a strength of the design. Reading the Iranian studies showed that they are all built on
+            the international models of the entrepreneurial university (Clark 1998, Sporn 1999, Rothaermel et al. 2007,
+            Kirby et al. 2011, Gibb 2012 and the OECD framework, which the report reviews in its first chapter). So the
+            Iranian literature already <strong>contains every dimension of the international models</strong>, and adds
+            to them <strong>strategies adapted to Iran's higher-education system</strong>.</p>
+          <p>Reviewing it therefore covers the full international base and, on top of it, the localised strategies that a
+            review of international work alone would miss.</p>
+        </section>
+
+        <!-- Part B -->
+        <div class="part-head" id="part-b">
+          <p class="part-no">Part B</p>
+          <h2>Systematic review</h2>
+          <p>The review had four stages: planning, searching, screening and analysis. This part covers the search and
+            screening, and the framework analysis that organised the results; the detailed coding is Part C.</p>
+        </div>
+
+        <section id="step-b1">
+          <p class="kicker">Systematic review · Step B1</p>
+          <h2>Planning the search</h2>
+          <p class="aim"><b>Aim:</b> fix the keywords and the databases before searching, so the search can be repeated.</p>
+          <h3>Keywords</h3>
+          <p>Each keyword was searched (in Persian) in the <strong>title, abstract and keywords</strong> of every
+            document. No limit was set on publication year or research field.</p>
+          <ul>
+            <li>"entrepreneurial university"</li>
+            <li>"third-generation university"</li>
+            <li>"entrepreneurial education"</li>
+            <li>"society-oriented university"</li>
+            <li>"value-creating university"</li>
+          </ul>
+          <div class="query">
+            <span class="label">Search query · English translation (the search was run in Persian)</span>
+            <pre><span class="t">"entrepreneurial university"</span> OR <span class="t">"third-generation university"</span> OR <span class="t">"entrepreneurial education"</span> OR <span class="t">"society-oriented university"</span> OR <span class="t">"value-creating university"</span></pre>
+            <pre>Fields: title, abstract, keywords · No limit on publication year or research field</pre>
+            <span class="src">A document was kept if any one of the five terms appeared in its title, abstract or keywords. Run in the databases listed below, August 2019 – February 2020.</span>
+          </div>
+          <p class="small">Close variants such as "innovative university" and "the university becoming entrepreneurial"
+            were also included in the search plan.</p>
+          <h3>Databases</h3>
+          <table>
+            <thead><tr><th>Database</th><th>Used for</th></tr></thead>
+            <tbody>
+              <tr><td>IranDoc (Ganj), plus the University of Tehran central library</td><td>Theses and dissertations</td></tr>
+              <tr><td>Magiran</td><td>Journal articles</td></tr>
+              <tr><td>SID, Scientific Information Database (ACECR)</td><td>Journal articles</td></tr>
+              <tr><td>Noormags, specialised journals database</td><td>Journal articles</td></tr>
+              <tr><td>Islamic World Science Citation Center (ISC) and the IAU journals system</td><td>Journal articles</td></tr>
+            </tbody>
+          </table>
+          <p>The electronic search ran from <strong>August 2019 to February 2020</strong> (Shahrivar–Bahman 1398). The
+            records were combined and de-duplicated in Excel.</p>
+        </section>
+
+        <section id="step-b2">
+          <p class="kicker">Systematic review · Step B2</p>
+          <h2>Searching and screening</h2>
+          <p class="aim"><b>Aim:</b> keep only documents that really say something about education in the entrepreneurial university.</p>
+          <p>Three filters were applied in turn, each stricter than the last:</p>
+          <ol class="screen">
+            <li><span class="stage">Search</span><span class="rule">All documents on the entrepreneurial university matching a keyword.</span><span class="count">253<small>85 theses · 168 articles</small></span></li>
+            <li><span class="stage">Filter 1 · Abstract</span><span class="rule">Read the abstract; keep if it relates to the structure of education in the entrepreneurial university.</span><span class="count">129<small>37 theses · 92 articles</small></span></li>
+            <li><span class="stage">Filter 2 · Full text</span><span class="rule">Keep if the full text could be obtained (theses through IranDoc).</span><span class="count">110<small>24 theses · 86 articles</small></span></li>
+            <li><span class="stage">Filter 3 · Full read</span><span class="rule">Read the whole document and re-assess its relevance (two views, below).</span><span class="count">70 / 51<small>review set / coding set</small></span></li>
+          </ol>
+          <h3>Filter 3 looked at each document in two ways</h3>
+          <div class="audiences">
+            <div>
+              <h3>View 1 · Thematic review</h3>
+              <p>Documents were graded <strong>high, medium or low</strong> using the 32-item COREQ checklist (Tong et
+                al., 2007). The grade measured <em>relevance to this study's topic</em>, not the paper's own quality. High
+                and medium were kept: <strong>17 theses and 53 articles (70 documents)</strong> for the literature
+                review.</p>
+            </div>
+            <div>
+              <h3>View 2 · Coding set</h3>
+              <p>Documents were coded by how close they came to the aim of naming the features of education in an
+                entrepreneurial university: <strong>A</strong> (directly), <strong>B</strong> (loosely),
+                <strong>C</strong> (not at all). Only code&nbsp;A documents that added something new to earlier Iranian
+                work were kept: <strong>51 documents (13 theses, 38 articles)</strong>, analysed in Part C.</p>
+            </div>
+          </div>
+        </section>
+
+
+        <section id="step-b3">
+          <p class="kicker">Systematic review · Step B3</p>
+          <h2>What the literature looks like</h2>
+          <p class="aim"><b>Aim:</b> describe the body of research before drawing on it.</p>
+          <ul class="findings">
+            <li><strong>Growing fast.</strong> Interest in the entrepreneurial university rose steadily; 78% of the 70
+              documents on education were published in the seven years before the review.</li>
+            <li><strong>Theses.</strong> 72 master's and 13 doctoral theses. Most came from the University of Sistan and
+              Baluchestan (7), the University of Tehran (6), Islamic Azad University (5) and Payame Noor University (5).</li>
+            <li><strong>Articles.</strong> Spread over 72 journals; the most were in <em>Entrepreneurship Development</em>
+              (15), <em>Entrepreneurship in Agriculture</em> (11) and <em>Roshd-e-Fanavari</em> (11).</li>
+          </ul>
+          <h3>Five themes in the 70 documents</h3>
+          <table>
+            <thead><tr><th>Theme</th><th>What these studies do</th></tr></thead>
+            <tbody>
+              <tr><td>A specific feature of education</td><td>Study one feature or dimension of education in the entrepreneurial university.</td></tr>
+              <tr><td>Conceptual model of education</td><td>Propose a conceptual model of the education structure, sometimes tested in one university or faculty.</td></tr>
+              <tr><td>Evaluating entrepreneurial education</td><td>Assess how well entrepreneurial education performs.</td></tr>
+              <tr><td>Education within a wider model</td><td>Treat education as one part of a full entrepreneurial-university model.</td></tr>
+              <tr><td>Effect on students</td><td>Measure the effect of education on students' entrepreneurial competences.</td></tr>
+            </tbody>
+          </table>
+          <p class="small">A study that fits several themes was classed by its main aim.</p>
+        </section>
+
+        <section id="step-b4">
+          <p class="kicker">Systematic review · Step B4</p>
+          <h2>Framework analysis</h2>
+          <p class="aim"><b>Aim:</b> organise what the coding-set documents say into one structured framework.</p>
+          <p>Framework analysis is one of the synthesis methods used in a systematic literature review. Instead of
+            summarising each study separately, the findings of all the studies are charted into a shared framework. Here
+            the starting frame was the three dimensions of entrepreneurship education in a university, <strong>students,
+            faculty and the organisation</strong> (Ghina et al., 2014). The actions found in the 51 coding-set documents
+            were sorted into that frame, alongside the dimensions of the international models (Clark, Gibb, Kirby et al.,
+            the OECD framework and others), and grouped into categories and sub-categories (the coding is described in
+            <a href="#step-c1">Step C1</a>), and each sub-category was matched with a strategy.</p>
+          <p>The result is the conceptual framework of entrepreneurial-university strategies for the education mission:</p>
+          <figure id="fig-framework">
+            <a href="../images/entrepreneurial-strategies/EUS_framework.png" target="_blank" rel="noopener" title="Open full size">
+              <img class="zoomable" src="../images/entrepreneurial-strategies/EUS_framework.png" alt="Conceptual framework for entrepreneurial university strategies"></a>
+            <figcaption><b>Conceptual Framework for Entrepreneurial University Strategies.</b> The result of the framework analysis:
+              dimensions, categories, sub-categories and the matching strategies, as published in the peer-reviewed article. <span class="zoom-hint">Click the image to enlarge it.</span>
+              Click to open full size.</figcaption>
+          </figure>
+        </section>
+
+        <!-- Part C -->
+        <div class="part-head" id="part-c">
+          <p class="part-no">Part C</p>
+          <h2>From texts to strategies</h2>
+          <p>Turning hundreds of scattered recommendations into a short, structured list of strategies.</p>
+        </div>
+
+        <section id="step-c1">
+          <p class="kicker">From texts to strategies · Step C1</p>
+          <h2>Grounded-theory coding</h2>
+          <p class="aim"><b>Aim:</b> let the categories come from the documents, rather than imposing them.</p>
+          <p>The 51 coding-set documents were analysed with <strong>grounded theory</strong> (Strauss &amp; Corbin, 1990),
+            in three rounds of coding. The unit of analysis was an <strong>action</strong>: something a study said a
+            university should do.</p>
+          <div class="step">
+            <div class="step-no">1</div>
+            <div>
+              <h3>Open coding</h3>
+              <p>Actions were pulled out of each document and grouped with similar ones, condensing a large mass of
+                scattered material into concepts.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-no">2</div>
+            <div>
+              <h3>Axial coding</h3>
+              <p>Links were drawn between the concepts; concepts around a shared axis became <strong>sub-categories</strong>
+                and then <strong>main categories</strong>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-no">3</div>
+            <div>
+              <h3>Selective coding</h3>
+              <p>The categories were tied systematically to <strong>dimensions</strong> and told as one story. The
+                dimensions follow the framework for entrepreneurship education in a university context of Ghina et al.
+                (2014): <strong>students, faculty, and the organisation</strong>.</p>
+            </div>
+          </div>
+          <div class="ladder" aria-label="Coding results">
+            <div><b>51</b><span>Documents</span><p>13 theses, 38 articles</p></div>
+            <div><b>21</b><span>Sub-categories</span><p>e.g. student selection, teaching method, workload</p></div>
+            <div><b>7</b><span>Main categories</span><p>e.g. opportunity to learn, motivation to teach</p></div>
+            <div><b>3</b><span>Dimensions</span><p>Students · Faculty · Organisation</p></div>
+          </div>
+          <h3>The coding frame</h3>
+          <div class="table-scroll">
+          <table>
+            <thead><tr><th>Dimension</th><th>Main category</th><th>Sub-categories</th></tr></thead>
+            <tbody>
+              <tr><td>Students</td><td>Ability and motivation to learn</td><td>Student recruitment and selection</td></tr>
+              <tr><td></td><td>Opportunity to learn</td><td>Curriculum content; extracurricular activities; organisational support and grants</td></tr>
+              <tr><td></td><td>Motivation to learn</td><td>Student assessment</td></tr>
+              <tr><td>Faculty</td><td>Better opportunity to learn</td><td>Teaching method; faculty's executive role in teaching</td></tr>
+              <tr><td></td><td>Better ability to teach</td><td>Recruiting teachers; collaboration with external stakeholders; faculty development; facilities and equipment</td></tr>
+              <tr><td></td><td>Better motivation to teach</td><td>Promotion and evaluation; rewards for innovative teaching</td></tr>
+              <tr><td></td><td>Better opportunity to teach</td><td>Workload; freedom in teaching</td></tr>
+              <tr><td>Organisation</td><td>Institutionalising entrepreneurial learning and teaching</td><td>Entrepreneurial education in the university's strategy; institutional capacity; support and collaboration; assessment of learning; evaluation and improvement design</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </section>
+
+        <section id="step-c2">
+          <p class="kicker">From texts to strategies · Step C2</p>
+          <h2>Expert focus group: 23 strategies</h2>
+          <p class="aim"><b>Aim:</b> turn each sub-category into a strategy a university or ministry could adopt.</p>
+          <p>A <strong>focus group of five experts</strong> on the entrepreneurial university reviewed the categories and
+            wrote a matching strategy for each sub-category. The result was <strong>23 strategies</strong>: 6 for
+            students, 10 for faculty and 7 for the organisation. Under each strategy, the actions found in the earlier
+            studies were kept as examples, so the strategies stay linked to the evidence.</p>
+          <p>These 23 strategies were the input to the validation in Part D.</p>
+        </section>
+
+        <!-- Part D -->
+        <div class="part-head" id="part-d">
+          <p class="part-no">Part D</p>
+          <h2>Validation and modelling</h2>
+          <p>Which strategies do experts agree matter, and how do they depend on one another?</p>
+        </div>
+
+        <section id="step-d1">
+          <p class="kicker">Validation and modelling · Step D1</p>
+          <h2>Content validity: from 23 strategies to 15</h2>
+          <p class="aim"><b>Aim:</b> keep only the strategies that experts broadly agree are important.</p>
+          <p>A validation questionnaire listed every strategy, with example actions from the earlier studies in an
+            attachment, and asked: <em>"How much do you think each of the following contributes to the education
+            structure of an entrepreneurial university?"</em> Experts answered on a <strong>five-point scale</strong>, from
+            "a great deal" to "no role", and could propose strategies that were missing. The form also recorded each
+            expert's role (faculty member or entrepreneur), university, academic rank, degree and field.</p>
+          <p>Agreement was measured with <strong>Lawshe's content validity ratio (CVR)</strong>. In words: take the number
+            of experts who rated a strategy as important, subtract half the panel, and divide by half the panel. The ratio
+            runs from −1 (nobody thinks it important) to +1 (everybody does).</p>
+          <div class="eq">
+            <math display="block"><mrow><mi>CVR</mi><mo>=</mo><mfrac><mrow><msub><mi>n</mi><mi>e</mi></msub><mo>−</mo><mfrac><mi>N</mi><mn>2</mn></mfrac></mrow><mfrac><mi>N</mi><mn>2</mn></mfrac></mfrac></mrow></math>
+            <span class="eq-no">(1)</span>
+          </div>
+          <p><var>n<sub>e</sub></var> = number of experts who answered "high" or "very high"; <var>N</var> = total number of
+            experts.</p>
+          <div class="callout">
+            <strong>Worked example.</strong> The panel had <var>N</var> = 8 experts. Lawshe's table gives a minimum CVR of
+            <strong>0.75</strong> for a panel of eight. If 7 of 8 rate a strategy important, CVR = (7 − 4) / 4 = 0.75:
+            kept. If 6 of 8 do, CVR = (6 − 4) / 4 = 0.50: dropped. In practice a strategy needed at least 7 of the 8
+            experts behind it.
+          </div>
+          <h3>Result: 15 strategies kept</h3>
+          <div class="table-scroll">
+          <table>
+            <thead><tr><th>No.</th><th>Strategy</th><th>Dimension</th></tr></thead>
+            <tbody>
+              <tr><td>S1</td><td>Change student admission systems and criteria to reward innovative and entrepreneurial activity and meeting society's needs (especially for graduate studies)</td><td>Students</td></tr>
+              <tr><td>S2</td><td>Design course content around society's needs, with an entrepreneurial approach</td><td>Students</td></tr>
+              <tr><td>S3</td><td>Run extracurricular activities that build students' entrepreneurial skills and competences</td><td>Students</td></tr>
+              <tr><td>S4</td><td>Design new teaching methods suited to society's needs and a knowledge-based economy</td><td>Faculty</td></tr>
+              <tr><td>S5</td><td>Recruit faculty members on entrepreneurial and society-oriented criteria</td><td>Faculty</td></tr>
+              <tr><td>S6</td><td>Redesign faculty development around entrepreneurship and innovation</td><td>Faculty</td></tr>
+              <tr><td>S7</td><td>Give faculty freedom to choose methods, resources and partners for entrepreneurial teaching</td><td>Faculty</td></tr>
+              <tr><td>S8</td><td>Establish and strengthen a specialised unit to manage entrepreneurship education, coordinated with existing bodies (entrepreneurship council, incubator, etc.)</td><td>Organisation</td></tr>
+              <tr><td>S9</td><td>Cooperate with other institutions (Technical and Vocational Training Organization, ACECR, Agricultural Jihad, etc.) on entrepreneurship education through joint agreements</td><td>Organisation</td></tr>
+              <tr><td>S10</td><td>Upgrade educational facilities and technologies for entrepreneurial education</td><td>Faculty</td></tr>
+              <tr><td>S11</td><td>Base faculty promotion and evaluation on entrepreneurial-teaching criteria</td><td>Faculty</td></tr>
+              <tr><td>S12</td><td>Set the university's goals, mission and strategic plans for entrepreneurial education</td><td>Organisation</td></tr>
+              <tr><td>S13</td><td>Make sure all stakeholders (faculty, students, staff) understand the goals of entrepreneurial education and treat them as a priority</td><td>Organisation</td></tr>
+              <tr><td>S14</td><td>Set up a new funding and pay system based on entrepreneurial activity and links with society and industry</td><td>Organisation</td></tr>
+              <tr><td>S15</td><td>Create a system to monitor and evaluate the quality and indicators of the society-oriented, entrepreneurial university in education</td><td>Organisation</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <h3>The 8 strategies that did not reach the cut-off</h3>
+          <ul class="dropped small">
+            <li>New student assessment and grading based on entrepreneurial skills</li>
+            <li>Organisational support and collaboration for students pursuing entrepreneurial-education goals</li>
+            <li>Changing faculty's executive roles in teaching</li>
+            <li>Opening teaching to collaboration with external stakeholders</li>
+            <li>Identifying and rewarding faculty who teach entrepreneurially well</li>
+            <li>Reducing the teaching and research load of faculty who take on new entrepreneurial duties</li>
+            <li>Interdisciplinary cooperation of all fields in entrepreneurship courses</li>
+            <li>Continuous-improvement teams that analyse evaluation evidence</li>
+          </ul>
+          <p class="small">Dropped does not mean unimportant: these strategies did not reach the agreement needed to enter
+            the model.</p>
+        </section>
+
+        <section id="step-d2">
+          <p class="kicker">Validation and modelling · Step D2</p>
+          <h2>Expert pairwise judgements (SSIM)</h2>
+          <p class="aim"><b>Aim:</b> record, for every pair of strategies, whether one helps bring about the other.</p>
+          <p>The education structure of an entrepreneurial university is a complex system: many parts that influence each
+            other directly and indirectly. <strong>Interpretive structural modelling (ISM)</strong>, introduced by Andrew
+            Sage (1977), is designed for exactly that. A group of experts judges how elements
+            are related, and matrix steps turn those judgements into a layered model.</p>
+          <p>The ISM questionnaire was a 15 × 15 grid. For each pair <var>i</var>, <var>j</var>, experts recorded the
+            contextual relation <em>"strategy <var>i</var> influences / leads to strategy <var>j</var>"</em> with one of
+            four symbols:</p>
+          <table class="vaxo">
+            <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td>V</td><td>Strategy <var>i</var> influences strategy <var>j</var></td></tr>
+              <tr><td>A</td><td>Strategy <var>j</var> influences strategy <var>i</var></td></tr>
+              <tr><td>X</td><td>They influence each other (two-way)</td></tr>
+              <tr><td>O</td><td>No relation</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Five experts</strong> on the entrepreneurial university completed the grid. Answers can be combined by
+            consensus (experts agree each cell together) or by majority; this study used the <strong>majority (the mode of
+            the five answers in each cell)</strong>. The result is the structural self-interaction matrix (SSIM).</p>
+        </section>
+
+        <section id="step-d3">
+          <p class="kicker">Validation and modelling · Step D3</p>
+          <h2>Reachability matrix</h2>
+          <p class="aim"><b>Aim:</b> turn the symbols into 0s and 1s, then add the indirect effects.</p>
+          <h3>D3.1 Initial reachability matrix</h3>
+          <p>Each SSIM cell becomes a pair of binary entries:</p>
+          <ul>
+            <li><strong>V</strong>: cell (<var>i</var>, <var>j</var>) = 1 and cell (<var>j</var>, <var>i</var>) = 0.</li>
+            <li><strong>A</strong>: cell (<var>i</var>, <var>j</var>) = 0 and cell (<var>j</var>, <var>i</var>) = 1.</li>
+            <li><strong>X</strong>: both cells = 1.</li>
+            <li><strong>O</strong>: both cells = 0.</li>
+            <li>The diagonal is set to 1 (each strategy reaches itself).</li>
+          </ul>
+          <h3>D3.2 Transitivity check: the final matrix</h3>
+          <p>ISM assumes influence passes along: if A leads to B and B leads to C, then A leads to C. Each such indirect
+            link missing from the initial matrix was added.</p>
+          <div class="callout">
+            <strong>Worked example.</strong> Experts did not say that changing student admission (S1) directly affects
+            course content (S2). But S1 affects stakeholders' understanding of entrepreneurial goals (S13), and S13 affects
+            S2. So in the final matrix S1 → S2 = 1.
+          </div>
+          <p>Each row total is a strategy's <strong>driving power</strong>: how many strategies (itself included) it helps
+            bring about. Each column total is its <strong>dependence</strong>: how many strategies help bring it about.</p>
+          <h3>Final reachability matrix (row strategy influences column strategy)</h3>
+          <div class="table-scroll"><table class="matrix"><thead><tr><th scope="col">From \ to</th>
+<th scope="col">S1</th>
+<th scope="col">S2</th>
+<th scope="col">S3</th>
+<th scope="col">S4</th>
+<th scope="col">S5</th>
+<th scope="col">S6</th>
+<th scope="col">S7</th>
+<th scope="col">S8</th>
+<th scope="col">S9</th>
+<th scope="col">S10</th>
+<th scope="col">S11</th>
+<th scope="col">S12</th>
+<th scope="col">S13</th>
+<th scope="col">S14</th>
+<th scope="col">S15</th>
+<th scope="col" class="tot">Driving power</th></tr></thead><tbody>
+<tr><th scope="row">S1</th><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="tot">11</td></tr>
+<tr><th scope="row">S2</th><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="tot">10</td></tr>
+<tr><th scope="row">S3</th><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="tot">11</td></tr>
+<tr><th scope="row">S4</th><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="tot">10</td></tr>
+<tr><th scope="row">S5</th><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="tot">11</td></tr>
+<tr><th scope="row">S6</th><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="tot">13</td></tr>
+<tr><th scope="row">S7</th><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="tot">9</td></tr>
+<tr><th scope="row">S8</th><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="tot">15</td></tr>
+<tr><th scope="row">S9</th><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="tot">12</td></tr>
+<tr><th scope="row">S10</th><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="tot">10</td></tr>
+<tr><th scope="row">S11</th><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="tot">13</td></tr>
+<tr><th scope="row">S12</th><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="tot">15</td></tr>
+<tr><th scope="row">S13</th><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="tot">14</td></tr>
+<tr><th scope="row">S14</th><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="tot">15</td></tr>
+<tr><th scope="row">S15</th><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="tot">15</td></tr>
+<tr class="dep"><th scope="row">Dependence</th><td class="tot">9</td><td class="tot">15</td><td class="tot">15</td><td class="tot">15</td><td class="tot">15</td><td class="tot">15</td><td class="tot">12</td><td class="tot">4</td><td class="tot">15</td><td class="tot">6</td><td class="tot">13</td><td class="tot">8</td><td class="tot">15</td><td class="tot">15</td><td class="tot">12</td><td></td></tr></tbody></table></div>
+          <p class="small">Source: research findings, report Table 4-4.</p>
+
+        </section>
+
+        <section id="step-d4">
+          <p class="kicker">Validation and modelling · Step D4</p>
+          <h2>Level partitioning</h2>
+          <p class="aim"><b>Aim:</b> sort the strategies into layers, from the ones everything rests on to the ones that
+            follow from the rest.</p>
+          <p>For each strategy, three sets are read from the final matrix:</p>
+          <ul>
+            <li><strong>Reachability set</strong>: the strategy and all strategies it influences (its row).</li>
+            <li><strong>Antecedent set</strong>: the strategy and all strategies that influence it (its column).</li>
+            <li><strong>Intersection</strong>: strategies in both sets.</li>
+          </ul>
+          <p>A strategy whose reachability set equals its intersection does not lead to anything outside its own layer, so
+            it takes the first level. Those strategies are removed and the test is repeated on the rest, until every
+            strategy has a level. It took four rounds (report Tables 4-5 to 4-8).</p>
+          <div class="levels" aria-label="ISM levels">
+            <div class="lvl top"><b>Level 4<small>foundations</small></b><div class="chips"><span class="s"><b>S8</b>Specialised unit</span><span class="s"><b>S12</b>Goals, mission, plans</span><span class="s"><b>S15</b>Monitoring &amp; evaluation</span></div></div>
+            <div class="lvl l3"><b>Level 3</b><div class="chips"><span class="s"><b>S10</b>Facilities &amp; technology</span><span class="s"><b>S11</b>Faculty promotion criteria</span></div></div>
+            <div class="lvl"><b>Level 2</b><div class="chips"><span class="s"><b>S1</b>Student admission</span><span class="s"><b>S7</b>Teaching freedom</span></div></div>
+            <div class="lvl"><b>Level 1<small>outcomes</small></b><div class="chips"><span class="s"><b>S2</b>Content</span><span class="s"><b>S3</b>Extracurricular</span><span class="s"><b>S4</b>Teaching methods</span><span class="s"><b>S5</b>Faculty recruitment</span><span class="s"><b>S6</b>Faculty development</span><span class="s"><b>S9</b>Partner institutions</span><span class="s"><b>S13</b>Shared understanding</span><span class="s"><b>S14</b>Funding &amp; pay</span></div></div>
+          </div>
+          <p>Level 1 strategies were found first; Level 4 strategies were found last and sit at the base of the chain of
+            influence. The report draws Level 4 at the top of the model because those strategies act on all the others.</p>
+        </section>
+
+        <section id="step-d5">
+          <p class="kicker">Validation and modelling · Step D5</p>
+          <h2>MICMAC analysis: drivers and linkage strategies</h2>
+          <p class="aim"><b>Aim:</b> show which strategies push the system and which are pushed by it.</p>
+          <p>MICMAC (cross-impact matrix multiplication applied to classification) places each strategy on a chart by its
+            driving power and dependence from the final matrix. The cut-off line is usually half the number of elements,
+            rounded: with 15 strategies, <strong>7</strong>. That splits the chart into four clusters.</p>
+          <div class="audiences">
+            <div><h3>I · Autonomous</h3><p>Low driving power, low dependence: loosely connected to the system. <strong>None.</strong></p></div>
+            <div><h3>II · Dependent</h3><p>Low driving power, high dependence: results of the others. <strong>None.</strong></p></div>
+            <div><h3>III · Linkage</h3><p>High driving power and high dependence: any action on them affects the others and feeds back on itself. <strong>13 of 15.</strong></p></div>
+            <div><h3>IV · Drivers</h3><p>High driving power, low dependence: changes here set off the rest. <strong>S8 and S10.</strong></p></div>
+          </div>
+          <figure>
+            <div class="micmac"><svg viewBox="0 0 560 460" role="img" aria-labelledby="micmac-t"><title id="micmac-t">Driving power and dependence of the 15 strategies</title>
+<rect x="238.125" y="20.0" width="201.875" height="201.875" class="q-link"/>
+<rect x="60.0" y="20.0" width="178.125" height="201.875" class="q-drive"/>
+<line class="grid" x1="60.0" x2="440.0" y1="400.0" y2="400.0"/><text class="tick" x="52.0" y="404.0" text-anchor="end">0</text>
+<line class="grid" y1="400.0" y2="20.0" x1="60.0" x2="60.0"/><text class="tick" y="418.0" x="60.0" text-anchor="middle">0</text>
+<line class="grid" x1="60.0" x2="440.0" y1="352.5" y2="352.5"/><text class="tick" x="52.0" y="356.5" text-anchor="end">2</text>
+<line class="grid" y1="400.0" y2="20.0" x1="107.5" x2="107.5"/><text class="tick" y="418.0" x="107.5" text-anchor="middle">2</text>
+<line class="grid" x1="60.0" x2="440.0" y1="305.0" y2="305.0"/><text class="tick" x="52.0" y="309.0" text-anchor="end">4</text>
+<line class="grid" y1="400.0" y2="20.0" x1="155.0" x2="155.0"/><text class="tick" y="418.0" x="155.0" text-anchor="middle">4</text>
+<line class="grid" x1="60.0" x2="440.0" y1="257.5" y2="257.5"/><text class="tick" x="52.0" y="261.5" text-anchor="end">6</text>
+<line class="grid" y1="400.0" y2="20.0" x1="202.5" x2="202.5"/><text class="tick" y="418.0" x="202.5" text-anchor="middle">6</text>
+<line class="grid" x1="60.0" x2="440.0" y1="210.0" y2="210.0"/><text class="tick" x="52.0" y="214.0" text-anchor="end">8</text>
+<line class="grid" y1="400.0" y2="20.0" x1="250.0" x2="250.0"/><text class="tick" y="418.0" x="250.0" text-anchor="middle">8</text>
+<line class="grid" x1="60.0" x2="440.0" y1="162.5" y2="162.5"/><text class="tick" x="52.0" y="166.5" text-anchor="end">10</text>
+<line class="grid" y1="400.0" y2="20.0" x1="297.5" x2="297.5"/><text class="tick" y="418.0" x="297.5" text-anchor="middle">10</text>
+<line class="grid" x1="60.0" x2="440.0" y1="115.0" y2="115.0"/><text class="tick" x="52.0" y="119.0" text-anchor="end">12</text>
+<line class="grid" y1="400.0" y2="20.0" x1="345.0" x2="345.0"/><text class="tick" y="418.0" x="345.0" text-anchor="middle">12</text>
+<line class="grid" x1="60.0" x2="440.0" y1="67.5" y2="67.5"/><text class="tick" x="52.0" y="71.5" text-anchor="end">14</text>
+<line class="grid" y1="400.0" y2="20.0" x1="392.5" x2="392.5"/><text class="tick" y="418.0" x="392.5" text-anchor="middle">14</text>
+<line class="grid" x1="60.0" x2="440.0" y1="20.0" y2="20.0"/><text class="tick" x="52.0" y="24.0" text-anchor="end">16</text>
+<line class="grid" y1="400.0" y2="20.0" x1="440.0" x2="440.0"/><text class="tick" y="418.0" x="440.0" text-anchor="middle">16</text>
+<line class="cut" x1="238.125" x2="238.125" y1="400.0" y2="20.0"/><line class="cut" y1="221.875" y2="221.875" x1="60.0" x2="440.0"/>
+<text class="qlab" x="149.0625" y="34.25" text-anchor="middle">IV · Drivers</text>
+<text class="qlab" x="339.0625" y="34.25" text-anchor="middle">III · Linkage</text>
+<text class="qlab" x="149.0625" y="385.75" text-anchor="middle">I · Autonomous</text>
+<text class="qlab" x="339.0625" y="385.75" text-anchor="middle">II · Dependent</text>
+<text class="axlabel" x="250.0" y="446" text-anchor="middle">Dependence (how many strategies help bring it about)</text>
+<text class="axlabel" transform="translate(16 210.0) rotate(-90)" text-anchor="middle">Driving power (how many strategies it helps bring about)</text>
+<circle class="pt" cx="273.8" cy="138.8" r="6"><title>S1: dependence 9, driving power 11</title></circle><text class="plab" x="283.8" y="142.8" text-anchor="start">S1</text>
+<circle class="pt" cx="416.2" cy="162.5" r="6"><title>S2, S4: dependence 15, driving power 10</title></circle><text class="plab" x="406.2" y="166.5" text-anchor="end">S2, S4</text>
+<circle class="pt" cx="416.2" cy="138.8" r="6"><title>S3, S5: dependence 15, driving power 11</title></circle><text class="plab" x="406.2" y="142.8" text-anchor="end">S3, S5</text>
+<circle class="pt" cx="416.2" cy="91.2" r="6"><title>S6: dependence 15, driving power 13</title></circle><text class="plab" x="406.2" y="95.2" text-anchor="end">S6</text>
+<circle class="pt" cx="345.0" cy="186.2" r="6"><title>S7: dependence 12, driving power 9</title></circle><text class="plab" x="355.0" y="190.2" text-anchor="start">S7</text>
+<circle class="pt drv" cx="155.0" cy="43.8" r="6"><title>S8: dependence 4, driving power 15</title></circle><text class="plab" x="165.0" y="47.8" text-anchor="start">S8</text>
+<circle class="pt" cx="416.2" cy="115.0" r="6"><title>S9: dependence 15, driving power 12</title></circle><text class="plab" x="406.2" y="119.0" text-anchor="end">S9</text>
+<circle class="pt drv" cx="202.5" cy="162.5" r="6"><title>S10: dependence 6, driving power 10</title></circle><text class="plab" x="212.5" y="166.5" text-anchor="start">S10</text>
+<circle class="pt" cx="368.8" cy="91.2" r="6"><title>S11: dependence 13, driving power 13</title></circle><text class="plab" x="358.8" y="95.2" text-anchor="end">S11</text>
+<circle class="pt" cx="250.0" cy="43.8" r="6"><title>S12: dependence 8, driving power 15</title></circle><text class="plab" x="260.0" y="47.8" text-anchor="start">S12</text>
+<circle class="pt" cx="416.2" cy="67.5" r="6"><title>S13: dependence 15, driving power 14</title></circle><text class="plab" x="406.2" y="71.5" text-anchor="end">S13</text>
+<circle class="pt" cx="416.2" cy="43.8" r="6"><title>S14: dependence 15, driving power 15</title></circle><text class="plab" x="406.2" y="47.8" text-anchor="end">S14</text>
+<circle class="pt" cx="345.0" cy="43.8" r="6"><title>S15: dependence 12, driving power 15</title></circle><text class="plab" x="355.0" y="47.8" text-anchor="start">S15</text>
+</svg></div>
+            <figcaption><b>Driving power vs. dependence of the 15 strategies.</b> Dashed lines mark the cut-off at 7.
+              Orange: driver strategies. For example, S10 (facilities and technology) has driving power 10 and dependence 6,
+              so it is a driver; S7 (teaching freedom) has 9 and 12, so it is a linkage strategy.</figcaption>
+          </figure>
+          <div class="callout">
+            <strong>What this means for policy.</strong> No strategy stands apart and none is a pure outcome. Most are
+            linkage strategies: they affect each other strongly. Working on a few in isolation will not deliver the
+            education mission; policy makers need a <strong>systemic, not linear,</strong> approach that moves all of them
+            together.
+          </div>
+        </section>
+
+        <section id="step-d6">
+          <p class="kicker">Validation and modelling · Step D6</p>
+          <h2>The ISM model</h2>
+          <p class="aim"><b>Aim:</b> draw the final structure, and check it makes sense.</p>
+          <ol>
+            <li><strong>Conical matrix.</strong> The final matrix is re-ordered so strategies on the same level sit together
+              in rows and columns.</li>
+            <li><strong>Digraph.</strong> Each relation becomes an arrow from <var>i</var> to <var>j</var>. Transitive
+              (indirect) arrows are then removed, leaving only direct links. The digraph was drawn in Lucidchart.</li>
+            <li><strong>ISM model.</strong> The nodes are replaced with short strategy names, giving the final model.</li>
+            <li><strong>Consistency check.</strong> The model is reviewed for conceptual inconsistencies and corrected where needed.</li>
+          </ol>
+          <figure id="fig-ism-method">
+            <img class="zoomable" src="../images/entrepreneurial-strategies/ISM.png" alt="Interpretive structural model of the strategies in four levels, with arrows showing which strategies drive which">
+            <figcaption><b>The ISM model.</b> The final model in four levels. Arrows show which strategies drive which:
+              the Level IV strategies at the bottom drive the levels above them. <span class="zoom-hint">Click the image to enlarge it.</span>
+              <span class="num-note"><b>Note on numbering.</b> The strategy numbers in the figure follow the published
+                article; this page uses the S-numbers of the report. Figure → page: 1 = S14, 2 = S4, 3 = S2, 4 = S3, 5 = S5,
+                6 = S6, 7 = S1, 8 = S11, 9 = S7, 10 = S10, 11 = S8, 12 = S13, 13 = S9, 14 = S12, 15 = S15.</span></figcaption>
+          </figure>
+          <h3>Reading the model</h3>
+          <ul class="findings">
+            <li><strong>Level 4 (S8, S12, S15)</strong>, a specialised unit, clear goals and plans, and a monitoring
+              system, influence all the others and reinforce one another.</li>
+            <li><strong>Level 3 (S10, S11)</strong> are shaped by the three Level 4 strategies. Faculty promotion criteria
+              (S11) also feed back into goals (S12) and monitoring (S15).</li>
+            <li><strong>Level 2: teaching freedom (S7)</strong> is shaped by both Level 3 strategies and directly affects
+              every Level 1 strategy except funding (S14), in both directions with S3, S5, S6, S9 and S13.</li>
+            <li><strong>Level 2: student admission (S1)</strong> ranks higher than expected. It affects content, teaching
+              methods, extracurricular activities and faculty recruitment, and is in two-way relations with S6, S9, S13 and
+              S14.</li>
+            <li><strong>Funding and pay (S14)</strong> sits on Level 1 but directly drives the specialised unit (S8).</li>
+          </ul>
+        </section>
+
+        <!-- Part E -->
+        <div class="part-head" id="part-e">
+          <p class="part-no">Part E</p>
+          <h2>Reality check</h2>
+          <p>What universities were actually doing, and how the results reached policy.</p>
+        </div>
+
+        <section id="step-e1">
+          <p class="kicker">Reality check · Step E1</p>
+          <h2>Five-university case study</h2>
+          <p class="aim"><b>Aim:</b> answer research question 2: have universities taken systematic action on each strategy?</p>
+          <p>An <strong>applied, survey-type</strong> study. It drew on a 2019 (1398) study built on the <strong>OECD
+            Guiding Framework for Entrepreneurial Universities</strong> (OECD, 2012), which covers the main dimensions of an
+            entrepreneurial university, education among them. A questionnaire was built on that framework.</p>
+          <h3>Data collection</h3>
+          <ul>
+            <li><strong>Semi-structured interviews</strong> with a representative of each university who knew its
+              entrepreneurial activities. NRISP sent a letter to each university president, who nominated the
+              representative.</li>
+            <li><strong>University strategic documents</strong>, read alongside the interviews.</li>
+          </ul>
+          <h3>Choosing the universities</h3>
+          <p>The sample was chosen for variety of specialisation; all five are active in entrepreneurship.</p>
+          <table class="uni-table">
+            <thead><tr><th>University</th><th>Type</th></tr></thead>
+            <tbody>
+              <tr><td>University of Kashan</td><td>Comprehensive</td></tr>
+              <tr><td>Shahid Beheshti University</td><td>Comprehensive</td></tr>
+              <tr><td>Amirkabir University of Technology</td><td>Engineering</td></tr>
+              <tr><td>Sharif University of Technology</td><td>Engineering</td></tr>
+              <tr><td>Allameh Tabataba'i University</td><td>Humanities</td></tr>
+            </tbody>
+          </table>
+          <h3>Analysis</h3>
+          <p>For each of the 15 strategies, the five universities were compared side by side in a table, marking for each
+            question whether the answer was yes (<span class="key-mark">✓</span>), no (<span class="key-mark">×</span>) or
+            not given (<span class="key-mark">–</span>), with notes on what the university had in place. The study looked
+            at <em>whether</em> systematic action existed, not at the full range of actions.</p>
+          <div class="callout grey">
+            <strong>Example: S8, a specialised unit.</strong> Amirkabir has a Technology and Innovation Development Centre
+            that coordinates entrepreneurial activity; at Kashan, Sharif and Allameh Tabataba'i the task sits with a
+            technology council, a council of research managers and an entrepreneurship and career-guidance committee. None
+            of these units deals with instructional design for entrepreneurship, so none of the five had taken effective
+            action on this strategy.
+          </div>
+          <h3>What the case study found</h3>
+          <ul class="findings">
+            <li>The universities had acted on research and entrepreneurship, but <strong>the education mission had received little attention</strong>.</li>
+            <li>Several strategies (student admission, faculty promotion, faculty recruitment, pay) <strong>cannot be fully realised by a university alone</strong>: they depend on rules set by the Ministry of Science, Research and Technology and the Supreme Council of the Cultural Revolution.</li>
+            <li>Entrepreneurship courses were offered everywhere, but there was <strong>no clear evidence of their effectiveness</strong>; only one university measured progress with clear key indicators.</li>
+          </ul>
+        </section>
+
+        <section id="step-e2">
+          <p class="kicker">Reality check · Step E2</p>
+          <h2>From findings to policy</h2>
+          <p class="aim"><b>Aim:</b> put the results in a form decision-makers can use.</p>
+          <p>The findings were condensed into a <strong>policy brief</strong> (Winter 2021) with an executive summary, the
+            15 strategies, the influence chart and the ISM model, and an annex mapping all 23 strategies to their dimensions
+            and categories. Its main message: avoid a linear approach; act on all strategies together, and coordinate
+            action at <strong>two levels of governance</strong>, universities and the bodies above them. The research also
+            produced the two peer-reviewed articles listed on the <a href="entrepreneurial_university_strategies.html#research">Findings</a>
+            tab, and fed the <a href="entrepreneurial_university_project.html">national policy project</a>: its two documents and the workshop series.</p>
+        </section>
+
+        <!-- Summary -->
+        <section id="summary">
+          <p class="kicker">Reference</p>
+          <h2>All methods in one table</h2>
+          <div class="table-scroll">
+          <table>
+            <thead><tr><th>Step</th><th>Method</th><th>Data / participants</th><th>Rule or tool</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td>B1–B2</td><td>Systematic review</td><td>5 Iranian databases, Aug 2019 – Feb 2020</td><td>Keywords in title/abstract/keywords; 3 filters; COREQ relevance grading; codes A/B/C</td><td>253 → 70 review set, 51 coding set</td></tr>
+              <tr><td>B4</td><td>Framework analysis</td><td>51 documents</td><td>Students / faculty / organisation frame (Ghina et al., 2014)</td><td>Conceptual framework of strategies</td></tr>
+              <tr><td>C1</td><td>Grounded theory</td><td>51 documents</td><td>Open, axial, selective coding; Ghina et al. (2014) dimensions</td><td>21 sub-categories, 7 main categories, 3 dimensions</td></tr>
+              <tr><td>C2</td><td>Focus group</td><td>5 experts</td><td>One strategy per sub-category</td><td>23 strategies</td></tr>
+              <tr><td>D1</td><td>Content validity</td><td>8 experts, 5-point scale</td><td>Lawshe's CVR ≥ 0.75</td><td>15 strategies</td></tr>
+              <tr><td>D2</td><td>SSIM</td><td>5 experts, 15 × 15 grid</td><td>V, A, X, O; majority (mode)</td><td>Structural self-interaction matrix</td></tr>
+              <tr><td>D3</td><td>Reachability matrix</td><td>SSIM</td><td>Binary rules; transitivity</td><td>Driving power and dependence</td></tr>
+              <tr><td>D4</td><td>Level partitioning</td><td>Final matrix</td><td>Reachability = intersection</td><td>4 levels</td></tr>
+              <tr><td>D5</td><td>MICMAC</td><td>Final matrix</td><td>Cut-off 7</td><td>2 drivers, 13 linkage strategies</td></tr>
+              <tr><td>D6</td><td>ISM model</td><td>Conical matrix, digraph</td><td>Remove transitive links; consistency check</td><td>Final ISM model</td></tr>
+              <tr><td>E1</td><td>Case study (survey)</td><td>5 universities; interviews + strategy documents</td><td>OECD (2012) framework; ✓ / × / –</td><td>Gaps per strategy</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </section>
+
+        <nav class="next-tab" aria-label="Previous and next tab"><a href="entrepreneurial_university_strategies.html">&larr; Findings</a><a href="entrepreneurial_university_strategies_references.html">Sources &amp; references &rarr;</a></nav>
+      </article>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <div>&copy; 2025 Mojgan Samandar. All rights reserved.</div>
+        <div class="cite">Educational Strategies for Entrepreneurial Universities • Research report, NRISP, 2021</div>
+      </div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../index.html#content-contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Highlight the current section in the contents rail
+    const links = [...document.querySelectorAll('.toc ol a[href^="#"]')];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    links.forEach(l => { const s = document.querySelector(l.getAttribute('href')); if (s) spy.observe(s); });
+  </script>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+    <div class="bar">
+      <button type="button" id="lb-zoom">Actual size</button>
+      <button type="button" id="lb-close" aria-label="Close">Close ×</button>
+    </div>
+    <div class="stage"><img id="lb-img" alt=""></div>
+  </dialog>
+  <script>
+    // Click any image marked .zoomable to see it enlarged; click again or "Actual size" for full resolution
+    (function () {
+      const dlg = document.getElementById('lightbox'), img = document.getElementById('lb-img');
+      const zoomBtn = document.getElementById('lb-zoom');
+      const setFull = (on) => { dlg.classList.toggle('full', on); zoomBtn.textContent = on ? 'Fit to screen' : 'Actual size'; };
+      document.querySelectorAll('img.zoomable').forEach((el) => {
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        const open = (e) => {
+          e.preventDefault();
+          img.src = el.currentSrc || el.src; img.alt = el.alt;
+          setFull(false); dlg.showModal();
+        };
+        el.addEventListener('click', open);
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
+      });
+      img.addEventListener('click', () => setFull(!dlg.classList.contains('full')));
+      zoomBtn.addEventListener('click', () => setFull(!dlg.classList.contains('full')));
+      document.getElementById('lb-close').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.classList.contains('stage')) dlg.close(); });
+    })();
+  </script>
+</body>
+
+</html>

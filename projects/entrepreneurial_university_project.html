@@ -9,6 +9,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles/report.css">
+  <style>
+    .doc-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 18px 0 8px; }
+    .doc-card { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden;
+      background: #fff; text-decoration: none; color: inherit; transition: box-shadow .2s, transform .2s; }
+    .doc-card:hover { box-shadow: 0 10px 28px rgba(6, 53, 86, .14); transform: translateY(-2px); }
+    .doc-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center; display: block;
+      border-bottom: 1px solid var(--rule); background: #f6f9fb; }
+    .doc-card img.contain { object-fit: contain; background: #fff; padding: 10px; box-sizing: border-box; }
+    .doc-card div { padding: 16px 18px 18px; }
+    .doc-card .label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
+    .doc-card h3 { margin: 6px 0 8px; font-size: 18px; line-height: 1.35; color: var(--brand-dark); }
+    .doc-card p { margin: 0 0 10px; font-size: 14.5px; color: var(--ink-2); }
+    .doc-card .go { font-weight: 600; font-size: 14.5px; color: var(--brand); }
+    @media (max-width: 760px) { .doc-cards { grid-template-columns: 1fr; } }
+  </style>
 </head>
 
 <body>
@@ -33,7 +48,7 @@
   <main>
 
     <!-- Title band -->
-    <section class="title-band">
+    <section class="title-band compact">
       <div class="wrap">
         <img class="cover" src="../images/entrepreneurial-university.jpg" alt="Entrepreneurial university">
         <div>
@@ -54,6 +69,9 @@
           <p class="meta-row">
             <span><span class="meta-label">Facilitated by:</span> National Research Institute for Science Policy (NRISP)</span>
           </p>
+          <p class="meta-row">
+            <span><span class="meta-label">Lead investigator:</span> Mojgan Samandar</span>
+          </p>
 
           <p class="lede">
             A ministry-commissioned initiative to accelerate the transition of universities toward stronger engagement
@@ -62,8 +80,9 @@
           </p>
 
           <div class="actions">
-            <a class="btn" href="https://nrisp.ac.ir/society-oriented-and-entrepreneurship-in-universities/" target="_blank" rel="noopener">Initiative Page (NRISP)</a>
-            <a class="btn ghost" href="#research">View Research Articles</a>
+            <a class="btn" href="https://nrisp.ac.ir/wp-content/uploads/2021/11/bayanie.pdf" target="_blank" rel="noopener">Policy Document 1 (PDF)</a>
+            <a class="btn" href="https://nrisp.ac.ir/wp-content/uploads/2021/11/1592977890-.pdf" target="_blank" rel="noopener">Policy Document 2 (PDF)</a>
+            <a class="btn ghost" href="https://nrisp.ac.ir/society-oriented-and-entrepreneurship-in-universities/" target="_blank" rel="noopener">NRISP Page: Articles &amp; Events</a>
           </div>
         </div>
       </div>
@@ -90,8 +109,8 @@
           <li><a href="#policy">Policy Context</a></li>
           <li><a href="#outputs">Project Outputs</a></li>
           <li><a href="#events">Workshops &amp; Seminars</a></li>
+          <li><a href="#documents">The Two Policy Documents</a></li>
           <li><a href="#research">Research Articles</a></li>
-          <li><a href="#figures">Figures</a></li>
         </ol>
         <a class="pdf" href="https://nrisp.ac.ir/society-oriented-and-entrepreneurship-in-universities/" target="_blank" rel="noopener">NRISP Page &rarr;</a>
       </nav>
@@ -108,6 +127,12 @@
             <strong>society-oriented and entrepreneurial university model</strong> by translating high-level policy
             vision into actionable documents and implementation support.
           </p>
+          <div class="callout">
+            <strong>Companion research project.</strong> The evidence behind the education strand of these documents came
+            from a parallel research project: a review of international models and 253 Iranian studies, and three expert panels that identified 15
+            strategies for the education mission and how they depend on each other.
+            <a href="entrepreneurial_university_strategies.html">Educational Strategies for Entrepreneurial Universities &rarr;</a>
+          </div>
 
           <h3>What the project aimed to achieve</h3>
           <ul class="findings">
@@ -140,6 +165,12 @@
                 <li>Benchmarked global entrepreneurial university models and extracted transferable strategic pillars.</li>
                 <li>Drafted the initial set of “society-oriented &amp; entrepreneurial university” strategies based on academic and policy review.</li>
               </ul>
+              <p class="small"><strong>Read more:</strong> the research and strategy architecture behind this phase is explained
+                in full in the companion project
+                <a href="entrepreneurial_university_strategies.html">Educational Strategies for Entrepreneurial Universities &rarr;</a>.
+                It is also published in two peer-reviewed articles:
+                <a href="https://journal.irphe.ac.ir/article_703054.html?lang=en" target="_blank" rel="noopener">Article 1</a> and
+                <a href="https://sspp.iranjournals.ir/article_697072.html" target="_blank" rel="noopener">Article 2</a>.</p>
             </div>
           </div>
 
@@ -239,7 +270,7 @@
             <li>
               <div>
                 <span class="label">National Document 1</span>
-                <!-- بیانیه آینده دانشگاه‌ها در ایران؛ جامعه‌محوری و کارآفرینی -->
+                <!-- Statement: The Future of Universities in Iran: Society-Orientation and Entrepreneurship -->
                 <span class="desc">National statement defining the strategic direction and expected transformation of universities.</span>
               </div>
               <a class="more" href="https://nrisp.ac.ir/wp-content/uploads/2021/11/bayanie.pdf" target="_blank" rel="noopener">Link to the document &rarr;</a>
@@ -247,7 +278,7 @@
             <li>
               <div>
                 <span class="label">National Document 2</span>
-                <!-- طرح تحول همکاری‌های دانشگاه‌ها و موسسات آموزشی، پژوهشی و فناوری با جامعه و صنعت -->
+                <!-- Transformation plan for collaboration of universities and education, research and technology institutes with society and industry -->
                 <span class="desc">Executive transformation plan describing collaboration structures between universities/institutes and society/industry.</span>
               </div>
               <a class="more" href="https://nrisp.ac.ir/wp-content/uploads/2021/11/1592977890-.pdf" target="_blank" rel="noopener">Link to the document &rarr;</a>
@@ -299,6 +330,34 @@
           </p>
         </section>
 
+        <!-- The two policy documents -->
+        <section id="documents">
+          <p class="kicker">Published outcome</p>
+          <h2>The Two Policy Documents</h2>
+          <p>The project ended in two national policy documents, published by the Ministry of Science, Research and
+            Technology of Iran.</p>
+          <div class="doc-cards">
+            <a class="doc-card" href="https://nrisp.ac.ir/wp-content/uploads/2021/11/bayanie.pdf" target="_blank" rel="noopener">
+              <img src="../images/msrt-doc1-future-of-universities.jpg" alt="Graduates in caps and gowns at a university ceremony (photo from the statement)" loading="lazy">
+              <div>
+                <span class="label">National Document 1 · Statement</span>
+                <h3>The Future of Universities in Iran: Society-Oriented and Entrepreneurial</h3>
+                <p>Ministry of Science, Research and Technology, with NRISP · 2020 · 44 pages (in Persian)</p>
+                <span class="go">Open the document (PDF) &rarr;</span>
+              </div>
+            </a>
+            <a class="doc-card" href="https://nrisp.ac.ir/wp-content/uploads/2021/11/1592977890-.pdf" target="_blank" rel="noopener">
+              <img class="contain" src="../images/msrt-doc2-transformation-plan-emblem.png" alt="Emblem of the transformation plan: a tree linking university and industry inside circular arrows" loading="lazy">
+              <div>
+                <span class="label">National Document 2 · Executive plan</span>
+                <h3>Transformation Plan for Collaboration of Universities and Education, Research and Technology Institutes with Society and Industry</h3>
+                <p>Ministry of Science, Research and Technology, Office of Relations with Society and Industry · 2020 · 35 pages (in Persian)</p>
+                <span class="go">Open the document (PDF) &rarr;</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
         <!-- Research articles -->
         <section id="research">
           <p class="kicker">Publications</p>
@@ -307,7 +366,7 @@
             <li>
               <div>
                 <span class="label">Article 1</span>
-                <b>Strategies to Fulfill the Mission of Education in an Entrepreneurial University in Iran</b>
+                <b>Strategies to Fulfill the Mission of Education in the Entrepreneurial University: A Framework Synthesis and Focus Group Study</b>
                 <span class="desc">Systematic review + framework synthesis + focus group (strategy identification)</span>
               </div>
               <a class="more" href="https://journal.irphe.ac.ir/article_703054.html?lang=en" target="_blank" rel="noopener">Link to the article &rarr;</a>
@@ -326,20 +385,8 @@
             These publications are research outputs linked to the broader national policy project. They provide analytical
             structure (strategy frameworks and dependency modeling) to support implementation planning.
           </p>
-        </section>
-
-        <!-- Figures -->
-        <section id="figures">
-          <p class="kicker">Charts</p>
-          <h2>Figures</h2>
-          <figure>
-            <img src="../images/EUS_framework.png" alt="Conceptual framework for entrepreneurial university strategies">
-            <figcaption><b>Figure 1. Conceptual Framework for Entrepreneurial University Strategies.</b></figcaption>
-          </figure>
-          <figure>
-            <img src="../images/ISM.png" alt="Interpretive structural model of the strategies">
-            <figcaption><b>Figure 2. Framework / ISM Model.</b></figcaption>
-          </figure>
+          <p class="small">The findings and methods of this research are set out in full on the companion project page:
+            <a href="entrepreneurial_university_strategies.html">Educational Strategies for Entrepreneurial Universities &rarr;</a></p>
         </section>
 
         <div class="read-full">
@@ -367,6 +414,12 @@
           <a href="../projects.html">See All Projects</a>
         </div>
         <div class="cards">
+          <a class="card" href="entrepreneurial_university_strategies.html">
+            <img src="../images/entrepreneurial-strategies/ISM.png" alt="Interpretive structural model (ISM) of the educational strategies for entrepreneurial universities, in four levels" style="object-fit:contain;background:#fff;border:1px solid #e3e9ee">
+            <span class="cat">Higher Education Policy</span>
+            <h3>Educational Strategies for Entrepreneurial Universities</h3>
+            <span class="info">Systematic Review, Focus Group, ISM</span>
+          </a>
           <a class="card" href="labor_market.html">
             <img src="../images/canadaLaborMarket1.png" alt="Labour market for economics graduates">
             <span class="cat">Labour Markets</span>
