@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Two overlapping bell curves separated by Cohen's d, next to a two-by-two confusion matrix">
+  <rect width="640" height="360" fill="#f3f6fb"/>
+  <line x1="40" y1="290" x2="360" y2="290" stroke="#bfcde0" stroke-width="1.5"/>
+  <path d="M40 290 C95 290 105 120 140 120 C175 120 185 290 240 290" fill="#2a74ab" fill-opacity=".18" stroke="#2a74ab" stroke-width="3"/>
+  <path d="M160 290 C215 290 225 120 260 120 C295 120 305 290 360 290" fill="#d97706" fill-opacity=".18" stroke="#d97706" stroke-width="3"/>
+  <line x1="140" y1="104" x2="260" y2="104" stroke="#0b1030" stroke-width="2"/>
+  <path d="M140 98 V110 M260 98 V110" stroke="#0b1030" stroke-width="2"/>
+  <text x="200" y="92" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="26" fill="#0b1030">d</text>
+  <g font-family="Inter,Segoe UI,sans-serif" font-weight="700" text-anchor="middle">
+    <rect x="410" y="110" width="80" height="80" rx="6" fill="#0b7e72"/>
+    <rect x="496" y="110" width="80" height="80" rx="6" fill="#f4d9b0"/>
+    <rect x="410" y="196" width="80" height="80" rx="6" fill="#f4d9b0"/>
+    <rect x="496" y="196" width="80" height="80" rx="6" fill="#0b7e72"/>
+    <text x="450" y="158" font-size="22" fill="#fff">TP</text>
+    <text x="536" y="158" font-size="22" fill="#8a4b06">FP</text>
+    <text x="450" y="244" font-size="22" fill="#8a4b06">FN</text>
+    <text x="536" y="244" font-size="22" fill="#fff">TN</text>
+    <text x="493" y="96" font-size="14" fill="#4a5072" font-weight="600">Diagnosis</text>
+  </g>
+</svg>
