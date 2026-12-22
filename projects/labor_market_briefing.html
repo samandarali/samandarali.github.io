@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data briefing: Labour Market Landscape for Economics Graduates in Canada</title>
+  <meta name="description" content="Labour Market Landscape for Economics Graduates in Canada: web-scraping and NLP analysis of 996 Indeed.ca job postings. Published in Canadian Public Policy, 2025.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/report.css">
+  <style>
+    /* five-stage methodology */
+    .stages { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 0; margin: 18px 0 28px; }
+    .stages li { margin: 0; border: 1px solid #dbe6ef; border-top: 3px solid var(--brand); border-radius: 8px; padding: 12px; font-size: 13.5px; line-height: 1.4; }
+    .stages b { display: block; color: var(--brand-dark); font-size: 14.5px; margin-bottom: 4px; }
+    .stages em { display: block; font-style: normal; font-weight: 600; margin-top: 6px; }
+    #methodology .step ul { margin-top: 0; }
+    details.more { border: 1px solid #dbe6ef; border-radius: 8px; padding: 10px 16px; margin: 4px 0 18px; }
+    details.more summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--brand); }
+    details.more[open] summary { margin-bottom: 10px; }
+    .flowline { list-style: none; padding: 0; margin: 0 0 18px; counter-reset: f; }
+    .flowline li { counter-increment: f; position: relative; margin: 0; padding: 0 0 14px 40px; font-size: 16px; }
+    .flowline li::before { content: counter(f); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+    .flowline li:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 29px; bottom: 0; width: 2px; background: #cfdde8; }
+    /* compact briefing layout */
+    .dense { font-size: 15.5px; line-height: 1.55; }
+    .dense section { margin-bottom: 40px; }
+    .dense h2 { font-size: 26px; margin-bottom: 12px; }
+    .dense h3 { font-size: 18px; margin: 22px 0 6px; }
+    .dense h4 { font-size: 16px; margin: 14px 0 4px; }
+    .dense p, .dense ul, .dense ol { margin-top: 0; margin-bottom: 10px; }
+    .dense li { margin-bottom: 3px; }
+    .dense .small { font-size: 14px; }
+    .dense table { font-size: 14px; line-height: 1.4; margin: 4px 0 14px; }
+    .dense th { font-size: 11.5px; letter-spacing: .04em; padding: 6px 10px 6px 0; }
+    .dense td { padding: 6px 10px 6px 0; }
+    .dense .bar { padding: 4px 0; font-size: 14.5px; }
+    .dense .bars { margin: 4px 0 12px; }
+    .dense figure { margin: 14px auto 18px; max-width: 600px; }
+    .dense figcaption { font-size: 13.5px; margin-top: 6px; padding-top: 6px; }
+    .dense .callout { padding: 10px 14px; margin: 12px 0; font-size: 14.5px; }
+    .dense .step { padding: 16px 0 2px; }
+    .dense .step h3 { margin-top: 4px; }
+    .dense .findings li { padding-top: 9px; padding-bottom: 9px; margin: 0; }
+    .dense .funnel { margin: 6px 0 12px; }
+    .dense .funnel b { font-size: 24px; }
+    .dense .funnel div { padding: 9px 14px; }
+    .dense .flowline li { font-size: 15px; padding-bottom: 9px; }
+    @media (max-width: 1000px) { .stages { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .stages { grid-template-columns: 1fr; } }
+  </style>
+</head>
+
+<body class="has-tabs">
+
+  <!-- Utility bar -->
+  <div class="utility" id="top">
+    <a href="../index.html">Home</a><span>|</span><a href="../projects.html">Projects</a><span>|</span><a href="../index.html#content-contact">Contact</a>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="wrap">
+      <a class="back" href="../projects.html" aria-label="Back to Portfolio">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+        Back to Portfolio
+      </a>
+      <a class="wordmark" href="../index.html"><b>Mojgan Samandar</b><small>Research</small></a>
+      <div class="right"><a href="../projects.html">All projects</a></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Title band: thumbnail + headline + metadata -->
+    <section class="title-band hero-network">
+      <div class="wrap">
+        <div>
+          <h1>Labour Market Landscape for Economics Graduates in Canada</h1>
+
+          <p class="meta-row">
+            <a href="../projects.html">Labour Markets</a>
+            <span>March 2025</span>
+          </p>
+          <p class="meta-row" style="margin-bottom:8px">
+            <span>
+              <span class="chip">Research Article</span><span class="chip">Canadian Public Policy</span><span class="chip">Web-Scraping &amp; NLP</span><span class="chip">Network Analysis</span>
+            </span>
+          </p>
+          <p class="meta-row">
+            <span><span class="meta-label">Published:</span> Canadian Public Policy, Volume 51, Number 1, March 2025</span>
+          </p>
+          <p class="meta-row">
+            <span><span class="meta-label">Pages:</span> 16 (pp. 61–76)</span>
+            <span><span class="meta-label">Author:</span> Mojgan Samandar</span>
+          </p>
+
+          <p class="lede">
+            A comprehensive data-driven investigation using web-scraping and natural language processing to analyze
+            demands and skill requirements for economics graduates in the Canadian job market.
+          </p>
+
+          <div class="actions">
+            <a class="btn" href="https://doi.org/10.3138/cpp.2024-023" target="_blank" rel="noopener">Read Full Article</a>
+            <div class="share" aria-label="Share">
+              Share
+              <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fdoi.org%2F10.3138%2Fcpp.2024-023" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg></a>
+              <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdoi.org%2F10.3138%2Fcpp.2024-023&amp;text=Labour%20Market%20Landscape%20for%20Economics%20Graduates%20in%20Canada" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></a>
+              <a href="mailto:?subject=Labour%20Market%20Landscape%20for%20Economics%20Graduates%20in%20Canada&amp;body=https%3A%2F%2Fdoi.org%2F10.3138%2Fcpp.2024-023" aria-label="Share by email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.85l-8 5-8-5V17h16z"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabbar" aria-label="Project sections">
+      <div class="wrap">
+        <a href="labor_market.html">Findings</a>
+        <a href="labor_market_briefing.html" aria-current="page">Data briefing</a>
+      </div>
+    </nav>
+
+    <!-- At a glance -->
+    <section class="stats" aria-label="At a glance">
+      <div class="wrap">
+        <div class="stat"><b>996</b><span>Job Listings Scraped</span></div>
+        <div class="stat"><b>525</b><span>Non-Academic Jobs</span></div>
+        <div class="stat"><b>61</b><span>Skills Categorized</span></div>
+        <div class="stat"><b>91</b><span>Cities Analyzed</span></div>
+      </div>
+    </section>
+
+    <div class="wrap report">
+
+      <!-- Contents rail -->
+      <nav class="toc" aria-label="In this project">
+        <h2><a href="#top" title="Back to the top of the page">In this project <span aria-hidden="true">&uarr;</span></a></h2>
+        <ol>
+          <li><a href="#summary">Why This Study</a></li>
+          <li><a href="#key-findings">Key Findings</a></li>
+          <li><a href="#questions">Questions to Answer</a></li>
+          <li><a href="#locations">Where the Jobs Are</a></li>
+          <li><a href="#competition">Who They Compete With</a></li>
+          <li><a href="#skills">Skills in Demand</a></li>
+          <li><a href="#regions">Regional Differences</a></li>
+          <li><a href="#extended">Extended Analysis</a></li>
+          <li><a href="#methodology">Research Methodology</a></li>
+          <li><a href="#contribution">Key Contribution</a></li>
+          <li><a href="#impact">Impact &amp; Beneficiaries</a></li>
+          <li><a href="#limitations">Context &amp; Limitations</a></li>
+          <li><a href="#cite">How to Cite</a></li>
+        </ol>
+        <a class="pdf" href="https://doi.org/10.3138/cpp.2024-023" target="_blank" rel="noopener">Access Full Publication &rarr;</a>
+      </nav>
+
+      <article class="dense">
+
+        <section id="summary">
+          <p class="kicker">Summary</p>
+          <h2>Why This Study</h2>
+          <p>
+            Rapid technological change is reshaping labour market expectations, making traditional survey-based research too slow to capture real-time demand. To address this gap, I analyzed nearly 1,000 live job postings from Indeed.ca using automated data collection and AI-assisted text analysis. This approach enabled direct examination of employer requirements rather than relying on self-reported data. The findings provide actionable insights for students and academic institutions seeking to align training curricula with current labour market needs.
+          </p>
+          <p>
+            The analysis revealed strong demand for Microsoft Excel, Python, and SQL, alongside essential competencies in communication and teamwork—particularly in major job hubs such as Toronto, Montreal, and Calgary.
+          </p>
+        </section>
+
+        <section id="key-findings">
+          <p class="kicker">At a glance</p>
+          <h2>Key Findings</h2>
+          <p class="small">Overview of the Results</p>
+          <ul class="findings">
+            <li><strong>Regional Hubs.</strong> Ontario, Quebec, and Alberta lead hiring demand, with Toronto, Montreal, and Calgary as top cities.</li>
+            <li><strong>Experience Matters.</strong> Employers frequently prioritize practical experience and specific skills over the level of your diploma.</li>
+            <li><strong>Multidisciplinary Demand.</strong> Candidates need both data tools (Excel, analytics) and strong communication abilities.</li>
+            <li><strong>Data Management</strong> (282 mentions) is the most critical technical skill category, followed by Presentation &amp; Documentation (276).</li>
+            <li><strong>Communication Skills</strong> appear in 79% of job listings, followed by Teamwork (65%) and Analytical Skills (64%).</li>
+          </ul>
+          <p>
+            Overall, the findings position economics graduates as hybrid professionals —
+            individuals expected to combine analytical, technical, and interpersonal
+            capabilities. The results provide a market-aligned roadmap for career
+            preparation and curriculum design.
+          </p>
+        </section>
+
+        <section id="questions">
+          <p class="kicker">Scope</p>
+          <h2>Questions to Answer</h2>
+          <p>
+            This study investigates how the Canadian labour market values economics graduates,
+            focusing on geography, competition, and skill demand.
+          </p>
+          <ol class="questions">
+            <li><b>Favorable Locations</b><span>Which provinces and cities offer the strongest employment opportunities?</span></li>
+            <li><b>Degree Competition</b><span>Which academic disciplines compete with economics graduates?</span></li>
+            <li><b>Essential Skills</b><span>What technical and soft skills do employers prioritize?</span></li>
+            <li><b>Regional Variation</b><span>Do provinces emphasize different skill combinations?</span></li>
+          </ol>
+        </section>
+
+        <section id="locations">
+          <p class="kicker">Question 1</p>
+          <h2>Where the Jobs Are</h2>
+          <div class="split">
+            <div>
+              <h4>Top Provinces</h4>
+              <div class="bars">
+                <div class="bar"><span>Ontario<span class="note">Toronto is the major hub</span></span><div class="track"><div class="fill" style="width:46%"></div></div><span class="val">46%</span></div>
+                <div class="bar"><span>Quebec<span class="note">Montreal concentration</span></span><div class="track"><div class="fill" style="width:17%"></div></div><span class="val">17%</span></div>
+                <div class="bar"><span>British Columbia<span class="note">Vancouver area</span></span><div class="track"><div class="fill" style="width:14%"></div></div><span class="val">14%</span></div>
+                <div class="bar"><span>Alberta<span class="note">Calgary primary city</span></span><div class="track"><div class="fill alt" style="width:13%"></div></div><span class="val">13%</span></div>
+              </div>
+            </div>
+            <div>
+              <h4>Top Cities</h4>
+              <div class="bars">
+                <div class="bar"><span>Toronto</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">147 jobs<small>(28%)</small></span></div>
+                <div class="bar"><span>Montreal</span><div class="track"><div class="fill" style="width:39%"></div></div><span class="val">57 jobs</span></div>
+                <div class="bar"><span>Calgary</span><div class="track"><div class="fill" style="width:31%"></div></div><span class="val">46 jobs</span></div>
+                <div class="bar"><span>Vancouver</span><div class="track"><div class="fill alt" style="width:23%"></div></div><span class="val">34 jobs</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>91 cities</strong> across Canada have job opportunities for economics graduates, with
+            significant concentration in major metropolitan areas.
+          </div>
+          <div class="mini-stats">
+            <div><b>52%</b><span>Onsite Jobs</span></div>
+            <div><b>40%</b><span>Remote Jobs</span></div>
+            <div><b>38%</b><span>Hybrid Jobs</span></div>
+          </div>
+          <p class="small">
+            Some provinces are less open to remote work. In Saskatchewan every job required onsite presence, and only
+            one of 13 allowed a hybrid arrangement. Another 25 listings gave no province at all, only <em>remote</em> as
+            the location; a few of these also allowed hybrid work and one was hybrid only.
+          </p>
+          <figure>
+            <img src="../images/laborMarket/cmap.png" alt="Map of job postings by Canadian province with work-arrangement pie charts">
+            <figcaption><b>Figure 1. Job Distribution Heatmap.</b>
+              Geographical visualization showing the distribution of job postings across Canadian provinces. Color
+              intensity represents total job volume, while overlaid pie charts illustrate the proportion of
+              onsite, remote, and hybrid work arrangements in each region. The map highlights regional hiring
+              concentration and differences in workplace flexibility across the country.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="competition">
+          <p class="kicker">Question 2</p>
+          <h2>Who Economics Graduates Compete With</h2>
+          <p>
+            Economics graduates compete with graduates from a wide range of programs. Some listings accepted economics or
+            chemistry (one listing), electronic engineering (one), civil engineering (two), life science (two) or geography
+            (six). Grouped by discipline, the fields closest to economics are:
+          </p>
+          <div class="bars">
+            <div class="bar"><span>Business &amp; Management</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">363 jobs</span></div>
+            <div class="bar"><span>Finance &amp; Insurance</span><div class="track"><div class="fill" style="width:74%"></div></div><span class="val">268 jobs</span></div>
+            <div class="bar"><span>Accounting</span><div class="track"><div class="fill" style="width:35%"></div></div><span class="val">128 jobs</span></div>
+            <div class="bar"><span>Social Sciences &amp; Humanities</span><div class="track"><div class="fill" style="width:33%"></div></div><span class="val">119 jobs</span></div>
+            <div class="bar"><span>Natural Science</span><div class="track"><div class="fill" style="width:33%"></div></div><span class="val">119 jobs</span></div>
+            <div class="bar"><span>Engineering &amp; Technology</span><div class="track"><div class="fill" style="width:29%"></div></div><span class="val">106 jobs</span></div>
+            <div class="bar"><span>Computer Science</span><div class="track"><div class="fill alt" style="width:13%"></div></div><span class="val">46 jobs</span></div>
+          </div>
+          <p class="small">Counts are listings in which the discipline appeared alongside economics.</p>
+          <figure>
+              <img src="../images/laborMarket/competitive_disciplines.png" alt="Network graph of degrees accepted alongside economics">
+              <figcaption><b>Figure 2. Network Analysis of Degrees (Closest Programs).</b>
+                A network graph illustrating the academic competition, showing which specific degree programs (such
+                as mathematics or statistics) are frequently listed as acceptable alternatives to an economics degree.
+              </figcaption>
+            </figure>
+          <h3>Degree and experience requirements</h3>
+          <div class="insight-grid">
+            <div>
+              <h4>Degree Requirements</h4>
+              <ul>
+                <li>54% require Bachelor's degree</li>
+                <li>30% accept any university degree</li>
+                <li>1% require PhD</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Experience Requirements</h4>
+              <ul>
+                <li>180 listings: No minimum specified</li>
+                <li>88 listings: 5 years most common</li>
+                <li>79 listings: 3 years required</li>
+              </ul>
+            </div>
+          </div>
+          <figure>
+              <img src="../images/laborMarket/degree_required.png" alt="Donut chart of degree levels required">
+              <figcaption><b>Figure 3. Degree Levels Required for Economics Positions.</b>
+                A donut chart displaying the educational requirements of employers; it highlights that while
+                bachelor’s degrees are the most common requirement, many employers prioritize experience over a
+                specific degree level.
+              </figcaption>
+            </figure>
+        </section>
+
+        <section id="skills">
+          <p class="kicker">Question 3</p>
+          <h2>The Skills Employers Ask For</h2>
+          <p>
+            Network analysis was used to answer two of the study's questions: which degrees compete with economics, and
+            which skills matter most. Each network links programs, skills or software that appear together in the same
+            job listings. Node size shows how often an item is requested, and centrality metrics show how connected it is.
+          </p>
+          <h3>Soft skills</h3>
+          <div class="bars">
+            <div class="bar"><span>Communication Skills</span><div class="track"><div class="fill" style="width:79%"></div></div><span class="val">413<small>79% of job listings</small></span></div>
+            <div class="bar"><span>Teamwork</span><div class="track"><div class="fill" style="width:65%"></div></div><span class="val">340<small>65% of job listings</small></span></div>
+            <div class="bar"><span>Analytical Skills</span><div class="track"><div class="fill" style="width:64%"></div></div><span class="val">335<small>64% of job listings</small></span></div>
+            <div class="bar"><span>Interpersonal Skills</span><div class="track"><div class="fill" style="width:53%"></div></div><span class="val">280<small>53% of job listings</small></span></div>
+            <div class="bar"><span>Presentation Skills</span><div class="track"><div class="fill alt" style="width:52%"></div></div><span class="val">275<small>52% of job listings</small></span></div>
+          </div>
+          <p class="small">
+            All soft skills showed degree and closeness centrality of 1.0, indicating their highly interconnected and
+            multifaceted nature.
+          </p>
+          <p>
+            The soft skills network covers 31 categories (Methodical was left out of the chart because it appeared in only
+            one listing). Communication (413 listings), teamwork (340) and analytical skills (335) lead. Every soft skill
+            had a degree centrality and closeness centrality of 1 and a betweenness centrality of 0: each one connects
+            directly to all the others. Soft skills are requested as a bundle, not one at a time.
+          </p>
+          <figure>
+            <img src="../images/laborMarket/na_softskills.png" alt="Network of soft skill categories">
+            <figcaption><b>Figure 4. Network Analysis of Soft Skills.</b>
+              This graph maps the relationships between 31 soft skill categories, showing that competencies like
+              communication, teamwork, and analytical skills are highly interconnected and universally sought
+              after.
+            </figcaption>
+          </figure>
+          <h3>Technical skill categories</h3>
+          <p class="small">
+            <strong>Data Management</strong> (282 mentions) is the most critical technical skill category, followed by
+            Presentation &amp; Documentation (276).
+          </p>
+          <p>
+            Categories requested fewer than five times were left out of the chart. Four categories sit at the core of the
+            network, each with degree and closeness centrality of 1.00 and betweenness centrality of 0.005:
+          </p>
+          <table>
+            <thead><tr><th>Technical skill category</th><th>Frequency</th><th>Degree</th><th>Betweenness</th><th>Closeness</th></tr></thead>
+            <tbody>
+              <tr><td>Data management</td><td>282</td><td>1.00</td><td>0.005</td><td>1.00</td></tr>
+              <tr><td>Presentation &amp; documentation</td><td>276</td><td>1.00</td><td>0.005</td><td>1.00</td></tr>
+              <tr><td>Finance</td><td>216</td><td>1.00</td><td>0.005</td><td>1.00</td></tr>
+              <tr><td>Advanced modelling &amp; analytics</td><td>120</td><td>1.00</td><td>0.005</td><td>1.00</td></tr>
+              <tr><td>Econometrics &amp; statistics</td><td>112</td><td>0.92</td><td>0.0019</td><td>0.93</td></tr>
+              <tr><td>Programming skills</td><td>97</td><td>0.96</td><td>0.0031</td><td>0.96</td></tr>
+            </tbody>
+          </table>
+          <p>
+            Econometrics and statistics, and programming, are slightly less central but still important.
+          </p>
+          <figure>
+              <img src="../images/laborMarket/na_technical_skill.png" alt="Network of technical skill categories">
+              <figcaption><b>Figure 5. Technical Skill Categories.</b>
+                Detailed breakdown of the 30 technical skill categories, showing Data Management, Presentation,
+                Finance, and Analytics as dominant categories.
+              </figcaption>
+            </figure>
+          <h3>Software and tools</h3>
+          <div class="bars">
+            <div class="bar"><span>Microsoft Excel</span><div class="track"><div class="fill" style="width:36%"></div></div><span class="val">189<small>36% of job listings</small></span></div>
+            <div class="bar"><span>Microsoft Office</span><div class="track"><div class="fill" style="width:21%"></div></div><span class="val">109<small>21% of job listings</small></span></div>
+            <div class="bar"><span>Microsoft Word</span><div class="track"><div class="fill" style="width:17%"></div></div><span class="val">90<small>17% of job listings</small></span></div>
+            <div class="bar"><span>PowerPoint</span><div class="track"><div class="fill" style="width:17%"></div></div><span class="val">88<small>17% of job listings</small></span></div>
+            <div class="bar"><span>Python</span><div class="track"><div class="fill" style="width:11%"></div></div><span class="val">60<small>11% of job listings</small></span></div>
+            <div class="bar"><span>SQL</span><div class="track"><div class="fill alt" style="width:10%"></div></div><span class="val">51<small>10% of job listings</small></span></div>
+          </div>
+          <p>
+            In the software network, colored by skill category, Microsoft Excel is the most requested tool (189 listings),
+            followed by Microsoft Office (109), Microsoft Word (90), PowerPoint (88), reporting (79) and writing (72).
+            Other frequent requests are Python (60), mathematics (57), statistics (55), Power BI (51), SQL (51) and
+            sales (50).
+          </p>
+          <figure>
+              <img src="../images/laborMarket/na_softwares.png" alt="Network diagram of software tools">
+              <figcaption><b>Figure 6. Network Visualization of Softwares.</b>
+                Network diagram showing relationships between softwares, with node sizes representing
+                frequency and edges showing co-occurrence patterns.
+              </figcaption>
+            </figure>
+          <div class="callout">
+            <strong>What the networks show:</strong> economics graduates are expected to bring a connected set of skills,
+            where handling data, presenting it and applying it to finance go together, backed by a full bundle of soft skills.
+          </div>
+        </section>
+
+        <section id="regions">
+          <p class="kicker">Question 4</p>
+          <h2>Do Provinces Want Different Skills?</h2>
+          <p>
+                Chi-square tests showed no significant differences (p &gt; 0.05) in skill demands across provinces, though
+                Saskatchewan showed slightly more emphasis on leadership and less on data management.
+              </p>
+          <table>
+            <thead><tr><th>Skills</th><th>Chi-square</th><th>df</th><th>p-value</th></tr></thead>
+            <tbody>
+              <tr><td>Soft</td><td>137.95</td><td>150</td><td>0.750</td></tr>
+              <tr><td>Technical</td><td>159.68</td><td>140</td><td>0.122</td></tr>
+            </tbody>
+          </table>
+          <p>
+            Neither soft nor technical skill demand differs significantly across Ontario, Quebec, British Columbia, Alberta,
+            Saskatchewan and remote jobs. The contingency tables still show some gaps worth noting:
+          </p>
+          <ul>
+            <li><strong>Saskatchewan</strong> asks for leadership skills more often (46% of listings) and data management less
+              often (31%) than other provinces, though it has only 13 listings.</li>
+            <li><strong>Remote jobs</strong> ask for autonomy (42%) more than any province does, and more of them involve data
+              management (63%).</li>
+            <li>The widest gaps between regions are in autonomy and customer orientation (34 percentage points), followed by
+              data management and networking and cloud computing (32 points each).</li>
+          </ul>
+          <p class="small">
+            These regional results should be read with caution: the grouping is purely geographical, and the data do not
+            explain why the differences exist.
+          </p>
+        </section>
+
+        <section id="extended">
+          <p class="kicker">Beyond the paper</p>
+          <h2>Extended Analysis</h2>
+          <p>
+            Building upon this research, I extended the analysis to explore associations between technical skills.
+            Specifically, I applied association rule analysis (Figure 7). The analyses revealed the following
+            frequent skillsets and associations.
+          </p>
+          <p>
+            The table below outlines the technical skillsets identified in the analysis, along with their
+            support values (the proportion of job postings where the skillset appears).
+          </p>
+          <figure>
+            <img src="../images/laborMarket/table_support_value.png" alt="Table of technical skillsets and their support values">
+            <figcaption><b>Table 1.</b> Technical skillsets and support values.</figcaption>
+          </figure>
+
+          <h3>Key Insights</h3>
+          <ul class="findings">
+            <li><strong>High-Importance Skills:</strong>
+              Data Management and Presentation &amp; Documentation emerge as the most frequently required
+              technical skills, underscoring their foundational role across diverse job postings.
+              Financial Analysis &amp; Management is another critical skill but is less common compared
+              to the above.</li>
+            <li><strong>Frequent Pairings:</strong>
+              The pairing of Data Management with Presentation &amp; Documentation suggests that employers
+              value candidates who can not only handle data but also effectively communicate insights
+              through reports and presentations. Similarly, the combination of Financial Analysis &amp;
+              Management with Data Management indicates the reliance on data for financial
+              decision-making and reporting.</li>
+            <li><strong>Comprehensive Skillsets:</strong>
+              The three-skill combination (Financial Analysis &amp; Management, Data Management,
+              Presentation &amp; Documentation) reflects demand for highly versatile professionals who
+              can bridge technical and business communication needs.</li>
+            <li><strong>Emerging Skills:</strong>
+              Advanced Modeling &amp; Analytics and Econometrics &amp; Statistics have relatively lower
+              support but remain critical in specialized roles, particularly those requiring advanced
+              analytical techniques.</li>
+          </ul>
+          <p>
+            These findings not only reinforce the importance of technical skills for economics
+            graduates but also highlight how employers value the interplay between data, analysis,
+            and communication. The alignment of results between association analysis and clustering
+            further strengthens the reliability of these insights.
+          </p>
+          <p class="small">
+            The extended analysis builds upon the published research by incorporating additional visualization
+            techniques, deeper statistical exploration of regional variations, and longitudinal comparisons where applicable. All
+            methodologies follow the same rigorous standards established in the original study, with Python, NLP
+            techniques, and network analysis tools forming the analytical backbone.
+            <!-- Note kept from the earlier version (hidden): "Images shown above are placeholders - replace them with your actual visualizations from the project." -->
+          </p>
+          <figure>
+            <img src="../images/laborMarket/association_rule_analysis.png" alt="Association rule analysis of technical skills">
+            <figcaption><b>Figure 7.</b> Association rule analysis of technical skills.</figcaption>
+          </figure>
+        </section>
+
+        <!-- Methodology -->
+        <section id="methodology">
+          <p class="kicker">Methods</p>
+          <h2>Research Methodology</h2>
+          <p>The study combined web scraping, natural language processing (NLP), AI-assisted dictionary building, network
+            analysis and statistical testing, in five stages.</p>
+          <ol class="stages">
+            <li><b>1. Collect</b>Web scraping<em>996 job listings</em></li>
+            <li><b>2. Clean</b>Deduplicate, translate, filter<em>525 non-academic jobs</em></li>
+            <li><b>3. Extract</b>NLP and keyword extraction<em>Comparable variables</em></li>
+            <li><b>4. Build dictionaries</b>Literature, AI, manual review<em>Reusable skill dictionaries</em></li>
+            <li><b>5. Analyze</b>Networks and statistical tests<em>Answers to four questions</em></li>
+          </ol>
+
+          <div class="step">
+            <div class="step-no">1</div>
+            <div>
+              <h3>Data Collection</h3>
+              <ul>
+                <li>Scraped <strong>996 job listings</strong> from Indeed.ca with a custom Python script.</li>
+                <li>Searched for <em>economics</em> in Canada on January 15, 2024, across the 69 most recent pages.</li>
+                <li>Followed each link in a second pass to collect the full job description.</li>
+              </ul>
+              <details class="more"><summary>How the listings were collected</summary>
+              <p class="small">
+                The custom Python script was executed on Google
+                Cloud Notebook. The script used BeautifulSoup for web scraping and integrated the Scrapingdog API to
+                extract job titles, company names, locations, and hyperlinks.
+              </p>
+              <p class="small">
+                The search used <em>economics</em> as the keyword and Canada as the location. Posting and expiry dates were
+                not available for every listing, so the results page number served as a proxy for how recent each posting was.
+                Pages show up to 15 jobs, and some listings dropped out at random between script runs (likely API limits,
+                network fluctuations or page-structure changes). All records were saved to a JSON file, and a second pass
+                followed each hyperlink to collect the full job description.
+              </p></details>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-no">2</div>
+            <div>
+              <h3>Data Cleaning &amp; Segregation</h3>
+              <ul>
+                <li>Eliminated duplicates, resulting in <strong>606 unique job listings</strong>.</li>
+                <li>Translated 134 French and 5 Spanish listings using OpenAI, with manual error correction.</li>
+                <li>Removed 81 listings (75 requiring other degrees, 6 academic positions).</li>
+                <li>Split each description into location, required degree, years of experience and job requirements.</li>
+              </ul>
+              <div class="funnel">
+                <div><b>996</b><span>Initial Listings</span></div>
+                <div><b>606</b><span>After Deduplication</span></div>
+                <div><b>525</b><span>Final Dataset</span></div>
+              </div>
+              <details class="more"><summary>How each description was split</summary>
+              <p class="small">
+                Each description was then split into four parts: location, required academic degree, years of experience
+                and job requirements. Location lines gave the city, the province and the job type (onsite, hybrid, remote,
+                or hybrid and remote). The degree line was the one containing a degree keyword together with
+                <em>economics</em> or <em>economy</em>. Experience came from lines containing both <em>year</em> and
+                <em>experience</em>, and the requirements section was cut out between phrases such as
+                <em>qualifications</em> or <em>your profile</em> and <em>what we offer</em>.
+              </p></details>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-no">3</div>
+            <div>
+              <h3>Information Extraction</h3>
+              <table>
+                <thead><tr><th>Variable</th><th>How it was extracted</th></tr></thead>
+                <tbody>
+                  <tr><td>City and province</td><td>Tokenization, stop-word removal, unigram analysis, keyword extraction</td></tr>
+                  <tr><td>Job type</td><td>Keywords <em>hybrid</em> and <em>remote</em>; onsite if neither appeared</td></tr>
+                  <tr><td>Program and degree</td><td>Lemmatization, stop-word removal, unigrams, bigrams and trigrams, normalized names</td></tr>
+                  <tr><td>Discipline</td><td>Programs grouped with a Python dictionary</td></tr>
+                  <tr><td>Experience</td><td>Lowest number of years mentioned</td></tr>
+                  <tr><td>Skills</td><td>Keyword matching with the finished skill dictionaries (stage 4)</td></tr>
+                </tbody>
+              </table>
+              <details class="more"><summary>The language-processing steps in more detail</summary>
+              <p class="small">
+                A list of Canadian provinces and cities was compiled using tokenization (splitting text
+                into words), stop-word removal (dropping common words such as <em>the</em> and <em>of</em>) and unigram
+                analysis (looking at single words). Keyword extraction then assigned a city and province to each listing, and
+                two listings located outside Canada were excluded.
+              </p>
+              <p class="small">
+                Keywords for academic programs and
+                degree levels were identified using lemmatization (reducing words to their base form), stop-word removal, and
+                unigrams, bigrams and trigrams (one-, two- and three-word phrases). Program and degree names were normalized
+                (for example, <em>phd</em>, <em>ph.d</em> and <em>doctorate</em> became <em>ph.d.</em>) and grouped into
+                disciplines such as business and management, finance and insurance, accounting, engineering and technology,
+                computer science, natural sciences, social sciences and humanities, and health sciences.
+              </p></details>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-no">4</div>
+            <div>
+              <h3>Skill Dictionary Development</h3>
+              <p>Two dictionaries, one for soft skills and one for technical skills, link the words employers use to skill
+                categories. AI helped to build them. The final tagging of the 525 jobs used the reviewed dictionaries, not the
+                AI's own labels.</p>
+              <ol class="flowline">
+                <li><strong>Start from the literature.</strong> 30 soft skills from Matturro, Raschetti, and Fontán (2019) and
+                  14 technical skills from Verma et al. (2019).</li>
+                <li><strong>Collect employers' own words.</strong> GPT-3.5-turbo pulled skill expressions from each job
+                  listing, with their exact wording kept, and suggested a category for each.</li>
+                <li><strong>Merge.</strong> Expressions from all listings were combined by category.</li>
+                <li><strong>Review by hand.</strong> Each category was checked and refined, names were standardized and
+                  ambiguous words were resolved.</li>
+                <li><strong>Apply.</strong> The finished dictionaries were matched against the requirements section of every
+                  job listing.</li>
+              </ol>
+              <div class="funnel" style="grid-template-columns:1fr 1fr">
+                <div><b>30 &rarr; 31</b><span>Soft skill categories</span></div>
+                <div><b>14 &rarr; 30</b><span>Technical skill categories</span></div>
+              </div>
+              <details class="more"><summary>How terms were standardized and disambiguated</summary>
+              <p class="small">
+                Skill identification was conducted through a multi-step dictionary
+                construction process combining academic frameworks, artificial
+                intelligence, and manual refinement to ensure analytical accuracy
+                and classification consistency.
+              </p>
+              <ul class="small">
+                <li><strong>Normalization:</strong> Variants such as “MS Office” and “Microsoft Office” were unified.</li>
+                <li><strong>Disambiguation:</strong> Contextual review distinguished terms like “Excel” (software) vs “excel”
+                  (verb usage, as in “candidates must excel in communication”). A capitalized “Excel” in the middle of a
+                  sentence was taken as Microsoft Excel, and every other case was checked by hand. For “access”, all job
+                  descriptions containing the word were reviewed, to separate Microsoft Access from phrases such as “market
+                  access experience”.</li>
+              </ul></details>
+              <div class="callout">
+                <strong>Methodological Contribution:</strong>
+                The transparent skill dictionaries developed in this
+                process form a reusable classification framework for
+                future workforce analytics and labour-market research.
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-no">5</div>
+            <div>
+              <h3>Network Analysis &amp; Statistical Testing</h3>
+              <table>
+                <thead><tr><th>Method</th><th>What it answers</th></tr></thead>
+                <tbody>
+                  <tr><td>Frequencies and maps</td><td>Where the jobs are, and which degrees and skills are requested most</td></tr>
+                  <tr><td>Degree centrality</td><td>Direct connections: which skills appear alongside many others</td></tr>
+                  <tr><td>Betweenness centrality</td><td>Bridge between skills: which skills link different groups</td></tr>
+                  <tr><td>Closeness centrality</td><td>Network position: which skills sit at the centre</td></tr>
+                  <tr><td>Chi-square and Fisher's exact tests</td><td>Whether skill demand differs across provinces</td></tr>
+                </tbody>
+              </table>
+              <details class="more"><summary>What the centrality measures mean, and which regions were tested</summary>
+              <ul class="small">
+                <li><strong>Degree centrality</strong> counts how many other skills a skill is directly connected to, which shows
+                  how often it appears alongside others in job listings. High-degree skills are valuable because they are everywhere.</li>
+                <li><strong>Betweenness centrality</strong> measures how often a skill sits on the path between other skills. High
+                  values mark skills that bridge different groups of skills.</li>
+                <li><strong>Closeness centrality</strong> measures how quickly a skill can reach every other skill in the network.
+                  High values mark skills at the centre of the job market.</li>
+              </ul>
+              <p class="small">
+                For regional differences, only provinces with more than 10 observations were tested (Ontario, Quebec,
+                British Columbia, Alberta and Saskatchewan), plus remote jobs as a separate group. Contingency tables
+                showed the share of listings in each region that asked for each skill.
+              </p></details>
+            </div>
+          </div>
+
+          <h3>Tools &amp; Technologies</h3>
+          <table>
+            <thead><tr><th>Tool</th><th>Use in this study</th></tr></thead>
+            <tbody>
+              <tr><td>Python</td><td>Primary tool for data collection, cleaning, and analysis</td></tr>
+              <tr><td>BeautifulSoup &amp; Scrapingdog</td><td>Web scraping tools for efficient data extraction</td></tr>
+              <tr><td>OpenAI GPT-3.5</td><td>AI for translation and skill expression extraction</td></tr>
+              <tr><td>NLP Techniques</td><td>Tokenization, stop-word removal, lemmatization, n-grams (unigrams, bigrams, trigrams), keyword extraction</td></tr>
+              <tr><td>Statistical Analysis</td><td>Centrality metrics (degree, betweenness, closeness), Chi-square and Fisher's exact tests</td></tr>
+              <tr><td>Visualization</td><td>Python(Matplotlib,networkx), excel, and Photoshop for data presentation</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="contribution">
+          <p class="kicker">Contribution</p>
+          <h2>Key Contribution — Skill Intelligence Framework</h2>
+          <p>
+            A central contribution of this study is the creation of three structured skill dictionaries designed to systematically interpret employer
+            requirements. These taxonomies classify extracted keywords into
+            Soft Skills, Technical Skills, and Software Tools, enabling consistent
+            analysis across job postings and providing a reusable framework for
+            future labour market research.
+          </p>
+          <div class="callout">
+            <strong>Key Innovation:</strong> The comprehensive skill dictionaries created provide a transparent,
+            accessible resource for future labor market studies.
+          </div>
+          <div class="callout grey">
+            <strong>Why this matters:</strong>
+            These dictionaries transform unstructured job text into
+            measurable labour-market intelligence, enabling scalable
+            skill demand analysis across regions and industries.
+          </div>
+        </section>
+
+        <section id="impact">
+          <p class="kicker">Who can use this</p>
+          <h2>Impact &amp; Beneficiaries</h2>
+          <p>
+            This research provides actionable insights for multiple stakeholders across the economics and education
+            ecosystem.
+          </p>
+          <div class="audiences">
+            <div>
+              <h3>Aspiring Economists &amp; Job Seekers</h3>
+              <p>Understand which skills (like Microsoft Excel, Python, and SQL) and soft competencies (communication,
+                teamwork) are most sought after, enabling targeted skill development aligned with industry needs.</p>
+            </div>
+            <div>
+              <h3>Educators &amp; Economics Departments</h3>
+              <p>Use these insights to refine curriculum and ensure academic programs align with the evolving demands of
+                various sectors, preparing students for real-world success.</p>
+            </div>
+            <div>
+              <h3>Policy-Makers</h3>
+              <p>Leverage the data to align workforce development strategies with actual market demands, fostering economic
+                growth and efficient resource allocation at regional and national levels.</p>
+            </div>
+            <div>
+              <h3>Researchers</h3>
+              <p>Access a comprehensive dictionary for soft and technical skills, providing a transparent, accessible
+                resource for future labor market studies and comparative research.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="limitations">
+          <p class="kicker">Context</p>
+          <h2>How This Fits the Research, and Its Limits</h2>
+          <p>
+            Earlier web-scraping studies of the job market mostly looked at computer science, data science and Big Data
+            roles, with a few on fields such as medical informatics or library science. This study turns the method to
+            economics graduates in Canada. Its finding that Microsoft Excel and the wider Office suite top the list matches
+            earlier Canadian studies (Li, Hamza and Kwok 2023; Vu, Lamb and Willoughby 2019), and it adds a view of who
+            economics graduates compete with.
+          </p>
+          <p>
+            Providers such as Vicinity Jobs, TalentNeuron and Lightcast sell web-scraped job data, but it often sits behind
+            a paywall and their methods are not always shared. The skill dictionaries built here are open and can be
+            refined and extended by other researchers.
+          </p>
+          <h3>Limitations and future research</h3>
+          <ul>
+            <li>The data come from a single job platform (Indeed.ca), so they may not capture the whole Canadian market.
+              Combining several sources would give a fuller picture.</li>
+            <li>The snapshot is from one date. Future work could follow trends over time, differences between industries,
+              and the effect of technology and economic cycles.</li>
+            <li>Tracking how the competitors of economics graduates change over time would show how competition in the
+              field evolves.</li>
+          </ul>
+        </section>
+
+        <section id="cite">
+          <p class="kicker">Citation</p>
+          <h2>How to Cite This Article</h2>
+          <p class="small">
+            Please cite the published journal article: <em>Canadian Public Policy / Analyse de politiques</em>,
+            Volume 51, Number 1, March 2025, pp. 61-76, published by University of Toronto Press.
+            Available at <a href="https://doi.org/10.3138/cpp.2024-023" target="_blank" rel="noopener">doi.org/10.3138/cpp.2024-023</a>
+            and on <a href="https://muse.jhu.edu/article/955452" target="_blank" rel="noopener">Project MUSE</a>.
+          </p>
+          <div class="cite-box">
+            <span class="label">APA</span>
+            <p id="cite-apa">Samandar, M. (2025). Labour market landscape for economics graduates in Canada. <em>Canadian Public Policy</em>, <em>51</em>(1), 61–76. <a href="https://doi.org/10.3138/cpp.2024-023" target="_blank" rel="noopener">https://doi.org/10.3138/cpp.2024-023</a></p>
+            <button type="button" data-copy="cite-apa">Copy</button>
+          </div>
+          <div class="cite-box">
+            <span class="label">Chicago (journal style)</span>
+            <p id="cite-chicago">Samandar, Mojgan. 2025. “Labour Market Landscape for Economics Graduates in Canada.” <em>Canadian Public Policy / Analyse de politiques</em> 51 (1): 61–76. <a href="https://doi.org/10.3138/cpp.2024-023" target="_blank" rel="noopener">https://doi.org/10.3138/cpp.2024-023</a>.</p>
+            <button type="button" data-copy="cite-chicago">Copy</button>
+          </div>
+          <div class="cite-box">
+            <span class="label">BibTeX</span>
+<pre id="cite-bibtex">@article{samandar2025labour,
+  author  = {Samandar, Mojgan},
+  title   = {Labour Market Landscape for Economics Graduates in Canada},
+  journal = {Canadian Public Policy},
+  volume  = {51},
+  number  = {1},
+  pages   = {61--76},
+  year    = {2025},
+  doi     = {10.3138/cpp.2024-023}
+}</pre>
+            <button type="button" data-copy="cite-bibtex">Copy</button>
+          </div>
+        </section>
+
+        <div class="read-full">
+          <div>
+            <h2>Read the Full Publication</h2>
+            <p>Dive deeper into the methodology, statistical analysis, and detailed findings in the complete research paper
+              published in Canadian Public Policy.</p>
+          </div>
+          <a class="btn" href="https://doi.org/10.3138/cpp.2024-023" target="_blank" rel="noopener">Access Full Publication</a>
+        </div>
+
+        <nav class="next-tab" aria-label="Previous and next tab"><a href="labor_market.html">&larr; Findings</a><span></span></nav>
+
+      </article>
+    </div>
+
+    <!-- Related research -->
+    <section class="related">
+      <div class="wrap">
+        <div class="related-head">
+          <h2>Related Research</h2>
+          <a href="../projects.html">See All Projects</a>
+        </div>
+        <div class="cards">
+          <a class="card" href="toronto_business_licences.html">
+            <img src="../images/toronto-licences/trend-cover.webp" alt="Toronto business licences trend" style="object-position:center 65%">
+            <span class="cat">Urban Economics</span>
+            <h3>From Growth to Plateau: Toronto's Business Licences, 1946–2025</h3>
+            <span class="info">Negative-Binomial Models, Toronto Open Data</span>
+          </a>
+          <a class="card" href="entrepreneurial_university_project.html">
+            <img src="../images/entrepreneurial-university.jpg" alt="Entrepreneurial university">
+            <span class="cat">Higher Education Policy</span>
+            <h3>Educational Strategies for Entrepreneurial Universities</h3>
+            <span class="info">Interpretive Structural Modeling (ISM)</span>
+          </a>
+          <a class="card" href="airbnb_satisfaction_value.html">
+            <img src="../images/cover_airbnb.png" alt="Airbnb across European cities">
+            <span class="cat">Data Analysis</span>
+            <h3>Discover the best of Europe with Airbnb (value + satisfaction)</h3>
+            <span class="info">European cities, value and satisfaction</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions band -->
+    <section class="ask">
+      <div class="wrap">
+        <div>
+          <h2>Questions?</h2>
+          <p>Interested in this research, the skill dictionaries, or a similar labour market study? Get in touch.</p>
+        </div>
+        <a class="btn ghost" href="../index.html#content-contact">Contact</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <div>&copy; 2025 Mojgan Samandar. All rights reserved.</div>
+        <div class="cite">Published in Canadian Public Policy, Volume 51, Number 1, March 2025, pp. 61-76</div>
+      </div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../index.html#content-contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Highlight the current section in the contents rail
+    const links = [...document.querySelectorAll('.toc ol a[href^="#"]')];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    links.forEach(l => { const s = document.querySelector(l.getAttribute('href')); if (s) spy.observe(s); });
+
+    // Copy buttons for the citation formats
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = document.getElementById(btn.dataset.copy).innerText.trim();
+        try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+        catch (e) { btn.textContent = 'Select and copy'; }
+        setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+      });
+    });
+  </script>
+</body>
+
+</html>
