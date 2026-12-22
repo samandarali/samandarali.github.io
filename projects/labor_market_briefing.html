@@ -49,6 +49,22 @@
     .dense .flowline li { font-size: 15px; padding-bottom: 9px; }
     @media (max-width: 1000px) { .stages { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 520px) { .stages { grid-template-columns: 1fr; } }
+    /* five headline numbers; keyword counts */
+    .stats .wrap { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .stats .stat { padding-left: 20px; padding-right: 8px; }
+    .stats .stat:first-child { padding-left: 0; }
+    .stat small { display: block; font-size: 13px; color: var(--brand); font-weight: 600; margin-top: 2px; }
+    .dense .dict td:not(:first-child), .dense .dict th:not(:first-child) { text-align: right; }
+    .kwlists { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+    .kwlists ol { list-style: none; padding: 0; margin: 0 0 8px; font-size: 13.5px; }
+    .kwlists li { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 3px 0; border-bottom: 1px solid #e8eef3; }
+    @media (max-width: 760px) {
+      .stats .wrap { grid-template-columns: 1fr 1fr; }
+      .stats .stat { padding-left: 14px; } .stats .stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+      .stats .stat:nth-child(even) { border-left: 1px solid var(--rule); }
+      .kwlists { grid-template-columns: 1fr; }
+      .dense .dict th { text-transform: none; letter-spacing: 0; } .dense .dict th, .dense .dict td { padding-right: 6px; font-size: 12.5px; }
+    }
   </style>
 </head>
 
@@ -126,7 +142,8 @@
       <div class="wrap">
         <div class="stat"><b>996</b><span>Job Listings Scraped</span></div>
         <div class="stat"><b>525</b><span>Non-Academic Jobs</span></div>
-        <div class="stat"><b>61</b><span>Skills Categorized</span></div>
+        <div class="stat"><b>31</b><span>Soft Skill Categories<small>1,218 keywords</small></span></div>
+        <div class="stat"><b>29</b><span>Technical Skill Categories<small>912 keywords</small></span></div>
         <div class="stat"><b>91</b><span>Cities Analyzed</span></div>
       </div>
     </section>
@@ -363,7 +380,7 @@
           <figure>
               <img src="../images/laborMarket/na_technical_skill.png" alt="Network of technical skill categories">
               <figcaption><b>Figure 5. Technical Skill Categories.</b>
-                Detailed breakdown of the 30 technical skill categories, showing Data Management, Presentation,
+                Detailed breakdown of the 29 technical skill categories, showing Data Management, Presentation,
                 Finance, and Analytics as dominant categories.
               </figcaption>
             </figure>
@@ -602,10 +619,20 @@
                 <li><strong>Apply.</strong> The finished dictionaries were matched against the requirements section of every
                   job listing.</li>
               </ol>
-              <div class="funnel" style="grid-template-columns:1fr 1fr">
-                <div><b>30 &rarr; 31</b><span>Soft skill categories</span></div>
-                <div><b>14 &rarr; 30</b><span>Technical skill categories</span></div>
+              <div style="overflow-x:auto"><table class="dict">
+                <thead><tr><th>Dictionary</th><th>Starting categories</th><th>Final categories</th><th>Different keywords</th><th>Entries as listed, with repeats</th></tr></thead>
+                <tbody>
+                  <tr><td>Soft skills</td><td>30</td><td><b>31</b></td><td><b>1,218</b></td><td>1,429</td></tr>
+                  <tr><td>Technical skills</td><td>14</td><td><b>29</b></td><td><b>912</b></td><td>983</td></tr>
+                </tbody>
+              </table></div>
+              <details class="more"><summary>Number of keywords in each category</summary>
+              <div class="kwlists">
+                <div><h4>Soft skills</h4><ol><li><span>Analytical skills</span><b>94</b></li><li><span>Teamwork</span><b>92</b></li><li><span>Time and task management</span><b>86</b></li><li><span>Interpersonal skills</span><b>77</b></li><li><span>Motivation</span><b>68</b></li><li><span>Leadership</span><b>61</b></li><li><span>Learner</span><b>60</b></li><li><span>Commitment and responsibility</span><b>52</b></li><li><span>Communication</span><b>51</b></li><li><span>Customer orientation</span><b>50</b></li><li><span>Presentation</span><b>49</b></li><li><span>Creativity and innovation</span><b>46</b></li><li><span>Ethics</span><b>46</b></li><li><span>Initiative</span><b>44</b></li><li><span>Autonomy</span><b>41</b></li><li><span>Problem solving</span><b>41</b></li><li><span>Organizational and planning</span><b>41</b></li><li><span>Flexibility</span><b>36</b></li><li><span>Stress management</span><b>33</b></li><li><span>Precision</span><b>31</b></li><li><span>Results orientation</span><b>30</b></li><li><span>Team management</span><b>29</b></li><li><span>Critical thinking</span><b>28</b></li><li><span>Cultural sensitivity</span><b>27</b></li><li><span>Change management</span><b>25</b></li><li><span>Conflict management</span><b>25</b></li><li><span>Decision making</span><b>21</b></li><li><span>Negotiation</span><b>19</b></li><li><span>Listening</span><b>10</b></li><li><span>Confidentiality</span><b>6</b></li><li><span>Methodical</span><b>2</b></li></ol></div>
+                <div><h4>Technical skills</h4><ol><li><span>Data management</span><b>118</b></li><li><span>Finance</span><b>116</b></li><li><span>Advanced modelling and analytics</span><b>90</b></li><li><span>Enterprise systems software</span><b>63</b></li><li><span>Visualization</span><b>49</b></li><li><span>Programming</span><b>48</b></li><li><span>Econometrics and statistics</span><b>40</b></li><li><span>Marketing</span><b>40</b></li><li><span>Networking and cloud computing</span><b>38</b></li><li><span>Project management</span><b>33</b></li><li><span>Documents and presentation</span><b>31</b></li><li><span>Business management</span><b>30</b></li><li><span>General quantitative analysis</span><b>23</b></li><li><span>Policy analysis</span><b>22</b></li><li><span>Investment management</span><b>21</b></li><li><span>Other business domain</span><b>20</b></li><li><span>Accounting</span><b>19</b></li><li><span>Research</span><b>16</b></li><li><span>Environment and sustainability</span><b>16</b></li><li><span>Other digital skills</span><b>14</b></li><li><span>Data acquisition</span><b>12</b></li><li><span>Health</span><b>11</b></li><li><span>Hardware</span><b>10</b></li><li><span>Web scraping</span><b>9</b></li><li><span>Consulting</span><b>8</b></li><li><span>Mathematics</span><b>7</b></li><li><span>Real estate</span><b>4</b></li><li><span>Communication</span><b>2</b></li><li><span>Oil and gas</span><b>2</b></li></ol></div>
               </div>
+              <p class="small">Different keywords within each category. The soft-skill counts add up to 1,321 because 92 keywords
+                belong to more than one category.</p></details>
               <details class="more"><summary>How terms were standardized and disambiguated</summary>
               <p class="small">
                 Skill identification was conducted through a multi-step dictionary
