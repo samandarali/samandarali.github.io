@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Methodology: Toronto's Business Licences, 1946–2025</title>
+  <meta name="description" content="Step-by-step methodology and R code for the Toronto business licences briefing: count models, joinpoint regression, break tests, shock search with parametric bootstrap, Chen–Liu, COVID-19 interrupted time series, diagnostics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/report.css">
+  <style>
+    /* interactive trend chart (Chart 3) */
+    .sw { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
+    .chart-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 14px; color: var(--ink-2); margin: 0 0 12px; }
+    .chart-controls span, .chart-controls label { display: inline-flex; align-items: center; gap: 8px; }
+    .chart-controls label { font-weight: 600; color: var(--ink); cursor: pointer; }
+    .chart-controls input { width: 16px; height: 16px; accent-color: #1c6aa6; }
+    .trend-chart { width: 100%; overflow-x: auto; border: 1px solid #e3e9ee; border-radius: 8px; background: #fff; }
+    .trend-chart svg { width: 100%; min-width: 560px; height: auto; display: block; touch-action: pan-y; }
+    .trend-chart .grid { stroke: #d9e0e4; stroke-width: 1; }
+    .trend-chart .axis { stroke: #5a6872; stroke-width: 1; }
+    .trend-chart .tick { fill: #5a6872; font: 11px ui-monospace, Consolas, monospace; }
+    .trend-chart .axlabel { fill: #5a6872; font: 11.5px Inter, sans-serif; }
+    .trend-chart .vlab { fill: #1c6aa6; font: 10.5px ui-monospace, Consolas, monospace; }
+    .trend-chart .plab { fill: #c4461a; font: 600 11px ui-monospace, Consolas, monospace; }
+    .trend-chart .obs { stroke: #17222b; stroke-width: 1.3; opacity: .75; }
+    .trend-chart .obs.dot { fill: #17222b; stroke: none; opacity: .8; }
+    .trend-chart .trend { stroke: #1c6aa6; stroke-width: 3; }
+    .trend-chart .bkline { stroke: #1c6aa6; stroke-width: 1.2; stroke-dasharray: 2 3; }
+    .trend-chart .ciband { fill: rgba(28,106,166,.10); }
+    .trend-chart .covidband { fill: rgba(196,70,26,.10); }
+    .trend-chart .shockpt { fill: none; stroke: #c4461a; stroke-width: 2.5; }
+    .trend-chart .hoverline { stroke: #5a6872; stroke-width: 1; }
+    .trend-chart .tipbg { fill: #fff; stroke: #d9e0e4; }
+    .trend-chart .tiptext { fill: #17222b; font: 12px ui-monospace, Consolas, monospace; }
+    .trend-chart .tiphead { font-weight: 600; }
+
+    /* page-specific pieces */
+    .phase-table td:first-child { color: var(--brand-dark); }
+    /* compact results tables (B1.7, B2), sized to fit like the R report */
+    .phase-table.compact { font-size: 13px; line-height: 1.4; margin-top: 4px; }
+    .phase-table.compact th { font-size: 12px; letter-spacing: .02em; text-transform: none; padding: 6px 10px 6px 0; vertical-align: bottom; }
+    .phase-table.compact td { padding: 6px 10px 6px 0; }
+    .phase-table.compact td:first-child { padding-right: 12px; }
+    .phase-table.compact.tests td:first-child { white-space: normal; min-width: 9.5em; }
+    .phase-table.compact th .small { font-size: 11px; }
+    .phase-table tr.now td { background: var(--brand-tint); }
+    .phase-table tr.now td:first-child { color: var(--amber); }
+    .type-reg { color: #0f8a8a; font-weight: 600; }
+    .type-gov { color: var(--ink); font-weight: 600; }
+    .type-eco { color: #b5452a; font-weight: 600; }
+    details.events { border: 1px solid #dbe6ef; border-radius: 8px; padding: 14px 18px; margin: 8px 0 16px; }
+    details.events summary { cursor: pointer; font-weight: 600; color: var(--brand-dark); font-size: 16px; }
+    details.events table { font-size: 14px; margin-top: 12px; }
+    details.events td:first-child { white-space: nowrap; }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .audiences div.warn { border-top-color: var(--amber); }
+    .audiences div.ok { border-top-color: #2f855a; }
+    .audiences div.grey { border-top-color: var(--ink-3); }
+    .audiences div.sky { border-top-color: #3695f5; }
+    .step-no.wide { font-size: 22px; padding-top: 8px; }
+    .stat b.amber, .mini-stats b.amber { color: var(--amber); }
+    /* methodology formulas */
+    .eq { display: flex; align-items: center; gap: 16px; margin: 6px 0 16px; padding: 14px 18px; background: #f6f9fb;
+      border: 1px solid #e3e9ee; border-radius: 8px; overflow-x: auto; }
+    .eq math { flex: 1; min-width: max-content; font-size: 1.15em; margin: 0; font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; }
+    .eq.eq-long { padding: 14px 10px; gap: 8px; }
+    .eq.eq-long math { font-size: .86em; }
+    .eq .eq-no { color: var(--ink-3); font-size: 14px; white-space: nowrap; }
+    #methodology var { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-style: italic; }
+    @media (max-width: 760px) {
+      .three { grid-template-columns: 1fr !important; }
+      .step-no.wide { font-size: 15px; padding-top: 4px; }
+    }
+
+    /* methodology page */
+    .flow { list-style: none; padding: 0; margin: 20px 0 28px; display: grid; gap: 10px; }
+    .flow li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; align-items: start; padding: 12px 16px;
+      border: 1px solid #dbe6ef; border-radius: 8px; background: #fff; }
+    .flow b.n { width: 32px; height: 32px; border-radius: 50%; background: var(--brand); color: #fff; display: grid;
+      place-items: center; font-size: 15px; }
+    .flow .what { display: block; font-weight: 600; color: var(--brand-dark); }
+    .toc li.part { padding: 18px 0 4px 16px; font-size: 12px; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--brand); }
+    .toc li.part:first-of-type { padding-top: 4px; }
+    .flow li.flow-part { display: block; padding: 14px 0 0; border: 0; background: none; font-size: 13px; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
+    .flow b.n { font-size: 14px; }
+    .part-head { margin: 24px 0 36px; padding: 28px 0 0; border-top: 2px solid var(--brand-dark); scroll-margin-top: 72px; }
+    .part-head .part-no { margin: 0 0 6px; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--brand); }
+    .part-head h2 { margin: 0 0 14px; font-size: 38px; }
+    .part-head p:last-child { margin: 0; }
+    .toc li.part a { padding: 0; margin: 0; border: 0; color: inherit; }
+    .toc li.part a:hover { color: var(--brand-dark); text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 760px) { .part-head h2 { font-size: 32px; } }
+    .flow .why { display: block; color: var(--ink-2); font-size: 15px; }
+    ol.criteria li { margin-bottom: 8px; }
+    .verdicts tr.yes td { background: var(--brand-tint); }
+    .verdicts td:nth-child(3) { white-space: nowrap; }
+    .legend td:first-child { white-space: nowrap; }
+    .table-scroll { overflow-x: auto; }
+    .audiences > div { min-width: 0; }
+    .audiences .eq { border-top: 1px solid #e3e9ee; padding: 14px 18px; }
+    @media (max-width: 760px) { .legend td:first-child { white-space: normal; } }
+    details.code { border: 1px solid #d5dee6; border-radius: 8px; margin: 12px 0 22px; background: #fbfcfd; }
+    details.code summary { cursor: pointer; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 4px 14px;
+      align-items: baseline; font-size: 14.5px; }
+    details.code summary::marker { color: var(--brand); }
+    .code-t { font-weight: 600; color: var(--brand-dark); }
+    .code-src { color: var(--ink-3); font: 12.5px ui-monospace, Consolas, monospace; }
+    details.code pre, pre.cmd { margin: 0; padding: 14px 16px; overflow-x: auto; background: #f3f6f8; border-top: 1px solid #e3e9ee;
+      font: 12.5px/1.5 ui-monospace, Consolas, "Courier New", monospace; color: #17222b; border-radius: 0 0 8px 8px; }
+    pre.cmd { border: 1px solid #e3e9ee; border-radius: 8px; }
+    .code-toggle { font: 600 13px Inter, sans-serif; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--brand);
+      background: #fff; color: var(--brand); cursor: pointer; }
+    .aim { background: var(--brand-tint); border-left: 3px solid var(--brand); padding: 10px 14px; border-radius: 0 6px 6px 0; }
+    .hinge-table { width: auto; }
+    .hinge-table td, .hinge-table th { text-align: center; }
+    .types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 16px 0 4px; }
+    .types figure { margin: 0; border: 1px solid #dbe6ef; border-radius: 8px; padding: 12px; background: #fff; }
+    .types svg { width: 100%; height: auto; display: block; }
+    .types .ax { stroke: #9aa7b0; stroke-width: 1; }
+    .types .tr { fill: none; stroke: #1c6aa6; stroke-width: 3; }
+    .types .ob { fill: none; stroke: #c4461a; stroke-width: 2; stroke-dasharray: 4 3; }
+    .types .mk { stroke: #c4461a; stroke-width: 1; stroke-dasharray: 2 3; }
+    .types figcaption { font-size: 14px; color: var(--ink-2); margin-top: 8px; }
+    .types figcaption b { display: block; color: var(--ink); }
+    .types.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
+    .types .dot { fill: #1c6aa6; }
+    .types .jump { stroke: #c4461a; stroke-width: 2.5; stroke-dasharray: 3 2; }
+    .types .lbl { font: 600 9px Inter, sans-serif; fill: #c4461a; }
+    .types .axl { font: 8px Inter, sans-serif; fill: #6b7780; }
+    @media (max-width: 760px) { .types, .types.two { grid-template-columns: 1fr; } }
+    /* Pop-up explanation for a clickable term */
+    .term { font: inherit; color: var(--brand); background: none; border: 0; padding: 0; cursor: pointer;
+      text-decoration: underline dotted; text-underline-offset: 3px; }
+    .term:hover, .term:focus-visible { color: var(--brand-dark); text-decoration-style: solid; }
+    dialog.explain { max-width: 640px; width: calc(100% - 32px); border: 0; border-radius: 12px; padding: 28px 28px 22px;
+      box-shadow: 0 18px 50px rgba(6, 53, 86, .25); color: var(--ink); line-height: 1.6; }
+    dialog.explain::backdrop { background: rgba(6, 53, 86, .45); }
+    dialog.explain h3 { margin: 0 32px 12px 0; color: var(--brand-dark); font-size: 21px; }
+    dialog.explain p, dialog.explain li { font-size: 16px; }
+    dialog.explain ol { padding-left: 22px; }
+    dialog.explain .eq { margin: 10px 0 14px; }
+    dialog.explain .close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--rule); background: #fff; font-size: 20px; line-height: 1; cursor: pointer; color: var(--ink-2); }
+    dialog.explain .close:hover { background: var(--brand-tint); color: var(--brand-dark); }
+    /* joinpoint explorer (B1.6): chart and side panel share one height */
+    .jp-lab { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 18px; align-items: stretch; margin: 10px 0 8px; }
+    @media (max-width: 860px) { .jp-lab { grid-template-columns: minmax(0, 1fr); } #jp-chart { height: 380px; } }
+    #jp-chart { width: 100%; height: 400px; display: block; background: #fff; border: 1px solid #e3e9ee; border-radius: 10px; }
+    .jp-panel { background: #fff; border: 1px solid #e3e9ee; border-radius: 10px; padding: 12px 14px; }
+    .jp-panel .lbl { font-size: 12.5px; line-height: 1.3; color: var(--ink-2); }
+    .jp-ks { display: flex; gap: 5px; flex-wrap: wrap; margin: 5px 0 9px; }
+    .jp-ks button { min-width: 36px; min-height: 34px; font: 600 14px Inter, sans-serif; border: 1px solid #c9d6e2; background: #fff;
+      color: var(--ink); border-radius: 7px; cursor: pointer; }
+    .jp-ks button[aria-pressed=true] { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .jp-ks button:focus-visible { outline: 3px solid #c4461a; outline-offset: 2px; }
+    .jp-big { font-size: 20px; font-weight: 800; line-height: 1.2; color: var(--brand-dark); margin-top: 1px; }
+    .jp-segs { list-style: none; padding: 0; margin: 6px 0 0; }
+    .jp-segs li { display: flex; justify-content: space-between; gap: 8px; margin: 0; padding: 3px 0; border-top: 1px solid var(--rule);
+      font-size: 13px; line-height: 1.35; }
+    .jp-segs b { font-variant-numeric: tabular-nums; }
+    .jp-bars { display: grid; gap: 2px; margin: 4px 0 0; }
+    .jp-bars .bar { display: grid; grid-template-columns: 3em minmax(0, 1fr) 3.2em; gap: 6px; align-items: center; font-size: 12.5px;
+      line-height: 1.3; font-variant-numeric: tabular-nums; }
+    .jp-bars .bar i { display: block; height: 10px; border-radius: 3px; background: #d9dde1; }
+    .jp-bars .bar.best i { background: var(--brand); }
+    .jp-bars .bar { padding: 1px 0; border: 0; }
+    .jp-bars .bar span:last-child { text-align: right; }
+    /* dense layout for the whole methodology article: smaller type, tighter spacing, compact figures, equations and tables */
+    .dense { font-size: 15.5px; line-height: 1.55; }
+    .dense p, .dense ul, .dense ol { margin: 0 0 10px; }
+    .dense li { margin-bottom: 3px; }
+    .dense h3 { font-size: 18px; margin: 22px 0 6px; }
+    .dense h4 { font-size: 16px; margin: 16px 0 4px; }
+    .dense .aim, .dense .intro { margin-bottom: 10px; }
+    .dense .aim { padding: 7px 12px; }
+    .dense .eq { margin: 4px 0 10px; padding: 7px 14px; gap: 10px; }
+    .dense .eq math { font-size: 1.02em; }
+    .dense .eq.eq-long math { font-size: .82em; }
+    .dense .eq .eq-no { font-size: 12.5px; }
+    .dense table { font-size: 13.5px; line-height: 1.4; margin: 4px 0 12px; }
+    .dense th { font-size: 11.5px; letter-spacing: .04em; padding: 5px 10px 5px 0; }
+    .dense td { padding: 5px 10px 5px 0; }
+    .dense td:first-child { padding-right: 14px; }
+    .dense figure { margin: 12px auto 16px; max-width: 600px; }
+    .dense figcaption { font-size: 13.5px; margin-top: 6px; padding-top: 6px; }
+    .dense .callout { padding: 10px 14px; margin: 12px 0; font-size: 14.5px; }
+    .dense details.code { margin: 6px 0 12px; }
+    .dense details.code summary { padding: 7px 12px; font-size: 14px; }
+    .dense .small { font-size: 13.5px; }
+    .dense .jp-lab { margin: 6px 0 6px; }
+    /* concise methodology: workflow and step headings */
+    .wf { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 16px; margin: 14px 0 14px; position: relative; }
+    .wf a { position: relative; border: 1px solid #cfdde8; border-top: 3px solid var(--brand); border-radius: 8px; padding: 12px 16px;
+      background: #fff; text-decoration: none; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+    .wf a:hover { background: var(--brand-tint); }
+    .wf b { display: block; color: var(--brand-dark); font-size: 15.5px; margin-bottom: 2px; }
+    .wf-a, .wf-d { grid-column: 1 / -1; text-align: center; }
+    .wf-c { border-top-color: var(--amber) !important; }
+    .wf-b::before, .wf-c::before, .wf-b::after, .wf-c::after { content: "\2193"; position: absolute; left: 50%; transform: translateX(-50%); color: #7b93a6; font-size: 17px; line-height: 1; }
+    .wf-b::before, .wf-c::before { top: -24px; } .wf-b::after, .wf-c::after { bottom: -22px; }
+    .mh { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; margin: 22px 0 6px; scroll-margin-top: 76px; }
+    .dense .mh h3 { margin: 0; }
+    .more-link { font-size: 13px; color: var(--brand); }
+    #methodology > section { margin-bottom: 40px; }
+    #methodology h2 { font-size: 26px; margin-bottom: 10px; }
+  </style>
+</head>
+
+<body class="has-tabs">
+
+  <!-- Utility bar -->
+  <div class="utility" id="top">
+    <a href="../index.html">Home</a><span>|</span><a href="../projects.html">Projects</a><span>|</span><a href="../index.html#content-contact">Contact</a>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="wrap">
+      <a class="back" href="../projects.html" aria-label="Back to Portfolio">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+        Back to Portfolio
+      </a>
+      <a class="wordmark" href="../index.html"><b>Mojgan Samandar</b><small>Research</small></a>
+      <div class="right"><a href="../projects.html">All projects</a></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Title band: cover + headline + metadata -->
+    <section class="title-band compact">
+      <div class="wrap">
+        <img class="cover" src="../images/toronto-licences/trend-cover.webp"
+          alt="Licences issued per year 1946–2025 on a log scale with the five-segment joinpoint trend, break years and significant shocks">
+        <div>
+          <h1>From Growth to Plateau: Toronto's Business Licences, 1946–2025</h1>
+
+          <p class="meta-row">
+            <a href="../projects.html">Urban Economics</a>
+            <span>November 2026</span>
+          </p>
+          <p class="meta-row" style="margin-bottom:8px">
+            <span>
+              <span class="chip">Policy Data Briefing</span><span class="chip">Toronto Open Data</span><span class="chip">Joinpoint Regression</span><span class="chip">Negative-Binomial Models</span>
+            </span>
+          </p>
+          <p class="meta-row">
+            <span><span class="meta-label">Data:</span> City of Toronto, Business Licences and Permits (Toronto Open Data), extract dated 2026-11-14. Author's analysis.</span>
+          </p>
+          <p class="meta-row">
+            <span><span class="meta-label">Pages:</span> 26</span>
+            <span><span class="meta-label">Author:</span> Mojgan Samandar</span>
+          </p>
+
+          <p class="lede">
+            Trends, turning points and shocks in eight decades of licence issuance. An analysis of
+            <strong>160,248 licence records</strong> from the City of Toronto's Municipal Licensing &amp; Standards
+            division, testing whether growth was steady or moved in phases, which years were shocks, and how
+            <strong>seven sectors</strong> differ.
+          </p>
+
+          <div class="actions">
+            <a class="btn" href="../files/Toronto_Business_Licences_Briefing_2026.pdf" download>Download full briefing (PDF, 1 MB)</a>
+            <a class="btn ghost" href="../files/Toronto_Business_Licences_Briefing_2026.html" target="_blank" rel="noopener">Read full report online</a>
+            <div class="share" aria-label="Share">
+              Share
+              <a data-share="linkedin" href="#" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg></a>
+              <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></a>
+              <a data-share="email" href="#" aria-label="Share by email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.85l-8 5-8-5V17h16z"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Project tabs -->
+    <nav class="tabbar" aria-label="Project sections">
+      <div class="wrap">
+        <a href="toronto_business_licences.html">Findings</a>
+        <a href="toronto_business_licences_sectors.html">Sectors</a>
+        <a href="toronto_business_licences_methods.html" aria-current="page">Methodology</a>
+        <a href="toronto_business_licences_methodology.html">Technical appendix</a>
+        <a href="toronto_business_licences_data.html">Data &amp; code</a>
+        <a href="toronto_business_licences_references.html">References</a>
+      </div>
+    </nav>
+
+    <div class="wrap report">
+      <nav class="toc" aria-label="On this page">
+        <h2><a href="#top" title="Back to the top of the page">On this page <span aria-hidden="true">&uarr;</span></a></h2>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#part-a">A · Data &amp; models</a></li>
+          <li><a href="#part-b">B · Structural breaks</a></li>
+          <li><a href="#part-c">C · Shocks</a></li>
+          <li><a href="#part-d">D · Validation</a></li>
+          <li><a href="#limits">Limitations</a></li>
+        </ol>
+        <a class="pdf" href="../files/Toronto_Business_Licences_Briefing_2026.pdf" download>Download the briefing (PDF) &rarr;</a>
+      </nav>
+
+      <article id="methodology" class="dense">
+
+        <section id="overview">
+          <p class="kicker">Overview</p>
+          <h2>Methodology</h2>
+          <p>The study combines structural-break analysis and time-series intervention analysis to separate long-term changes
+            in business licence growth from temporary shocks and permanent level shifts.</p>
+          <div class="wf" role="group" aria-label="Research workflow">
+            <a class="wf-a" href="#part-a"><b>A. Data preparation &amp; model selection</b>Annual counts, data quality, choice of two models</a>
+            <a class="wf-b" href="#part-b"><b>B. Structural breaks</b>B1 Identify growth phases<br>B2 Test each breakpoint<br>B3 Assess robustness</a>
+            <a class="wf-c" href="#part-c"><b>C. Shocks</b>C1 Search every year<br>C2 Cross-check with ARIMA<br>C3 Test known events</a>
+            <a class="wf-d" href="#part-d"><b>D. Validation &amp; extensions</b>Diagnostics, seven business groups, check against 2026</a>
+          </div>
+          <p class="small">Equations, full test tables and R code are in the
+            <a href="toronto_business_licences_methodology.html">Technical appendix</a>.</p>
+        </section>
+
+        <section id="part-a">
+          <p class="kicker">Part A</p>
+          <h2>Data Preparation &amp; Model Selection</h2>
+          <p>Both analyses start from the same yearly series and the same pair of models.</p>
+          <div class="mh" id="a1"><h3>A1 Data preparation</h3><a class="more-link" href="toronto_business_licences_methodology.html#step1">Full details: Appendix A1</a></div>
+          <ul>
+            <li><strong>Source:</strong> City of Toronto, Business Licences and Permits dataset (160,248 records).</li>
+            <li>Excluded records with missing or future-dated issue dates.</li>
+            <li>Constructed an annual time series covering 80 complete years (1946–2025), comprising 154,715 licence records.</li>
+            <li>Reserved partial-year 2026 data for an out-of-sample check.</li>
+          </ul>
+          <div class="mh" id="a2"><h3>A2 Model selection</h3><a class="more-link" href="toronto_business_licences_methodology.html#step2">Full details: Appendix A2</a></div>
+          <p>The counts vary far more than a Poisson model allows (Pearson dispersion = 124.6). The study therefore uses two complementary models:</p>
+          <ul>
+            <li><strong>Log-linear regression</strong> on log(1 + count), to identify structural breaks and estimate annual growth rates.</li>
+            <li><strong>Negative-binomial model</strong> on the raw counts, to account for the extra variation, re-test the breaks and estimate shocks.</li>
+          </ul>
+        </section>
+
+        <section id="part-b">
+          <p class="kicker">Part B</p>
+          <h2>Structural-Break Analysis</h2>
+          <p>When did the long-term growth rate change, and is each change real?</p>
+          <div class="mh" id="b1"><h3>B1 Identifying growth phases</h3><a class="more-link" href="toronto_business_licences_methodology.html#step3">Full details: Appendix B1</a></div>
+          <ul>
+            <li>Applied <strong>joinpoint regression</strong>, a trend line that can bend, to estimate changes in the long-term growth rate.</li>
+            <li>Included indicator variables for three exceptional years (1957, 2020 and 2021), so that temporary shocks would not distort the trend.</li>
+            <li>Used the <strong>Davies test</strong> to assess whether there is any break at all.</li>
+            <li>Compared models with zero to six breakpoints using the <strong>Bayesian Information Criterion (BIC)</strong>, which weighs fit against complexity.</li>
+            <li>Estimated the annual growth rate and confidence interval of each phase.</li>
+          </ul>
+          <figure>
+            <img src="../images/toronto-licences/chartA1-bic.png" alt="Bayesian Information Criterion by number of turning points" loading="lazy">
+            <figcaption><b>Four turning points give the best balance of fit and simplicity.</b> BIC by number of turning
+              points (lower is better).</figcaption>
+          </figure>
+          <h4 id="jp-try">Try it: choose the number of joinpoints and watch the trend bend</h4>
+          <div class="jp-lab">
+            <svg id="jp-chart" role="img" aria-label="Licences issued per year on a log scale, with the fitted joinpoint trend for the chosen number of joinpoints"></svg>
+            <div class="jp-panel">
+              <div class="lbl">Number of joinpoints</div>
+              <div class="jp-ks" id="jp-ks"></div>
+              <div class="lbl">BIC for this fit</div>
+              <div class="jp-big" id="jp-bic">–</div>
+              <ul class="jp-segs" id="jp-segs"></ul>
+              <div class="lbl" style="margin-top:9px">BIC by number of joinpoints</div>
+              <div class="jp-bars" id="jp-bars"></div>
+            </div>
+          </div>
+          <p class="small">Simplified in-page fit with whole years and up to four joinpoints (breakpoints). Its BIC is on a different scale from the chart above, so compare its bars only with each other.</p>
+          <div class="mh" id="b2"><h3>B2 Testing individual breakpoints</h3><a class="more-link" href="toronto_business_licences_methodology.html#step4">Full details: Appendix B2</a></div>
+          <p>Each change in growth rate was tested in four ways, because each test guards against a different problem:</p>
+          <ul>
+            <li><strong>OLS t-tests</strong>, the baseline.</li>
+            <li><strong>Newey–West tests</strong>, for correlated or uneven errors.</li>
+            <li><strong>Negative-binomial likelihood-ratio tests</strong>, for the count nature of the data.</li>
+            <li><strong>Drop-the-break F-tests</strong>, re-estimating the other breakpoints, because the dates came from a search.</li>
+          </ul>
+          <div class="mh" id="b3"><h3>B3 Robustness analysis</h3><a class="more-link" href="toronto_business_licences_methodology.html#step5">Full details: Appendix B3</a></div>
+          <p>Applied <strong>Bai–Perron</strong> multiple-break regression and structural stability tests (sup-F, CUSUM, MOSUM and Chow) to assess whether the growth phases depend on joinpoint regression's assumption that the line stays joined.</p>
+          <div class="types two">
+            <figure>
+              <svg viewBox="0 0 200 118" role="img" aria-label="Joinpoint regression: a line made of three straight pieces that changes slope at two turning points but stays joined at each one">
+                <line class="ax" x1="10" y1="100" x2="195" y2="100"/><line class="ax" x1="10" y1="100" x2="10" y2="8"/>
+                <line class="mk" x1="75" y1="100" x2="75" y2="10"/><line class="mk" x1="140" y1="100" x2="140" y2="10"/>
+                <polyline class="tr" points="12,88 75,74 140,30 190,30"/>
+                <circle class="dot" cx="75" cy="74" r="3.5"/><circle class="dot" cx="140" cy="30" r="3.5"/>
+                <text class="axl" x="102" y="112" text-anchor="middle">Time</text>
+              </svg>
+              <figcaption><b>Joinpoint regression (B1 and B2): continuous</b> The growth rate can change at a turning point,
+                but the line stays joined: it bends, it does not jump.</figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 200 118" role="img" aria-label="Bai–Perron: a line made of three straight pieces, with a jump in level at each of the two breaks">
+                <line class="ax" x1="10" y1="100" x2="195" y2="100"/><line class="ax" x1="10" y1="100" x2="10" y2="8"/>
+                <line class="mk" x1="75" y1="100" x2="75" y2="10"/><line class="mk" x1="140" y1="100" x2="140" y2="10"/>
+                <line class="tr" x1="12" y1="90" x2="75" y2="78"/><line class="tr" x1="75" y1="56" x2="140" y2="36"/>
+                <line class="tr" x1="140" y1="52" x2="190" y2="52"/>
+                <line class="jump" x1="75" y1="78" x2="75" y2="56"/><line class="jump" x1="140" y1="36" x2="140" y2="52"/>
+                <text class="lbl" x="80" y="71">jump</text>
+                <text class="axl" x="102" y="112" text-anchor="middle">Time</text>
+              </svg>
+              <figcaption><b>Bai–Perron (B3): jumps allowed</b> Each phase gets its own level and growth rate, so the line can
+                also jump at a break. If the break periods still agree, they do not depend on the continuity assumption.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="part-c">
+          <p class="kicker">Part C</p>
+          <h2>Shock &amp; Intervention Analysis</h2>
+          <p>Which years left the trend, and did the change last?</p>
+          <div class="mh" id="c1"><h3>C1 Searching every year for shocks</h3><a class="more-link" href="toronto_business_licences_methodology.html#step6">Full details: Appendix C1</a></div>
+          <p>Searched every year with likelihood-ratio tests on the negative-binomial trend model, looking for one-year shocks, two-year shocks and permanent level shifts.</p>
+          <ul>
+            <li><strong>Parametric bootstrap</strong> (299 simulated histories per round), because checking 80 years will flag some by chance.</li>
+            <li><strong>Forward selection</strong>, repeating the search until no further year stood out.</li>
+          </ul>
+          <figure>
+            <img src="../images/toronto-licences/chart5-shock-search.png" alt="Likelihood-ratio statistics by year for one-year shocks and permanent level shifts, 1947–2025" loading="lazy">
+            <figcaption><b>Only a handful of years stand out once chance is accounted for.</b> Strength of evidence for a
+              one-year shock and a lasting level shift, by year (likelihood-ratio statistic).</figcaption>
+          </figure>
+          <div class="mh" id="c2"><h3>C2 Independent cross-check</h3><a class="more-link" href="toronto_business_licences_methodology.html#step7">Full details: Appendix C2</a></div>
+          <p>Applied <strong>Chen–Liu</strong> ARIMA-based outlier detection to see whether a different time-series framework picks out similar years.</p>
+          <div class="mh" id="c3"><h3>C3 Testing known events</h3><a class="more-link" href="toronto_business_licences_methodology.html#step8">Full details: Appendix C3</a></div>
+          <p>Used <strong>interrupted time-series analysis</strong> for the 1957 spike and COVID-19. Competing models of a temporary shock, a permanent level shift and a change in growth were compared using AIC, BIC and likelihood-ratio tests.</p>
+        </section>
+
+        <section id="part-d">
+          <p class="kicker">Part D</p>
+          <h2>Validation &amp; Extensions</h2>
+          <p>Do the models hold up, and does the citywide pattern hold in each sector?</p>
+          <div class="mh" id="d1"><h3>D1 Diagnostic tests</h3><a class="more-link" href="toronto_business_licences_methodology.html#step9">Full details: Appendix D1</a></div>
+          <p>Assessed overdispersion, unit roots, autocorrelation, unequal variance, normality of residuals and model specification. The log-scale residuals are neither normal nor evenly spread, which is why each break was also tested with robust errors and in the count model.</p>
+          <div class="mh" id="d2"><h3>D2 Sector-level analysis</h3><a class="more-link" href="toronto_business_licences_methodology.html#step10">Full details: Appendix D2</a></div>
+          <p>Repeated the structural-break and shock analyses for seven business categories, to compare growth patterns and responses to shocks. Results are on the <a href="toronto_business_licences_sectors.html">Sectors</a> tab.</p>
+          <div class="mh" id="d3"><h3>D3 Out-of-sample assessment</h3><a class="more-link" href="toronto_business_licences_methodology.html#step11">Full details: Appendix D3</a></div>
+          <p>Compared the model's projection with the licences issued by mid-November 2026, scaled up to a full year.</p>
+        </section>
+
+        <section id="limits">
+          <p class="kicker">Read with care</p>
+          <h2>Limitations</h2>
+          <ul>
+            <li>Records before about 1990 likely understate how many licences were issued.</li>
+            <li>Placeholder issue dates and administrative changes may influence historical trends.</li>
+            <li>Breakpoint estimates are sensitive to how the exceptional years are treated. Bai–Perron did not find exactly the same breakpoints.</li>
+            <li>The breakpoints were not re-estimated after the search found the extra shocks in 1948 and 1968–69.</li>
+            <li>The dates were chosen by the data and then tested on the same data, which adds uncertainty.</li>
+            <li>The analysis shows when changes happened. It does not establish what caused them.</li>
+          </ul>
+          <p class="small"><strong>Software and reproducibility:</strong> all analyses were conducted in R. Scripts and data are on the
+            <a href="toronto_business_licences_data.html">Data &amp; code</a> tab.</p>
+        </section>
+
+        <nav class="next-tab" aria-label="Previous and next tab"><a href="toronto_business_licences_sectors.html">&larr; Sectors</a><a href="toronto_business_licences_methodology.html">Technical appendix &rarr;</a></nav>
+      </article>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <div>&copy; 2026 Mojgan Samandar. All rights reserved.</div>
+        <div class="cite">Data: City of Toronto, Business Licences and Permits (Toronto Open Data). Author's analysis.</div>
+      </div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../index.html#content-contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    const links = [...document.querySelectorAll('.toc ol a[href^="#"]')];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    links.forEach(l => { const s = document.querySelector(l.getAttribute('href')); if (s) spy.observe(s); });
+    // Share links use this page's own address
+    const pageUrl = encodeURIComponent(location.href.split('#')[0]);
+    const pageTitle = encodeURIComponent(document.title);
+    const shareTo = {
+      linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + pageUrl,
+      x: 'https://twitter.com/intent/tweet?url=' + pageUrl + '&text=' + pageTitle,
+      email: 'mailto:?subject=' + pageTitle + '&body=' + pageUrl
+    };
+    document.querySelectorAll('[data-share]').forEach(a => { a.href = shareTo[a.dataset.share]; });
+    // Clickable terms open their explanation pop-up
+    document.querySelectorAll('.term[data-explain]').forEach(b => {
+      const d = document.getElementById(b.dataset.explain);
+      b.addEventListener('click', () => d.showModal());
+    });
+    document.querySelectorAll('dialog.explain').forEach(d => {
+      d.querySelector('.close').addEventListener('click', () => d.close());
+      d.addEventListener('click', e => {
+        const r = d.getBoundingClientRect();
+        if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close();
+      });
+    });
+  </script>
+
+  <script>
+    // Interactive joinpoint explorer (from structural_break_analysis/joinpoint_regression.html)
+{
+const years=[];for(let y=1946;y<=2025;y++)years.push(y);
+const counts=[1,0,9,2,0,2,0,1,3,4,7,108,19,11,19,50,30,56,65,89,145,85,71,51,82,105,128,166,159,136,238,209,224,315,227,289,201,280,230,255,279,401,452,582,535,595,657,670,793,902,1018,1109,1296,1497,2169,2424,3173,3520,5002,4994,6207,5226,5793,6125,6481,5874,5653,5688,6356,6888,6247,6241,6443,6500,3244,3753,6106,6679,6971,6100];
+const ly=counts.map(c=>Math.log1p(c));
+const shock=new Set([1957,2020,2021]);
+const fitIdx=years.map((y,i)=>i).filter(i=>!shock.has(years[i]));
+const N=years.length,MINSEG=5;
+
+
+const pc=b=>(100*(Math.exp(b)-1)).toFixed(1);
+const sgn=v=>(v>0?"+":"")+v;
+// least squares with hinge basis
+function solve(A,b){const n=b.length;for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];const d=A[c][c]||1e-12;for(let r=c+1;r<n;r++){const f=A[r][c]/d;for(let k=c;k<n;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}}const x=Array(n).fill(0);for(let r=n-1;r>=0;r--){let s=b[r];for(let k=r+1;k<n;k++)s-=A[r][k]*x[k];x[r]=s/(A[r][r]||1e-12)}return x}
+function row(y,psi){return [1,y-1946,...psi.map(p=>Math.max(0,y-p))]}
+function fit(psi){const p=psi.length+2,A=Array.from({length:p},()=>Array(p).fill(0)),b=Array(p).fill(0);for(const i of fitIdx){const x=row(years[i],psi);for(let r=0;r<p;r++){b[r]+=x[r]*ly[i];for(let c=0;c<p;c++)A[r][c]+=x[r]*x[c]}}const coef=solve(A,b);let rss=0;for(const i of fitIdx){const x=row(years[i],psi);let f=0;for(let k=0;k<p;k++)f+=x[k]*coef[k];rss+=(ly[i]-f)**2}return{coef,rss,psi}}
+function ok(psi){const s=[1946,...psi,2025];for(let i=1;i<s.length;i++)if(s[i]-s[i-1]<MINSEG)return false;return true}
+function best(K){
+ if(!K)return fit([]);
+ let bestF=null;
+ const starts=[Array.from({length:K},(_,i)=>Math.round(1946+(i+1)*79/(K+1)))];
+ if(K>=2)starts.push([1952,1964,1991,2007].slice(0,K));
+ if(K>=1)starts.push([2007,1964,1952,1991].slice(0,K).sort((a,b)=>a-b));
+ for(let psi of starts){
+  psi=psi.map(v=>v+0.5);let cur=fit(psi),moved=true,guard=0;
+  while(moved&&guard++<30){moved=false;for(let k=0;k<K;k++){for(let y=1946.5;y<2025;y+=1){if(y===psi[k])continue;const t=psi.slice();t[k]=y;t.sort((a,b)=>a-b);if(!ok(t))continue;const f=fit(t);if(f.rss<cur.rss-1e-9){cur=f;psi=t;moved=true}}}}
+  if(ok(psi)&&(!bestF||cur.rss<bestF.rss))bestF=cur}
+ return bestF}
+const n=fitIdx.length;
+const bicOf=f=>n*Math.log(f.rss/n)+(2+2*f.psi.length+1)*Math.log(n);
+const fits=[0,1,2,3,4].map(best);
+const bics=fits.map(bicOf);
+const kBest=bics.indexOf(Math.min(...bics));
+let K=kBest;
+
+const svg=document.getElementById("jp-chart");
+const ks=document.getElementById("jp-ks");
+ks.innerHTML=[0,1,2,3,4].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===K}">${k}</button>`).join("");
+ks.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;K=+b.dataset.k;for(const x of ks.children)x.setAttribute("aria-pressed",x===b);update()});
+
+function slopes(f){const s=[];let cur=f.coef[1];s.push(cur);for(let k=0;k<f.psi.length;k++){cur+=f.coef[2+k];s.push(cur)}return s}
+function predict(f,y){const x=row(y,f.psi);return x.reduce((a,v,k)=>a+v*f.coef[k],0)}
+
+function update(){
+ const f=fits[K];
+ document.getElementById("jp-bic").textContent=bics[K].toFixed(1)+(K===kBest?"  · lowest":"");
+ const s=slopes(f),edges=[1946,...f.psi.map(p=>Math.ceil(p)),2026];
+ document.getElementById("jp-segs").innerHTML=s.map((b,i)=>`<li><span>${edges[i]}–${edges[i+1]-1}</span><b>${sgn(pc(b))}% / yr</b></li>`).join("");
+ const mx=Math.max(...bics),mn=Math.min(...bics);
+ document.getElementById("jp-bars").innerHTML=bics.map((b,k)=>`<div class="bar${k===kBest?" best":""}"><span>K = ${k}</span><i style="width:${(15+85*(b-mn)/(mx-mn||1)).toFixed(0)}%"></i><span>${b.toFixed(0)}</span></div>`).join("");
+ draw()}
+
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+ const m={l:52,r:14,t:16,b:34},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const X=y=>m.l+(y-1946)/(2025-1946)*iw,Y=v=>m.t+ih-(v/9.2)*ih;
+ const cs=getComputedStyle(document.documentElement);
+ const col=v=>cs.getPropertyValue(v).trim();
+ const f=fits[K];let g="";
+ for(const c of [1,10,100,1000,10000]){const v=Math.log1p(c);if(v>9.2)continue;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#d9dde1"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#5b6168">${c.toLocaleString()}</text>`}
+ const step=W<520?20:10;for(let y=1950;y<=2020;y+=step)g+=`<text x="${X(y)}" y="${H-12}" text-anchor="middle" font-size="12" fill="#5b6168">${y}</text>`;
+ for(const p of f.psi)g+=`<line x1="${X(p)}" x2="${X(p)}" y1="${m.t}" y2="${m.t+ih}" stroke="#1c6aa6" stroke-dasharray="4 4"/>`;
+ years.forEach((y,i)=>{g+=shock.has(y)?`<circle cx="${X(y)}" cy="${Y(ly[i])}" r="4.5" fill="none" stroke="#c4461a" stroke-width="2"/>`:`<circle cx="${X(y)}" cy="${Y(ly[i])}" r="3" fill="#5b6168" opacity=".75"/>`});
+ const pts=[1946,...f.psi,2025].map(y=>`${X(y).toFixed(1)},${Y(predict(f,y)).toFixed(1)}`).join(" ");
+ g+=`<polyline points="${pts}" fill="none" stroke="#063556" stroke-width="3" stroke-linejoin="round"/>`;
+ const s=slopes(f),edges=[1946,...f.psi,2025];
+ if(W>=480)s.forEach((b,i)=>{const mid=(edges[i]+edges[i+1])/2;if(edges[i+1]-edges[i]<6)return;const v=predict(f,mid);g+=`<text x="${X(mid)}" y="${Y(v)-12}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#063556" paint-order="stroke" stroke="#fff" stroke-width="4">${sgn(pc(b))}%/yr</text>`});
+ g+=`<text x="${m.l+4}" y="${m.t+12}" font-size="12" fill="#5b6168">Licences issued (log scale)</text>`;
+ svg.innerHTML=g}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+update();
+
+}
+
+  </script>
+</body>
+
+</html>
