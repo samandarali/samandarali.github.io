@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Future of Jobs in Canada: How Do Global Employer Expectations Compare with Canadian Employment Projections?</title>
+  <meta name="description" content="WEF expectations, official COPS projections and a data forecast compared for 30 jobs in Canada, 2027 to 2032.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/report.css">
+  <style>
+    /* five-stage methodology */
+    .stages { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 0; margin: 18px 0 28px; }
+    .stages li { margin: 0; border: 1px solid #dbe6ef; border-top: 3px solid var(--brand); border-radius: 8px; padding: 12px; font-size: 13.5px; line-height: 1.4; }
+    .stages b { display: block; color: var(--brand-dark); font-size: 14.5px; margin-bottom: 4px; }
+    .stages em { display: block; font-style: normal; font-weight: 600; margin-top: 6px; }
+    #methodology .step ul { margin-top: 0; }
+    details.more { border: 1px solid #dbe6ef; border-radius: 8px; padding: 10px 16px; margin: 4px 0 18px; }
+    details.more summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--brand); }
+    details.more[open] summary { margin-bottom: 10px; }
+    .flowline { list-style: none; padding: 0; margin: 0 0 18px; counter-reset: f; }
+    .flowline li { counter-increment: f; position: relative; margin: 0; padding: 0 0 14px 40px; font-size: 16px; }
+    .flowline li::before { content: counter(f); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+    .flowline li:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 29px; bottom: 0; width: 2px; background: #cfdde8; }
+    /* compact briefing layout */
+    .dense { font-size: 15.5px; line-height: 1.55; }
+    .dense section { margin-bottom: 40px; }
+    .dense h2 { font-size: 26px; margin-bottom: 12px; }
+    .dense h3 { font-size: 18px; margin: 22px 0 6px; }
+    .dense h4 { font-size: 16px; margin: 14px 0 4px; }
+    .dense p, .dense ul, .dense ol { margin-top: 0; margin-bottom: 10px; }
+    .dense li { margin-bottom: 3px; }
+    .dense .small { font-size: 14px; }
+    .dense table { font-size: 14px; line-height: 1.4; margin: 4px 0 14px; }
+    .dense th { font-size: 11.5px; letter-spacing: .04em; padding: 6px 10px 6px 0; }
+    .dense td { padding: 6px 10px 6px 0; }
+    .dense .bar { padding: 4px 0; font-size: 14.5px; }
+    .dense .bars { margin: 4px 0 12px; }
+    .dense figure { margin: 14px auto 18px; max-width: 600px; }
+    .dense figcaption { font-size: 13.5px; margin-top: 6px; padding-top: 6px; }
+    .dense .callout { padding: 10px 14px; margin: 12px 0; font-size: 14.5px; }
+    .dense .step { padding: 16px 0 2px; }
+    .dense .step h3 { margin-top: 4px; }
+    .dense .findings li { padding-top: 9px; padding-bottom: 9px; margin: 0; }
+    .dense .funnel { margin: 6px 0 12px; }
+    .dense .funnel b { font-size: 24px; }
+    .dense .funnel div { padding: 9px 14px; }
+    .dense .flowline li { font-size: 15px; padding-bottom: 9px; }
+    @media (max-width: 1000px) { .stages { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .stages { grid-template-columns: 1fr; } }
+    /* five headline numbers; keyword counts */
+    .stats .wrap { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .stats .stat { padding-left: 20px; padding-right: 8px; }
+    .stats .stat:first-child { padding-left: 0; }
+    .stat small { display: block; font-size: 13px; color: var(--brand); font-weight: 600; margin-top: 2px; }
+    .dense .dict td:not(:first-child), .dense .dict th:not(:first-child) { text-align: right; }
+    .kwlists { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+    .kwlists ol { list-style: none; padding: 0; margin: 0 0 8px; font-size: 13.5px; }
+    .kwlists li { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 3px 0; border-bottom: 1px solid #e8eef3; }
+    @media (max-width: 760px) {
+      .stats .wrap { grid-template-columns: 1fr 1fr; }
+      .stats .stat { padding-left: 14px; } .stats .stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+      .stats .stat:nth-child(even) { border-left: 1px solid var(--rule); }
+      .kwlists { grid-template-columns: 1fr; }
+      .dense .dict th { text-transform: none; letter-spacing: 0; } .dense .dict th, .dense .dict td { padding-right: 6px; font-size: 12.5px; }
+    }
+  
+    /* this briefing */
+    .stats .wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .title-band .cover { background: #fff; border: 1px solid #dbe6ef; border-radius: 10px; padding: 16px 14px 12px; }
+    .title-band .cover p { font-size: 14px; font-weight: 600; margin: 0 0 8px; line-height: 1.35; }
+    .title-band .cover svg { display: block; width: 100%; height: auto; }
+    .title-band h1 { font-size: 36px; line-height: 1.2; }
+    .dense figure.wide { max-width: none; }
+    .dense .nums td:not(:first-child), .dense .nums th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+    .zoom { display: block; position: relative; cursor: zoom-in; text-decoration: none; }
+    .zoom img { display: block; }
+    .zoom-btn { display: block; width: fit-content; margin: 8px 0 0 auto; padding: 6px 14px; border: 1px solid var(--brand); border-radius: 8px; color: var(--brand); background: #fff; font-size: 14px; font-weight: 600; }
+    .zoom:hover .zoom-btn, .zoom:focus-visible .zoom-btn { background: var(--brand); color: #fff; }
+    #big { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; }
+    #big[open] { display: flex; flex-direction: column; }
+    #big .bar-top { display: flex; align-items: center; gap: 10px; padding: 10px 20px; border-bottom: 1px solid #dbe3ea; background: #f5f8fb; font: 600 14px Inter, Arial, sans-serif; }
+    #big .bar-top input { flex: 0 1 260px; min-width: 60px; accent-color: var(--brand); }
+    #big .bar-top output { width: 46px; text-align: right; font-variant-numeric: tabular-nums; }
+    #big button { padding: 8px 14px; border: 1px solid var(--brand); border-radius: 8px; background: #fff; color: var(--brand); font: inherit; cursor: pointer; white-space: nowrap; }
+    #big .shut { margin-left: auto; background: var(--brand); color: #fff; }
+    #big .pan { flex: 1; min-height: 0; overflow: auto; }
+    #big img { display: block; max-width: none; height: auto; margin: 0 auto; }
+    body:has(#big[open]) { overflow: hidden; }
+    @media (max-width: 760px) {
+      .title-band h1 { font-size: 28px; } #big .bar-top { gap: 6px; padding: 8px 10px; } #big .bar-top > span { display: none; } #big button { padding: 8px 10px; } .stats .wrap { grid-template-columns: 1fr 1fr; }
+    }
+      .workers { background: #051f34 url(../images/wef-canada/hero-workers.webp) no-repeat right min(0px, calc(100vw - 1345px)) center / auto 100%; border-bottom: 0; padding: 36px 0; }
+    .workers .wrap { display: block; } .workers .wrap > div { max-width: 530px; }
+    .workers h1 { color: #fff; font-size: 30px; margin-bottom: 14px; } .workers .lede { color: #e3ebf2; font-size: 16.5px; line-height: 1.5; max-width: 420px; margin: 10px 0 20px; } .workers .meta-row, .workers .meta-row a, .workers .meta-row span, .workers .share { color: #e3ebf2; }
+    .workers .meta-row .chip { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.4); color: #fff; }
+    .workers .btn { background: #fff; border-color: #fff; color: #12304f; } .workers .btn:hover { background: #dfe9f2; }
+    .workers .share a { border-color: rgba(255,255,255,.7); color: #fff; } .workers .share a:hover { background: rgba(255,255,255,.18); }
+    @media (max-width: 980px) { .workers { background-position: right top; background-size: 150vw auto; padding: calc(64vw + 24px) 0 36px; } .workers .wrap > div { max-width: 680px; } .workers .lede { max-width: none; } }
+    @media (max-width: 760px) { .workers h1 { font-size: 27px; } }
+
+    .agree { table-layout: fixed; }
+    .agree th, .agree td { padding: 10px 14px 12px 0; vertical-align: top; white-space: normal; font-weight: 400; text-transform: none; letter-spacing: normal; font-size: 14px; }
+    .agree td span { display: block; line-height: 1.35; margin-top: 5px; }
+    .agree tbody th { border-bottom: 1px solid var(--rule); }
+    .agree th { font-weight: 600; } .agree th:first-child { width: 96px; }
+    .agree td b { display: block; font-size: 28px; font-weight: 600; line-height: 1.2; color: var(--brand); }
+    @media (max-width: 760px) {
+      .agree, .agree tbody, .agree tr, .agree th, .agree td { display: block; width: auto !important; } .agree thead { display: none; }
+      .agree tbody th { font-size: 17px; padding-top: 16px; } .agree td::before { content: attr(data-l); display: block; font-weight: 600; }
+    }
+    .sortbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 10px; font-size: 15px; font-weight: 600; }
+    .sortbar select { font: 400 15px Inter, Arial, sans-serif; padding: 8px 10px; border: 1px solid #b9c6d3; border-radius: 8px; background: #fff; max-width: 100%; }
+    .side { overflow: auto; max-height: 720px; border: 1px solid #dbe3ea; border-radius: 8px; }
+    .side table { display: table; width: 100%; max-width: none; min-width: 762px; margin: 0; font-size: 13px; border-collapse: separate; border-spacing: 0; }
+    .side th, .side td { padding: 6px 5px; border: 0; border-bottom: 1px solid #e6ecf1; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; background: #fff; color: inherit; text-transform: none; letter-spacing: normal; font-size: 13px; }
+    .side thead th { position: sticky; top: 0; z-index: 2; height: 32px; box-sizing: border-box; background: #eef3f8; font-weight: 600; text-align: center; }
+    .side thead tr + tr th { top: 32px; text-align: right; }
+    .side tbody th, .side thead th[rowspan] { position: sticky; left: -1px; padding-left: 9px; box-shadow: -6px 0 0 #fff; z-index: 1; text-align: left; font-weight: 500; white-space: normal; min-width: 140px; }
+    .side thead th[rowspan] { z-index: 3; }
+    .side td:nth-child(5), .side td:nth-child(7), .side td:nth-child(9) { border-left: 1px solid #dbe3ea; }
+    .side small { display: block; font-size: 11px; color: #5b6875; }
+    .side button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    .side button:hover { text-decoration: underline; }
+    .side th[aria-sort=descending] button::after { content: '\25BE'; }
+    .side th[aria-sort=ascending] button::after { content: ' \25B4'; }
+    .dir { display: inline-block; padding: 1px 7px; border-radius: 9px; font-size: 12px; font-weight: 600; }
+    .dir.same { background: #dff3ea; color: #0b5c43; } .dir.flat { background: #eceff2; color: #46525e; } .dir.opposite { background: #fde6dc; color: #9a3412; }
+    .tnote { font-size: 13px; margin-top: 10px; }
+    @media (max-width: 760px) { .side tbody th, .side thead th[rowspan] { min-width: 118px; max-width: 118px; } }
+
+    .kcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 14px 0; }
+    .kcard { border: 1px solid #dbe3ea; border-radius: 10px; padding: 14px 16px; background: #fff; }
+    .kcard b { display: block; font-size: 26px; line-height: 1.2; color: var(--brand); font-variant-numeric: tabular-nums; } .kcard span { display: block; font-size: 13.5px; line-height: 1.4; margin-top: 4px; }
+    .panel { border: 1px solid #dbe3ea; border-radius: 10px; padding: 16px 18px; margin: 14px 0; background: #fff; }
+    .panel h3 { margin: 0 0 10px; } .panel .tnote { margin: 0 0 8px; } .panel > div { position: relative; } .panel svg { display: block; max-width: 100%; }
+    .panel text { font: 12px Inter, Arial, sans-serif; fill: #46525e; } .panel text.jb, .panel text.vl { fill: #1d2b38; } .panel text.vl { font-weight: 600; } .panel text.jb { font-size: 12px; } .panel text.big { font-size: 14px; }
+    .panel text.on { paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+    .tip { position: absolute; top: 8px; z-index: 5; pointer-events: none; background: #fff; border: 1px solid #c9d4de; border-radius: 8px; box-shadow: 0 4px 14px rgba(20,40,60,.14); padding: 8px 11px; font-size: 13px; line-height: 1.5; max-width: 260px; }
+    .tip i, .chips i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .chips button, .seg button { font: 500 13.5px Inter, Arial, sans-serif; border: 1px solid #b9c6d3; border-radius: 18px; background: #fff; color: #1d2b38; padding: 6px 13px; cursor: pointer; }
+    .chips i { border: 1px solid #b9c6d3; box-sizing: border-box; } .chips [aria-pressed=true] { border-color: var(--brand); background: #eef3f8; font-weight: 600; } .chips button:disabled { opacity: .45; cursor: default; }
+    .seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; } .seg button { font-size: 15px; font-weight: 600; border-radius: 8px; padding: 10px 18px; } .seg [aria-pressed=true] { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .rank { display: grid; grid-template-columns: 1fr; gap: 4px 22px; } @media (min-width: 761px) { .rank { grid-template-columns: 1fr 1fr; } } .rkey { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; margin: 0 0 12px; } .rkey i { display: inline-block; width: 14px; height: 11px; margin-right: 6px; border-radius: 2px; vertical-align: -1px; } .rkey .dot { width: 9px; height: 9px; border: 1.5px solid #33414e; border-radius: 50%; background: #fff; } .panel text.sp { font-size: 10.5px; fill: #5b6875; }
+    @media (max-width: 760px) { .panel { padding: 13px 10px; } .kcards { grid-template-columns: 1fr 1fr; } }
+    .report { grid-template-columns: 250px minmax(0, 1fr); gap: 32px; } .report article.dense, .report .dense > * { max-width: none; }
+    .slicer { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 90px); overflow-y: auto; border: 1px solid #dbe3ea; border-radius: 10px; background: #f5f8fb; padding: 14px; font-size: 14px; line-height: 1.45; }
+    .slicer h2 { font-size: 17px; margin: 0 0 4px; } .slicer p { margin: 0 0 10px; } .slicer .snote { font-size: 12.5px; color: #46525e; margin: 10px 0 0; }
+    .sbtns { display: flex; gap: 8px; margin-bottom: 10px; } .sbtns button { flex: 1; font: 600 13px Inter, Arial, sans-serif; padding: 7px 4px; border: 1px solid var(--brand); border-radius: 7px; background: #fff; color: var(--brand); cursor: pointer; }
+    .slist { display: flex; flex-direction: column; gap: 4px; }
+    .sitem { display: flex; border: 1px solid #d3dde6; border-radius: 7px; background: #fff; overflow: hidden; } .sitem:hover { border-color: var(--brand); } .sitem.on { border-color: var(--brand); background: #e3ecf5; }
+    .sitem button { border: 0; background: none; color: #1d2b38; cursor: pointer; font: 500 13.5px/1.3 Inter, Arial, sans-serif; } .sitem.on .nm { font-weight: 600; } .sitem .nm { flex: 1; text-align: left; padding: 6px 9px 6px 2px; }
+    .sitem .sw { flex: none; width: 30px; padding: 0; display: grid; place-items: center; } .sitem i { width: 13px; height: 13px; border: 1px solid #b9c6d3; border-radius: 3px; box-sizing: border-box; } .sitem .sw:hover i { outline: 2px solid var(--brand); outline-offset: 1px; } .sitem button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+    .recol { font: 600 14px Inter, Arial, sans-serif; padding: 8px 14px; border: 1px solid var(--brand); border-radius: 8px; background: #fff; color: var(--brand); cursor: pointer; } .recol:disabled { opacity: .45; cursor: default; }
+    .cnote:empty { display: none; } .cnote { font-size: 14px; font-weight: 600; color: #9a3412; }
+    @media (max-width: 900px) { .report { grid-template-columns: minmax(0, 1fr); gap: 24px; } .slicer { position: static; max-height: none; } .slist { flex-direction: row; flex-wrap: wrap; max-height: 190px; overflow-y: auto; } .sitem .sw { width: 36px; } }
+  </style>
+</head>
+
+<body class="has-tabs">
+
+  <!-- Utility bar -->
+  <div class="utility" id="top">
+    <a href="../index.html">Home</a><span>|</span><a href="../projects.html">Projects</a><span>|</span><a href="../index.html#content-contact">Contact</a>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="wrap">
+      <a class="back" href="../projects.html" aria-label="Back to Portfolio">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+        Back to Portfolio
+      </a>
+      <a class="wordmark" href="../index.html"><b>Mojgan Samandar</b><small>Research</small></a>
+      <div class="right"><a href="../projects.html">All projects</a></div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="title-band workers">
+      <div class="wrap">
+        <div>
+          <h1>The Future of Jobs in Canada: How Do Global Employer Expectations Compare with Canadian Employment Projections?</h1>
+          <p class="meta-row"><a href="../projects.html">Labour Markets</a><span>December 2026</span></p>
+          <p class="meta-row" style="margin-bottom:8px"><span><span class="chip">Research Project</span><span class="chip">Forecasting</span><span class="chip">COPS</span><span class="chip">Statistics Canada</span></span></p>
+          <p class="meta-row"><span><span class="meta-label">Author:</span> Mojgan Samandar</span></p>
+          <p class="lede">Global employers expect big changes in 30 jobs by 2032. This project checks whether official projections and Canadian employment data tell the same story.</p>
+          <div class="actions"><div class="share" aria-label="Share">
+              Share
+              <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsamandarali.github.io%2Fprojects%2Ffuture_of_jobs_dashboard.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg></a>
+              <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsamandarali.github.io%2Fprojects%2Ffuture_of_jobs_dashboard.html&amp;text=The%20Future%20of%20Jobs%20in%20Canada%3A%20How%20Do%20Global%20Employer%20Expectations%20Compare%20with%20Canadian%20Employment%20Projections%3F" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></a>
+              <a href="mailto:?subject=The%20Future%20of%20Jobs%20in%20Canada%3A%20How%20Do%20Global%20Employer%20Expectations%20Compare%20with%20Canadian%20Employment%20Projections%3F&amp;body=https%3A%2F%2Fsamandarali.github.io%2Fprojects%2Ffuture_of_jobs_dashboard.html" aria-label="Share by email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.85l-8 5-8-5V17h16z"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabbar" aria-label="Project sections">
+      <div class="wrap">
+        <a href="future_of_jobs.html">Three views of each job</a>
+        <a href="future_of_jobs_predictions.html">Explore each prediction</a>
+        <a href="future_of_jobs_dashboard.html" aria-current="page">Job growth by industry</a>
+        <a href="future_of_jobs_methodology.html">Methodology</a>
+      </div>
+    </nav>
+
+    <div class="wrap report">
+
+      <aside class="slicer" aria-label="Choose industries">
+        <h2>Industries</h2>
+        <p>Choose one or more industries. Select one again to remove it. Click a square to colour that line.</p>
+        <div class="sbtns"><button type="button" id="inall">Include all</button><button type="button" id="exall">Exclude all</button></div>
+        <div class="slist" id="chips" role="group" aria-label="Industries"></div>
+        <p class="snote">The result cards count up to eight main WEF jobs for each industry. With every industry included, they count all 30 jobs.</p>
+      </aside>
+
+      <article class="dense">
+
+        <section id="intro">
+<p class="kicker">Introduction</p>
+<h2>What This Page Shows</h2>
+<p>This page shows how jobs in Canada are predicted to change in each industry up to 2032. The predictions are made with the method of this study, which uses past employment data from Statistics Canada (<a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410041601" target="_blank" rel="noopener">Statistics Canada, 2026a</a>). They are not WEF or COPS predictions. The <a href="future_of_jobs_methodology.html#study">Methodology</a> tab explains the method.</p>
+<p>The cards below count how often the WEF agrees with COPS and with this study, for the main jobs in the industries you choose.</p>
+        </section>
+
+        <section id="results">
+<p class="kicker">Results</p>
+<h2>The Study in Numbers</h2>
+<p id="showing" aria-live="polite"></p>
+<div class="kcards" id="kcs"><div class="kcard"><b>13 of 15</b><span>jobs the WEF expects to grow also grow in COPS</span></div><div class="kcard"><b>1 of 15</b><span>jobs the WEF expects to decline also decline in COPS</span></div><div class="kcard"><b>14 of 15</b><span>growing jobs: the WEF is inside the interval of this study</span></div><div class="kcard"><b>14 of 15</b><span>declining jobs: the WEF is below the interval of this study</span></div></div>
+<p class="tnote">In past tests, the forecast of this study missed by 9.6 points on average over five years. Sources: <a href="https://www.weforum.org/reports/the-future-of-jobs-report-2027/" target="_blank" rel="noopener">WEF</a>; <a href="https://open.canada.ca/data/en/dataset/e80851b8-de68-43bd-a85c-c72e1b3a3890" target="_blank" rel="noopener">ESDC</a>; <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410041601" target="_blank" rel="noopener">Statistics Canada</a>; own calculations.</p>
+        </section>
+
+        <section id="industries">
+<p class="kicker">Industries</p>
+<h2>Job Growth Compared, with Forecast</h2>
+<p>The chart shows the industries you choose and all industries together. Click a line, or the square beside an industry, to colour it or turn it grey. Up to six industries can be coloured. At first, the highest and lowest lines in 2032 are coloured. Every industry starts at 100, so a line at 120 means 20% more jobs. Dashed lines are forecasts.</p>
+<div class="sortbar"><label for="base">Start at 100 in</label> <select id="base"><option>1976</option><option>2000</option><option selected>2010</option><option>2019</option></select> <button type="button" class="recol" id="recol" disabled>Reset colours</button></div>
+<p class="cnote" id="cnote" role="status"></p>
+<div class="panel"><p class="rkey" id="lkey"></p><div id="lines"></div></div>
+<div class="callout">The industry forecast is an extra for this page. It is not part of the article, which forecasts occupations. In past tests over six years, it missed by 8.6 points on average.</div>
+<p class="tnote">Canada. The 2026 value is based on January to November. Source: <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410041601" target="_blank" rel="noopener">Statistics Canada</a>; own calculations.</p>
+        </section>
+
+        <nav class="next-tab" aria-label="Previous and next tab"><a href="future_of_jobs_predictions.html">&larr; Explore each prediction</a><a href="future_of_jobs_methodology.html">Methodology &rarr;</a></nav>
+
+      </article>
+    </div>
+
+    <!-- Related research -->
+    <section class="related">
+      <div class="wrap">
+        <div class="related-head">
+          <h2>Related Research</h2>
+          <a href="../projects.html">See All Projects</a>
+        </div>
+        <div class="cards">
+          <a class="card" href="toronto_business_licences.html">
+            <img src="../images/toronto-licences/trend-cover.webp" alt="Toronto business licences trend" style="object-position:center 65%">
+            <span class="cat">Urban Economics</span>
+            <h3>From Growth to Plateau: Toronto's Business Licences, 1946–2025</h3>
+            <span class="info">Negative-Binomial Models, Toronto Open Data</span>
+          </a>
+          <a class="card" href="entrepreneurial_university_project.html">
+            <img src="../images/entrepreneurial-university.jpg" alt="Entrepreneurial university">
+            <span class="cat">Higher Education Policy</span>
+            <h3>Educational Strategies for Entrepreneurial Universities</h3>
+            <span class="info">Interpretive Structural Modeling (ISM)</span>
+          </a>
+          <a class="card" href="airbnb_satisfaction_value.html">
+            <img src="../images/cover_airbnb.png" alt="Airbnb across European cities">
+            <span class="cat">Data Analysis</span>
+            <h3>Discover the best of Europe with Airbnb (value + satisfaction)</h3>
+            <span class="info">European cities, value and satisfaction</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions band -->
+    <section class="ask">
+      <div class="wrap">
+        <div>
+          <h2>Questions?</h2>
+          <p>Interested in this research or a similar labour market study? Get in touch.</p>
+        </div>
+        <a class="btn ghost" href="../index.html#content-contact">Contact</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <div>&copy; 2026 Mojgan Samandar. All rights reserved.</div>
+        <div class="cite">Research project, December 2026</div>
+      </div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../index.html#content-contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Copy buttons for the citation formats
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = document.getElementById(btn.dataset.copy).innerText.trim();
+        try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+        catch (e) { btn.textContent = 'Select and copy'; }
+        setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+      });
+    });
+
+    // Show the open tab on small screens
+    const open = document.querySelector('.tabbar [aria-current]'); open.parentElement.scrollLeft = open.offsetLeft - 24;
+
+
+    // Drawing helpers
+    const NS = 'http://www.w3.org/2000/svg', C = { w: '#f47230', c: '#00b894', s: '#257de0' }, NAME = { w: 'WEF', c: 'COPS', s: 'This study' };
+    const pct = v => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(1) + '%';
+    const tick = v => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v) + '%';
+    function add(p, tag, at, text) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; p.append(e); return e; }
+    function canvas(el, h, label) { el.replaceChildren(); const w = Math.max(el.clientWidth, 300); const s = add(el, 'svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': label }); return [s, w]; }
+    const byId = id => document.getElementById(id);
+    const JOBS = [{"n":"Agricultural workers","l":"Growing","w":7.9,"c":-2.0,"s":1.1,"lo":-10.8,"hi":19.1,"ch":61.0,"j27":59200.0,"j32":58000.0,"g":"Supervisors and occupations in natural resources, agriculture and related production + Workers and labourers in natural resources, agriculture and related production"},{"n":"Construction trades workers","l":"Growing","w":14.0,"c":11.7,"s":3.6,"lo":-8.3,"hi":21.5,"ch":71.0,"j27":560600.0,"j32":626400.0,"g":"Technical trades and transportation officers and controllers + General trades"},{"n":"Nurses","l":"Growing","w":32.7,"c":13.3,"s":9.7,"lo":-2.2,"hi":27.6,"ch":86.0,"j27":528300.0,"j32":598300.0,"g":"Nursing and allied health professionals"},{"n":"Gardeners, horticultural and nursery workers","l":"Growing","w":9.8,"c":5.4,"s":1.1,"lo":-10.8,"hi":19.1,"ch":61.0,"j27":140700.0,"j32":148300.0,"g":"Supervisors and occupations in natural resources, agriculture and related production + Workers and labourers in natural resources, agriculture and related production"},{"n":"Food and beverage serving workers","l":"Growing","w":7.5,"c":3.6,"s":2.9,"lo":-9.0,"hi":20.9,"ch":69.0,"j27":295000.0,"j32":305600.0,"g":"Sales and service representatives and other customer and personal services occupations + Sales and service support occupations"},{"n":"Heavy truck and bus drivers","l":"Growing","w":11.0,"c":2.8,"s":4.5,"lo":-7.5,"hi":22.4,"ch":73.0,"j27":431500.0,"j32":443600.0,"g":"General trades"},{"n":"Social work and counselling professionals","l":"Growing","w":20.3,"c":8.9,"s":9.1,"lo":-2.8,"hi":27.0,"ch":85.0,"j27":372000.0,"j32":405000.0,"g":"Professional occupations in social and community services + Paraprofessional occupations in legal, social, community and education services"},{"n":"Health technologists and technicians","l":"Growing","w":17.4,"c":10.5,"s":10.1,"lo":-1.8,"hi":28.1,"ch":87.0,"j27":194900.0,"j32":215300.0,"g":"Technical occupations in health"},{"n":"Food processing workers","l":"Growing","w":10.3,"c":4.6,"s":-0.7,"lo":-12.7,"hi":17.2,"ch":53.0,"j27":207200.0,"j32":216700.0,"g":"Machine operators, assemblers and inspectors in processing, manufacturing and printing + Labourers in processing, manufacturing and utilities"},{"n":"Personal care workers","l":"Growing","w":16.7,"c":12.0,"s":7.8,"lo":-4.1,"hi":25.8,"ch":82.0,"j27":410200.0,"j32":459600.0,"g":"Assisting occupations in support of health services + Care providers and public protection support occupations and student monitors, crossing guards and related occupations"},{"n":"Fishing and hunting workers","l":"Growing","w":6.5,"c":0.0,"s":1.1,"lo":-10.8,"hi":19.1,"ch":61.0,"j27":16300.0,"j32":16300.0,"g":"Supervisors and occupations in natural resources, agriculture and related production + Workers and labourers in natural resources, agriculture and related production"},{"n":"Janitors and other building cleaners","l":"Growing","w":6.1,"c":4.3,"s":3.5,"lo":-8.5,"hi":21.4,"ch":71.0,"j27":385400.0,"j32":402000.0,"g":"Sales and service support occupations"},{"n":"Construction laborers","l":"Growing","w":14.9,"c":12.9,"s":4.9,"lo":-7.0,"hi":22.9,"ch":74.0,"j27":144700.0,"j32":163400.0,"g":"Helpers and labourers and other transport drivers, operators and labourers"},{"n":"Light truck or delivery services drivers","l":"Growing","w":10.6,"c":2.9,"s":4.9,"lo":-7.0,"hi":22.9,"ch":74.0,"j27":103200.0,"j32":106200.0,"g":"Helpers and labourers and other transport drivers, operators and labourers"},{"n":"Primary school and early childhood teachers","l":"Growing","w":10.4,"c":4.3,"s":7.8,"lo":-4.2,"hi":25.7,"ch":82.0,"j27":646900.0,"j32":674800.0,"g":"Professional occupations in education services + Paraprofessional occupations in legal, social, community and education services"},{"n":"Cashiers","l":"Declining","w":-15.5,"c":-3.2,"s":3.5,"lo":-8.5,"hi":21.4,"ch":71.0,"j27":312800.0,"j32":302700.0,"g":"Sales and service support occupations"},{"n":"Material-recording and stock-keeping clerks","l":"Declining","w":-24.6,"c":-0.5,"s":-0.2,"lo":-12.2,"hi":17.7,"ch":55.0,"j27":166500.0,"j32":165700.0,"g":"Administrative and financial support and supply chain logistics occupations"},{"n":"Administrative assistants","l":"Declining","w":-18.0,"c":1.5,"s":5.1,"lo":-6.8,"hi":23.0,"ch":75.0,"j27":238100.0,"j32":241600.0,"g":"Administrative occupations and transportation logistics occupations"},{"n":"Customer service workers","l":"Declining","w":-15.8,"c":3.1,"s":2.0,"lo":-9.9,"hi":20.0,"ch":65.0,"j27":183200.0,"j32":188800.0,"g":"Sales and service representatives and other customer and personal services occupations"},{"n":"Accounting, bookkeeping and payroll clerks","l":"Declining","w":-20.9,"c":2.1,"s":3.1,"lo":-8.8,"hi":21.1,"ch":70.0,"j27":428500.0,"j32":437700.0,"g":"Administrative and financial supervisors and specialized administrative occupations + Administrative occupations and transportation logistics occupations + Administrative and financial support and supply chain logistics occupations"},{"n":"Shop salespersons","l":"Declining","w":-1.9,"c":-0.6,"s":2.0,"lo":-9.9,"hi":20.0,"ch":65.0,"j27":593300.0,"j32":590000.0,"g":"Sales and service representatives and other customer and personal services occupations"},{"n":"Accountants and auditors","l":"Declining","w":-9.7,"c":3.5,"s":9.4,"lo":-2.6,"hi":27.3,"ch":85.0,"j27":247200.0,"j32":255800.0,"g":"Professional occupations in finance"},{"n":"Data entry clerks","l":"Declining","w":-25.5,"c":-1.6,"s":-0.2,"lo":-12.2,"hi":17.7,"ch":55.0,"j27":36600.0,"j32":36000.0,"g":"Administrative and financial support and supply chain logistics occupations"},{"n":"Bank tellers and related clerks","l":"Declining","w":-20.3,"c":-0.3,"s":2.0,"lo":-9.9,"hi":20.0,"ch":65.0,"j27":62400.0,"j32":62200.0,"g":"Sales and service representatives and other customer and personal services occupations"},{"n":"Executive assistants","l":"Declining","w":-12.8,"c":1.6,"s":7.4,"lo":-4.6,"hi":25.3,"ch":81.0,"j27":43600.0,"j32":44300.0,"g":"Administrative and financial supervisors and specialized administrative occupations"},{"n":"Recruiters","l":"Declining","w":-9.7,"c":7.0,"s":7.4,"lo":-4.6,"hi":25.3,"ch":81.0,"j27":57100.0,"j32":61100.0,"g":"Administrative and financial supervisors and specialized administrative occupations"},{"n":"Graphic designers","l":"Declining","w":-10.5,"c":2.4,"s":7.0,"lo":-5.0,"hi":24.9,"ch":80.0,"j27":86500.0,"j32":88600.0,"g":"Technical occupations in art, culture and sport"},{"n":"Software testers","l":"Declining","w":-16.1,"c":5.6,"s":8.6,"lo":-3.4,"hi":26.5,"ch":84.0,"j27":32300.0,"j32":34100.0,"g":"Technical occupations related to natural and applied sciences"},{"n":"Paralegals and legal assistants","l":"Declining","w":-6.5,"c":5.5,"s":9.2,"lo":-2.7,"hi":27.2,"ch":85.0,"j27":50700.0,"j32":53500.0,"g":"Paraprofessional occupations in legal, social, community and education services"},{"n":"Telemarketers","l":"Declining","w":-14.2,"c":-0.9,"s":3.5,"lo":-8.5,"hi":21.4,"ch":71.0,"j27":10900.0,"j32":10800.0,"g":"Sales and service support occupations"}], IND = {"All industries":{"h":[[1976,9747500],[1977,9917100],[1978,10220300],[1979,10668600],[1980,10984000],[1981,11305000],[1982,10943700],[1983,11022000],[1984,11301700],[1985,11658000],[1986,12008500],[1987,12333000],[1988,12709600],[1989,12996200],[1990,13086400],[1991,12857400],[1992,12730900],[1993,12792700],[1994,13058700],[1995,13295400],[1996,13420100],[1997,13708200],[1998,14047000],[1999,14402000],[2000,14760100],[2001,14932300],[2002,15291300],[2003,15660800],[2004,15915000],[2005,16123500],[2006,16413700],[2007,16756800],[2008,16996800],[2009,16755400],[2010,16978200],[2011,17219600],[2012,17431600],[2013,17667700],[2014,17738500],[2015,17857200],[2016,17966900],[2017,18372200],[2018,18706600],[2019,19070800],[2020,18068500],[2021,18964100],[2022,19739500],[2023,20334800],[2024,20730500],[2025,21028700],[2026,21114747]],"f":[[2026,21114747,21114747,21114747],[2027,21358572,20924787,21819937],[2028,21608377,20919253,22420209],[2029,21860941,20976757,22961001],[2030,22115875,21005266,23523307],[2031,22373153,21209303,23973079],[2032,22632795,21272854,24567828]]},"Agriculture":{"h":[[1976,463900],[1977,451800],[1978,434000],[1979,447300],[1980,436900],[1981,437600],[1982,442000],[1983,451500],[1984,438400],[1985,449200],[1986,466500],[1987,464500],[1988,450600],[1989,442900],[1990,439000],[1991,448900],[1992,439400],[1993,445500],[1994,437200],[1995,419300],[1996,417700],[1997,412200],[1998,420100],[1999,404400],[2000,371300],[2001,322600],[2002,323700],[2003,330000],[2004,322000],[2005,342100],[2006,341600],[2007,327900],[2008,325400],[2009,318500],[2010,302000],[2011,303100],[2012,302800],[2013,317000],[2014,303300],[2015,293500],[2016,284600],[2017,278000],[2018,284600],[2019,293700],[2020,281100],[2021,261800],[2022,261700],[2023,258000],[2024,231700],[2025,228500],[2026,226070]],"f":[[2026,226070,226070,226070],[2027,224443,214961,234764],[2028,222818,208132,240794],[2029,221205,202803,245273],[2030,219607,197049,250041],[2031,218022,194847,252118],[2032,216451,189996,257224]]},"Forestry, mining, oil and gas":{"h":[[1976,254800],[1977,261500],[1978,276500],[1979,293500],[1980,330500],[1981,349400],[1982,296900],[1983,293600],[1984,314200],[1985,308700],[1986,293500],[1987,287100],[1988,305900],[1989,307900],[1990,303600],[1991,298100],[1992,280100],[1993,271800],[1994,285600],[1995,294800],[1996,292700],[1997,298000],[1998,293700],[1999,263200],[2000,273300],[2001,276400],[2002,269100],[2003,279200],[2004,284900],[2005,309500],[2006,336900],[2007,344000],[2008,343500],[2009,314500],[2010,326200],[2011,343600],[2012,374000],[2013,371000],[2014,370600],[2015,357700],[2016,319600],[2017,321500],[2018,332700],[2019,332300],[2020,306800],[2021,325900],[2022,328100],[2023,331000],[2024,354200],[2025,339200],[2026,337691]],"f":[[2026,337691,337691,337691],[2027,339334,318017,363058],[2028,341036,307816,383221],[2029,342753,300804,400316],[2030,344479,292690,418686],[2031,346214,292403,430721],[2032,347958,286041,451010]]},"Utilities":{"h":[[1976,109800],[1977,107300],[1978,109600],[1979,108600],[1980,118800],[1981,127200],[1982,123900],[1983,111300],[1984,108700],[1985,110800],[1986,112800],[1987,114800],[1988,122900],[1989,134000],[1990,140500],[1991,142800],[1992,143500],[1993,137400],[1994,127000],[1995,123500],[1996,124000],[1997,115700],[1998,114300],[1999,115300],[2000,115800],[2001,122800],[2002,131100],[2003,130700],[2004,132100],[2005,123500],[2006,118100],[2007,126600],[2008,142700],[2009,146000],[2010,139900],[2011,131400],[2012,130200],[2013,131900],[2014,134900],[2015,135100],[2016,135500],[2017,127500],[2018,140100],[2019,133400],[2020,133800],[2021,140700],[2022,150800],[2023,159200],[2024,153000],[2025,162000],[2026,166196]],"f":[[2026,166196,166196,166196],[2027,167835,158292,178387],[2028,169414,154450,188212],[2029,170986,151986,196696],[2030,172567,148976,205782],[2031,174162,149540,212098],[2032,175771,147286,222126]]},"Construction":{"h":[[1976,681600],[1977,688300],[1978,685100],[1979,694400],[1980,674300],[1981,707300],[1982,643800],[1983,626300],[1984,607500],[1985,643400],[1986,664500],[1987,726600],[1988,766500],[1989,806100],[1990,815800],[1991,738900],[1992,713100],[1993,691200],[1994,724600],[1995,726400],[1996,711900],[1997,725800],[1998,736000],[1999,767200],[2000,806900],[2001,822600],[2002,863000],[2003,910600],[2004,954100],[2005,1022100],[2006,1099600],[2007,1163600],[2008,1252700],[2009,1199500],[2010,1238700],[2011,1301200],[2012,1324300],[2013,1371200],[2014,1365100],[2015,1353800],[2016,1377000],[2017,1419500],[2018,1436500],[2019,1472200],[2020,1414200],[2021,1461100],[2022,1552600],[2023,1601000],[2024,1607300],[2025,1633600],[2026,1642165]],"f":[[2026,1642165,1642165,1642165],[2027,1661311,1585535,1744087],[2028,1680958,1561458,1828103],[2029,1700744,1548255,1901743],[2030,1720597,1530271,1979899],[2031,1740524,1541318,2036714],[2032,1760546,1529026,2121835]]},"Manufacturing":{"h":[[1976,1861000],[1977,1849400],[1978,1914400],[1979,2035100],[1980,2080100],[1981,2080000],[1982,1872500],[1983,1842800],[1984,1920000],[1985,1964100],[1986,2033700],[1987,2041000],[1988,2100300],[1989,2129600],[1990,2050000],[1991,1890100],[1992,1814400],[1993,1779200],[1994,1823200],[1995,1903700],[1996,1924500],[1997,2021100],[1998,2102900],[1999,2186200],[2000,2242300],[2001,2222000],[2002,2288900],[2003,2277400],[2004,2297200],[2005,2203300],[2006,2090400],[2007,2011100],[2008,1921000],[2009,1763000],[2010,1735000],[2011,1739100],[2012,1770500],[2013,1741100],[2014,1729000],[2015,1735400],[2016,1727900],[2017,1765600],[2018,1784500],[2019,1757200],[2020,1679500],[2021,1757000],[2022,1797900],[2023,1843500],[2024,1848800],[2025,1847200],[2026,1826427]],"f":[[2026,1826427,1826427,1826427],[2027,1829694,1754542,1911391],[2028,1834002,1716438,1977606],[2029,1838911,1690093,2033028],[2030,1844197,1659856,2092066],[2031,1849737,1658392,2130216],[2032,1855461,1634716,2194205]]},"Wholesale and retail trade":{"h":[[1976,1571500],[1977,1573900],[1978,1634600],[1979,1714200],[1980,1726200],[1981,1758900],[1982,1737500],[1983,1751000],[1984,1812900],[1985,1912200],[1986,1966100],[1987,1981800],[1988,2054600],[1989,2058900],[1990,2077300],[1991,2063200],[1992,2038400],[1993,2026800],[1994,2061000],[1995,2077500],[1996,2095000],[1997,2119600],[1998,2133400],[1999,2218800],[2000,2299800],[2001,2362400],[2002,2398500],[2003,2464700],[2004,2500700],[2005,2569400],[2006,2636100],[2007,2669500],[2008,2679000],[2009,2656900],[2010,2703800],[2011,2683800],[2012,2672000],[2013,2741700],[2014,2778900],[2015,2769800],[2016,2791000],[2017,2874400],[2018,2883300],[2019,2930500],[2020,2762500],[2021,2879700],[2022,2989500],[2023,2989500],[2024,2940400],[2025,2994900],[2026,2947507]],"f":[[2026,2947507,2947507,2947507],[2027,2971003,2902389,3044191],[2028,2995466,2886926,3123950],[2029,3020127,2881424,3193781],[2030,3044928,2871421,3266544],[2031,3069867,2888685,3321067],[2032,3094945,2884077,3398007]]},"Transportation and warehousing":{"h":[[1976,563100],[1977,544600],[1978,566200],[1979,607800],[1980,625900],[1981,631300],[1982,598700],[1983,586200],[1984,604200],[1985,623500],[1986,626600],[1987,634000],[1988,656500],[1989,663100],[1990,645400],[1991,624200],[1992,609600],[1993,618600],[1994,644900],[1995,660800],[1996,673100],[1997,693700],[1998,713200],[1999,737000],[2000,773000],[2001,777900],[2002,757900],[2003,787900],[2004,805200],[2005,796000],[2006,803900],[2007,847100],[2008,872500],[2009,824200],[2010,807100],[2011,840600],[2012,857900],[2013,879100],[2014,891900],[2015,905000],[2016,909900],[2017,937700],[2018,979500],[2019,1029800],[2020,945700],[2021,986700],[2022,990400],[2023,1033700],[2024,1086600],[2025,1082900],[2026,1110770]],"f":[[2026,1110770,1110770,1110770],[2027,1124055,1083436,1167982],[2028,1137356,1073118,1215145],[2029,1150780,1068634,1256721],[2030,1164335,1061550,1300591],[2031,1178024,1070378,1333402],[2032,1191848,1066464,1380799]]},"Finance, insurance and real estate":{"h":[[1976,526000],[1977,574700],[1978,604400],[1979,620900],[1980,660000],[1981,674000],[1982,680700],[1983,678700],[1984,719100],[1985,706000],[1986,723500],[1987,765800],[1988,795700],[1989,824300],[1990,855800],[1991,853900],[1992,840500],[1993,839800],[1994,832700],[1995,846100],[1996,861000],[1997,865600],[1998,846900],[1999,858400],[2000,858200],[2001,876300],[2002,896300],[2003,913600],[2004,951500],[2005,983600],[2006,1010600],[2007,1036300],[2008,1074500],[2009,1081600],[2010,1083300],[2011,1093400],[2012,1092100],[2013,1103200],[2014,1096200],[2015,1109200],[2016,1131400],[2017,1170900],[2018,1198400],[2019,1232200],[2020,1236600],[2021,1320500],[2022,1360200],[2023,1384900],[2024,1424300],[2025,1489800],[2026,1481240]],"f":[[2026,1481240,1481240,1481240],[2027,1504316,1464872,1546528],[2028,1527687,1464896,1602420],[2029,1551337,1470575,1653168],[2030,1575134,1473472,1706140],[2031,1599065,1492184,1748679],[2032,1623141,1497980,1805066]]},"Professional, scientific and technical":{"h":[[1976,252600],[1977,276200],[1978,293900],[1979,331200],[1980,351000],[1981,393400],[1982,387400],[1983,382600],[1984,405300],[1985,442600],[1986,456300],[1987,490500],[1988,537700],[1989,562500],[1990,577700],[1991,604200],[1992,590500],[1993,616500],[1994,642500],[1995,674800],[1996,709800],[1997,780800],[1998,850500],[1999,904200],[2000,936900],[2001,988700],[2002,988000],[2003,1003300],[2004,1012600],[2005,1042100],[2006,1078500],[2007,1129800],[2008,1187100],[2009,1175600],[2010,1233800],[2011,1271500],[2012,1278900],[2013,1309700],[2014,1325500],[2015,1355600],[2016,1371100],[2017,1429100],[2018,1471000],[2019,1556600],[2020,1567300],[2021,1699500],[2022,1818100],[2023,1895400],[2024,1976500],[2025,2008100],[2026,2011735]],"f":[[2026,2011735,2011735,2011735],[2027,2060367,1983116,2144029],[2028,2111898,1988187,2262064],[2029,2164892,2004664,2372178],[2030,2219029,2015993,2489236],[2031,2274257,2058872,2586467],[2032,2330584,2076546,2715321]]},"Business and building support":{"h":[[1976,161400],[1977,168800],[1978,187100],[1979,197100],[1980,199800],[1981,211100],[1982,213400],[1983,221800],[1984,238600],[1985,264000],[1986,279300],[1987,272700],[1988,288300],[1989,313000],[1990,315900],[1991,319400],[1992,322900],[1993,342900],[1994,365600],[1995,402900],[1996,421100],[1997,440200],[1998,476700],[1999,502300],[2000,531000],[2001,532800],[2002,581800],[2003,608100],[2004,627600],[2005,650100],[2006,695200],[2007,724100],[2008,708700],[2009,677100],[2010,692900],[2011,694500],[2012,699600],[2013,728500],[2014,724800],[2015,745600],[2016,743600],[2017,747300],[2018,771200],[2019,761800],[2020,685700],[2021,683300],[2022,690900],[2023,693600],[2024,707000],[2025,688900],[2026,689371]],"f":[[2026,689371,689371,689371],[2027,694538,663060,728913],[2028,700389,650911,761282],[2029,706534,643580,789460],[2030,712826,634460,819502],[2031,719208,637398,840736],[2032,725660,630811,873512]]},"Education":{"h":[[1976,676700],[1977,695900],[1978,690800],[1979,694100],[1980,695000],[1981,694300],[1982,690100],[1983,728500],[1984,719600],[1985,727100],[1986,754200],[1987,776600],[1988,817300],[1989,830200],[1990,843200],[1991,859000],[1992,886500],[1993,905500],[1994,927200],[1995,928300],[1996,912800],[1997,913700],[1998,930500],[1999,970900],[2000,970100],[2001,974200],[2002,1001100],[2003,1025800],[2004,1034000],[2005,1102400],[2006,1150500],[2007,1162400],[2008,1147000],[2009,1158700],[2010,1169600],[2011,1169600],[2012,1204600],[2013,1227400],[2014,1223900],[2015,1266500],[2016,1261600],[2017,1267500],[2018,1292800],[2019,1325800],[2020,1319500],[2021,1450900],[2022,1480100],[2023,1515800],[2024,1569700],[2025,1603300],[2026,1568145]],"f":[[2026,1568145,1568145,1568145],[2027,1590341,1550351,1633088],[2028,1612506,1548926,1688035],[2029,1634920,1553252,1737642],[2030,1657576,1554896,1789491],[2031,1680479,1572668,1830896],[2032,1703630,1577512,1886236]]},"Health care and social assistance":{"h":[[1976,793600],[1977,811300],[1978,831700],[1979,866800],[1980,909700],[1981,948900],[1982,969500],[1983,1000900],[1984,1024600],[1985,1073100],[1986,1101900],[1987,1152000],[1988,1188700],[1989,1230400],[1990,1284300],[1991,1310000],[1992,1326900],[1993,1348500],[1994,1364200],[1995,1388400],[1996,1392800],[1997,1384600],[1998,1425100],[1999,1443600],[2000,1516800],[2001,1545500],[2002,1614000],[2003,1677900],[2004,1723200],[2005,1723400],[2006,1749400],[2007,1823300],[2008,1888300],[2009,1948100],[2010,2025600],[2011,2066600],[2012,2105200],[2013,2153500],[2014,2195400],[2015,2245800],[2016,2281700],[2017,2342200],[2018,2396400],[2019,2474600],[2020,2409100],[2021,2525400],[2022,2615500],[2023,2696700],[2024,2819500],[2025,2896000],[2026,3000963]],"f":[[2026,3000963,3000963,3000963],[2027,3059155,3006377,3115110],[2028,3117967,3033423,3217043],[2029,3177679,3068332,3312793],[2030,3238326,3099863,3412292],[2031,3299926,3153744,3499015],[2032,3362492,3190329,3604787]]},"Information, culture and recreation":{"h":[[1976,346700],[1977,359800],[1978,378000],[1979,396300],[1980,403400],[1981,427200],[1982,440400],[1983,451300],[1984,438300],[1985,434600],[1986,463300],[1987,510400],[1988,506900],[1989,527900],[1990,515200],[1991,498600],[1992,492500],[1993,502700],[1994,537300],[1995,567100],[1996,577900],[1997,601500],[1998,613000],[1999,629100],[2000,666600],[2001,709700],[2002,711900],[2003,715300],[2004,732900],[2005,727100],[2006,744900],[2007,745700],[2008,728400],[2009,732200],[2010,745500],[2011,759100],[2012,746000],[2013,746300],[2014,752900],[2015,742300],[2016,769800],[2017,774700],[2018,773800],[2019,778700],[2020,677100],[2021,715100],[2022,809500],[2023,847800],[2024,843400],[2025,852500],[2026,874317]],"f":[[2026,874317,874317,874317],[2027,883875,844462,926881],[2028,893386,831278,969724],[2029,902958,823770,1007092],[2030,912611,813844,1046774],[2031,922349,819062,1075429],[2032,932174,812208,1118675]]},"Accommodation and food services":{"h":[[1976,413300],[1977,461200],[1978,489800],[1979,535800],[1980,589300],[1981,613600],[1982,608400],[1983,616200],[1984,633000],[1985,653000],[1986,680700],[1987,716700],[1988,728800],[1989,748700],[1990,773500],[1991,758600],[1992,769600],[1993,772100],[1994,799100],[1995,816100],[1996,846200],[1997,865700],[1998,908000],[1999,914400],[2000,940900],[2001,948100],[2002,985100],[2003,1002300],[2004,1006900],[2005,1001200],[2006,1027700],[2007,1079800],[2008,1088100],[2009,1063900],[2010,1079300],[2011,1124600],[2012,1155600],[2013,1154900],[2014,1180000],[2015,1199300],[2016,1205000],[2017,1217900],[2018,1237300],[2019,1218500],[2020,947100],[2021,962700],[2022,1042200],[2023,1129200],[2024,1138900],[2025,1176500],[2026,1187912]],"f":[[2026,1187912,1187912,1187912],[2027,1196781,1131204,1269127],[2028,1205988,1103276,1334547],[2029,1215325,1085045,1390759],[2030,1224745,1063143,1450889],[2031,1234237,1065809,1492046],[2032,1243799,1049149,1558122]]},"Other services":{"h":[[1976,426900],[1977,426500],[1978,450700],[1979,466000],[1980,488400],[1981,525900],[1982,520900],[1983,544300],[1984,559900],[1985,579500],[1986,603900],[1987,633100],[1988,607200],[1989,613500],[1990,608000],[1991,595600],[1992,598000],[1993,632500],[1994,651900],[1995,647200],[1996,652900],[1997,674600],[1998,701000],[1999,712700],[2000,682700],[2001,664500],[2002,686100],[2003,711700],[2004,699900],[2005,692000],[2006,697500],[2007,706700],[2008,738800],[2009,770900],[2010,762700],[2011,766300],[2012,800600],[2013,779900],[2014,760900],[2015,743200],[2016,759800],[2017,775500],[2018,787700],[2019,789100],[2020,704600],[2021,717000],[2022,710200],[2023,768300],[2024,801400],[2025,776400],[2026,800425]],"f":[[2026,800425,800425,800425],[2027,806651,774784,841236],[2028,812726,762594,873794],[2029,818811,755025,901714],[2030,824924,745519,931212],[2031,831067,748273,951834],[2032,837240,741282,983646]]},"Public administration":{"h":[[1976,644800],[1977,665900],[1978,673200],[1979,659400],[1980,694700],[1981,725000],[1982,717500],[1983,734900],[1984,757500],[1985,766200],[1986,781700],[1987,765400],[1988,781700],[1989,803100],[1990,841000],[1991,852000],[1992,865000],[1993,861700],[1994,834800],[1995,818600],[1996,806800],[1997,795500],[1998,781600],[1999,774400],[2000,774600],[2001,785800],[2002,794700],[2003,822600],[2004,830400],[2005,835700],[2006,832900],[2007,859000],[2008,899100],[2009,924700],[2010,932700],[2011,931200],[2012,917300],[2013,911100],[2014,905300],[2015,899600],[2016,897400],[2017,922700],[2018,937000],[2019,984200],[2020,997900],[2021,1076700],[2022,1141700],[2023,1187100],[2024,1227800],[2025,1248800],[2026,1243787]],"f":[[2026,1243787,1243787,1243787],[2027,1259272,1224916,1296080],[2028,1275555,1221021,1340579],[2029,1292275,1222313,1380700],[2030,1309280,1221426,1422834],[2031,1326509,1234335,1455959],[2032,1343942,1236230,1501107]]}}, LINK = {"Agriculture":["Agricultural workers","Gardeners, horticultural and nursery workers","Accounting, bookkeeping and payroll clerks","Heavy truck and bus drivers","Food processing workers","Shop salespersons","Administrative assistants","Janitors and other building cleaners"],"Forestry, mining, oil and gas":["Heavy truck and bus drivers","Construction trades workers","Accounting, bookkeeping and payroll clerks","Accountants and auditors","Construction laborers","Material-recording and stock-keeping clerks","Janitors and other building cleaners","Administrative assistants"],"Utilities":["Construction trades workers","Accounting, bookkeeping and payroll clerks","Customer service workers","Accountants and auditors","Material-recording and stock-keeping clerks","Administrative assistants","Construction laborers","Heavy truck and bus drivers"],"Construction":["Construction trades workers","Construction laborers","Accounting, bookkeeping and payroll clerks","Heavy truck and bus drivers","Administrative assistants","Shop salespersons","Janitors and other building cleaners","Material-recording and stock-keeping clerks"],"Manufacturing":["Food processing workers","Construction trades workers","Material-recording and stock-keeping clerks","Shop salespersons","Accounting, bookkeeping and payroll clerks","Heavy truck and bus drivers","Janitors and other building cleaners","Accountants and auditors"],"Wholesale and retail trade":["Shop salespersons","Cashiers","Material-recording and stock-keeping clerks","Accounting, bookkeeping and payroll clerks","Heavy truck and bus drivers","Customer service workers","Health technologists and technicians","Food processing workers"],"Transportation and warehousing":["Heavy truck and bus drivers","Light truck or delivery services drivers","Material-recording and stock-keeping clerks","Accounting, bookkeeping and payroll clerks","Customer service workers","Shop salespersons","Construction trades workers","Janitors and other building cleaners"],"Finance, insurance and real estate":["Accountants and auditors","Accounting, bookkeeping and payroll clerks","Customer service workers","Administrative assistants","Shop salespersons","Janitors and other building cleaners","Cashiers","Social work and counselling professionals"],"Professional, scientific and technical":["Accounting, bookkeeping and payroll clerks","Accountants and auditors","Graphic designers","Administrative assistants","Shop salespersons","Nurses","Customer service workers","Health technologists and technicians"],"Business and building support":["Janitors and other building cleaners","Gardeners, horticultural and nursery workers","Customer service workers","Accounting, bookkeeping and payroll clerks","Heavy truck and bus drivers","Shop salespersons","Construction trades workers","Administrative assistants"],"Education":["Primary school and early childhood teachers","Social work and counselling professionals","Janitors and other building cleaners","Administrative assistants","Accounting, bookkeeping and payroll clerks","Heavy truck and bus drivers","Construction trades workers","Nurses"],"Health care and social assistance":["Nurses","Personal care workers","Social work and counselling professionals","Primary school and early childhood teachers","Health technologists and technicians","Janitors and other building cleaners","Administrative assistants","Accounting, bookkeeping and payroll clerks"],"Information, culture and recreation":["Shop salespersons","Graphic designers","Construction trades workers","Gardeners, horticultural and nursery workers","Customer service workers","Accounting, bookkeeping and payroll clerks","Food and beverage serving workers","Janitors and other building cleaners"],"Accommodation and food services":["Food and beverage serving workers","Food processing workers","Cashiers","Janitors and other building cleaners","Heavy truck and bus drivers","Shop salespersons","Light truck or delivery services drivers","Accounting, bookkeeping and payroll clerks"],"Other services":["Social work and counselling professionals","Janitors and other building cleaners","Personal care workers","Accounting, bookkeeping and payroll clerks","Primary school and early childhood teachers","Administrative assistants","Shop salespersons","Construction trades workers"],"Public administration":["Social work and counselling professionals","Accounting, bookkeeping and payroll clerks","Primary school and early childhood teachers","Administrative assistants","Accountants and auditors","Customer service workers","Data entry clerks","Gardeners, horticultural and nursery workers"]};
+    const count = v => (Math.round(v / 100) * 100).toLocaleString('en-CA');
+    const near = (list, v) => list.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a);
+    // Tooltip that follows the year under the pointer
+    function follow(box, svg, x, years, top, bottom, lines) {
+      const rule = add(svg, 'line', { y1: top, y2: bottom, stroke: '#7b8794', 'stroke-dasharray': '3 3', visibility: 'hidden' });
+      const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; box.append(tip);
+      const hide = () => { tip.hidden = true; rule.setAttribute('visibility', 'hidden'); };
+      svg.addEventListener('pointermove', e => {
+        const r = svg.getBoundingClientRect(), year = near(years, x.back(e.clientX - r.left)), at = x(year);
+        rule.setAttribute('x1', at); rule.setAttribute('x2', at); rule.setAttribute('visibility', 'visible');
+        tip.replaceChildren(); const b = document.createElement('b'); b.textContent = year; tip.append(b);
+        lines(year).forEach(l => { const d = document.createElement('div'), i = document.createElement('i'); i.style.background = l[0]; d.append(i, l[1]); tip.append(d); });
+        tip.hidden = false; tip.style.left = Math.max(0, Math.min(at + 12, r.width - tip.offsetWidth - 2)) + 'px';
+        if (at + 12 + tip.offsetWidth > r.width) tip.style.left = Math.max(0, at - tip.offsetWidth - 12) + 'px';
+      });
+      svg.addEventListener('pointerleave', hide);
+    }
+    const scale = (a, b, p, q) => { const f = v => p + (v - a) / (b - a) * (q - p); f.back = z => a + (z - p) / (q - p) * (b - a); return f; };
+    const steps = (lo, hi) => { const raw = (hi - lo) / 4, m = 10 ** Math.floor(Math.log10(raw)), s = [1, 2, 2.5, 5, 10].map(k => k * m).find(k => k >= raw), out = []; for (let v = Math.ceil(lo / s) * s; v <= hi + 1e-9; v += s) out.push(v); return out; };
+    const path = (pts, x, y) => pts.map((p, i) => (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1)).join('');
+
+
+    // Industry slicer: all industries together is always black, up to six chosen industries get their own color; with more, only the highest and lowest lines do
+    const HUES = ['#f2a600', '#00806a', '#3a9ae8', '#c22f2f', '#ee7fac', '#5a35c0'], GREY = '#a9b4be', TOTAL = 'All industries';
+    const names = Object.keys(LINK).sort((a, b) => a.localeCompare(b)), chosen = [], slots = HUES.map(() => null);
+    const hue = n => slots.includes(n) ? HUES[slots.indexOf(n)] : GREY;
+    let picks = null;   // the reader's own choice of up to six colored industries; null = automatic colors
+    let now = {};       // color of each line on the chart
+    const every = () => chosen.length === names.length, many = () => chosen.length > HUES.length;
+    const shown = () => { if (every()) return JOBS; const keep = new Set(chosen.flatMap(n => LINK[n])); return JOBS.filter(j => keep.has(j.n)); };
+    function put(n, on) {
+      const at = chosen.indexOf(n);
+      if (on && at < 0) { chosen.push(n); const free = slots.indexOf(null); if (free >= 0) slots[free] = n; }
+      if (!on && at >= 0) { chosen.splice(at, 1); const s = slots.indexOf(n); if (s >= 0) slots[s] = chosen.find(c => !slots.includes(c)) || null; }
+      if (!on && picks) picks = chosen.length ? picks.map(p => p === n ? null : p) : null;
+    }
+    function paint(n) {   // color a line, or turn it back to grey
+      byId('cnote').textContent = '';
+      const hidden = !chosen.includes(n); if (hidden) put(n, true);
+      if (hidden && !picks && !many()) return slice();
+      const on = !hidden && now[n] !== GREY;
+      if (!picks) picks = HUES.map(c => (on || !many()) && names.find(m => now[m] === c) || null);   // first color picked with many lines: start from grey
+      if (on) picks = picks.map(p => p === n ? null : p);
+      else if (picks.includes(null)) picks[picks.indexOf(null)] = n;
+      else byId('cnote').textContent = 'Up to six industries can be coloured. Turn one back to grey first.';
+      slice();
+    }
+    byId('chips').append(...names.map(n => {
+      const d = document.createElement('div'), c = document.createElement('button'), b = document.createElement('button'); d.className = 'sitem'; d.dataset.n = n;
+      c.type = b.type = 'button'; c.className = 'sw'; c.title = 'Colour this line'; c.setAttribute('aria-label', 'Colour ' + n); c.append(document.createElement('i')); b.className = 'nm'; b.textContent = n; d.append(c, b); return d;
+    }));
+    byId('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const n = b.parentElement.dataset.n; if (b.className === 'sw') return paint(n); byId('cnote').textContent = ''; put(n, !chosen.includes(n)); slice(); });
+    byId('recol').addEventListener('click', () => { picks = null; byId('cnote').textContent = ''; slice(); });
+    byId('inall').addEventListener('click', () => { names.forEach(n => put(n, true)); slice(); });
+    byId('exall').addEventListener('click', () => { [...chosen].forEach(n => put(n, false)); slice(); });
+    const tile = ([b, t]) => { const d = document.createElement('div'), n = document.createElement('b'), l = document.createElement('span'); d.className = 'kcard'; n.textContent = b; l.textContent = t; d.append(n, l); return d; };
+    function slice() {
+      byId('chips').querySelectorAll('.sitem').forEach(d => { const on = chosen.includes(d.dataset.n); d.classList.toggle('on', on); d.lastChild.setAttribute('aria-pressed', on); });
+      const list = shown(), up = list.filter(j => j.l === 'Growing'), down = list.filter(j => j.l === 'Declining');
+      byId('showing').textContent = !chosen.length ? 'No industry is chosen. Choose one or more industries, or include all.' : every() ? 'Counting all 30 jobs.' : `Counting ${list.length} of the 30 jobs: the main WEF jobs in the ${chosen.length === 1 ? 'industry' : 'industries'} you chose.`;
+      const say = (part, test, text) => part.length ? [[`${part.filter(test).length} of ${part.length}`, text]] : [];
+      byId('kcs').replaceChildren(...[
+        ...say(up, j => j.c >= 2, 'jobs the WEF expects to grow also grow in COPS'),
+        ...say(down, j => j.c <= -2, 'jobs the WEF expects to decline also decline in COPS'),
+        ...say(up, j => j.w >= j.lo && j.w <= j.hi, 'growing jobs: the WEF is inside the interval of this study'),
+        ...say(down, j => j.w < j.lo, 'declining jobs: the WEF is below the interval of this study')].map(tile));
+      industries();
+    }
+    byId('base').addEventListener('change', industries);
+    function industries() {
+      const base = +byId('base').value;
+      const line = n => { const d = IND[n], b = d.h.find(p => p[0] === base)[1]; return { n, h: d.h.filter(p => p[0] >= base).map(p => [p[0], 100 * p[1] / b]), f: d.f.map(p => [p[0], 100 * p[1] / b]) }; };
+      const rows = chosen.map(line), rank = [...rows].sort((a, b) => b.f.at(-1)[1] - a.f.at(-1)[1]);
+      const auto = !picks && many();
+      rows.forEach(q => { q.color = picks ? (picks.includes(q.n) ? HUES[picks.indexOf(q.n)] : GREY) : !auto ? hue(q.n) : q === rank[0] ? HUES[0] : q === rank.at(-1) ? HUES[1] : GREY; q.tag = !auto ? '' : q === rank[0] ? ' (highest)' : q === rank.at(-1) ? ' (lowest)' : ''; });
+      now = Object.fromEntries(rows.map(q => [q.n, q.color])); byId('recol').disabled = !picks;
+      const list = rows.sort((a, b) => (a.color !== GREY) - (b.color !== GREY)).concat({ ...line(TOTAL), color: '#000', tag: '' });
+      byId('chips').querySelectorAll('.sitem').forEach(d => { const c = now[d.dataset.n]; d.querySelector('i').style.background = c || '#fff'; d.firstChild.setAttribute('aria-pressed', !!c && c !== GREY); });
+      byId('lkey').replaceChildren(...[...list].reverse().filter(q => q.color !== GREY).map(q => { const s = document.createElement('span'), i = document.createElement('i'); i.style.background = q.color; s.append(i, q.n + q.tag); return s; }), ...(list.some(q => q.color === GREY) ? [(() => { const s = document.createElement('span'), i = document.createElement('i'); i.style.background = GREY; s.append(i, every() ? 'Other industries' : 'Other chosen industries'); return s; })()] : []));
+      const all = list.flatMap(s => [...s.h, ...s.f].map(p => p[1])), lo = Math.min(...all, 100), hi = Math.max(...all, 100), pad = (hi - lo) * .06 || 5;
+      const box = byId('lines'), [s, w] = canvas(box, 360, `Jobs since ${base}, ${base} = 100, with forecast to 2032: ` + list.map(q => `${q.n} ${Math.round(q.f.at(-1)[1])}`).join(', '));
+      const x = scale(base, 2032, 40, w - 44), y = scale(lo - pad, hi + pad, 330, 10);
+      add(s, 'rect', { x: x(2026), y: 10, width: x(2032) - x(2026), height: 320, fill: '#f3f6f9' }); add(s, 'text', { x: x(2026) + 6, y: 322, class: 'ax' }, 'Forecast');
+      steps(lo - pad, hi + pad).forEach(v => { add(s, 'line', { x1: 40, x2: x(2032), y1: y(v), y2: y(v), stroke: v === 100 ? '#7b8794' : '#e3e9ee' }); add(s, 'text', { x: 34, y: y(v) + 4, 'text-anchor': 'end', class: 'ax' }, Math.round(v)); });
+      const gap = Math.max(1, Math.ceil((2032 - base) / (w < 480 ? 4 : 8)));
+      for (let v = base; v <= 2032 - gap / 2; v += gap) add(s, 'text', { x: x(v), y: 350, 'text-anchor': 'middle', class: 'ax' }, v);
+      add(s, 'text', { x: x(2032), y: 350, 'text-anchor': 'middle', class: 'ax' }, 2032);
+      const drawn = new Map(list.map(q => [q, [add(s, 'path', { d: path(q.h, x, y), fill: 'none', stroke: q.color, 'stroke-width': 2 }), add(s, 'path', { d: path(q.f, x, y), fill: 'none', stroke: q.color, 'stroke-width': 2, 'stroke-dasharray': '5 4' })]]));
+      // The line under the pointer gets thicker; a click colors it
+      let near = null;
+      const thick = (q, v) => q && drawn.get(q).forEach(p => p.setAttribute('stroke-width', v));
+      const find = e => {
+        const r = s.getBoundingClientRect(), yr = Math.min(2032, Math.max(base, x.back(e.clientX - r.left))), py = e.clientY - r.top;
+        const far = q => { const p = [...q.h, ...q.f], k = Math.max(1, p.findIndex(a => a[0] >= yr)), a = p[k - 1], b = p[k]; return Math.abs(y(a[1] + (b[1] - a[1]) * (b[0] === a[0] ? 1 : (yr - a[0]) / (b[0] - a[0]))) - py); };
+        const best = rows.map(q => [far(q), q]).sort((a, b) => a[0] - b[0])[0], hit = best && best[0] < 14 ? best[1] : null;
+        if (hit !== near) { thick(near, 2); near = hit; thick(near, 4); s.style.cursor = near ? 'pointer' : ''; }
+      };
+      s.addEventListener('pointermove', find); s.addEventListener('pointerleave', () => { thick(near, 2); near = null; });
+      s.addEventListener('click', e => { find(e); if (near) paint(near.n); });
+      let last = -99; list.filter(q => q.color !== GREY).sort((a, b) => b.f.at(-1)[1] - a.f.at(-1)[1]).forEach(q => { const at = Math.max(y(q.f.at(-1)[1]), last + 15); last = at; add(s, 'circle', { cx: x(2032), cy: y(q.f.at(-1)[1]), r: 4, fill: q.color, stroke: '#fff', 'stroke-width': 2 }); add(s, 'text', { x: x(2032) + 9, y: at + 4, class: 'vl' }, Math.round(q.f.at(-1)[1])); });
+      const years = Array.from({ length: 2033 - base }, (_, i) => base + i);
+      follow(box, s, x, years, 10, 330, yr => [...new Set([near, ...[...list].reverse().filter(q => q.color !== GREY)])].filter(Boolean).map(q => [q.color, `${q.n}: ${((q.h.find(p => p[0] === yr) || q.f.find(p => p[0] === yr))[1]).toFixed(1)}` + (yr > 2026 ? ' (forecast)' : '')]));
+    }
+    const all = industries;
+    names.forEach(n => put(n, true)); slice(); addEventListener('resize', all); document.fonts && document.fonts.ready.then(all);
+  </script>
+</body>
+
+</html>
