@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Future of Jobs in Canada: How Do Global Employer Expectations Compare with Canadian Employment Projections?</title>
+  <meta name="description" content="WEF expectations, official COPS projections and a data forecast compared for 30 jobs in Canada, 2027 to 2032.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/report.css">
+  <style>
+    /* five-stage methodology */
+    .stages { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 0; margin: 18px 0 28px; }
+    .stages li { margin: 0; border: 1px solid #dbe6ef; border-top: 3px solid var(--brand); border-radius: 8px; padding: 12px; font-size: 13.5px; line-height: 1.4; }
+    .stages b { display: block; color: var(--brand-dark); font-size: 14.5px; margin-bottom: 4px; }
+    .stages em { display: block; font-style: normal; font-weight: 600; margin-top: 6px; }
+    #methodology .step ul { margin-top: 0; }
+    details.more { border: 1px solid #dbe6ef; border-radius: 8px; padding: 10px 16px; margin: 4px 0 18px; }
+    details.more summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--brand); }
+    details.more[open] summary { margin-bottom: 10px; }
+    .flowline { list-style: none; padding: 0; margin: 0 0 18px; counter-reset: f; }
+    .flowline li { counter-increment: f; position: relative; margin: 0; padding: 0 0 14px 40px; font-size: 16px; }
+    .flowline li::before { content: counter(f); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+    .flowline li:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 29px; bottom: 0; width: 2px; background: #cfdde8; }
+    /* compact briefing layout */
+    .dense { font-size: 15.5px; line-height: 1.55; }
+    .dense section { margin-bottom: 40px; }
+    .dense h2 { font-size: 26px; margin-bottom: 12px; }
+    .dense h3 { font-size: 18px; margin: 22px 0 6px; }
+    .dense h4 { font-size: 16px; margin: 14px 0 4px; }
+    .dense p, .dense ul, .dense ol { margin-top: 0; margin-bottom: 10px; }
+    .dense li { margin-bottom: 3px; }
+    .dense .small { font-size: 14px; }
+    .dense table { font-size: 14px; line-height: 1.4; margin: 4px 0 14px; }
+    .dense th { font-size: 11.5px; letter-spacing: .04em; padding: 6px 10px 6px 0; }
+    .dense td { padding: 6px 10px 6px 0; }
+    .dense .bar { padding: 4px 0; font-size: 14.5px; }
+    .dense .bars { margin: 4px 0 12px; }
+    .dense figure { margin: 14px auto 18px; max-width: 600px; }
+    .dense figcaption { font-size: 13.5px; margin-top: 6px; padding-top: 6px; }
+    .dense .callout { padding: 10px 14px; margin: 12px 0; font-size: 14.5px; }
+    .dense .step { padding: 16px 0 2px; }
+    .dense .step h3 { margin-top: 4px; }
+    .dense .findings li { padding-top: 9px; padding-bottom: 9px; margin: 0; }
+    .dense .funnel { margin: 6px 0 12px; }
+    .dense .funnel b { font-size: 24px; }
+    .dense .funnel div { padding: 9px 14px; }
+    .dense .flowline li { font-size: 15px; padding-bottom: 9px; }
+    @media (max-width: 1000px) { .stages { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .stages { grid-template-columns: 1fr; } }
+    /* five headline numbers; keyword counts */
+    .stats .wrap { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .stats .stat { padding-left: 20px; padding-right: 8px; }
+    .stats .stat:first-child { padding-left: 0; }
+    .stat small { display: block; font-size: 13px; color: var(--brand); font-weight: 600; margin-top: 2px; }
+    .dense .dict td:not(:first-child), .dense .dict th:not(:first-child) { text-align: right; }
+    .kwlists { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+    .kwlists ol { list-style: none; padding: 0; margin: 0 0 8px; font-size: 13.5px; }
+    .kwlists li { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 3px 0; border-bottom: 1px solid #e8eef3; }
+    @media (max-width: 760px) {
+      .stats .wrap { grid-template-columns: 1fr 1fr; }
+      .stats .stat { padding-left: 14px; } .stats .stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+      .stats .stat:nth-child(even) { border-left: 1px solid var(--rule); }
+      .kwlists { grid-template-columns: 1fr; }
+      .dense .dict th { text-transform: none; letter-spacing: 0; } .dense .dict th, .dense .dict td { padding-right: 6px; font-size: 12.5px; }
+    }
+  
+    /* this briefing */
+    .stats .wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .title-band .cover { background: #fff; border: 1px solid #dbe6ef; border-radius: 10px; padding: 16px 14px 12px; }
+    .title-band .cover p { font-size: 14px; font-weight: 600; margin: 0 0 8px; line-height: 1.35; }
+    .title-band .cover svg { display: block; width: 100%; height: auto; }
+    .title-band h1 { font-size: 36px; line-height: 1.2; }
+    .dense figure.wide { max-width: none; }
+    .dense .nums td:not(:first-child), .dense .nums th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+    .zoom { display: block; position: relative; cursor: zoom-in; text-decoration: none; }
+    .zoom img { display: block; }
+    .zoom-btn { display: block; width: fit-content; margin: 8px 0 0 auto; padding: 6px 14px; border: 1px solid var(--brand); border-radius: 8px; color: var(--brand); background: #fff; font-size: 14px; font-weight: 600; }
+    .zoom:hover .zoom-btn, .zoom:focus-visible .zoom-btn { background: var(--brand); color: #fff; }
+    #big { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; }
+    #big[open] { display: flex; flex-direction: column; }
+    #big .bar-top { display: flex; align-items: center; gap: 10px; padding: 10px 20px; border-bottom: 1px solid #dbe3ea; background: #f5f8fb; font: 600 14px Inter, Arial, sans-serif; }
+    #big .bar-top input { flex: 0 1 260px; min-width: 60px; accent-color: var(--brand); }
+    #big .bar-top output { width: 46px; text-align: right; font-variant-numeric: tabular-nums; }
+    #big button { padding: 8px 14px; border: 1px solid var(--brand); border-radius: 8px; background: #fff; color: var(--brand); font: inherit; cursor: pointer; white-space: nowrap; }
+    #big .shut { margin-left: auto; background: var(--brand); color: #fff; }
+    #big .pan { flex: 1; min-height: 0; overflow: auto; }
+    #big img { display: block; max-width: none; height: auto; margin: 0 auto; }
+    body:has(#big[open]) { overflow: hidden; }
+    @media (max-width: 760px) {
+      .title-band h1 { font-size: 28px; } #big .bar-top { gap: 6px; padding: 8px 10px; } #big .bar-top > span { display: none; } #big button { padding: 8px 10px; } .stats .wrap { grid-template-columns: 1fr 1fr; }
+    }
+      .workers { background: #051f34 url(../images/wef-canada/hero-workers.webp) no-repeat right min(0px, calc(100vw - 1345px)) center / auto 100%; border-bottom: 0; padding: 36px 0; }
+    .workers .wrap { display: block; } .workers .wrap > div { max-width: 530px; }
+    .workers h1 { color: #fff; font-size: 30px; margin-bottom: 14px; } .workers .lede { color: #e3ebf2; font-size: 16.5px; line-height: 1.5; max-width: 420px; margin: 10px 0 20px; } .workers .meta-row, .workers .meta-row a, .workers .meta-row span, .workers .share { color: #e3ebf2; }
+    .workers .meta-row .chip { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.4); color: #fff; }
+    .workers .btn { background: #fff; border-color: #fff; color: #12304f; } .workers .btn:hover { background: #dfe9f2; }
+    .workers .share a { border-color: rgba(255,255,255,.7); color: #fff; } .workers .share a:hover { background: rgba(255,255,255,.18); }
+    @media (max-width: 980px) { .workers { background-position: right top; background-size: 150vw auto; padding: calc(64vw + 24px) 0 36px; } .workers .wrap > div { max-width: 680px; } .workers .lede { max-width: none; } }
+    @media (max-width: 760px) { .workers h1 { font-size: 27px; } }
+
+    .mt { overflow-x: auto; margin: 10px 0 16px; } .dense .mt table { display: table; width: 100%; max-width: none; margin: 0; }
+    .mt th { text-transform: none; letter-spacing: normal; font-size: 14px; } .mt td, .mt th { padding: 9px 14px 9px 0; white-space: normal; vertical-align: top; }
+    math { font-size: 1.08em; } math[display=block] { margin: 14px 0; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 760px) { #methods .mt table { min-width: 760px; } }
+  </style>
+</head>
+
+<body class="has-tabs">
+
+  <!-- Utility bar -->
+  <div class="utility" id="top">
+    <a href="../index.html">Home</a><span>|</span><a href="../projects.html">Projects</a><span>|</span><a href="../index.html#content-contact">Contact</a>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="wrap">
+      <a class="back" href="../projects.html" aria-label="Back to Portfolio">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+        Back to Portfolio
+      </a>
+      <a class="wordmark" href="../index.html"><b>Mojgan Samandar</b><small>Research</small></a>
+      <div class="right"><a href="../projects.html">All projects</a></div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="title-band workers">
+      <div class="wrap">
+        <div>
+          <h1>The Future of Jobs in Canada: How Do Global Employer Expectations Compare with Canadian Employment Projections?</h1>
+          <p class="meta-row"><a href="../projects.html">Labour Markets</a><span>December 2026</span></p>
+          <p class="meta-row" style="margin-bottom:8px"><span><span class="chip">Research Project</span><span class="chip">Forecasting</span><span class="chip">COPS</span><span class="chip">Statistics Canada</span></span></p>
+          <p class="meta-row"><span><span class="meta-label">Author:</span> Mojgan Samandar</span></p>
+          <p class="lede">Global employers expect big changes in 30 jobs by 2032. This project checks whether official projections and Canadian employment data tell the same story.</p>
+          <div class="actions"><div class="share" aria-label="Share">
+              Share
+              <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsamandarali.github.io%2Fprojects%2Ffuture_of_jobs_methodology.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg></a>
+              <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsamandarali.github.io%2Fprojects%2Ffuture_of_jobs_methodology.html&amp;text=The%20Future%20of%20Jobs%20in%20Canada%3A%20How%20Do%20Global%20Employer%20Expectations%20Compare%20with%20Canadian%20Employment%20Projections%3F" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></a>
+              <a href="mailto:?subject=The%20Future%20of%20Jobs%20in%20Canada%3A%20How%20Do%20Global%20Employer%20Expectations%20Compare%20with%20Canadian%20Employment%20Projections%3F&amp;body=https%3A%2F%2Fsamandarali.github.io%2Fprojects%2Ffuture_of_jobs_methodology.html" aria-label="Share by email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.85l-8 5-8-5V17h16z"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabbar" aria-label="Project sections">
+      <div class="wrap">
+        <a href="future_of_jobs.html">Three views of each job</a>
+        <a href="future_of_jobs_predictions.html">Explore each prediction</a>
+        <a href="future_of_jobs_dashboard.html">Job growth by industry</a>
+        <a href="future_of_jobs_methodology.html" aria-current="page">Methodology</a>
+      </div>
+    </nav>
+
+    <div class="wrap report">
+
+      <nav class="toc" aria-label="In this project">
+        <h2><a href="#top" title="Back to the top of the page">In this project <span aria-hidden="true">&uarr;</span></a></h2>
+        <ol>
+          <li><a href="#methods">The Three Methods</a></li>
+          <li><a href="#wef">WEF: Employer Expectations</a></li>
+          <li><a href="#cops">COPS: Official Projections for Canada</a></li>
+          <li><a href="#study">This Study: The Data Forecast</a></li>
+        </ol>
+      </nav>
+
+      <article class="dense">
+
+        <section id="methods">
+<p class="kicker">Overview</p>
+<h2>The Three Methods</h2>
+<p>The article compares three views of the same 30 jobs for 2027 to
+2032: the expectations of employers (WEF), the official projections for
+Canada (COPS), and a forecast made for this article from past
+employment. The table below summarizes them, and the rest of this
+page describes the data and the method behind each one.</p>
+<div class="mt"><table>
+
+<thead>
+<tr>
+<th>Source</th>
+<th>What it measures</th>
+<th>Method</th>
+<th>Advantages</th>
+<th>Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WEF</strong></td>
+<td>Employers’ expectations: how much they think each job
+will grow or decline</td>
+<td>Survey of 1,568 companies; weighted average of their
+answers</td>
+<td>Direct view of employers’ plans; can include changes
+not yet visible in data, such as AI</td>
+<td>Opinions, not a statistical forecast; mainly large
+companies; mostly world figures</td>
+</tr>
+<tr>
+<td><strong>COPS</strong></td>
+<td>Projected number of jobs in each occupation in
+Canada</td>
+<td>Structural model: economy, then industries, then
+occupations</td>
+<td>Made for Canada; detailed occupations; takes account of
+population, immigration and industry change</td>
+<td>Depends on its assumptions; published details of its
+method date from 2008 to 2015; its past accuracy was not tested
+here</td>
+</tr>
+<tr>
+<td><strong>Data forecast</strong></td>
+<td>Projected number of jobs in each broad occupation group
+in Canada</td>
+<td>Eight methods that extend past employment; the one with
+the smallest past error is used</td>
+<td>Public data; tested on past years; gives a range of
+likely error</td>
+<td>Broad groups, not single jobs; cannot see a new shock
+before it reaches the data</td>
+</tr>
+</tbody>
+</table></div>
+        </section>
+
+        <section id="wef">
+<p class="kicker">Method 1</p>
+<h2>WEF: Employer Expectations</h2>
+<p><strong>Data.</strong> The figures come from the WEF <a href="https://www.weforum.org/reports/the-future-of-jobs-report-2027/" target="_blank" rel="noopener"><em>Future
+of Jobs Report 2027</em></a>, Figures 2.2 and 2.3, which give the
+expected change in 30 jobs from 2027 to 2032. WEF percentages were
+measured from the bars in the report’s Figure 2.2, so they may differ
+from the published values by about 0.1 point. World figures are used for
+every job except administrative assistants, for which the report gives a
+Canadian figure (−18%).</p>
+<p><strong>Method.</strong> The WEF describes its method in the <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2027/annex-report-methodology" target="_blank" rel="noopener">report’s
+methodology annex</a> (<a href="https://www.weforum.org/publications/the-future-of-jobs-report-2027/annex-report-methodology" target="_blank" rel="noopener">WEF,
+2026b</a>). The figures come from a survey of senior executives, carried
+out from May to September 2026. It received 1,568 responses from
+companies that together employ more than 24 million people, in 28
+industries and 55 economies, including Canada. The numbers are built in
+three steps:</p>
+<ol>
+<li><strong>Choice of jobs.</strong> Each company names up to five of
+its main jobs that it expects to grow, to decline and to stay stable,
+and estimates the growth or decline.</li>
+<li><strong>Average.</strong> The answers for each job are combined into
+one weighted net growth rate. Jobs expected to stay stable count as zero
+growth.</li>
+<li><strong>Number of jobs.</strong> The rate is multiplied by
+International Labour Organization estimates of current employment in
+that job, which gives the change in millions of jobs worldwide.</li>
+</ol>
+<p>The survey was aimed at companies with 500 or more employees, so
+small businesses and informal work are not covered. The result is a
+summary of what large employers expect, not a statistical forecast from
+past data.</p>
+        </section>
+
+        <section id="cops">
+<p class="kicker">Method 2</p>
+<h2>COPS: Official Projections for Canada</h2>
+<p><strong>Data.</strong> The figures come from the open data set <a href="https://open.canada.ca/data/en/dataset/e80851b8-de68-43bd-a85c-c72e1b3a3890" target="_blank" rel="noopener"><em>Canadian
+Occupational Projection System (COPS): 2026 to 2035 projections</em></a>
+(<a href="https://open.canada.ca/data/en/dataset/e80851b8-de68-43bd-a85c-c72e1b3a3890" target="_blank" rel="noopener">Employment
+and Social Development Canada [ESDC], 2026a</a>). The file used is
+<em>Projections of Job Openings: Employment by occupation</em>. It gives
+the number of jobs in each detailed occupation in Canada for every year
+from 2025 to 2035.</p>
+<p>This article uses one COPS figure: employment, meaning the number of
+people working in an occupation. The comparison uses its percentage
+change from 2027 to 2032.</p>
+<p><strong>Method.</strong> COPS is a structural model. This means that
+it first describes how the parts of the economy are linked, and works
+down from the whole economy to industries and then to occupations. COPS
+estimates the number of jobs in three steps: projecting employment in
+each industry, estimating the share of each occupation in each industry,
+and calculating the number of jobs (source: <a href="https://occupations.esdc.gc.ca/sppc-cops/c.4nt.2nt@-eng.jsp?cid=3" target="_blank" rel="noopener">ESDC
+website</a>; <a href="https://occupations.esdc.gc.ca/sppc-cops/l.3bd.2t.1ilshtml@-eng.jsp?lid=110&amp;fid=65&amp;lang=en" target="_blank" rel="noopener">ESDC,
+2026b</a>, <a href="https://occupations.esdc.gc.ca/sppc-cops/l.3bd.2t.1ilshtml@-eng.jsp?lid=16&amp;fid=1&amp;lang=en" target="_blank" rel="noopener">2026c</a>;
+<a href="https://warwick.ac.uk/fac/soc/ier/researchthemesoverview/researchprojects/forecast/forecastingsymposium/agenda/draft_luke_ignaczak_warwick_cops.pdf" target="_blank" rel="noopener">Ignaczak,
+2011</a>). Each step is explained in more detail below.</p>
+<ol>
+<li><p><strong>Industries.</strong> COPS first projects the output of
+each industry, based on a scenario for the Canadian economy. Output is
+then combined with projected labour productivity to give the number of
+jobs in each industry (<a href="https://professions.edsc.gc.ca/sppc-cops/servlet/copspub?lang=en&amp;curjsp=l.3bd.2t.1.3ls%40-eng.jsp&amp;curactn=dwnld&amp;lid=1&amp;fid=1" target="_blank" rel="noopener">Human
+Resources and Skills Development Canada [HRSDC], 2008</a>; <a href="http://www.csls.ca/reports/csls2015-16.pdf" target="_blank" rel="noopener">Thomas, 2015</a>).
+Employment in an industry grows when its output grows faster than output
+per worker. The scenario for the 2026 to 2035 edition was developed with
+Deloitte, uses information from spring 2026 and expects total employment
+to grow by 0.8% a year (<a href="https://occupations.esdc.gc.ca/sppc-cops/l.3bd.2t.1ilshtml@-eng.jsp?lid=110&amp;fid=65&amp;lang=en" target="_blank" rel="noopener">ESDC,
+2026b</a>).</p></li>
+<li><p><strong>Share of each occupation.</strong> COPS projects the
+share of each occupation in each industry’s employment, mainly from
+Labour Force Survey data (<a href="https://warwick.ac.uk/fac/soc/ier/research/forecasting/forecastingsymposium/agenda/luke_ignaczak_cops.pdf" target="_blank" rel="noopener">Ignaczak
+&amp; Tremblay-Côté, 2011</a>).</p>
+<p>COPS estimates each occupation’s share of an industry’s employment
+with a regression on past data (ordinary least squares). The main
+variables are time trends and the output gap, which shows how far the
+economy is from its normal level; the trends are usually the more
+important. Related occupations are projected together. Analysts then
+review and adjust the results, and the shares are scaled to match total
+employment in the industry (<a href="https://warwick.ac.uk/fac/soc/ier/researchthemesoverview/researchprojects/forecast/forecastingsymposium/agenda/draft_luke_ignaczak_warwick_cops.pdf" target="_blank" rel="noopener">Ignaczak,
+2011</a>). A description of the 2019 to 2028 edition also says that
+shares are projected with time-series methods (<a href="https://lmic-cimt.ca/lmi-resources/workwords/occupation-outlooks/canadian-occupational-projection-system/" target="_blank" rel="noopener">Labour
+Market Information Council, n.d.</a>).</p>
+<p>Because shares can change, an occupation can lose jobs while total
+employment grows.</p></li>
+<li><p><strong>Number of jobs.</strong> Employment in each industry is
+multiplied by the occupation’s share, and the results are added up over
+all industries. This gives the number of jobs in each occupation,
+<strong>the figure used in this article</strong>.</p></li>
+</ol>
+<p>In short, for occupation <math><mrow><mi>o</mi></mrow></math>,
+industry <math><mrow><mi>i</mi></mrow></math> and year <math><mrow><mi>t</mi></mrow></math>:</p>
+<p><math display="block"><mrow><msub><mtext>jobs</mtext><mrow><mi>o</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mtext>employment</mtext><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>×</mo><msub><mtext>share</mtext><mrow><mi>o</mi><mo>,</mo><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow></math></p>
+<p>Two points matter for reading the results. COPS depends on its
+assumptions, including immigration levels and no additional tariffs. It
+also shares Labour Force Survey data with the data forecast, so the two
+differ in method but are not fully independent. The details of the three
+steps come from documents published between 2008 and 2015, because they
+were not found in the documents for the 2026 to 2035 edition; they may
+have changed since.</p>
+        </section>
+
+        <section id="study">
+<p class="kicker">Method 3</p>
+<h2>This Study: The Data Forecast</h2>
+<p><strong>Data.</strong> The forecast uses only Statistics Canada data.
+Vacancies are not part of the forecast. They are used as a separate
+check on recent hiring.</p>
+<div class="mt"><table>
+
+<thead>
+<tr>
+<th>Source</th>
+<th>Used for</th>
+<th>Period</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Labour Force Survey, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410041601" target="_blank" rel="noopener">table
+14-10-0416-01</a></td>
+<td>Yearly employment by occupation group</td>
+<td>1987 to 2025</td>
+</tr>
+<tr>
+<td>Labour Force Survey, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410042101" target="_blank" rel="noopener">table
+14-10-0421-01</a></td>
+<td>Change in employment, January to November</td>
+<td>2025 to 2026</td>
+</tr>
+<tr>
+<td>Job Vacancy and Wage Survey, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410044401" target="_blank" rel="noopener">table
+14-10-0444-01</a></td>
+<td>Vacancies by detailed occupation</td>
+<td>2019 and the four quarters to Q3 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p>The employment series cover Canada, both genders combined. Total
+employment rose from 12,333 thousand in 1987 to 21,029 thousand in 2025.
+The value for 2026 is the 2025 figure multiplied by the change in
+average employment between January to November 2025 and January to
+November 2026.</p>
+<p><strong>Matching jobs to Canadian occupations.</strong> Each WEF job
+was matched to one or more occupations in Canada’s National Occupational
+Classification (NOC 2021). COPS and vacancy data exist at that detailed
+level. The yearly employment tables used here do not: they report
+broader groups. The data forecast for a job is therefore the forecast
+for the broad group or groups it belongs to. The matching was made for
+this article and is listed in the workbook that accompanies this
+article.</p>
+<p><strong>Method.</strong> Eight forecasting methods are compared:
+seven simple models that continue the past in different ways, and their
+average. Each method is tested on past years, and the one with the
+smallest average error is used as the data forecast. Its past errors
+give the range around the forecast. The results of the test are in
+section 4.3 of the <a href="../files/WEF_vs_Canada_Jobs_Article_2026.html">article</a>.</p>
+
+<h3>Forecasting models</h3>
+<p>Let <math><mrow><msub><mi>y</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow></math> be the logarithm of
+employment in occupation group <math><mrow><mi>i</mi></mrow></math> in
+year <math><mrow><mi>t</mi></mrow></math>. Seven models forecast six
+years ahead:</p>
+<ol>
+<li><strong>No change:</strong> <math><mrow><msub><mover><mi>y</mi><mo>^</mo></mover><mrow><mi>i</mi><mo>,</mo><mrow><mi>t</mi><mo>+</mo><mi>h</mi></mrow></mrow></msub><mo>=</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow></math></li>
+<li><strong>10-year trend:</strong> the average yearly change of the
+last ten years continues.</li>
+<li><strong>Half of the 10-year trend:</strong> the same change,
+halved.</li>
+<li><strong>Long-run trend:</strong> the average yearly change since
+1987 continues.</li>
+<li><strong>All-jobs growth rate:</strong> the group grows as fast as
+total employment did over the last ten years.</li>
+<li><strong>Exponential smoothing</strong> with a damped trend.</li>
+<li><strong>ARIMA(1,1,0) with drift:</strong> <math><mrow><mi mathvariant="normal">Δ</mi><msub><mi>y</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><mi>c</mi><mo>+</mo><mi>ϕ</mi><mi mathvariant="normal">Δ</mi><msub><mi>y</mi><mrow><mi>i</mi><mo>,</mo><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></mrow></msub><mo>+</mo><msub><mi>ε</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow></math></li>
+</ol>
+<p>An eighth forecast is the simple average of the seven.</p>
+<p>Five other methods were tested later, as a check on the choice: a
+5-year trend, a straight-line regression through all years, the median
+of the seven models, an average that gives more weight to models with
+smaller past errors, and a regression that learns from all groups how
+past growth relates to later growth. The weights and the learned
+regression use only results that would have been known at the time.</p>
+
+
+<h3>Testing and ranges</h3>
+<p>Every model was tested on years it had not seen. For each starting
+year it used only the data available up to then, forecast six years
+ahead, and was scored on growth between the first and the sixth year.
+This matches the 2027 to 2032 period forecast from 2026. The score is
+the mean absolute error (MAE) in percentage points:</p>
+<p><math display="block"><mrow><mtext>MAE</mtext><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mrow><mo>|</mo><msub><mover><mi>g</mi><mo>^</mo></mover><mrow><mi>n</mi></mrow></msub><mo>−</mo><msub><mi>g</mi><mrow><mi>n</mi></mrow></msub><mo>|</mo></mrow></mrow></math></p>
+<p>where <math><mrow><msub><mover><mi>g</mi><mo>^</mo></mover><mrow><mi>n</mi></mrow></msub></mrow></math> is forecast
+growth and <math><mrow><msub><mi>g</mi><mrow><mi>n</mi></mrow></msub></mrow></math> is actual growth.
+The method with the smallest MAE over all tests is chosen. The low and
+high cases add the 10th and 90th percentiles of past errors to the
+forecast. The chance that a group grows is the share of past errors that
+would still leave the forecast above zero. No judgement-based adjustment
+is made at any step.</p>
+<p>To see whether one method is really better than another, their errors
+are first averaged within each occupation group and then compared across
+groups. This is needed because tests of the same group in neighbouring
+years share most of their data and are not independent.</p>
+
+
+<h3>Scenarios</h3>
+<p>Five scenarios are compared for 2027 to 2032: the data forecast, its
+low case, its high case, the official projection (COPS), and a scenario
+in which the WEF figure comes true in Canada.</p>
+<p>The <a href="../files/WEF_vs_Canada_Analysis_Explained_2026.html">analysis explained</a> page shows each step, with the code.</p>
+        </section>
+
+        <nav class="next-tab" aria-label="Previous and next tab"><a href="future_of_jobs_dashboard.html">&larr; Job growth by industry</a><span></span></nav>
+
+      </article>
+    </div>
+
+    <!-- Related research -->
+    <section class="related">
+      <div class="wrap">
+        <div class="related-head">
+          <h2>Related Research</h2>
+          <a href="../projects.html">See All Projects</a>
+        </div>
+        <div class="cards">
+          <a class="card" href="toronto_business_licences.html">
+            <img src="../images/toronto-licences/trend-cover.webp" alt="Toronto business licences trend" style="object-position:center 65%">
+            <span class="cat">Urban Economics</span>
+            <h3>From Growth to Plateau: Toronto's Business Licences, 1946–2025</h3>
+            <span class="info">Negative-Binomial Models, Toronto Open Data</span>
+          </a>
+          <a class="card" href="entrepreneurial_university_project.html">
+            <img src="../images/entrepreneurial-university.jpg" alt="Entrepreneurial university">
+            <span class="cat">Higher Education Policy</span>
+            <h3>Educational Strategies for Entrepreneurial Universities</h3>
+            <span class="info">Interpretive Structural Modeling (ISM)</span>
+          </a>
+          <a class="card" href="airbnb_satisfaction_value.html">
+            <img src="../images/cover_airbnb.png" alt="Airbnb across European cities">
+            <span class="cat">Data Analysis</span>
+            <h3>Discover the best of Europe with Airbnb (value + satisfaction)</h3>
+            <span class="info">European cities, value and satisfaction</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions band -->
+    <section class="ask">
+      <div class="wrap">
+        <div>
+          <h2>Questions?</h2>
+          <p>Interested in this research or a similar labour market study? Get in touch.</p>
+        </div>
+        <a class="btn ghost" href="../index.html#content-contact">Contact</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <div>&copy; 2026 Mojgan Samandar. All rights reserved.</div>
+        <div class="cite">Research project, December 2026</div>
+      </div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../index.html#content-contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Highlight the current section in the contents rail
+    const links = [...document.querySelectorAll('.toc ol a[href^="#"]')];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    links.forEach(l => { const s = document.querySelector(l.getAttribute('href')); if (s) spy.observe(s); });
+
+    // Copy buttons for the citation formats
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = document.getElementById(btn.dataset.copy).innerText.trim();
+        try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+        catch (e) { btn.textContent = 'Select and copy'; }
+        setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+      });
+    });
+
+    // Show the open tab on small screens
+    const open = document.querySelector('.tabbar [aria-current]'); open.parentElement.scrollLeft = open.offsetLeft - 24;
+
+  </script>
+</body>
+
+</html>
